@@ -138,7 +138,7 @@
       </div>
       <div class="grid g2">
         <dl class="dl">
-          <dt>Email</dt><dd id="d-mail">mona.hassan@dfa-academy.com</dd>
+          <dt>Email</dt><dd id="d-mail">mona.hassan@dfa.example</dd>
           <dt>Employment</dt><dd id="d-emp">Full-time · up to 32 h / week</dd>
           <dt>Qualifications</dt><dd id="d-qual">Goethe C2 · DaF certificate (Goethe-Institut)</dd>
           <dt>Teaching levels</dt><dd id="d-lv">A2.1 – B1.2</dd>
@@ -291,7 +291,7 @@
     set("t-name", name); set("t-ini", r.dataset.ini);
     document.getElementById("t-sub").textContent = r.dataset.lv + " · " + r.dataset.br + " · " + r.dataset.emp;
     document.getElementById("t-remind").dataset.who = name;
-    set("d-mail", d.mail + "@dfa-academy.com"); set("d-emp", d.emp); set("d-qual", d.qual); set("d-lv", d.lv); set("d-br", d.br); set("d-av", d.av); set("d-we", d.we);
+    set("d-mail", d.mail + "@dfa.example"); set("d-emp", d.emp); set("d-qual", d.qual); set("d-lv", d.lv); set("d-br", d.br); set("d-av", d.av); set("d-we", d.we);
     document.getElementById("d-bk").innerHTML = (r.dataset.backup === "yes" ? '<span class="pill ok">Yes</span> ' : '<span class="pill plain">No</span> ');
     document.getElementById("d-bk").append(d.bk);
     set("k-groups", d.g); set("k-load", d.load); set("k-rate", d.rate); set("k-pass", d.pass);

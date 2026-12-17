@@ -318,7 +318,7 @@
     const drs = rows.filter((x) => x.rep === disp(r.name)).map((x) => disp(x.name));
     set("de-dr", drs.length ? (drs.length > 4 ? drs.length + " people (" + drs.slice(0, 3).join(", ") + " …)" : drs.join(", ")) : "None");
     set("de-ph", ["010", "011", "012", "015"][r.i % 4] + " " + (1000 + (2100 + r.i * 137) % 9000) + " " + (1000 + (4100 + r.i * 291) % 9000));
-    set("de-mail", r.name.toLowerCase().replace(/ /g, ".") + "@dfa-eg.com"); set("de-join", r.join);
+    set("de-mail", r.name.toLowerCase().replace(/ /g, ".") + "@dfa.example"); set("de-join", r.join);
     document.getElementById("de-teach").hidden = !r.ins;
     if (r.ins) { set("de-lv", r.lv); set("de-grp", r.grp); set("de-hrs", r.hrs + " h (December so far)"); }
     set("de-ct", r.ct); set("de-end", r.end); set("de-prob", PROB[r.name] || "Completed"); set("de-leave", 6 + (r.i * 5) % 15);
