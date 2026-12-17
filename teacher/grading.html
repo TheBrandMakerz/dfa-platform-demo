@@ -38,6 +38,8 @@
   .total-row { display: flex; align-items: baseline; gap: 8px; border-top: 1px solid var(--line); padding-top: 12px; margin-top: 12px; }
   .total-row b { font-size: 22px; font-variant-numeric: tabular-nums; }
   .done-card { border: 2px solid var(--ok); }
+  @media (max-width: 960px) { .gwrap { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 700px) { .rub { grid-template-columns: minmax(0, 1fr) auto 72px; } .rub .input { width: 100%; min-width: 0; } }
 </style>
 </head>
 <body data-app="teacher" data-page="grading" data-root="../" data-title="Exams & grading">
@@ -46,7 +48,7 @@
 
   <div class="phead">
     <div>
-      <div class="muted small">Wednesday 17 December 2026</div>
+      <div class="muted small">Wednesday 16 December 2026</div>
       <h1>Exams &amp; grading</h1>
     </div>
     <div class="sp row">
@@ -81,7 +83,7 @@
           <span class="avatar gold" id="p-ini">YI</span>
           <div>
             <b id="p-name" style="font-size:17px">Youssef Ibrahim</b>
-            <div class="small muted"><span class="de">End of A2.1 exam</span> · <span id="p-group">G-131</span> · submitted <span id="p-time">Wed 17 Dec, 16:10</span> · reviewed all answers before submitting</div>
+            <div class="small muted"><span class="de">End of A2.1 exam</span> · <span id="p-group">G-131</span> · submitted <span id="p-time">Wed 16 Dec, 16:10</span> · reviewed all answers before submitting</div>
           </div>
           <div class="sp row" style="gap:8px">
             <span class="small muted">Paper <b id="p-idx">1</b> of 20</span>
@@ -133,7 +135,7 @@
               <span class="pill warn">Teacher only</span>
               <span class="sp small muted">20 points</span>
             </div>
-            <p class="small muted" style="margin-bottom:12px"><span id="o-where">Interview held on Zoom, Wed 17 Dec, 16:20 – 16:32.</span> Score each part from 0 to 5.</p>
+            <p class="small muted" style="margin-bottom:12px"><span id="o-where">Interview held on Zoom, Wed 16 Dec, 16:20 – 16:32.</span> Score each part from 0 to 5.</p>
             <div class="rub" id="oral">
               <span>Fluency <span class="muted small">(Flüssigkeit)</span></span><span></span><input class="input sm score empty" type="number" min="0" max="5" aria-label="Fluency" placeholder="–">
               <span>Pronunciation <span class="muted small">(Aussprache)</span></span><span></span><input class="input sm score empty" type="number" min="0" max="5" aria-label="Pronunciation" placeholder="–">
@@ -290,8 +292,8 @@
       cur = i; wApproved = false;
       var q = QUEUE[i], t = TEXTS[i % TEXTS.length], a = AUTO[i % AUTO.length], first = q[0].split(" ")[0];
       $("p-name").textContent = q[0]; $("p-ini").textContent = ini(q[0]); $("p-group").textContent = q[1] === "G-112" ? "G-112 · second marker for Ahmed Nabil" : q[1];
-      $("o-where").textContent = q[1] === "G-112" ? "Interview held in the Hamburg room after the written part, Wed 17 Dec." : "Interview held on Zoom, Wed 17 Dec, 16:20 – 16:32.";
-      $("p-time").textContent = (q[2].indexOf(" ") > 0 ? q[2] : "Wed 17 Dec, " + q[2]); $("p-idx").textContent = i + 1;
+      $("o-where").textContent = q[1] === "G-112" ? "Interview held in the Hamburg room after the written part, Wed 16 Dec." : "Interview held on Zoom, Wed 16 Dec, 16:20 – 16:32.";
+      $("p-time").textContent = (q[2].indexOf(" ") > 0 ? q[2] : "Wed 16 Dec, " + q[2]); $("p-idx").textContent = i + 1;
       $("t-r").textContent = a[0] + " / 20"; $("t-l").textContent = a[1] + " / 20"; $("t-g").textContent = a[2] + " / 20";
       $("essay").innerHTML = t.html.replace("{first}", first);
       $("essay-meta").textContent = t.words + " words · 3 mistakes found";

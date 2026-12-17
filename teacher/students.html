@@ -239,7 +239,7 @@
       $("d-sub").textContent = d.level + " · " + d.group + " · " + d.loc;
       $("d-mob").textContent = d.mob;
       $("d-grp").textContent = d.level + " · " + d.group + " (" + d.loc + ")";
-      $("d-place").textContent = name === "Youssef Ibrahim" ? "A2 · 71 / 100 on 2 Nov 2026" : (PLACE[d.level] || "–");
+      $("d-place").textContent = name === "Youssef Ibrahim" ? "A2 · 71 / 100 on 1 Nov 2026" : (PLACE[d.level] || "–");
       $("d-lbar").style.width = (ses / 16 * 100) + "%";
       $("d-lt").textContent = "Lesson " + ses + " of 16 · " + LESSONS[d.group];
       $("d-abar").style.width = Math.round(att / ses * 100) + "%";
@@ -253,7 +253,7 @@
             return '<div class="skill"><span>' + x[0] + '</span><div class="bar ' + (x[1] < 13 ? "red" : "") + '"><i style="width:' + x[1] * 5 + '%"></i></div><span class="num small">' + x[1] + " / 20</span></div>";
           }).join("") + '<div style="height:10px"></div>' : "";
       var hw = +d.hw;
-      $("d-hw").innerHTML = hw ? '<span class="pill warn">' + hw + " overdue</span> Last handed in on Sun 7 Dec." : '<span class="pill ok">Up to date</span> All homework handed in on time.';
+      $("d-hw").innerHTML = hw ? '<span class="pill warn">' + hw + " overdue</span> Last handed in on Sun 6 Dec." : '<span class="pill ok">Up to date</span> All homework handed in on time.';
       var warn = [];
       if (abs >= 3) warn.push(abs + " absences — the parent got an SMS after the third");
       if (hw >= 2) warn.push(hw + " homework tasks overdue");

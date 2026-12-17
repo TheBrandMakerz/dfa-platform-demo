@@ -17,7 +17,7 @@
   .xhead .ttl { border-inline-start: 1px solid var(--line); padding-inline-start: 20px; line-height: 1.35; }
   .xhead .ttl b { display: block; font-size: 16px; font-weight: 600; }
   .xhead .ttl span { font-size: 12.5px; color: var(--muted); }
-  .xhead .xr { margin-inline-start: auto; display: flex; align-items: center; gap: 18px; }
+  .xhead .xr { margin-inline-start: auto; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
   .saved { font-size: 12.5px; color: var(--muted); display: inline-flex; gap: 7px; align-items: center; white-space: nowrap; }
   .saved::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--line); }
   .saved.ok::before { background: var(--ok); }
@@ -111,6 +111,7 @@
   .sys li { display: flex; gap: 10px; align-items: center; padding: 7px 0; font-size: 13.5px; }
   .sys li::before { content: "✓"; color: var(--ok); font-weight: 700; }
   .done-ic { width: 64px; height: 64px; border-radius: 50%; background: var(--ok-bg); color: var(--ok); display: grid; place-items: center; font-size: 30px; font-weight: 700; margin: 0 auto 14px; }
+  @media (max-width: 700px) { .xhead { padding: 10px 16px; gap: 12px; flex-wrap: wrap; } .xhead .ttl { padding-inline-start: 12px; } }
 </style>
 </head>
 <body data-app="exam" data-page="exam" data-root="../">
@@ -135,7 +136,7 @@
       <div class="card" style="padding:28px 32px">
         <div class="row" style="gap:8px;margin-bottom:10px"><span class="pill ink">A2.1 · Lektion 7 – 9</span><span class="pill plain">8 questions</span><span class="pill plain">25 minutes</span><span class="pill plain">40 points + writing</span></div>
         <h1 style="font-size:26px" lang="de">Quiz 4 · Perfekt mit haben/sein</h1>
-        <p class="muted" style="margin:6px 0 18px">Set by Mona Hassan · open until Thu 18 Dec 2026, 23:59</p>
+        <p class="muted" style="margin:6px 0 18px">Set by Mona Hassan · open until Thu 17 Dec 2026, 23:59</p>
         <ul class="rules">
           <li><div><b>One attempt.</b> When you press Start, the 25-minute timer begins and keeps running.</div></li>
           <li><div><b>Your answers save automatically</b> after every change. If your internet drops, sign in again and continue where you stopped.</div></li>
@@ -239,7 +240,7 @@
             <tbody id="done-rows"></tbody>
           </table>
         </div>
-        <p class="small muted" style="margin:10px 0 22px">Correct answers are shown after the quiz closes on Thu 18 Dec, 23:59.</p>
+        <p class="small muted" style="margin:10px 0 22px">Correct answers are shown after the quiz closes on Thu 17 Dec, 23:59.</p>
         <div class="row" style="justify-content:center">
           <a class="btn lg" href="results.html">Back to Exams & results</a>
           <a class="btn ghost lg" href="home.html">Home</a>
@@ -625,7 +626,7 @@
     }).join("") + '<tr><td></td><td><b>Auto-graded total</b></td><td></td><td class="r num"><b>' + total + " / " + AUTO + "</b></td></tr>";
     $("done-h").textContent = auto ? "Time is up. Submitted automatically." : "Submitted.";
     $("done-p").innerHTML = "Auto-graded parts: <b>" + total + " / " + AUTO + "</b>. Writing goes to your teacher.";
-    $("done-meta").textContent = "Submitted " + clock() + " · Wed 17 Dec 2026 · receipt Q4-G131-0817 · Mona Hassan grades the writing by Sat 20 Dec";
+    $("done-meta").textContent = "Submitted " + clock() + " · Wed 16 Dec 2026 · receipt Q4-G131-0817 · Mona Hassan grades the writing by Sat 19 Dec";
     $("saved").className = "saved ok"; $("saved").textContent = "Submitted · " + clock();
     $("tval").textContent = "Done"; $("timer").classList.remove("low");
     $("prog").style.width = "100%";

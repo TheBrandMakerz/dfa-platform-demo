@@ -34,6 +34,8 @@
   #nlog li.new { background: var(--gold-bg); border-radius: 8px; padding-inline: 8px; }
   .team li { font-size: 13.5px; }
   .team .role { color: var(--muted); font-size: 12px; display: block; line-height: 1.3; }
+  @media (max-width: 700px) { .gh { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 700px) { .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 20px; } }
 </style>
 </head>
 <body data-app="admin" data-page="groups" data-root="../" data-title="A2.1 · G-121" data-crumbs="Teaching · Groups">
@@ -54,13 +56,13 @@
         <div class="facts">
           <div><span>Branch · room</span>Giza · Bremen (12 seats)</div>
           <div><span>Days · time</span>Sat / Tue · 10:00 – 13:00</div>
-          <div><span>Dates</span>15 Nov 2026 – 10 Jan 2027</div>
+          <div><span>Dates</span>14 Nov 2026 – 9 Jan 2027</div>
           <div><span>Group leader (Operations)</span>Rana Fawzy</div>
           <div><span>Primary instructor</span>Mona Hassan</div>
           <div><span>Secondary instructor</span>Ahmed Nabil</div>
-          <div><span>1st start date</span><s class="muted">Sat 8 Nov 2026</s> <span class="small muted">· moved</span></div>
-          <div><span>2nd start date</span>Sat 15 Nov 2026</div>
-          <div><span>Level exam</span>Tue 13 Jan 2027 · 10:00</div>
+          <div><span>1st start date</span><s class="muted">Sat 7 Nov 2026</s> <span class="small muted">· moved</span></div>
+          <div><span>2nd start date</span>Sat 14 Nov 2026</div>
+          <div><span>Level exam</span>Tue 12 Jan 2027 · 10:00</div>
           <div><span>Book</span><i class="de">Menschen A2.1</i>, 2nd ed.</div>
         </div>
       </div>
@@ -87,7 +89,7 @@
       <dl class="dl">
         <dt>Backup instructor</dt><dd>Laila Samir · free Sat / Tue 10:00</dd>
         <dt>Covers this level</dt><dd>1 of 16 sessions covered (Ahmed Nabil)</dd>
-        <dt>Next level group</dt><dd>A2.2 planned from Sat 17 Jan · <a href="scheduling.html">waiting for Logistics</a></dd>
+        <dt>Next level group</dt><dd>A2.2 planned from Sat 16 Jan · <a href="scheduling.html">waiting for Logistics</a></dd>
       </dl>
       <div class="row" style="margin-top:14px"><button class="btn ghost sm" data-open="m-edit">Change team</button><span class="small muted">Changes notify everyone in the team</span></div>
     </div>
@@ -95,9 +97,9 @@
       <div class="card-h"><h3>Instructor notifications</h3><span class="pill plain">Sent automatically</span><span class="sp small muted">Portal + email + WhatsApp</span></div>
       <ul class="list-plain" id="nlog">
         <li><time>Today 09:40</time><div><b>Habiba Wael joined G-121</b> (from lesson 10, catch-up pack sent)<div class="small muted">Notified Mona Hassan, Ahmed Nabil · read by Mona Hassan 09:52</div></div><span class="pill ok sp">Instructors notified</span></li>
-        <li><time>Sat 6 Dec 11:15</time><div><b>Salma Hany moved to G-127</b> (A2.1, Mon / Thu 13:30, schedule change for work)<div class="small muted">Notified Mona Hassan, Ahmed Nabil (G-121) and Ahmed Nabil, Mona Hassan (G-127)</div></div><span class="pill ok sp">Instructors notified</span></li>
-        <li><time>Sat 29 Nov 08:05</time><div><b>Session cancelled, make-up added on Sat 10 Jan</b><div class="small muted">Ahmed Nabil asked to cover; declined (own group G-114). Make-up confirmed by Rana Fawzy</div></div><span class="pill ok sp">Instructors notified</span></li>
-        <li><time>Mon 3 Nov 14:20</time><div><b>Start date moved: Sat 8 Nov → Sat 15 Nov</b><div class="small muted">Only 6 of 8 minimum students on 3 Nov · 8 students and both instructors informed</div></div><span class="pill ok sp">Instructors notified</span></li>
+        <li><time>Sat 5 Dec 11:15</time><div><b>Salma Hany moved to G-127</b> (A2.1, Mon / Thu 13:30, schedule change for work)<div class="small muted">Notified Mona Hassan, Ahmed Nabil (G-121) and Ahmed Nabil, Mona Hassan (G-127)</div></div><span class="pill ok sp">Instructors notified</span></li>
+        <li><time>Sat 28 Nov 08:05</time><div><b>Session cancelled, make-up added on Sat 9 Jan</b><div class="small muted">Ahmed Nabil asked to cover; declined (own group G-114). Make-up confirmed by Rana Fawzy</div></div><span class="pill ok sp">Instructors notified</span></li>
+        <li><time>Mon 2 Nov 14:20</time><div><b>Start date moved: Sat 7 Nov → Sat 14 Nov</b><div class="small muted">Only 6 of 8 minimum students on 2 Nov · 8 students and both instructors informed</div></div><span class="pill ok sp">Instructors notified</span></li>
       </ul>
     </div>
   </section>
@@ -122,24 +124,24 @@
         <table class="tbl ses">
           <thead><tr><th>#</th><th>Date</th><th>Time</th><th>Topic</th><th>Room</th><th>Attendance</th><th>Status</th><th></th></tr></thead>
           <tbody>
-            <tr><td class="num">1</td><td>Sat 15 Nov 2026</td><td class="num">10:00 – 13:00</td><td class="de">Lektion 1: Familie und Freunde</td><td>Bremen</td><td class="num">9 / 9</td><td><span class="pill ok">Done</span></td><td></td></tr>
-            <tr><td class="num">2</td><td>Tue 18 Nov 2026</td><td class="num">10:00 – 13:00</td><td class="de">Lektion 2: Meine Wohnung</td><td>Bremen</td><td class="num">9 / 9</td><td><span class="pill ok">Done</span></td><td></td></tr>
-            <tr><td class="num">3</td><td>Sat 22 Nov 2026</td><td class="num">10:00 – 13:00</td><td class="de">Lektion 3: Essen und Trinken</td><td>Bremen</td><td class="num">8 / 9</td><td><span class="pill ok">Done</span></td><td></td></tr>
-            <tr><td class="num">4</td><td>Tue 25 Nov 2026</td><td class="num">10:00 – 13:00</td><td class="de">Lektion 4: Arbeit und Beruf · Quiz 1</td><td>Bremen</td><td class="num">9 / 9</td><td><span class="pill ok">Done</span></td><td></td></tr>
-            <tr class="cxl"><td class="num">–</td><td>Sat 29 Nov 2026</td><td class="num">10:00 – 13:00</td><td>Cancelled: teacher sick leave</td><td>Bremen</td><td class="muted">None</td><td><span class="pill bad">Cancelled</span></td><td class="small muted">Students notified by SMS</td></tr>
-            <tr><td class="num">5</td><td>Tue 2 Dec 2026</td><td class="num">10:00 – 13:00</td><td class="de">Lektion 5: Freizeit und Hobbys</td><td>Bremen</td><td class="num">6 / 9</td><td><span class="pill ok">Done</span></td><td></td></tr>
-            <tr><td class="num">6</td><td>Sat 6 Dec 2026</td><td class="num">10:00 – 13:00</td><td class="de">Lektion 6: Beim Arzt</td><td>Bremen</td><td class="num">8 / 9</td><td><span class="pill ok">Done</span></td><td></td></tr>
-            <tr><td class="num">7</td><td>Tue 9 Dec 2026</td><td class="num">10:00 – 13:00</td><td class="de">Lektion 7: Einkaufen und Kleidung</td><td>Bremen</td><td class="num">7 / 9</td><td><span class="pill ok">Done</span></td><td></td></tr>
-            <tr><td class="num">8</td><td>Sat 13 Dec 2026</td><td class="num">10:00 – 13:00</td><td class="de">Lektion 8: Reisen und Verkehr · Quiz 2</td><td>Bremen</td><td class="num">7 / 9</td><td><span class="pill ok">Done</span></td><td></td></tr>
-            <tr><td class="num">9</td><td>Tue 16 Dec 2026</td><td class="num">10:00 – 13:00</td><td class="de">Lektion 9: Das Perfekt</td><td>Bremen</td><td class="num">7 / 9</td><td><span class="pill ok">Done</span></td><td></td></tr>
-            <tr class="next"><td class="num">10</td><td><b>Sat 20 Dec 2026</b></td><td class="num">10:00 – 13:00</td><td class="de">Lektion 10: Feste und Feiern</td><td>Bremen</td><td class="muted">10 expected</td><td><span class="pill gold">Next</span></td><td><button class="btn ghost sm" data-open="m-shift">Shift</button> <button class="btn ghost sm" data-open="m-cancel">Cancel</button></td></tr>
-            <tr><td class="num">11</td><td>Tue 23 Dec 2026</td><td class="num">10:00 – 13:00</td><td class="de">Lektion 11: Wetter und Jahreszeiten</td><td>Bremen</td><td class="muted">None</td><td><span class="pill plain">Planned</span></td><td><button class="btn ghost sm" data-open="m-shift">Shift</button> <button class="btn ghost sm" data-open="m-cancel">Cancel</button></td></tr>
-            <tr><td class="num">12</td><td>Sat 27 Dec 2026</td><td class="num">10:00 – 13:00</td><td class="de">Lektion 12: Medien im Alltag · Quiz 3</td><td>Bremen</td><td class="muted">None</td><td><span class="pill plain">Planned</span></td><td><button class="btn ghost sm" data-open="m-shift">Shift</button> <button class="btn ghost sm" data-open="m-cancel">Cancel</button></td></tr>
-            <tr><td class="num">13</td><td>Tue 30 Dec 2026</td><td class="num">10:00 – 13:00</td><td class="de">Lektion 13: Nebensätze mit „weil“ und „dass“</td><td>Bremen</td><td class="muted">None</td><td><span class="pill plain">Planned</span></td><td><button class="btn ghost sm" data-open="m-shift">Shift</button> <button class="btn ghost sm" data-open="m-cancel">Cancel</button></td></tr>
-            <tr><td class="num">14</td><td>Sat 3 Jan 2027</td><td class="num">10:00 – 13:00</td><td class="de">Lektion 14: Wohnen in Deutschland</td><td>Bremen</td><td class="muted">None</td><td><span class="pill plain">Planned</span></td><td><button class="btn ghost sm" data-open="m-shift">Shift</button> <button class="btn ghost sm" data-open="m-cancel">Cancel</button></td></tr>
-            <tr><td class="num">15</td><td>Tue 6 Jan 2027</td><td class="num">10:00 – 13:00</td><td class="de">Lektion 15: Prüfungstraining</td><td>Bremen</td><td class="muted">None</td><td><span class="pill plain">Planned</span></td><td><button class="btn ghost sm" data-open="m-shift">Shift</button> <button class="btn ghost sm" data-open="m-cancel">Cancel</button></td></tr>
-            <tr><td class="num">16</td><td>Sat 10 Jan 2027</td><td class="num">10:00 – 13:00</td><td class="de">Lektion 16: Wiederholung und Abschluss</td><td>Bremen</td><td class="muted">None</td><td><span class="pill plain">Make-up · added</span></td><td><button class="btn ghost sm" data-open="m-shift">Shift</button> <button class="btn ghost sm" data-open="m-cancel">Cancel</button></td></tr>
-            <tr><td class="num">Exam</td><td>Tue 13 Jan 2027</td><td class="num">10:00 – 13:00</td><td>End of A2.1 exam · written + oral</td><td>Hamburg</td><td class="muted">None</td><td><span class="pill plain">Scheduled</span></td><td><button class="btn ghost sm" data-open="m-shift">Shift</button></td></tr>
+            <tr><td class="num">1</td><td>Sat 14 Nov 2026</td><td class="num">10:00 – 13:00</td><td class="de">Lektion 1: Familie und Freunde</td><td>Bremen</td><td class="num">9 / 9</td><td><span class="pill ok">Done</span></td><td></td></tr>
+            <tr><td class="num">2</td><td>Tue 17 Nov 2026</td><td class="num">10:00 – 13:00</td><td class="de">Lektion 2: Meine Wohnung</td><td>Bremen</td><td class="num">9 / 9</td><td><span class="pill ok">Done</span></td><td></td></tr>
+            <tr><td class="num">3</td><td>Sat 21 Nov 2026</td><td class="num">10:00 – 13:00</td><td class="de">Lektion 3: Essen und Trinken</td><td>Bremen</td><td class="num">8 / 9</td><td><span class="pill ok">Done</span></td><td></td></tr>
+            <tr><td class="num">4</td><td>Tue 24 Nov 2026</td><td class="num">10:00 – 13:00</td><td class="de">Lektion 4: Arbeit und Beruf · Quiz 1</td><td>Bremen</td><td class="num">9 / 9</td><td><span class="pill ok">Done</span></td><td></td></tr>
+            <tr class="cxl"><td class="num">–</td><td>Sat 28 Nov 2026</td><td class="num">10:00 – 13:00</td><td>Cancelled: teacher sick leave</td><td>Bremen</td><td class="muted">None</td><td><span class="pill bad">Cancelled</span></td><td class="small muted">Students notified by SMS</td></tr>
+            <tr><td class="num">5</td><td>Tue 1 Dec 2026</td><td class="num">10:00 – 13:00</td><td class="de">Lektion 5: Freizeit und Hobbys</td><td>Bremen</td><td class="num">6 / 9</td><td><span class="pill ok">Done</span></td><td></td></tr>
+            <tr><td class="num">6</td><td>Sat 5 Dec 2026</td><td class="num">10:00 – 13:00</td><td class="de">Lektion 6: Beim Arzt</td><td>Bremen</td><td class="num">8 / 9</td><td><span class="pill ok">Done</span></td><td></td></tr>
+            <tr><td class="num">7</td><td>Tue 8 Dec 2026</td><td class="num">10:00 – 13:00</td><td class="de">Lektion 7: Einkaufen und Kleidung</td><td>Bremen</td><td class="num">7 / 9</td><td><span class="pill ok">Done</span></td><td></td></tr>
+            <tr><td class="num">8</td><td>Sat 12 Dec 2026</td><td class="num">10:00 – 13:00</td><td class="de">Lektion 8: Reisen und Verkehr · Quiz 2</td><td>Bremen</td><td class="num">7 / 9</td><td><span class="pill ok">Done</span></td><td></td></tr>
+            <tr><td class="num">9</td><td>Tue 15 Dec 2026</td><td class="num">10:00 – 13:00</td><td class="de">Lektion 9: Das Perfekt</td><td>Bremen</td><td class="num">7 / 9</td><td><span class="pill ok">Done</span></td><td></td></tr>
+            <tr class="next"><td class="num">10</td><td><b>Sat 19 Dec 2026</b></td><td class="num">10:00 – 13:00</td><td class="de">Lektion 10: Feste und Feiern</td><td>Bremen</td><td class="muted">10 expected</td><td><span class="pill gold">Next</span></td><td><button class="btn ghost sm" data-open="m-shift">Shift</button> <button class="btn ghost sm" data-open="m-cancel">Cancel</button></td></tr>
+            <tr><td class="num">11</td><td>Tue 22 Dec 2026</td><td class="num">10:00 – 13:00</td><td class="de">Lektion 11: Wetter und Jahreszeiten</td><td>Bremen</td><td class="muted">None</td><td><span class="pill plain">Planned</span></td><td><button class="btn ghost sm" data-open="m-shift">Shift</button> <button class="btn ghost sm" data-open="m-cancel">Cancel</button></td></tr>
+            <tr><td class="num">12</td><td>Sat 26 Dec 2026</td><td class="num">10:00 – 13:00</td><td class="de">Lektion 12: Medien im Alltag · Quiz 3</td><td>Bremen</td><td class="muted">None</td><td><span class="pill plain">Planned</span></td><td><button class="btn ghost sm" data-open="m-shift">Shift</button> <button class="btn ghost sm" data-open="m-cancel">Cancel</button></td></tr>
+            <tr><td class="num">13</td><td>Tue 29 Dec 2026</td><td class="num">10:00 – 13:00</td><td class="de">Lektion 13: Nebensätze mit „weil“ und „dass“</td><td>Bremen</td><td class="muted">None</td><td><span class="pill plain">Planned</span></td><td><button class="btn ghost sm" data-open="m-shift">Shift</button> <button class="btn ghost sm" data-open="m-cancel">Cancel</button></td></tr>
+            <tr><td class="num">14</td><td>Sat 2 Jan 2027</td><td class="num">10:00 – 13:00</td><td class="de">Lektion 14: Wohnen in Deutschland</td><td>Bremen</td><td class="muted">None</td><td><span class="pill plain">Planned</span></td><td><button class="btn ghost sm" data-open="m-shift">Shift</button> <button class="btn ghost sm" data-open="m-cancel">Cancel</button></td></tr>
+            <tr><td class="num">15</td><td>Tue 5 Jan 2027</td><td class="num">10:00 – 13:00</td><td class="de">Lektion 15: Prüfungstraining</td><td>Bremen</td><td class="muted">None</td><td><span class="pill plain">Planned</span></td><td><button class="btn ghost sm" data-open="m-shift">Shift</button> <button class="btn ghost sm" data-open="m-cancel">Cancel</button></td></tr>
+            <tr><td class="num">16</td><td>Sat 9 Jan 2027</td><td class="num">10:00 – 13:00</td><td class="de">Lektion 16: Wiederholung und Abschluss</td><td>Bremen</td><td class="muted">None</td><td><span class="pill plain">Make-up · added</span></td><td><button class="btn ghost sm" data-open="m-shift">Shift</button> <button class="btn ghost sm" data-open="m-cancel">Cancel</button></td></tr>
+            <tr><td class="num">Exam</td><td>Tue 12 Jan 2027</td><td class="num">10:00 – 13:00</td><td>End of A2.1 exam · written + oral</td><td>Hamburg</td><td class="muted">None</td><td><span class="pill plain">Scheduled</span></td><td><button class="btn ghost sm" data-open="m-shift">Shift</button></td></tr>
           </tbody>
         </table>
       </div>
@@ -157,16 +159,16 @@
         <table class="tbl" id="t-gstu">
           <thead><tr><th>Student</th><th>Mobile</th><th>Joined</th><th>Attendance</th><th>Quiz 1</th><th>Quiz 2</th><th class="r">Balance</th><th>Status</th><th></th></tr></thead>
           <tbody>
-            <tr><td><div class="person"><span class="avatar">MA</span>Mariam Adel</div></td><td class="num">012 5598 0021</td><td>15 Nov</td><td><div class="row" style="gap:8px"><div class="bar ok" style="width:70px"><i style="width:100%"></i></div><span class="num">9 / 9</span></div></td><td class="num">19/20</td><td class="num">18/20</td><td class="r num">EGP 0</td><td><span class="pill ok">Good</span></td><td><a class="btn ghost sm" href="students.html">Profile</a></td></tr>
-            <tr><td><div class="person"><span class="avatar">ZO</span>Ziad Osama</div></td><td class="num">015 5021 7764</td><td>15 Nov</td><td><div class="row" style="gap:8px"><div class="bar ok" style="width:70px"><i style="width:89%"></i></div><span class="num">8 / 9</span></div></td><td class="num">16/20</td><td class="num">15/20</td><td class="r num">EGP 0</td><td><span class="pill ok">Good</span></td><td><a class="btn ghost sm" href="students.html">Profile</a></td></tr>
-            <tr><td><div class="person"><span class="avatar">YF</span>Yasmin Farouk</div></td><td class="num">010 4417 3302</td><td>15 Nov</td><td><div class="row" style="gap:8px"><div class="bar ok" style="width:70px"><i style="width:100%"></i></div><span class="num">9 / 9</span></div></td><td class="num">18/20</td><td class="num">17/20</td><td class="r num" style="color:var(--warn)">EGP 2,400</td><td><span class="pill warn">Due 3 Jan</span></td><td><a class="btn ghost sm" href="students.html">Profile</a></td></tr>
-            <tr><td><div class="person"><span class="avatar">TM</span>Tarek Mansour</div></td><td class="num">012 0098 6631</td><td>15 Nov</td><td><div class="row" style="gap:8px"><div class="bar ok" style="width:70px"><i style="width:89%"></i></div><span class="num">8 / 9</span></div></td><td class="num">15/20</td><td class="num">14/20</td><td class="r num">EGP 0</td><td><span class="pill ok">Good</span></td><td><a class="btn ghost sm" href="students.html">Profile</a></td></tr>
-            <tr><td><div class="person"><span class="avatar">AM</span>Aya Mohsen</div></td><td class="num">011 7765 2109</td><td>15 Nov</td><td><div class="row" style="gap:8px"><div class="bar ok" style="width:70px"><i style="width:100%"></i></div><span class="num">9 / 9</span></div></td><td class="num">17/20</td><td class="num">16/20</td><td class="r num">EGP 0</td><td><span class="pill ok">Good</span></td><td><a class="btn ghost sm" href="students.html">Profile</a></td></tr>
-            <tr><td><div class="person"><span class="avatar">KW</span>Karim Wagdy</div></td><td class="num">010 2290 5574</td><td>15 Nov</td><td><div class="row" style="gap:8px"><div class="bar" style="width:70px"><i style="width:78%"></i></div><span class="num">7 / 9</span></div></td><td class="num">14/20</td><td class="num">12/20</td><td class="r num" style="color:var(--warn)">EGP 2,400</td><td><span class="pill warn">Due 3 Jan</span></td><td><a class="btn ghost sm" href="students.html">Profile</a></td></tr>
-            <tr><td><div class="person"><span class="avatar">HE</span>Hana Ezzat</div></td><td class="num">012 3341 8890</td><td>18 Nov</td><td><div class="row" style="gap:8px"><div class="bar ok" style="width:70px"><i style="width:89%"></i></div><span class="num">8 / 9</span></div></td><td class="num">16/20</td><td class="num">15/20</td><td class="r num">EGP 0</td><td><span class="pill ok">Good</span></td><td><a class="btn ghost sm" href="students.html">Profile</a></td></tr>
-            <tr><td><div class="person"><span class="avatar">NS</span>Nour Saeed</div></td><td class="num">011 9054 7712</td><td>15 Nov</td><td><div class="row" style="gap:8px"><div class="bar" style="width:70px"><i style="width:78%"></i></div><span class="num">7 / 9</span></div></td><td class="num">13/20</td><td class="num">13/20</td><td class="r num">EGP 0</td><td><span class="pill ok">Good</span></td><td><a class="btn ghost sm" href="students.html">Profile</a></td></tr>
-            <tr><td><div class="person"><span class="avatar red">NS</span>Nada Sherif</div></td><td class="num">011 2097 5543</td><td>15 Nov</td><td><div class="row" style="gap:8px"><div class="bar red" style="width:70px"><i style="width:56%"></i></div><span class="num">5 / 9</span></div></td><td class="num">12/20</td><td class="muted">Absent</td><td class="r num" style="color:var(--bad)">EGP 2,400</td><td><span class="pill bad">4 absences</span></td><td><button class="btn sm" data-toast="WhatsApp reminder sent to Nada Sherif" data-toast-type="ok">Remind</button> <button class="btn ghost sm" data-open="m-move">Move</button></td></tr>
-            <tr><td><div class="person"><span class="avatar gold">HW</span>Habiba Wael</div></td><td class="num">011 4589 2210</td><td>Today</td><td class="muted small">Starts Sat 20 Dec · catch-up pack sent</td><td class="muted">None</td><td class="muted">None</td><td class="r num">EGP 0</td><td><span class="pill gold">New</span></td><td><a class="btn ghost sm" href="students.html">Profile</a></td></tr>
+            <tr><td><div class="person"><span class="avatar">MA</span>Mariam Adel</div></td><td class="num">012 5598 0021</td><td>14 Nov</td><td><div class="row" style="gap:8px"><div class="bar ok" style="width:70px"><i style="width:100%"></i></div><span class="num">9 / 9</span></div></td><td class="num">19/20</td><td class="num">18/20</td><td class="r num">EGP 0</td><td><span class="pill ok">Good</span></td><td><a class="btn ghost sm" href="students.html">Profile</a></td></tr>
+            <tr><td><div class="person"><span class="avatar">ZO</span>Ziad Osama</div></td><td class="num">015 5021 7764</td><td>14 Nov</td><td><div class="row" style="gap:8px"><div class="bar ok" style="width:70px"><i style="width:89%"></i></div><span class="num">8 / 9</span></div></td><td class="num">16/20</td><td class="num">15/20</td><td class="r num">EGP 0</td><td><span class="pill ok">Good</span></td><td><a class="btn ghost sm" href="students.html">Profile</a></td></tr>
+            <tr><td><div class="person"><span class="avatar">YF</span>Yasmin Farouk</div></td><td class="num">010 4417 3302</td><td>14 Nov</td><td><div class="row" style="gap:8px"><div class="bar ok" style="width:70px"><i style="width:100%"></i></div><span class="num">9 / 9</span></div></td><td class="num">18/20</td><td class="num">17/20</td><td class="r num" style="color:var(--warn)">EGP 2,400</td><td><span class="pill warn">Due 2 Jan</span></td><td><a class="btn ghost sm" href="students.html">Profile</a></td></tr>
+            <tr><td><div class="person"><span class="avatar">TM</span>Tarek Mansour</div></td><td class="num">012 0098 6631</td><td>14 Nov</td><td><div class="row" style="gap:8px"><div class="bar ok" style="width:70px"><i style="width:89%"></i></div><span class="num">8 / 9</span></div></td><td class="num">15/20</td><td class="num">14/20</td><td class="r num">EGP 0</td><td><span class="pill ok">Good</span></td><td><a class="btn ghost sm" href="students.html">Profile</a></td></tr>
+            <tr><td><div class="person"><span class="avatar">AM</span>Aya Mohsen</div></td><td class="num">011 7765 2109</td><td>14 Nov</td><td><div class="row" style="gap:8px"><div class="bar ok" style="width:70px"><i style="width:100%"></i></div><span class="num">9 / 9</span></div></td><td class="num">17/20</td><td class="num">16/20</td><td class="r num">EGP 0</td><td><span class="pill ok">Good</span></td><td><a class="btn ghost sm" href="students.html">Profile</a></td></tr>
+            <tr><td><div class="person"><span class="avatar">KW</span>Karim Wagdy</div></td><td class="num">010 2290 5574</td><td>14 Nov</td><td><div class="row" style="gap:8px"><div class="bar" style="width:70px"><i style="width:78%"></i></div><span class="num">7 / 9</span></div></td><td class="num">14/20</td><td class="num">12/20</td><td class="r num" style="color:var(--warn)">EGP 2,400</td><td><span class="pill warn">Due 2 Jan</span></td><td><a class="btn ghost sm" href="students.html">Profile</a></td></tr>
+            <tr><td><div class="person"><span class="avatar">HE</span>Hana Ezzat</div></td><td class="num">012 3341 8890</td><td>17 Nov</td><td><div class="row" style="gap:8px"><div class="bar ok" style="width:70px"><i style="width:89%"></i></div><span class="num">8 / 9</span></div></td><td class="num">16/20</td><td class="num">15/20</td><td class="r num">EGP 0</td><td><span class="pill ok">Good</span></td><td><a class="btn ghost sm" href="students.html">Profile</a></td></tr>
+            <tr><td><div class="person"><span class="avatar">NS</span>Nour Saeed</div></td><td class="num">011 9054 7712</td><td>14 Nov</td><td><div class="row" style="gap:8px"><div class="bar" style="width:70px"><i style="width:78%"></i></div><span class="num">7 / 9</span></div></td><td class="num">13/20</td><td class="num">13/20</td><td class="r num">EGP 0</td><td><span class="pill ok">Good</span></td><td><a class="btn ghost sm" href="students.html">Profile</a></td></tr>
+            <tr><td><div class="person"><span class="avatar red">NS</span>Nada Sherif</div></td><td class="num">011 2097 5543</td><td>14 Nov</td><td><div class="row" style="gap:8px"><div class="bar red" style="width:70px"><i style="width:56%"></i></div><span class="num">5 / 9</span></div></td><td class="num">12/20</td><td class="muted">Absent</td><td class="r num" style="color:var(--bad)">EGP 2,400</td><td><span class="pill bad">4 absences</span></td><td><button class="btn sm" data-toast="WhatsApp reminder sent to Nada Sherif" data-toast-type="ok">Remind</button> <button class="btn ghost sm" data-open="m-move">Move</button></td></tr>
+            <tr><td><div class="person"><span class="avatar gold">HW</span>Habiba Wael</div></td><td class="num">011 4589 2210</td><td>Today</td><td class="muted small">Starts Sat 19 Dec · catch-up pack sent</td><td class="muted">None</td><td class="muted">None</td><td class="r num">EGP 0</td><td><span class="pill gold">New</span></td><td><a class="btn ghost sm" href="students.html">Profile</a></td></tr>
           </tbody>
         </table>
       </div>
@@ -196,7 +198,7 @@
           </tbody>
         </table>
       </div>
-      <div class="alert warn" style="margin-top:14px"><span>⚠</span><div><b>Nada Sherif</b> missed 3 sessions in a row. A WhatsApp reminder went out automatically on 16 Dec; Reception is asked to call her today. <a href="attendance.html">See all absence alerts</a></div></div>
+      <div class="alert warn" style="margin-top:14px"><span>⚠</span><div><b>Nada Sherif</b> missed 3 sessions in a row. A WhatsApp reminder went out automatically on 15 Dec; Reception is asked to call her today. <a href="attendance.html">See all absence alerts</a></div></div>
     </div>
 
     <!-- Exams -->
@@ -206,10 +208,10 @@
         <table class="tbl exm-t">
           <thead><tr><th>Exam</th><th>Covers</th><th>Opens</th><th>Closes</th><th>Format</th><th>Taken</th><th>Average</th><th>Status</th><th></th></tr></thead>
           <tbody>
-            <tr><td><b>Quiz 1</b></td><td class="de">Lektion 1 – 4</td><td>Tue 25 Nov · 13:00</td><td>Thu 27 Nov · 13:00</td><td>Online · 20 questions</td><td class="num">9 / 9</td><td class="num">16.1 / 20</td><td><span class="pill ok">Graded</span></td><td><a class="btn ghost sm" href="results.html">Results</a></td></tr>
-            <tr><td><b>Quiz 2</b></td><td class="de">Lektion 5 – 8</td><td>Sat 13 Dec · 13:00</td><td>Mon 15 Dec · 13:00</td><td>Online · 20 questions</td><td class="num">8 / 9</td><td class="num">15.0 / 20</td><td><span class="pill ok">Graded</span></td><td><a class="btn ghost sm" href="results.html">Results</a></td></tr>
-            <tr><td><b>Quiz 3</b></td><td class="de">Lektion 9 – 12</td><td>Sat 27 Dec · 13:00</td><td>Mon 29 Dec · 13:00</td><td>Online · 20 questions</td><td class="muted">None</td><td class="muted">None</td><td><span class="pill plain">Opens automatically</span></td><td><a class="btn ghost sm" href="exams.html">Preview</a></td></tr>
-            <tr><td><b>End of A2.1 exam</b></td><td>Whole level</td><td>Tue 13 Jan · 10:00</td><td>Tue 13 Jan · 13:00</td><td>Hamburg room · written + oral</td><td class="muted">None</td><td class="muted">None</td><td><span class="pill plain">Scheduled</span></td><td><a class="btn ghost sm" href="exam-builder.html">Edit exam</a></td></tr>
+            <tr><td><b>Quiz 1</b></td><td class="de">Lektion 1 – 4</td><td>Tue 24 Nov · 13:00</td><td>Thu 26 Nov · 13:00</td><td>Online · 20 questions</td><td class="num">9 / 9</td><td class="num">16.1 / 20</td><td><span class="pill ok">Graded</span></td><td><a class="btn ghost sm" href="results.html">Results</a></td></tr>
+            <tr><td><b>Quiz 2</b></td><td class="de">Lektion 5 – 8</td><td>Sat 12 Dec · 13:00</td><td>Mon 14 Dec · 13:00</td><td>Online · 20 questions</td><td class="num">8 / 9</td><td class="num">15.0 / 20</td><td><span class="pill ok">Graded</span></td><td><a class="btn ghost sm" href="results.html">Results</a></td></tr>
+            <tr><td><b>Quiz 3</b></td><td class="de">Lektion 9 – 12</td><td>Sat 26 Dec · 13:00</td><td>Mon 28 Dec · 13:00</td><td>Online · 20 questions</td><td class="muted">None</td><td class="muted">None</td><td><span class="pill plain">Opens automatically</span></td><td><a class="btn ghost sm" href="exams.html">Preview</a></td></tr>
+            <tr><td><b>End of A2.1 exam</b></td><td>Whole level</td><td>Tue 12 Jan · 10:00</td><td>Tue 12 Jan · 13:00</td><td>Hamburg room · written + oral</td><td class="muted">None</td><td class="muted">None</td><td><span class="pill plain">Scheduled</span></td><td><a class="btn ghost sm" href="exam-builder.html">Edit exam</a></td></tr>
           </tbody>
         </table>
       </div>
@@ -281,7 +283,7 @@
     <div class="modal-b">
       <label class="field"><span>Student</span><select class="input" id="add-who"><option>Rawan Saber · placement test A2 · paid EGP 4,800</option><option>Mina Adel · placement test A2 · 1st instalment paid</option><option>Nour Hossam · moving from Online · paid EGP 4,800</option></select></label>
       <div class="grid g2">
-        <label class="field"><span>Joins from</span><select class="input"><option>Lesson 10 · Sat 20 Dec 2026</option><option>Lesson 11 · Tue 23 Dec 2026</option></select></label>
+        <label class="field"><span>Joins from</span><select class="input"><option>Lesson 10 · Sat 19 Dec 2026</option><option>Lesson 11 · Tue 22 Dec 2026</option></select></label>
         <label class="field"><span>Catch-up</span><select class="input"><option>Unlock recordings of lessons 1 – 9</option><option>No catch-up needed</option></select></label>
       </div>
       <div class="alert info"><span>ℹ</span><div>Seats after adding: <b>11 / 12</b>. Mona Hassan (primary), Ahmed Nabil (secondary) and group leader Rana Fawzy are notified automatically in the portal, by email and WhatsApp.</div></div>
@@ -296,7 +298,7 @@
     <div class="modal-h"><h3 id="m-move-t">Move student to another group</h3><button class="x" data-close aria-label="Close">×</button></div>
     <div class="modal-b">
       <label class="field"><span>Student</span><select class="input" id="mv-who"><option>Nada Sherif</option><option>Karim Wagdy</option><option>Nour Saeed</option><option>Yasmin Farouk</option></select></label>
-      <label class="field"><span>Move to</span><select class="input" id="mv-to"><option>G-131 · A2.1 · Online · Sun / Wed 19:00 · lesson 8 of 16 (3 seats free)</option><option>G-127 · A2.1 · Giza · Mon / Thu 13:30 · starts Mon 22 Dec (full, waiting list)</option><option>G-130 · A2.1 · Giza · Sat / Tue 13:30 · starts Sat 3 Jan (4 seats free)</option></select></label>
+      <label class="field"><span>Move to</span><select class="input" id="mv-to"><option>G-131 · A2.1 · Online · Sun / Wed 19:00 · lesson 8 of 16 (3 seats free)</option><option>G-127 · A2.1 · Giza · Mon / Thu 13:30 · starts Mon 21 Dec (full, waiting list)</option><option>G-130 · A2.1 · Giza · Sat / Tue 13:30 · starts Sat 2 Jan (4 seats free)</option></select></label>
       <label class="field"><span>Reason</span><select class="input"><option>Schedule clash with work or university</option><option>Moving to online classes</option><option>Restart the level after repeated absences</option><option>Branch change</option></select></label>
       <div class="alert info"><span>ℹ</span><div>Payments, attendance and quiz results move with the student. Instructors of both groups and both group leaders are notified.</div></div>
     </div>
@@ -310,7 +312,7 @@
     <div class="modal-h"><h3 id="m-shift-t">Shift session</h3><button class="x" data-close aria-label="Close">×</button></div>
     <div class="modal-b">
       <div class="grid g2">
-        <label class="field"><span>New date</span><select class="input"><option>Sun 21 Dec 2026</option><option>Mon 22 Dec 2026</option></select></label>
+        <label class="field"><span>New date</span><select class="input"><option>Sun 20 Dec 2026</option><option>Mon 21 Dec 2026</option></select></label>
         <label class="field"><span>Time · room</span><select class="input"><option>10:00 – 13:00 · Bremen (free)</option><option>13:30 – 16:30 · Kassel (free)</option></select></label>
       </div>
       <label class="check" style="margin-bottom:12px"><input type="checkbox"> Shift all following sessions by one slot</label>
@@ -326,10 +328,10 @@
     <div class="modal-h"><h3 id="m-cancel-t">Cancel session</h3><button class="x" data-close aria-label="Close">×</button></div>
     <div class="modal-b">
       <label class="field"><span>Reason</span><select class="input"><option>Teacher sick leave</option><option>Public holiday</option><option>Room not available</option><option>Other</option></select></label>
-      <label class="field"><span>Make-up</span><select class="input"><option>Add a session at the end (new end date Tue 13 Jan 2027)</option><option>Pick a date myself</option></select></label>
-      <div class="alert warn"><span>⚠</span><div>The end-of-level exam moves from Tue 13 Jan to Sat 17 Jan 2027 so it stays after the last lesson. Quiz 3 is not affected.</div></div>
+      <label class="field"><span>Make-up</span><select class="input"><option>Add a session at the end (new end date Tue 12 Jan 2027)</option><option>Pick a date myself</option></select></label>
+      <div class="alert warn"><span>⚠</span><div>The end-of-level exam moves from Tue 12 Jan to Sat 16 Jan 2027 so it stays after the last lesson. Quiz 3 is not affected.</div></div>
     </div>
-    <div class="modal-f"><button class="btn ghost" data-close>Keep session</button><button class="btn red" data-toast="Session cancelled · make-up added · exam moved to Sat 17 Jan" data-close-after>Cancel session</button></div>
+    <div class="modal-f"><button class="btn ghost" data-close>Keep session</button><button class="btn red" data-toast="Session cancelled · make-up added · exam moved to Sat 16 Jan" data-close-after>Cancel session</button></div>
   </div>
 </div>
 
@@ -339,7 +341,7 @@
     <div class="modal-h"><h3 id="m-msg-t">Message G-121</h3><button class="x" data-close aria-label="Close">×</button></div>
     <div class="modal-b">
       <label class="field"><span>Channel</span><select class="input"><option>WhatsApp + student app</option><option>SMS</option><option>Student app only</option></select></label>
-      <label class="field"><span>Message</span><textarea class="input">Reminder: Quiz 3 opens on Sat 27 Dec after class and stays open for 48 hours. Viel Erfolg!</textarea></label>
+      <label class="field"><span>Message</span><textarea class="input">Reminder: Quiz 3 opens on Sat 26 Dec after class and stays open for 48 hours. Viel Erfolg!</textarea></label>
     </div>
     <div class="modal-f"><button class="btn ghost" data-close>Cancel</button><button class="btn" data-toast="Message sent to 10 students" data-toast-type="ok" data-close-after>Send</button></div>
   </div>
@@ -355,8 +357,8 @@
         <label class="field"><span>Primary instructor</span><select class="input"><option>Mona Hassan</option><option>Ahmed Nabil</option></select></label>
         <label class="field"><span>Secondary instructor</span><select class="input"><option>Ahmed Nabil</option><option>Mona Hassan</option><option>Sara Mostafa</option></select></label>
         <label class="field"><span>Room</span><select class="input"><option>Bremen (12)</option><option>Kassel (14)</option><option>Leipzig (10)</option></select></label>
-        <label class="field"><span>Start date</span><input class="input" value="15 Nov 2026"></label>
-        <label class="field"><span>End date</span><input class="input" value="10 Jan 2027"></label>
+        <label class="field"><span>Start date</span><input class="input" value="14 Nov 2026"></label>
+        <label class="field"><span>End date</span><input class="input" value="9 Jan 2027"></label>
       </div>
       <p class="small muted">Start and end dates are required: quizzes and the level exam are opened from them.</p>
     </div>

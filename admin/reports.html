@@ -30,6 +30,7 @@
   .hb { display: grid; grid-template-columns: 112px minmax(0, 1fr) 48px; gap: 10px; align-items: center; font-size: 13px; padding: 5px 0; }
   .hb .bar { height: 12px; }
   .rp th, .rp td { padding: 9px 12px; }
+  @media (max-width: 700px) { .hb { grid-template-columns: 84px minmax(0, 1fr) 40px; } }
 </style>
 </head>
 <body data-app="admin" data-page="reports" data-root="../" data-title="Reports" data-crumbs="Management">
@@ -46,11 +47,11 @@
       <div><span class="lbl">Period</span>
         <div class="seg"><button data-toast="Showing this month">This month</button><button class="on">Quarter to date</button><button data-toast="Showing 2026">This year</button><button data-toast="Pick any two dates">Custom</button></div>
       </div>
-      <label class="field" style="margin:0"><span>From</span><input class="input sm" type="date" value="2026-10-01"></label>
-      <label class="field" style="margin:0"><span>To</span><input class="input sm" type="date" value="2026-12-17"></label>
+      <label class="field" style="margin:0"><span>From</span><input class="input sm" type="date" value="2026-09-30"></label>
+      <label class="field" style="margin:0"><span>To</span><input class="input sm" type="date" value="2026-12-16"></label>
       <label class="field" style="margin:0;min-width:170px"><span>Branch</span><select class="input sm"><option selected>All branches</option><option>Giza</option><option>Nasr City</option><option>Heliopolis</option><option>Online</option></select></label>
       <label class="field" style="margin:0;min-width:190px"><span>Compare with</span><select class="input sm"><option selected>Same period 2025</option><option>Previous quarter</option><option>No comparison</option></select></label>
-      <span class="sp small muted">Data updated 17 Dec 2026, 09:30 · one database, no exports to merge</span>
+      <span class="sp small muted">Data updated 16 Dec 2026, 09:30 · one database, no exports to merge</span>
     </div>
   </section>
 
@@ -243,8 +244,8 @@
       <table class="tbl rp" id="t-fill">
         <thead><tr><th>Group</th><th>Instructor</th><th>Leader</th><th>Seats</th><th></th></tr></thead>
         <tbody>
-          <tr data-gl="Rana Fawzy" data-ins="Ahmed Nabil"><td><b>G-130</b><div class="small muted">A2.1 · Giza · starts 3 Jan</div></td><td>Ahmed Nabil</td><td>Rana Fawzy</td><td><div class="row" style="gap:8px;flex-wrap:nowrap"><div class="bar red" style="width:50px"><i style="width:60%"></i></div><span class="num small">6 / 10</span></div></td><td><button class="btn ghost sm" data-toast="Waiting list checked: 3 A2.1 students fit Sat / Tue 13:30">Fill</button></td></tr>
-          <tr data-gl="Rana Fawzy" data-ins="Sara Mostafa"><td><b>G-125</b><div class="small muted">A1.1 · Giza · starts 20 Dec</div></td><td>Sara Mostafa</td><td>Rana Fawzy</td><td><div class="row" style="gap:8px;flex-wrap:nowrap"><div class="bar red" style="width:50px"><i style="width:67%"></i></div><span class="num small">8 / 12</span></div></td><td><button class="btn ghost sm" data-toast="Merge proposal with G-119 sent to Rana Fawzy">Merge</button></td></tr>
+          <tr data-gl="Rana Fawzy" data-ins="Ahmed Nabil"><td><b>G-130</b><div class="small muted">A2.1 · Giza · starts 2 Jan</div></td><td>Ahmed Nabil</td><td>Rana Fawzy</td><td><div class="row" style="gap:8px;flex-wrap:nowrap"><div class="bar red" style="width:50px"><i style="width:60%"></i></div><span class="num small">6 / 10</span></div></td><td><button class="btn ghost sm" data-toast="Waiting list checked: 3 A2.1 students fit Sat / Tue 13:30">Fill</button></td></tr>
+          <tr data-gl="Rana Fawzy" data-ins="Sara Mostafa"><td><b>G-125</b><div class="small muted">A1.1 · Giza · starts 19 Dec</div></td><td>Sara Mostafa</td><td>Rana Fawzy</td><td><div class="row" style="gap:8px;flex-wrap:nowrap"><div class="bar red" style="width:50px"><i style="width:67%"></i></div><span class="num small">8 / 12</span></div></td><td><button class="btn ghost sm" data-toast="Merge proposal with G-119 sent to Rana Fawzy">Merge</button></td></tr>
           <tr data-gl="Rana Fawzy" data-ins="Hany Gamal"><td><b>G-102</b><div class="small muted">B2.1 · Giza</div></td><td>Hany Gamal</td><td>Rana Fawzy</td><td><div class="row" style="gap:8px;flex-wrap:nowrap"><div class="bar" style="width:50px"><i style="width:70%"></i></div><span class="num small">7 / 10</span></div></td><td><button class="btn ghost sm" data-toast="Opening group G-102">Open</button></td></tr>
           <tr data-gl="Mahmoud Saeed" data-ins="Sara Mostafa"><td><b>G-110</b><div class="small muted">A1.2 · Online</div></td><td>Sara Mostafa</td><td>Mahmoud Saeed</td><td><div class="row" style="gap:8px;flex-wrap:nowrap"><div class="bar" style="width:50px"><i style="width:71%"></i></div><span class="num small">10 / 14</span></div></td><td><button class="btn ghost sm" data-toast="Opening group G-110">Open</button></td></tr>
           <tr data-gl="Yasmin Ezzat" data-ins="Dina Ashraf"><td><b>G-103</b><div class="small muted">B1.1 · Heliopolis</div></td><td>Dina Ashraf</td><td>Yasmin Ezzat</td><td><div class="row" style="gap:8px;flex-wrap:nowrap"><div class="bar" style="width:50px"><i style="width:75%"></i></div><span class="num small">9 / 12</span></div></td><td><button class="btn ghost sm" data-toast="Opening group G-103">Open</button></td></tr>
@@ -294,11 +295,11 @@
         <table class="tbl compact">
           <thead><tr><th>Date</th><th>Group</th><th>Absent</th><th>Cover</th><th>Status</th></tr></thead>
           <tbody>
-            <tr><td>Thu 18 Dec</td><td>G-110 · Online</td><td>Sara Mostafa</td><td>Omar Tarek</td><td><span class="pill ok">Confirmed</span></td></tr>
-            <tr><td>Sat 20 Dec</td><td>G-121 · Giza</td><td>Mona Hassan</td><td>Ahmed Nabil</td><td><span class="pill ok">Confirmed</span></td></tr>
-            <tr><td>Sun 21 Dec</td><td>G-109 · Giza</td><td>Karim Fawzy</td><td>Dina Ashraf</td><td><span class="pill warn">Waiting reply</span></td></tr>
-            <tr><td>Tue 23 Dec</td><td>G-103 · Heliopolis</td><td>Dina Ashraf</td><td>Karim Fawzy</td><td><span class="pill ok">Confirmed</span></td></tr>
-            <tr><td>Wed 24 Dec</td><td>G-102 · Giza</td><td>Hany Gamal</td><td class="muted">Searching</td><td><span class="pill bad">Needs cover</span></td></tr>
+            <tr><td>Thu 17 Dec</td><td>G-110 · Online</td><td>Sara Mostafa</td><td>Omar Tarek</td><td><span class="pill ok">Confirmed</span></td></tr>
+            <tr><td>Sat 19 Dec</td><td>G-121 · Giza</td><td>Mona Hassan</td><td>Ahmed Nabil</td><td><span class="pill ok">Confirmed</span></td></tr>
+            <tr><td>Sun 20 Dec</td><td>G-109 · Giza</td><td>Karim Fawzy</td><td>Dina Ashraf</td><td><span class="pill warn">Waiting reply</span></td></tr>
+            <tr><td>Tue 22 Dec</td><td>G-103 · Heliopolis</td><td>Dina Ashraf</td><td>Karim Fawzy</td><td><span class="pill ok">Confirmed</span></td></tr>
+            <tr><td>Wed 23 Dec</td><td>G-102 · Giza</td><td>Hany Gamal</td><td class="muted">Searching</td><td><span class="pill bad">Needs cover</span></td></tr>
           </tbody>
         </table>
       </div>
@@ -309,7 +310,7 @@
         <div class="hb"><span>Heliopolis</span><div><div class="bar" style="height:7px"><i style="width:43%;background:#8a857a"></i></div><div class="bar" style="height:7px;margin-top:3px"><i style="width:29%"></i></div></div><b class="num r">2 / 3</b></div>
         <div class="hb"><span>Online</span><div><div class="bar" style="height:7px"><i style="width:57%;background:#8a857a"></i></div><div class="bar" style="height:7px;margin-top:3px"><i style="width:43%"></i></div></div><b class="num r">3 / 4</b></div>
         <ul class="list-plain small" style="margin-top:8px">
-          <li><span class="pill warn">Moved</span>G-130 A2.1 Giza: 1st start 27 Dec → 2nd start 3 Jan, needs 2 more</li>
+          <li><span class="pill warn">Moved</span>G-130 A2.1 Giza: 1st start 26 Dec → 2nd start 2 Jan, needs 2 more</li>
           <li><span class="pill plain">Draft</span>G-128 B1.1 Giza: waiting for Logistics confirmation</li>
           <li><span class="pill bad">Not started</span>Heliopolis A1.1: Berlin room closed for repairs</li>
         </ul>

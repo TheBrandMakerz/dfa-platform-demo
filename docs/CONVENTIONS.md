@@ -51,7 +51,7 @@ Teachers: **Mona Hassan** (A2/B1, Giza + Online), Karim Fawzy (B1/B2), Sara Most
 
 Staff user: **Nourhan Adel**, branch manager, Giza. Reception: Mai Khaled.
 
-Hero student: **Youssef Ibrahim**, level **A2.1**, group **G-131** (Online, Sun / Wed 19:00 – 22:00, teacher Mona Hassan, Zoom room "DFA-Online-3"), currently at lesson 9 of 16 ("Lektion 9: Das Perfekt"), attendance 8 of 9, next instalment EGP 1,200 due 21 Dec 2026, mobile 010 2345 6781, placement test result A2 (Reading 17/20, Listening 14/20, Grammar 15/20, Writing 12/20, Oral 13/20).
+Hero student: **Youssef Ibrahim**, level **A2.1**, group **G-131** (Online, Sun / Wed 19:00 – 22:00, teacher Mona Hassan, Zoom room "DFA-Online-3"), currently at lesson 9 of 16 ("Lektion 9: Das Perfekt"), attendance 8 of 9, next instalment EGP 1,200 due 20 Dec 2026, mobile 010 2345 6781, placement test result A2 (Reading 17/20, Listening 14/20, Grammar 15/20, Writing 12/20, Oral 13/20).
 
 Other groups: G-118 A1.1 (Mona Hassan, Giza, Kassel, 10:00), G-121 A2.1 (Mona Hassan, Giza, Bremen, Sat / Tue 10:00), G-112 A2.1 (Ahmed Nabil, end-of-level exam today 17:00), G-109 B1.1 (Karim Fawzy), G-102 B2.1 (Hany Gamal), G-117 A1.2 (Sara Mostafa), G-125 A1.1 (new, starting this week), G-126 B1.1 Online, G-127 A2.1.
 
@@ -59,7 +59,7 @@ Other student names (Egyptian): Mariam Adel, Omar Khaled, Nada Sherif, Ahmed Sam
 
 Money in EGP. Level step price: EGP 4,800 (or 2 instalments of EGP 2,400; online EGP 4,200). Placement test: EGP 300 (free if they enrol within 7 days).
 
-Dates: today is **Wednesday 17 December 2026**.
+Dates: today is **Wednesday 16 December 2026** (weekdays follow the real calendar).
 
 ## What this demo must show (why the client buys it)
 

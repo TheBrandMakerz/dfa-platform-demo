@@ -34,6 +34,7 @@
   .ai-pol li { display: flex; gap: 10px; padding: 7px 0; font-size: 13px; border-bottom: 1px solid var(--line); }
   .ai-pol li:last-child { border-bottom: 0; }
   .ai-pol li b { flex: none; width: 18px; color: var(--ok); }
+  @media (max-width: 700px) { .nps { width: 100%; } .nps .seg { display: flex; } .nps .seg button { min-width: 0; flex: 1 1 0; } }
 </style>
 </head>
 <body data-app="student" data-page="results" data-root="../">
@@ -50,8 +51,8 @@
   <section class="grid g4" aria-label="Summary">
     <div class="kpi"><small>Average this level</small><b>82%</b><span class="delta up">▲ 3 pts since Quiz 1</span></div>
     <div class="kpi"><small>Quizzes done</small><b>3 of 4</b><span class="delta">Quiz 4 open until Thu 23:59</span></div>
-    <div class="kpi"><small>Waiting for teacher</small><b>1</b><span class="delta">Quiz 3 writing · expected Sat 20 Dec</span></div>
-    <div class="kpi"><small>End-of-level exam</small><b style="font-size:22px;padding:4px 0 3px">Wed 14 Jan</b><span class="delta">Written online · oral on Zoom</span></div>
+    <div class="kpi"><small>Waiting for teacher</small><b>1</b><span class="delta">Quiz 3 writing · expected Sat 19 Dec</span></div>
+    <div class="kpi"><small>End-of-level exam</small><b style="font-size:22px;padding:4px 0 3px">Wed 13 Jan</b><span class="delta">Written online · oral on Zoom</span></div>
   </section>
 
   <section class="grid g-main">
@@ -71,47 +72,47 @@
             <tbody>
               <tr>
                 <td class="wrap"><b class="de" lang="de">Quiz 4 · Perfekt mit haben/sein</b><div class="small muted">8 questions · 25 min · Lektion 7 – 9</div></td>
-                <td>Until 18 Dec</td>
+                <td>Until 17 Dec</td>
                 <td class="muted">–</td>
                 <td><span class="pill bad">Open now</span></td>
                 <td class="r"><a class="btn red sm" href="exam.html">Start</a></td>
               </tr>
               <tr>
                 <td class="wrap"><b class="de" lang="de">Quiz 3 · Präteritum sein/haben</b><div class="small muted">Auto-graded 16 / 20 · writing 0 – 10</div></td>
-                <td>Sun 14 Dec</td>
+                <td>Sun 13 Dec</td>
                 <td class="num">16 / 20<div class="small muted">+ writing</div></td>
                 <td><span class="pill warn">Waiting for teacher</span></td>
                 <td class="r"><button class="btn ghost sm" data-open="q3-modal">Details</button></td>
               </tr>
               <tr>
                 <td class="wrap"><b class="de" lang="de">Quiz 2 · Reflexive Verben und Adjektive</b><div class="small muted">Lektion 5 – 6</div></td>
-                <td>Sun 7 Dec</td>
+                <td>Sun 6 Dec</td>
                 <td class="num">27 / 30</td>
                 <td><span class="pill ok">Result ready</span></td>
                 <td class="r"><button class="btn ghost sm" data-toast="Quiz 2: Grammar 14/15 · Vocabulary 8/10 · Writing 5/5 (approved by Mona Hassan)">Details</button></td>
               </tr>
               <tr>
                 <td class="wrap"><b class="de" lang="de">Quiz 1 · Wechselpräpositionen</b><div class="small muted">Lektion 1 – 3</div></td>
-                <td>Wed 26 Nov</td>
+                <td>Wed 25 Nov</td>
                 <td class="num">23 / 30</td>
                 <td><span class="pill ok">Result ready</span></td>
                 <td class="r"><button class="btn ghost sm" data-toast="Quiz 1: Grammar 11/15 · Vocabulary 8/10 · Writing 4/5 (approved by Mona Hassan)">Details</button></td>
               </tr>
               <tr id="retake-row">
                 <td class="wrap"><b class="de" lang="de">Hörtest 2 · Hörverstehen</b><div class="small muted">Listening check · Lektion 4 – 5 · pass mark 60%</div></td>
-                <td>Wed 3 Dec</td>
+                <td>Wed 2 Dec</td>
                 <td class="num">54%<div class="small muted">11 / 20</div></td>
                 <td class="st"><span class="pill bad">Below 60%</span></td>
                 <td class="r act"><button class="btn sm" data-open="retake-modal">Book retake</button></td>
               </tr>
               <tr data-pane="lvl-all" class="hidden">
                 <td class="wrap"><b>Placement test</b><div class="small muted">Giza · Hamburg test room · oral with Mona Hassan</div></td>
-                <td>Mon 10 Nov</td>
+                <td>Mon 9 Nov</td>
                 <td class="num">71 / 100 · A2</td>
                 <td><span class="pill ok">Result ready</span></td>
                 <td class="r"><button class="btn ghost sm" data-open="pt-modal">Details</button></td>
               </tr>
-              <tr data-pane="lvl-a21"><td colspan="5" class="small muted">Placement test (10 Nov, A2 · 71 / 100) is under "All".</td></tr>
+              <tr data-pane="lvl-a21"><td colspan="5" class="small muted">Placement test (9 Nov, A2 · 71 / 100) is under "All".</td></tr>
             </tbody>
           </table>
         </div>
@@ -182,16 +183,16 @@
       <div class="card">
         <div class="card-h"><h3>Upcoming exams</h3></div>
         <ul class="list-plain">
-          <li><div><b>End of A2.1 exam · written</b><div class="small muted">Wed 14 Jan 2027 · 17:00 · online · 90 min · Reading, Listening, Grammar, Writing</div></div></li>
-          <li><div><b>End of A2.1 exam · oral</b><div class="small muted">Thu 15 Jan 2027 · your slot 19:20 · Zoom with Mona Hassan · 10 min</div></div></li>
-          <li><div><b>Goethe-Zertifikat A2</b><div class="small muted">Optional · March 2027 · registration opens 5 Jan</div></div><span class="sp pill plain">External</span></li>
+          <li><div><b>End of A2.1 exam · written</b><div class="small muted">Wed 13 Jan 2027 · 17:00 · online · 90 min · Reading, Listening, Grammar, Writing</div></div></li>
+          <li><div><b>End of A2.1 exam · oral</b><div class="small muted">Thu 14 Jan 2027 · your slot 19:20 · Zoom with Mona Hassan · 10 min</div></div></li>
+          <li><div><b>Goethe-Zertifikat A2</b><div class="small muted">Optional · March 2027 · registration opens 4 Jan</div></div><span class="sp pill plain">External</span></li>
         </ul>
         <div class="divider"></div>
         <a class="btn ghost sm" href="result.html">Preview: how your end-of-level result will look</a>
       </div>
 
       <div class="card">
-        <div class="card-h"><h3>Since your placement test</h3><span class="sp small muted">10 Nov → now</span></div>
+        <div class="card-h"><h3>Since your placement test</h3><span class="sp small muted">9 Nov → now</span></div>
         <div class="skill"><span>Reading</span><div class="bar"><i style="width:85%"></i></div><span class="num r">17 → 18</span></div>
         <div class="skill"><span>Listening</span><div class="bar"><i style="width:70%"></i></div><span class="num r">14 → 15</span></div>
         <div class="skill"><span>Grammar</span><div class="bar"><i style="width:80%"></i></div><span class="num r">15 → 17</span></div>
@@ -222,13 +223,13 @@
     <div class="modal-b" data-rt="1">
       <p class="small muted" style="margin-bottom:12px">Your score was 54% (pass mark 60%). A retake is a new version of the same listening check, 25 minutes. Your better score counts.</p>
       <span class="lbl">Choose a slot</span>
-      <label class="slot"><input type="radio" name="rts" value="Sat 20 Dec · 12:00 · online" checked><div><b>Sat 20 Dec · 12:00</b><div class="small muted">Online · in your student account · supervised on Zoom</div></div><span class="sp small muted">6 places</span></label>
-      <label class="slot"><input type="radio" name="rts" value="Mon 22 Dec · 18:00 · online"><div><b>Mon 22 Dec · 18:00</b><div class="small muted">Online · in your student account · supervised on Zoom</div></div><span class="sp small muted">9 places</span></label>
-      <label class="slot"><input type="radio" name="rts" value="Sat 27 Dec · 11:00 · Giza, Hamburg test room"><div><b>Sat 27 Dec · 11:00</b><div class="small muted">Giza branch · Hamburg test room</div></div><span class="sp small muted">14 places</span></label>
+      <label class="slot"><input type="radio" name="rts" value="Sat 19 Dec · 12:00 · online" checked><div><b>Sat 19 Dec · 12:00</b><div class="small muted">Online · in your student account · supervised on Zoom</div></div><span class="sp small muted">6 places</span></label>
+      <label class="slot"><input type="radio" name="rts" value="Mon 21 Dec · 18:00 · online"><div><b>Mon 21 Dec · 18:00</b><div class="small muted">Online · in your student account · supervised on Zoom</div></div><span class="sp small muted">9 places</span></label>
+      <label class="slot"><input type="radio" name="rts" value="Sat 26 Dec · 11:00 · Giza, Hamburg test room"><div><b>Sat 26 Dec · 11:00</b><div class="small muted">Giza branch · Hamburg test room</div></div><span class="sp small muted">14 places</span></label>
       <dl class="dl" style="margin-top:14px"><dt>Retake fee</dt><dd class="num">EGP 500</dd><dt>Payment</dt><dd>Online now, or by payment link (valid 48 h)</dd></dl>
     </div>
     <div class="modal-b hidden" data-rt="2">
-      <dl class="dl" style="margin-bottom:14px"><dt>Retake</dt><dd lang="de">Hörtest 2 · Hörverstehen</dd><dt>Slot</dt><dd id="rt-slot">Sat 20 Dec · 12:00 · online</dd><dt>Amount</dt><dd class="num" style="color:var(--red);font-size:17px">EGP 500</dd></dl>
+      <dl class="dl" style="margin-bottom:14px"><dt>Retake</dt><dd lang="de">Hörtest 2 · Hörverstehen</dd><dt>Slot</dt><dd id="rt-slot">Sat 19 Dec · 12:00 · online</dd><dt>Amount</dt><dd class="num" style="color:var(--red);font-size:17px">EGP 500</dd></dl>
       <span class="lbl">Pay with</span>
       <div class="pm4">
         <label><input type="radio" name="rtpm" value="Card" checked>Card</label>
@@ -239,7 +240,7 @@
       <p class="small muted" style="margin-top:10px">Demo payment · no real money moves. The seat is held for 48 hours if you pay later by link.</p>
     </div>
     <div class="modal-b hidden" data-rt="3">
-      <div class="alert ok"><span>✓</span><div><b>Retake booked and paid.</b> Receipt RC-26-10517 · EGP 500 · <span id="rt-pm">Card</span>. <span id="rt-when">Sat 20 Dec · 12:00 · online</span>. It is in your calendar and your Payments page.</div></div>
+      <div class="alert ok"><span>✓</span><div><b>Retake booked and paid.</b> Receipt RC-26-10517 · EGP 500 · <span id="rt-pm">Card</span>. <span id="rt-when">Sat 19 Dec · 12:00 · online</span>. It is in your calendar and your Payments page.</div></div>
     </div>
     <div class="modal-f">
       <button class="btn ghost" id="rt-link">Send me a payment link instead</button>
@@ -266,7 +267,7 @@
           </tbody>
         </table>
       </div>
-      <p class="small muted" style="margin-top:12px">Submitted Sun 14 Dec, 21:47. Writing usually comes back within 3 days; you will get a notification.</p>
+      <p class="small muted" style="margin-top:12px">Submitted Sun 13 Dec, 21:47. Writing usually comes back within 3 days; you will get a notification.</p>
     </div>
     <div class="modal-f"><button class="btn" data-close>Close</button></div>
   </div>
@@ -283,7 +284,7 @@
       <div class="skill"><span>Writing</span><div class="bar red"><i style="width:60%"></i></div><span class="num r">12 / 20</span></div>
       <div class="skill"><span>Oral</span><div class="bar gold"><i style="width:65%"></i></div><span class="num r">13 / 20</span></div>
       <div class="divider"></div>
-      <dl class="dl"><dt>Total</dt><dd>71 / 100 · start at A2.1</dd><dt>Date</dt><dd>Mon 10 Nov 2026 · Giza, Hamburg test room</dd><dt>Oral</dt><dd>Mona Hassan</dd><dt>Fee</dt><dd>EGP 300 · credited to your A2.1 fee (enrolled within 7 days)</dd></dl>
+      <dl class="dl"><dt>Total</dt><dd>71 / 100 · start at A2.1</dd><dt>Date</dt><dd>Mon 9 Nov 2026 · Giza, Hamburg test room</dd><dt>Oral</dt><dd>Mona Hassan</dd><dt>Fee</dt><dd>EGP 300 · credited to your A2.1 fee (enrolled within 7 days)</dd></dl>
     </div>
     <div class="modal-f"><button class="btn" data-close>Close</button></div>
   </div>

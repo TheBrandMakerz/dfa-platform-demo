@@ -60,6 +60,7 @@
   #t-ho td:nth-child(3) { min-width: 160px; }
   #t-ho td:nth-child(6), #t-ho td:nth-child(7) { white-space: normal; min-width: 80px; }
   #t-team tbody tr, #t-ho tbody tr { cursor: pointer; }
+  @media (max-width: 960px) { .kb { grid-template-columns: repeat(2, minmax(0, 1fr)); } } @media (max-width: 700px) { .kb { grid-template-columns: minmax(0, 1fr); } }
 </style>
 </head>
 <body data-app="admin" data-page="tasks" data-root="../" data-title="Tasks &amp; workflows" data-crumbs="Today · Giza branch">
@@ -147,14 +148,14 @@
           <tbody>
             <tr><td><div class="person"><span class="avatar">AM</span><b>Ali Mahmoud</b></div></td><td>Konversation</td><td class="wrap">LC · first call after WhatsApp inquiry</td><td><span class="trk"><i class="n"></i><i></i><i></i><i></i><i></i><i></i></span></td><td>Nesma Ali</td><td class="num">4 h</td><td><span class="pill ok">Within 24 h</span></td><td><button class="btn ghost sm" data-toast="Placement test booked for Ali Mahmoud · handed over to Academic">Hand over</button></td></tr>
             <tr><td><div class="person"><span class="avatar">JT</span><b>Jana Tamer</b></div></td><td>A1.1 · evenings</td><td class="wrap">LC · call back today 16:00</td><td><span class="trk"><i class="n"></i><i></i><i></i><i></i><i></i><i></i></span></td><td>Aya Hamdy</td><td class="num">6 days</td><td><span class="pill warn">Follow-up 3 of 4</span></td><td><button class="btn ghost sm" data-toast="Placement test booked for Jana Tamer · handed over to Academic">Hand over</button></td></tr>
-            <tr><td><div class="person"><span class="avatar">ZO</span><b>Ziad Osama</b></div></td><td>Online · A2</td><td class="wrap">LC · online placement test not booked yet</td><td><span class="trk"><i class="n"></i><i></i><i></i><i></i><i></i><i></i></span></td><td>Nesma Ali</td><td class="num">2 days</td><td><span class="pill bad">Overdue · escalated</span></td><td><button class="btn ghost sm" data-toast="Online placement test booked for Ziad Osama · Thu 18 Dec 19:00 · handed over to Academic">Book test</button></td></tr>
+            <tr><td><div class="person"><span class="avatar">ZO</span><b>Ziad Osama</b></div></td><td>Online · A2</td><td class="wrap">LC · online placement test not booked yet</td><td><span class="trk"><i class="n"></i><i></i><i></i><i></i><i></i><i></i></span></td><td>Nesma Ali</td><td class="num">2 days</td><td><span class="pill bad">Overdue · escalated</span></td><td><button class="btn ghost sm" data-toast="Online placement test booked for Ziad Osama · Thu 17 Dec 19:00 · handed over to Academic">Book test</button></td></tr>
             <tr><td><div class="person"><span class="avatar">FE</span><b>Farah Essam</b></div></td><td>A1.2 · Saturdays</td><td class="wrap">Academic · placement test today 15:00, Hamburg</td><td><span class="trk"><i class="d"></i><i class="n"></i><i></i><i></i><i></i><i></i></span></td><td>Sara Mostafa</td><td class="num">1 day</td><td><span class="pill ok">On time</span></td><td><button class="btn ghost sm" data-toast="Farah Essam checked in · Sara Mostafa notified">Check in</button></td></tr>
             <tr><td><div class="person"><span class="avatar">HF</span><b>Hassan Fathy</b></div></td><td>Prüfungsvorbereitung B2</td><td class="wrap">Academic · written test 13:00, oral 14:00</td><td><span class="trk"><i class="d"></i><i class="n"></i><i></i><i></i><i></i><i></i></span></td><td>Hany Gamal</td><td class="num">Today</td><td><span class="pill ok">On time</span></td><td><button class="btn ghost sm" data-toast="Reminder sent to Hany Gamal">Remind</button></td></tr>
             <tr><td><div class="person"><span class="avatar">RM</span><b>Rana Magdy</b></div></td><td>A1.1 · evenings</td><td class="wrap">Academic · level recommendation due 15:00</td><td><span class="trk"><i class="d"></i><i class="n"></i><i></i><i></i><i></i><i></i></span></td><td>Sara Mostafa</td><td class="num">3 h</td><td><span class="pill warn">Due in 2 h</span></td><td><button class="btn ghost sm" data-toast="Reminder sent to Sara Mostafa: assessment report for Rana Magdy">Remind</button></td></tr>
-            <tr><td><div class="person"><span class="avatar">KA</span><b>Kareem Ashraf</b></div></td><td>Online · B1</td><td class="wrap">Finance · payment link sent 16 Dec, valid until 18 Dec 09:00</td><td><span class="trk"><i class="d"></i><i class="d"></i><i class="n"></i><i></i><i></i><i></i></span></td><td>Tamer Wahba</td><td class="num">1 day</td><td><span class="pill warn">Link expires in 20 h</span></td><td><button class="btn ghost sm" data-toast="Payment link re-sent to Kareem Ashraf by WhatsApp · valid 48 h">Re-send link</button></td></tr>
+            <tr><td><div class="person"><span class="avatar">KA</span><b>Kareem Ashraf</b></div></td><td>Online · B1</td><td class="wrap">Finance · payment link sent 15 Dec, valid until 17 Dec 09:00</td><td><span class="trk"><i class="d"></i><i class="d"></i><i class="n"></i><i></i><i></i><i></i></span></td><td>Tamer Wahba</td><td class="num">1 day</td><td><span class="pill warn">Link expires in 20 h</span></td><td><button class="btn ghost sm" data-toast="Payment link re-sent to Kareem Ashraf by WhatsApp · valid 48 h">Re-send link</button></td></tr>
             <tr><td><div class="person"><span class="avatar">YH</span><b>Yara Hossam</b></div></td><td>Online · A1</td><td class="wrap">Operations · paid; national ID copy missing before the seat is confirmed</td><td><span class="trk"><i class="d"></i><i class="d"></i><i class="d"></i><i class="n"></i><i></i><i></i></span></td><td>Mahmoud Saeed</td><td class="num">2 days</td><td><span class="pill bad">Profile blocked</span></td><td><button class="btn ghost sm" data-toast="Upload link for the ID copy sent to Yara Hossam · Mahmoud Saeed confirms the seat once it is in">Ask for ID</button></td></tr>
             <tr><td><div class="person"><span class="avatar">OK</span><b>Omar Khaled</b></div></td><td>B1.1 · G-109</td><td class="wrap">Instructor · added to G-109, Karim Fawzy notified</td><td><span class="trk"><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="n"></i><i></i></span></td><td>Karim Fawzy</td><td class="num">Today</td><td><span class="pill ok">On time</span></td><td><button class="btn ghost sm" data-toast="Course start confirmed · Omar Khaled handed over to student follow-up">Hand over</button></td></tr>
-            <tr><td><div class="person"><span class="avatar">MA</span><b>Malak Ayman</b></div></td><td>A1.1 · G-125</td><td class="wrap">Student · first class Sat 20 Dec, day-7 call Sat 27 Dec</td><td><span class="trk"><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="n"></i></span></td><td>Rana Fawzy</td><td class="num">Starts in 3 days</td><td><span class="pill ok">On time</span></td><td><button class="btn ghost sm" data-toast="Welcome message sent to Malak Ayman on WhatsApp and portal">Welcome</button></td></tr>
+            <tr><td><div class="person"><span class="avatar">MA</span><b>Malak Ayman</b></div></td><td>A1.1 · G-125</td><td class="wrap">Student · first class Sat 19 Dec, day-7 call Sat 26 Dec</td><td><span class="trk"><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="n"></i></span></td><td>Rana Fawzy</td><td class="num">Starts in 3 days</td><td><span class="pill ok">On time</span></td><td><button class="btn ghost sm" data-toast="Welcome message sent to Malak Ayman on WhatsApp and portal">Welcome</button></td></tr>
           </tbody>
         </table>
       </div>
@@ -236,7 +237,7 @@
         <label class="field"><span>Workflow</span><select class="input" id="n-wf"></select></label>
         <label class="field"><span>Linked to</span><input class="input" value="Group G-117 · 10 students"></label>
         <label class="field"><span>Owner</span><select class="input"><option>Rana Fawzy · Operations, Giza</option><option>Nourhan Adel · Branch manager</option><option>Aya Hamdy · LC</option><option>Mai Khaled · Reception</option></select></label>
-        <label class="field"><span>Due</span><input class="input" type="date" value="2026-12-28"></label>
+        <label class="field"><span>Due</span><input class="input" type="date" value="2026-12-27"></label>
         <label class="field"><span>Priority</span><select class="input"><option>High</option><option selected>Medium</option><option>Low</option></select></label>
         <label class="field"><span>Escalation</span><select class="input"><option>To branch manager after 24 h overdue</option><option>To education supervisor after 24 h</option><option>No escalation</option></select></label>
       </div>
@@ -278,30 +279,30 @@
   // id, title, workflow, linked, owner, due, overdue(0/1/2 warn), priority, status, done count, mine, escalation note, comments
   var T = [
     ["T-2047", "Complaint C-318 · Zoom link failed for G-110 (A1.2 Online)", "comp", "Case C-318 · G-110 · 11 students", "Nourhan Adel", "Yesterday 12:00", 1, "High", "todo", 3, 1, "Escalated from Mahmoud Saeed · 26 h overdue",
-      [["Mahmoud Saeed", "16 Dec 13:40", "Called 4 students. DFA-Online-1 had an expired link; it was reissued. Waiting for the technical review."], ["Dr. Amira Soliman", "Today 09:15", "Technical part solved. I recommend a make-up session for Lektion 6 for the 11 students."]]],
+      [["Mahmoud Saeed", "15 Dec 13:40", "Called 4 students. DFA-Online-1 had an expired link; it was reissued. Waiting for the technical review."], ["Dr. Amira Soliman", "Today 09:15", "Technical part solved. I recommend a make-up session for Lektion 6 for the 11 students."]]],
     ["T-2041", "Approve plan for new B1.1 group G-128 and send to Logistics", "reen", "G-109 → G-128 · 14 on the waiting list", "Nourhan Adel", "Today 14:00", 2, "High", "todo", 2, 1, "", [["Rana Fawzy", "Today 08:50", "Karim Fawzy is free Sun / Wed 20:00. Kassel is free at that time."]]],
     ["T-2052", "Approve 4th replay exception · Habiba Wael · Lektion 7", "adhoc", "Request REQ-2026-0414 · G-121", "Nourhan Adel", "Today 17:00", 0, "Medium", "todo", 1, 1, "", [["Mona Hassan", "Today 10:40", "The recording was missing from her account for 2 days, so 1 extra replay is fair."]]],
-    ["T-2050", "Instructor setup · Reem Fathi, new A1 instructor (Giza)", "inst", "Employee E-047 · starts 3 Jan", "Nourhan Adel", "Thu 18 Dec", 0, "Medium", "todo", 3, 1, "", []],
+    ["T-2050", "Instructor setup · Reem Fathi, new A1 instructor (Giza)", "inst", "Employee E-047 · starts 2 Jan", "Nourhan Adel", "Thu 17 Dec", 0, "Medium", "todo", 3, 1, "", []],
     ["T-2033", "Exam preparation · end of A2.1 exam G-112 (today 17:00)", "exam", "G-112 · 11 students · Hamburg", "Nourhan Adel", "Today 17:00", 2, "High", "doing", 5, 1, "", [["Ahmed Nabil", "Yesterday 19:10", "Exam reviewed. Oral part runs 18:30 – 20:00 in Bremen."]]],
-    ["T-2038", "Re-enrolment A2.1 → A2.2 · G-121", "reen", "G-121 · 9 students eligible so far", "Nourhan Adel", "Sat 20 Dec", 0, "Medium", "doing", 2, 1, "", []],
+    ["T-2038", "Re-enrolment A2.1 → A2.2 · G-121", "reen", "G-121 · 9 students eligible so far", "Nourhan Adel", "Sat 19 Dec", 0, "Medium", "doing", 2, 1, "", []],
     ["T-2029", "Approve 10% corporate discount · Nilecare Hospitals (12 nurses)", "reg", "Corporate · Nilecare Hospitals · B1.1 in-house", "Nourhan Adel", "Today 16:00", 2, "High", "doing", 2, 1, "", [["Aya Hamdy", "Today 09:30", "Contract sent to their HR, Dina Farouk. They asked for 10% for 12 seats."]]],
-    ["T-2025", "Confirm G-125 A1.1 start · needs 2 more students", "reg", "G-125 · 8 / 12 seats · Sat 20 Dec", "Nourhan Adel", "Thu 18 Dec", 0, "High", "wait", 4, 1, "Waiting on Sherif Adly (Logistics)", []],
-    ["T-2019", "Training · platform onboarding for 6 instructors (Sat 20 Dec)", "train", "6 instructors · Giza + Online", "Nourhan Adel", "Sat 20 Dec", 0, "Low", "wait", 1, 1, "Waiting on Ghada Mansour (HR) for invitations", []],
+    ["T-2025", "Confirm G-125 A1.1 start · needs 2 more students", "reg", "G-125 · 8 / 12 seats · Sat 19 Dec", "Nourhan Adel", "Thu 17 Dec", 0, "High", "wait", 4, 1, "Waiting on Sherif Adly (Logistics)", []],
+    ["T-2019", "Training · platform onboarding for 6 instructors (Sat 19 Dec)", "train", "6 instructors · Giza + Online", "Nourhan Adel", "Sat 19 Dec", 0, "Low", "wait", 1, 1, "Waiting on Ghada Mansour (HR) for invitations", []],
     ["T-2017", "Complaint C-311 · certificate delay · Nada Sherif", "comp", "Case C-311", "Nourhan Adel", "Today 10:00", 0, "Medium", "done", 6, 1, "", []],
     ["T-2044", "Registration · Omar Khaled → B1.1 G-109", "reg", "Student S-20981 · G-109", "Nourhan Adel", "Today 12:00", 0, "Medium", "done", 8, 1, "", []],
     ["T-2012", "Course completion · G-106 A1.1 feedback reports", "compl", "G-106 · 14 students", "Nourhan Adel", "Today 11:00", 0, "Low", "done", 5, 1, "", []],
     ["T-2055", "Absence follow-up calls · 6 students with 3 absences", "adhoc", "G-118, G-121, G-117", "Rana Fawzy", "Today 15:00", 2, "High", "doing", 2, 0, "", [["Rana Fawzy", "Today 11:20", "3 of 6 reached. Ali Mahmoud (G-118) says his work shifts changed; asked about an evening group."]]],
     ["T-2054", "Registration · Jana Tamer · A1.1 evenings", "reg", "Lead L-3391", "Aya Hamdy", "Today 16:00", 2, "Medium", "doing", 0, 0, "", []],
-    ["T-2053", "Registration · Kareem Ashraf · payment link expires 18 Dec", "reg", "Lead L-3377 · Online B1", "Tamer Wahba", "Thu 18 Dec", 0, "Medium", "wait", 2, 0, "Waiting on the student's payment", []],
+    ["T-2053", "Registration · Kareem Ashraf · payment link expires 17 Dec", "reg", "Lead L-3377 · Online B1", "Tamer Wahba", "Thu 17 Dec", 0, "Medium", "wait", 2, 0, "Waiting on the student's payment", []],
     ["T-2056", "Registration · Rana Magdy · level recommendation", "reg", "Lead L-3388 · placement test", "Sara Mostafa", "Today 15:00", 2, "Medium", "doing", 1, 0, "", []],
     ["T-2049", "Complaint C-320 · instructor late twice · G-117", "comp", "Case C-320 · G-117", "Rana Fawzy", "Yesterday 18:00", 1, "High", "doing", 3, 0, "Escalates to branch manager at 24 h · in 5 h", []],
-    ["T-2036", "Complaint C-316 · AC not working in room München", "comp", "Case C-316 · Nasr City", "Heba Nour", "15 Dec", 1, "High", "doing", 4, 0, "Escalated to branch manager · 50 h overdue", [["Heba Nour", "Yesterday 17:05", "Technician booked for Thursday 09:00. Classes moved to Köln until then."]]],
-    ["T-2048", "Exam preparation · end of A1.2 exam G-110 (Thu 10:00 Online)", "exam", "G-110 · 10 students · DFA-Online-1", "Mahmoud Saeed", "Thu 18 Dec", 0, "Medium", "doing", 4, 0, "", []],
-    ["T-2046", "Re-enrolment B1.1 → B1.2 · G-109", "reen", "G-109 · 13 students", "Rana Fawzy", "Sun 21 Dec", 0, "Medium", "todo", 1, 0, "", []],
-    ["T-2043", "Instructor setup · January availability · Karim Fawzy", "inst", "Instructor profile", "Sherif Adly", "Sat 20 Dec", 0, "Low", "doing", 4, 0, "", []],
-    ["T-2040", "Course completion · G-103 B1.1 certificates", "compl", "G-103 · 9 students · ends 27 Dec", "Yasmin Ezzat", "Mon 29 Dec", 0, "Medium", "todo", 1, 0, "", []],
-    ["T-2031", "Training · writing rubric calibration (B1)", "train", "8 instructors", "Dr. Amira Soliman", "Mon 22 Dec", 0, "Low", "todo", 1, 0, "", []],
-    ["T-2057", "Corporate proposal · Kemet Software, A1 online group", "adhoc", "Corporate · Kemet Software", "Aya Hamdy", "Sat 20 Dec", 0, "Medium", "todo", 1, 0, "", []]
+    ["T-2036", "Complaint C-316 · AC not working in room München", "comp", "Case C-316 · Nasr City", "Heba Nour", "14 Dec", 1, "High", "doing", 4, 0, "Escalated to branch manager · 50 h overdue", [["Heba Nour", "Yesterday 17:05", "Technician booked for Thursday 09:00. Classes moved to Köln until then."]]],
+    ["T-2048", "Exam preparation · end of A1.2 exam G-110 (Thu 10:00 Online)", "exam", "G-110 · 10 students · DFA-Online-1", "Mahmoud Saeed", "Thu 17 Dec", 0, "Medium", "doing", 4, 0, "", []],
+    ["T-2046", "Re-enrolment B1.1 → B1.2 · G-109", "reen", "G-109 · 13 students", "Rana Fawzy", "Sun 20 Dec", 0, "Medium", "todo", 1, 0, "", []],
+    ["T-2043", "Instructor setup · January availability · Karim Fawzy", "inst", "Instructor profile", "Sherif Adly", "Sat 19 Dec", 0, "Low", "doing", 4, 0, "", []],
+    ["T-2040", "Course completion · G-103 B1.1 certificates", "compl", "G-103 · 9 students · ends 26 Dec", "Yasmin Ezzat", "Mon 28 Dec", 0, "Medium", "todo", 1, 0, "", []],
+    ["T-2031", "Training · writing rubric calibration (B1)", "train", "8 instructors", "Dr. Amira Soliman", "Mon 21 Dec", 0, "Low", "todo", 1, 0, "", []],
+    ["T-2057", "Corporate proposal · Kemet Software, A1 online group", "adhoc", "Corporate · Kemet Software", "Aya Hamdy", "Sat 19 Dec", 0, "Medium", "todo", 1, 0, "", []]
   ];
   var ST = { todo: "To do", doing: "In progress", wait: "Waiting", done: "Done" };
   var PRI = { High: "bad", Medium: "warn", Low: "plain" };
@@ -399,8 +400,8 @@
     if (t[8] === "done") h.push(['o', "Marked done", "Today · " + t[4]]);
     if (t[11]) h.push(["r", t[11], "Automatic · escalation rule"]);
     if (t[9] > 0) h.push(["g", "Checklist: “" + w.s[t[9] - 1][0] + "” ticked", "Today 09:40 · " + t[4]]);
-    h.push(["", "Assigned to " + t[4], "15 Dec 2026 10:05 · Nourhan Adel"]);
-    h.push(["o", "Created from the “" + w.n + "” workflow", "15 Dec 2026 10:02 · automatic"]);
+    h.push(["", "Assigned to " + t[4], "14 Dec 2026 10:05 · Nourhan Adel"]);
+    h.push(["o", "Created from the “" + w.n + "” workflow", "14 Dec 2026 10:02 · automatic"]);
     document.getElementById("dt-hist").innerHTML = h.map(function (x) { return '<li class="' + x[0] + '"><b>' + esc(x[1]) + "</b><small>" + x[2] + "</small></li>"; }).join("");
     window.DFAopen("d-task");
   }

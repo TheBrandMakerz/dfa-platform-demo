@@ -29,7 +29,7 @@
 
 <template id="top-actions">
   <button class="btn ghost sm" data-toast="Audit log exported to Excel · current filters · 1,284 rows">Export Excel</button>
-  <button class="btn ghost sm" data-toast="Signed PDF report generated for 1 – 17 Dec 2026">PDF</button>
+  <button class="btn ghost sm" data-toast="Signed PDF report generated for 1 – 16 Dec 2026">PDF</button>
 </template>
 
 <main id="content">
@@ -64,7 +64,7 @@
           <button class="chip" data-t="HR">HR &amp; payroll</button>
         </div>
         <select class="input sm sp" id="log-who" style="width:auto" aria-label="Changed by"><option value="">Anyone</option><option>Mona Hassan</option><option>Tamer Wahba</option><option>Nourhan Adel</option><option>Ghada Mansour</option><option>Rana Fawzy</option><option>Dr. Amira Soliman</option><option>Hany Gamal</option><option>System</option></select>
-        <select class="input sm" style="width:auto" aria-label="Period"><option>1 – 17 Dec 2026</option><option>Today</option><option>Last 7 days</option><option>November 2026</option></select>
+        <select class="input sm" style="width:auto" aria-label="Period"><option>1 – 16 Dec 2026</option><option>Today</option><option>Last 7 days</option><option>November 2026</option></select>
       </div>
       <div class="tbl-wrap">
         <table class="tbl" id="log-tbl">
@@ -79,7 +79,7 @@
       <div class="toolbar" style="padding:0 18px">
         <label class="search"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input data-filter="login-tbl" placeholder="Search user, IP or city" aria-label="Search sign-ins"></label>
         <div class="seg" id="res-seg" role="group" aria-label="Result"><button class="on" data-r="">All</button><button data-r="ok">Successful</button><button data-r="bad">Failed</button></div>
-        <span class="sp small muted">Today · Wednesday 17 December 2026</span>
+        <span class="sp small muted">Today · Wednesday 16 December 2026</span>
       </div>
       <div class="tbl-wrap">
         <table class="tbl" id="login-tbl">
@@ -134,19 +134,19 @@
     ["Today 11:42", "Mona Hassan", "Grade", "Youssef Ibrahim · Quiz 3 · G-131", "Score", "14 / 20", "16 / 20", "Re-marked writing task 2 after the student's review request", "—  (own group)", "156.205.41.18 · Safari, macOS", "results.html", [["Feedback", "—", "Gute Struktur, Perfekt richtig"]]],
     ["Today 11:20", "Tamer Wahba", "Invoice", "INV-2026-1832 · Jana Tamer", "Discount", "EGP 0", "EGP 480 (10%)", "Sibling discount · brother enrolled in G-127", "Nourhan Adel · 11:18", "41.33.120.7 · Edge, Windows", "invoices.html", [["Total", "EGP 4,800", "EGP 4,320"]]],
     ["Today 10:58", "Nourhan Adel", "Group", "G-125 · A1.1", "Room · time", "Leipzig · Sat 17:00", "Bremen · Sat 20:00", "Fix Sara Mostafa's double booking (AI suggestion approved)", "—", "156.205.41.18 · Chrome, Windows", "groups.html", [["Students notified", "—", "8 by SMS + portal"]]],
-    ["Today 10:31", "Ghada Mansour", "Permission", "Role · Instructor", "Question bank", "View", "View · Edit (own questions)", "Instructors can contribute questions for review", "Hesham Ragab · 16 Dec", "41.33.120.7 · Chrome, Windows", "accounts.html", []],
+    ["Today 10:31", "Ghada Mansour", "Permission", "Role · Instructor", "Question bank", "View", "View · Edit (own questions)", "Instructors can contribute questions for review", "Hesham Ragab · 15 Dec", "41.33.120.7 · Chrome, Windows", "accounts.html", []],
     ["Today 10:05", "Rana Fawzy", "Student", "Omar Khaled", "Group", "G-121 · Sat / Tue 10:00", "G-127 · Mon / Thu 13:30", "New work schedule · request REQ-2291", "Nourhan Adel · 09:58", "156.205.41.18 · Chrome, macOS", "students.html", [["Instructors notified", "—", "Mona Hassan, Ahmed Nabil"]]],
     ["Today 09:30", "Dr. Amira Soliman", "Grade", "End of A2.1 exam · G-112", "Results published", "No", "Yes · 11 students", "Second marking of writing finished", "—", "102.41.66.140 · Safari, iPad", "results.html", []],
     ["Today 09:12", "System", "Student", "Omar Khaled · account", "Status", "Active", "Locked 15 min", "5 failed sign-ins from 41.43.17.92", "Automatic", "—", "accounts.html", []],
-    ["16 Dec 21:15", "Hany Gamal", "Grade", "Nada Sherif · C1.1 oral · G-099", "Oral score", "15 / 20", "17 / 20", "Second rater (Laila Samir) agreed after recording review", "Dr. Amira Soliman · 16 Dec", "197.34.12.88 · Chrome, Windows", "results.html", []],
-    ["16 Dec 18:02", "Tamer Wahba", "Invoice", "INV-2026-1779 · Habiba Wael", "Amount due", "EGP 4,800", "EGP 4,320", "Early payment discount 10% · paid in full", "Nourhan Adel · 16 Dec", "41.33.120.7 · Edge, Windows", "invoices.html", []],
-    ["16 Dec 16:40", "Ghada Mansour", "Permission", "Tamer Wahba · override", "Payroll", "No access", "View · Edit", "Prepares the monthly payroll run", "Hesham Ragab · 16 Dec", "41.33.120.7 · Chrome, Windows", "accounts.html", []],
-    ["16 Dec 14:22", "Nourhan Adel", "Student", "Rawan Ehab", "Status", "Active · G-130", "Withdrawn", "Work schedule · follow-up call logged by Heba Nour", "—", "156.205.41.18 · Chrome, Windows", "students.html", []],
-    ["15 Dec 12:10", "Ghada Mansour", "HR", "Khaled Mansy · contract", "End date", "31 Mar 2027", "31 Dec 2026", "Resignation received 1 Dec", "Hesham Ragab · 15 Dec", "41.33.120.7 · Chrome, Windows", "hr-employees.html", [["Account closes", "—", "31 Dec 2026 23:59"]]],
-    ["15 Dec 11:05", "Tamer Wahba", "HR", "Payroll · December 2026", "Status", "Not started", "Draft prepared", "Monthly run · 46 employees", "—", "41.33.120.7 · Edge, Windows", "hr-payroll.html", []],
-    ["14 Dec 19:40", "Mona Hassan", "Grade", "Mariam Adel · Quiz 3 · G-131", "Score", "11 / 20", "12 / 20", "Typing error corrected", "— (own group)", "197.43.77.5 · Safari, macOS", "results.html", []],
-    ["12 Dec 13:15", "Rana Fawzy", "Group", "G-131 · A2.1 Online", "Secondary instructor", "—", "Laila Samir", "Every group gets a secondary instructor", "Dr. Amira Soliman · 12 Dec", "156.205.41.18 · Chrome, macOS", "groups.html", []],
-    ["10 Dec 10:22", "Hesham Ragab", "Permission", "Role · Branch manager", "Invoices · discounts", "Approve up to 10%", "Approve up to 15%", "Corporate groups need higher discounts", "—", "41.33.120.7 · Safari, macOS", "accounts.html", []]
+    ["15 Dec 21:15", "Hany Gamal", "Grade", "Nada Sherif · C1.1 oral · G-099", "Oral score", "15 / 20", "17 / 20", "Second rater (Laila Samir) agreed after recording review", "Dr. Amira Soliman · 15 Dec", "197.34.12.88 · Chrome, Windows", "results.html", []],
+    ["15 Dec 18:02", "Tamer Wahba", "Invoice", "INV-2026-1779 · Habiba Wael", "Amount due", "EGP 4,800", "EGP 4,320", "Early payment discount 10% · paid in full", "Nourhan Adel · 15 Dec", "41.33.120.7 · Edge, Windows", "invoices.html", []],
+    ["15 Dec 16:40", "Ghada Mansour", "Permission", "Tamer Wahba · override", "Payroll", "No access", "View · Edit", "Prepares the monthly payroll run", "Hesham Ragab · 15 Dec", "41.33.120.7 · Chrome, Windows", "accounts.html", []],
+    ["15 Dec 14:22", "Nourhan Adel", "Student", "Rawan Ehab", "Status", "Active · G-130", "Withdrawn", "Work schedule · follow-up call logged by Heba Nour", "—", "156.205.41.18 · Chrome, Windows", "students.html", []],
+    ["14 Dec 12:10", "Ghada Mansour", "HR", "Khaled Mansy · contract", "End date", "31 Mar 2027", "31 Dec 2026", "Resignation received 1 Dec", "Hesham Ragab · 14 Dec", "41.33.120.7 · Chrome, Windows", "hr-employees.html", [["Account closes", "—", "31 Dec 2026 23:59"]]],
+    ["14 Dec 11:05", "Tamer Wahba", "HR", "Payroll · December 2026", "Status", "Not started", "Draft prepared", "Monthly run · 46 employees", "—", "41.33.120.7 · Edge, Windows", "hr-payroll.html", []],
+    ["13 Dec 19:40", "Mona Hassan", "Grade", "Mariam Adel · Quiz 3 · G-131", "Score", "11 / 20", "12 / 20", "Typing error corrected", "— (own group)", "197.43.77.5 · Safari, macOS", "results.html", []],
+    ["11 Dec 13:15", "Rana Fawzy", "Group", "G-131 · A2.1 Online", "Secondary instructor", "—", "Laila Samir", "Every group gets a secondary instructor", "Dr. Amira Soliman · 11 Dec", "156.205.41.18 · Chrome, macOS", "groups.html", []],
+    ["9 Dec 10:22", "Hesham Ragab", "Permission", "Role · Branch manager", "Invoices · discounts", "Approve up to 10%", "Approve up to 15%", "Corporate groups need higher discounts", "—", "41.33.120.7 · Safari, macOS", "accounts.html", []]
   ];
   const tb = document.querySelector("#log-tbl tbody");
   tb.innerHTML = L.map((r, i) => '<tr data-i="' + i + '"><td>' + r[0] + "</td><td>" + r[1] + '</td><td class="wrap" style="min-width:180px"><span class="type">' + r[2] + "</span><br>" + r[3] + "</td><td>" + r[4] + '</td><td class="wrap"><span class="chg"><span class="b">' + r[5] + "</span>→<span class=\"a\">" + r[6] + '</span></span></td><td class="wrap small muted" style="min-width:200px">' + r[7] + "</td></tr>").join("");

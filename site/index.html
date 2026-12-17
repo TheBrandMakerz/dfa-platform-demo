@@ -20,7 +20,7 @@
   .s-head nav { display: flex; gap: 2px; }
   .s-head nav a { text-decoration: none; color: var(--ink); font-weight: 500; padding: 8px 12px; border-radius: 8px; white-space: nowrap; }
   .s-head nav a:hover { background: var(--soft); }
-  .s-head .acts { margin-inline-start: auto; display: flex; gap: 10px; align-items: center; }
+  .s-head .acts { margin-inline-start: auto; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
   .s-head .lang { font-size: 13px; color: var(--muted); text-decoration: none; padding: 4px 8px; }
   /* hero */
   .hero { background: var(--ink); color: #fff; position: relative; overflow: hidden; }
@@ -138,11 +138,25 @@
   .next-list li:last-child { border-bottom: 0; }
   .next-list li::before { content: counter(nx); width: 24px; height: 24px; border-radius: 50%; background: var(--ink); color: var(--gold); display: grid; place-items: center; font-size: 12px; font-weight: 600; flex: none; }
   @media (max-width: 1100px) {
-    .hero .wrap { grid-template-columns: 1fr; }
+    .hero .wrap { grid-template-columns: minmax(0, 1fr); }
     .lv { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .lv-scale { display: none; }
     .s-head nav { display: none; }
     .s-foot .wrap { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 700px) {
+    .hero .wrap { gap: 32px; padding-top: 40px; padding-bottom: 48px; min-height: 0; }
+    .hero h1 { font-size: 36px; }
+    .hero .eyebrow { letter-spacing: .06em; }
+    .book { padding: 20px 18px 18px; }
+    .book .where { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .lv { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .s-foot .wrap { grid-template-columns: minmax(0, 1fr); }
+    .shape.s1 { width: 320px; height: 320px; right: -160px; }
+    .hero .cta { flex-wrap: wrap; gap: 10px; }
+    .steps li { flex: 1 1 100%; min-width: 0; padding-block: 4px; }
+    .steps li::after { display: none; }
+    .s-head .acts .btn { white-space: nowrap; }
   }
 </style>
 </head>
@@ -308,14 +322,14 @@
           <table class="tbl" id="grp-tbl">
             <thead><tr><th>Level</th><th>Group</th><th>Where</th><th>Days & time</th><th>Teacher</th><th>Starts</th><th>Seats left</th><th class="r"></th></tr></thead>
             <tbody>
-              <tr data-b="Giza"><td><span class="pill ink">A1.1</span></td><td class="num">G-125</td><td>Giza · Leipzig</td><td>Sat / Tue · 17:00 – 20:00</td><td>Sara Mostafa</td><td>Sat 20 Dec</td><td><div class="seats"><div class="bar"><i style="width:67%"></i></div><span class="small"><b>4</b> of 12</span></div></td><td class="r"><a class="btn sm" href="#enrol" data-pick="Giza|G-125">Reserve</a></td></tr>
-              <tr data-b="Online"><td><span class="pill" style="background:var(--red);color:#fff">B1.1</span></td><td class="num">G-126</td><td><span class="pill online">Online</span></td><td>Sun / Wed · 10:00 – 13:00</td><td>Karim Fawzy</td><td>Sun 21 Dec</td><td><div class="seats"><div class="bar red"><i style="width:79%"></i></div><span class="small"><b>3</b> of 14</span></div></td><td class="r"><a class="btn ghost sm" href="#placement">Test first</a></td></tr>
-              <tr data-b="Online"><td><span class="pill ink">A1.1</span></td><td class="num">G-134</td><td><span class="pill online">Online</span></td><td>Sun / Wed · 19:00 – 22:00</td><td>Sara Mostafa</td><td>Sun 4 Jan</td><td><div class="seats"><div class="bar"><i style="width:57%"></i></div><span class="small"><b>6</b> of 14</span></div></td><td class="r"><a class="btn sm" href="#enrol" data-pick="Online|G-134">Reserve</a></td></tr>
-              <tr data-b="Nasr City"><td><span class="pill ink">A1.1</span></td><td class="num">G-133</td><td>Nasr City · München</td><td>Mon / Thu · 18:00 – 21:00</td><td>Omar Tarek</td><td>Mon 5 Jan</td><td><div class="seats"><div class="bar"><i style="width:25%"></i></div><span class="small"><b>9</b> of 12</span></div></td><td class="r"><a class="btn sm" href="#enrol" data-pick="Nasr City|G-133">Reserve</a></td></tr>
-              <tr data-b="Online"><td><span class="pill gold">Konv.</span></td><td class="num">G-138</td><td><span class="pill online">Online</span></td><td>Tue · 20:00 – 22:00</td><td>Laila Samir</td><td>Tue 6 Jan</td><td><div class="seats"><div class="bar red"><i style="width:60%"></i></div><span class="small"><b>4</b> of 10</span></div></td><td class="r"><a class="btn ghost sm" href="#placement">Test first</a></td></tr>
-              <tr data-b="Heliopolis"><td><span class="pill ink">A2.1</span></td><td class="num">G-135</td><td>Heliopolis · Berlin</td><td>Sat / Tue · 10:00 – 13:00</td><td>Ahmed Nabil</td><td>Sat 10 Jan</td><td><div class="seats"><div class="bar"><i style="width:58%"></i></div><span class="small"><b>5</b> of 12</span></div></td><td class="r"><a class="btn ghost sm" href="#placement">Test first</a></td></tr>
-              <tr data-b="Giza"><td><span class="pill gold">Prüf. B1</span></td><td class="num">G-137</td><td>Giza · Kassel</td><td>Sat · 13:30 – 16:30</td><td>Karim Fawzy</td><td>Sat 10 Jan</td><td><div class="seats"><div class="bar"><i style="width:57%"></i></div><span class="small"><b>6</b> of 14</span></div></td><td class="r"><a class="btn ghost sm" href="#placement">Test first</a></td></tr>
-              <tr data-b="Heliopolis"><td><span class="pill" style="background:var(--red);color:#fff">B1.1</span></td><td class="num">G-136</td><td>Heliopolis · Frankfurt</td><td>Mon / Thu · 17:00 – 20:00</td><td>Dina Ashraf</td><td>Mon 12 Jan</td><td><div class="seats"><div class="bar"><i style="width:42%"></i></div><span class="small"><b>7</b> of 12</span></div></td><td class="r"><a class="btn ghost sm" href="#placement">Test first</a></td></tr>
+              <tr data-b="Giza"><td><span class="pill ink">A1.1</span></td><td class="num">G-125</td><td>Giza · Leipzig</td><td>Sat / Tue · 17:00 – 20:00</td><td>Sara Mostafa</td><td>Sat 19 Dec</td><td><div class="seats"><div class="bar"><i style="width:67%"></i></div><span class="small"><b>4</b> of 12</span></div></td><td class="r"><a class="btn sm" href="#enrol" data-pick="Giza|G-125">Reserve</a></td></tr>
+              <tr data-b="Online"><td><span class="pill" style="background:var(--red);color:#fff">B1.1</span></td><td class="num">G-126</td><td><span class="pill online">Online</span></td><td>Sun / Wed · 10:00 – 13:00</td><td>Karim Fawzy</td><td>Sun 20 Dec</td><td><div class="seats"><div class="bar red"><i style="width:79%"></i></div><span class="small"><b>3</b> of 14</span></div></td><td class="r"><a class="btn ghost sm" href="#placement">Test first</a></td></tr>
+              <tr data-b="Online"><td><span class="pill ink">A1.1</span></td><td class="num">G-134</td><td><span class="pill online">Online</span></td><td>Sun / Wed · 19:00 – 22:00</td><td>Sara Mostafa</td><td>Sun 3 Jan</td><td><div class="seats"><div class="bar"><i style="width:57%"></i></div><span class="small"><b>6</b> of 14</span></div></td><td class="r"><a class="btn sm" href="#enrol" data-pick="Online|G-134">Reserve</a></td></tr>
+              <tr data-b="Nasr City"><td><span class="pill ink">A1.1</span></td><td class="num">G-133</td><td>Nasr City · München</td><td>Mon / Thu · 18:00 – 21:00</td><td>Omar Tarek</td><td>Mon 4 Jan</td><td><div class="seats"><div class="bar"><i style="width:25%"></i></div><span class="small"><b>9</b> of 12</span></div></td><td class="r"><a class="btn sm" href="#enrol" data-pick="Nasr City|G-133">Reserve</a></td></tr>
+              <tr data-b="Online"><td><span class="pill gold">Konv.</span></td><td class="num">G-138</td><td><span class="pill online">Online</span></td><td>Tue · 20:00 – 22:00</td><td>Laila Samir</td><td>Tue 5 Jan</td><td><div class="seats"><div class="bar red"><i style="width:60%"></i></div><span class="small"><b>4</b> of 10</span></div></td><td class="r"><a class="btn ghost sm" href="#placement">Test first</a></td></tr>
+              <tr data-b="Heliopolis"><td><span class="pill ink">A2.1</span></td><td class="num">G-135</td><td>Heliopolis · Berlin</td><td>Sat / Tue · 10:00 – 13:00</td><td>Ahmed Nabil</td><td>Sat 9 Jan</td><td><div class="seats"><div class="bar"><i style="width:58%"></i></div><span class="small"><b>5</b> of 12</span></div></td><td class="r"><a class="btn ghost sm" href="#placement">Test first</a></td></tr>
+              <tr data-b="Giza"><td><span class="pill gold">Prüf. B1</span></td><td class="num">G-137</td><td>Giza · Kassel</td><td>Sat · 13:30 – 16:30</td><td>Karim Fawzy</td><td>Sat 9 Jan</td><td><div class="seats"><div class="bar"><i style="width:57%"></i></div><span class="small"><b>6</b> of 14</span></div></td><td class="r"><a class="btn ghost sm" href="#placement">Test first</a></td></tr>
+              <tr data-b="Heliopolis"><td><span class="pill" style="background:var(--red);color:#fff">B1.1</span></td><td class="num">G-136</td><td>Heliopolis · Frankfurt</td><td>Mon / Thu · 17:00 – 20:00</td><td>Dina Ashraf</td><td>Mon 11 Jan</td><td><div class="seats"><div class="bar"><i style="width:42%"></i></div><span class="small"><b>7</b> of 12</span></div></td><td class="r"><a class="btn ghost sm" href="#placement">Test first</a></td></tr>
             </tbody>
           </table>
         </div>
@@ -402,7 +416,7 @@
         <div class="jr-b hidden" data-jp="4">
           <div class="grid" style="grid-template-columns:minmax(0,1fr) 340px;gap:28px;align-items:start">
             <div>
-              <div class="plink"><span class="pill ok">Secure</span><span class="kbd" id="jr-link">pay.dfa.academy/l/PL-26-3341</span><span class="muted">Payment link · valid 48 hours, until Fri 19 Dec 2026, 20:15</span></div>
+              <div class="plink"><span class="pill ok">Secure</span><span class="kbd" id="jr-link">pay.dfa.academy/l/PL-26-3341</span><span class="muted">Payment link · valid 48 hours, until Fri 18 Dec 2026, 20:15</span></div>
               <span class="lbl">Pay with</span>
               <div class="pm4" id="jr-pm">
                 <label><input type="radio" name="jpm" value="Card" checked><span class="tag" style="background:var(--ink);color:var(--gold)">CARD</span><b>Card</b><span class="small muted">Visa, Mastercard, Meeza</span></label>
@@ -457,21 +471,21 @@
           <h3>Giza</h3>
           <p class="small muted" style="margin-top:4px">Main branch · near Giza Square</p>
           <div class="rooms"><span class="chip">Kassel</span><span class="chip">Bremen</span><span class="chip">Leipzig</span><span class="chip">Hamburg · test room</span></div>
-          <dl class="dl small"><dt>Address</dt><dd>14 Murad St., Giza</dd><dt>Parking</dt><dd>Nearby</dd></dl>
+          <dl class="dl small"><dt>Address</dt><dd>17 Murad St., 2nd floor, beside Go Bus, Giza</dd><dt>Phone</dt><dd>+2 01205559998</dd></dl>
           <button class="btn ghost sm" style="margin-top:14px" data-toast="Opening directions to the Giza branch">Directions</button>
         </div>
         <div class="card br">
           <h3>Nasr City</h3>
           <p class="small muted" style="margin-top:4px">Close to City Stars</p>
           <div class="rooms"><span class="chip">München</span><span class="chip">Köln</span><span class="chip">Dresden</span></div>
-          <dl class="dl small"><dt>Address</dt><dd>27 Abbas El Akkad St., Nasr City</dd><dt>Metro</dt><dd>Stadium line</dd></dl>
+          <dl class="dl small"><dt>Address</dt><dd>Villa 10, Gamal Eldin Kassem St., off Ahmed Elzomor, Nasr City</dd><dt>Phone</dt><dd>+2 01205559998</dd></dl>
           <button class="btn ghost sm" style="margin-top:14px" data-toast="Opening directions to the Nasr City branch">Directions</button>
         </div>
         <div class="card br">
           <h3>Heliopolis</h3>
           <p class="small muted" style="margin-top:4px">Near Korba</p>
           <div class="rooms"><span class="chip">Berlin</span><span class="chip">Frankfurt</span></div>
-          <dl class="dl small"><dt>Address</dt><dd>8 El Merghany St., Heliopolis</dd><dt>Parking</dt><dd>Street</dd></dl>
+          <dl class="dl small"><dt>Address</dt><dd>Villa 2, New El Marwa Buildings, off Ahmed Tayseer, Heliopolis</dd><dt>Phone</dt><dd>+2 01205559998</dd></dl>
           <button class="btn ghost sm" style="margin-top:14px" data-toast="Opening directions to the Heliopolis branch">Directions</button>
         </div>
         <div class="card br dark">
@@ -545,10 +559,10 @@
 
   /* ---------- Placement test: written + oral slots per branch ---------- */
   var SLOTS = {
-    Giza: { w: ["Sat 20 Dec|10:00", "Sat 20 Dec|17:00|x", "Sun 21 Dec|13:00", "Tue 23 Dec|17:00"], o: ["Sat 20 Dec|11:00", "Sat 20 Dec|18:10", "Sun 21 Dec|14:00|x", "Tue 23 Dec|18:10"], room: "Giza · Hamburg test room", oral: "Ahmed Nabil · room Leipzig" },
-    "Nasr City": { w: ["Sat 20 Dec|13:00", "Mon 22 Dec|18:00", "Tue 23 Dec|10:00|x", "Sat 27 Dec|13:00"], o: ["Sat 20 Dec|14:00", "Mon 22 Dec|19:00", "Tue 23 Dec|11:00", "Sat 27 Dec|14:00"], room: "Nasr City · room Dresden", oral: "Omar Tarek · room Köln" },
-    Heliopolis: { w: ["Sun 21 Dec|10:00", "Sun 21 Dec|17:00", "Wed 24 Dec|17:00", "Sat 27 Dec|10:00|x"], o: ["Sun 21 Dec|11:00", "Sun 21 Dec|18:00|x", "Wed 24 Dec|18:00", "Sat 27 Dec|11:00"], room: "Heliopolis · room Frankfurt", oral: "Dina Ashraf · room Berlin" },
-    Online: { w: ["Thu 18 Dec|19:00", "Sat 20 Dec|12:00", "Mon 22 Dec|19:00", "Wed 24 Dec|12:00"], o: ["Fri 19 Dec|18:00|x", "Sat 20 Dec|13:00", "Mon 22 Dec|20:00", "Wed 24 Dec|13:00"], room: "Online · link by SMS", oral: "Ahmed Nabil · Zoom DFA-Online-1" }
+    Giza: { w: ["Sat 19 Dec|10:00", "Sat 19 Dec|17:00|x", "Sun 20 Dec|13:00", "Tue 22 Dec|17:00"], o: ["Sat 19 Dec|11:00", "Sat 19 Dec|18:10", "Sun 20 Dec|14:00|x", "Tue 22 Dec|18:10"], room: "Giza · Hamburg test room", oral: "Ahmed Nabil · room Leipzig" },
+    "Nasr City": { w: ["Sat 19 Dec|13:00", "Mon 21 Dec|18:00", "Tue 22 Dec|10:00|x", "Sat 26 Dec|13:00"], o: ["Sat 19 Dec|14:00", "Mon 21 Dec|19:00", "Tue 22 Dec|11:00", "Sat 26 Dec|14:00"], room: "Nasr City · room Dresden", oral: "Omar Tarek · room Köln" },
+    Heliopolis: { w: ["Sun 20 Dec|10:00", "Sun 20 Dec|17:00", "Wed 23 Dec|17:00", "Sat 26 Dec|10:00|x"], o: ["Sun 20 Dec|11:00", "Sun 20 Dec|18:00|x", "Wed 23 Dec|18:00", "Sat 26 Dec|11:00"], room: "Heliopolis · room Frankfurt", oral: "Dina Ashraf · room Berlin" },
+    Online: { w: ["Thu 17 Dec|19:00", "Sat 19 Dec|12:00", "Mon 21 Dec|19:00", "Wed 23 Dec|12:00"], o: ["Fri 18 Dec|18:00|x", "Sat 19 Dec|13:00", "Mon 21 Dec|20:00", "Wed 23 Dec|13:00"], room: "Online · link by SMS", oral: "Ahmed Nabil · Zoom DFA-Online-1" }
   };
   var form = document.getElementById("book-form"), ok = document.getElementById("book-ok");
   function drawSlots() {
@@ -590,24 +604,24 @@
   /* ---------- New student journey ---------- */
   // [level, group, days & time, room, teacher, starts, seats left, size]
   var BR = {
-    Giza: { sub: "14 Murad St. · near Giza Square", groups: [
-      ["A1.1", "G-125", "Sat / Tue · 17:00 – 20:00", "Leipzig", "Sara Mostafa", "Sat 20 Dec", 4, 12],
-      ["A1.1", "G-151", "Sun / Wed · 10:00 – 13:00", "Kassel", "Sara Mostafa", "Sun 11 Jan", 11, 14],
-      ["A2.1", "G-130", "Sat / Tue · 13:30 – 16:30", "Leipzig", "Ahmed Nabil", "Sat 3 Jan", 4, 10],
-      ["B1.1", "G-152", "Mon / Thu · 18:00 – 21:00", "Bremen", "Karim Fawzy", "Mon 12 Jan", 8, 12]] },
-    "Nasr City": { sub: "27 Abbas El Akkad St.", groups: [
-      ["A1.1", "G-133", "Mon / Thu · 18:00 – 21:00", "München", "Omar Tarek", "Mon 5 Jan", 9, 12],
-      ["A1.2", "G-153", "Sat / Tue · 18:00 – 21:00", "Köln", "Omar Tarek", "Sat 10 Jan", 6, 12],
-      ["A2.1", "G-154", "Sun / Wed · 17:00 – 20:00", "Dresden", "Ahmed Nabil", "Sun 11 Jan", 7, 12]] },
-    Heliopolis: { sub: "8 El Merghany St. · near Korba", groups: [
-      ["A2.1", "G-135", "Sat / Tue · 10:00 – 13:00", "Berlin", "Ahmed Nabil", "Sat 10 Jan", 5, 12],
-      ["B1.1", "G-136", "Mon / Thu · 17:00 – 20:00", "Frankfurt", "Dina Ashraf", "Mon 12 Jan", 7, 12],
-      ["B1.2", "G-155", "Sun / Wed · 18:00 – 21:00", "Berlin", "Dina Ashraf", "Sun 18 Jan", 10, 12]] },
+    Giza: { sub: "17 Murad St. · 2nd floor, beside Go Bus", groups: [
+      ["A1.1", "G-125", "Sat / Tue · 17:00 – 20:00", "Leipzig", "Sara Mostafa", "Sat 19 Dec", 4, 12],
+      ["A1.1", "G-151", "Sun / Wed · 10:00 – 13:00", "Kassel", "Sara Mostafa", "Sun 10 Jan", 11, 14],
+      ["A2.1", "G-130", "Sat / Tue · 13:30 – 16:30", "Leipzig", "Ahmed Nabil", "Sat 2 Jan", 4, 10],
+      ["B1.1", "G-152", "Mon / Thu · 18:00 – 21:00", "Bremen", "Karim Fawzy", "Mon 11 Jan", 8, 12]] },
+    "Nasr City": { sub: "Villa 10, Gamal Eldin Kassem St., off Ahmed Elzomor", groups: [
+      ["A1.1", "G-133", "Mon / Thu · 18:00 – 21:00", "München", "Omar Tarek", "Mon 4 Jan", 9, 12],
+      ["A1.2", "G-153", "Sat / Tue · 18:00 – 21:00", "Köln", "Omar Tarek", "Sat 9 Jan", 6, 12],
+      ["A2.1", "G-154", "Sun / Wed · 17:00 – 20:00", "Dresden", "Ahmed Nabil", "Sun 10 Jan", 7, 12]] },
+    Heliopolis: { sub: "Villa 2, New El Marwa Buildings, off Ahmed Tayseer", groups: [
+      ["A2.1", "G-135", "Sat / Tue · 10:00 – 13:00", "Berlin", "Ahmed Nabil", "Sat 9 Jan", 5, 12],
+      ["B1.1", "G-136", "Mon / Thu · 17:00 – 20:00", "Frankfurt", "Dina Ashraf", "Mon 11 Jan", 7, 12],
+      ["B1.2", "G-155", "Sun / Wed · 18:00 – 21:00", "Berlin", "Dina Ashraf", "Sun 17 Jan", 10, 12]] },
     Online: { sub: "Live on Zoom · all of Egypt", groups: [
-      ["A1.1", "G-134", "Sun / Wed · 19:00 – 22:00", "Zoom", "Sara Mostafa", "Sun 4 Jan", 6, 14],
-      ["A2.2", "G-140", "Sun / Wed · 19:00 – 22:00", "Zoom", "Mona Hassan", "Sun 18 Jan", 5, 14],
-      ["A2.2", "G-144", "Mon / Thu · 10:00 – 13:00", "Zoom", "Ahmed Nabil", "Mon 19 Jan", 9, 14],
-      ["B1.1", "G-126", "Sun / Wed · 10:00 – 13:00", "Zoom", "Karim Fawzy", "Sun 21 Dec", 3, 14]] }
+      ["A1.1", "G-134", "Sun / Wed · 19:00 – 22:00", "Zoom", "Sara Mostafa", "Sun 3 Jan", 6, 14],
+      ["A2.2", "G-140", "Sun / Wed · 19:00 – 22:00", "Zoom", "Mona Hassan", "Sun 17 Jan", 5, 14],
+      ["A2.2", "G-144", "Mon / Thu · 10:00 – 13:00", "Zoom", "Ahmed Nabil", "Mon 18 Jan", 9, 14],
+      ["B1.1", "G-126", "Sun / Wed · 10:00 – 13:00", "Zoom", "Karim Fawzy", "Sun 20 Dec", 3, 14]] }
   };
   var LVNOTE = { "A1.1": "Start here · no test needed", "A1.2": "After A1.1 or with a placement test", "A2.1": "Placement test before class 1", "A2.2": "Placement test before class 1", "B1.1": "Placement test before class 1", "B1.2": "Goethe B1 level" };
   var J = { br: "Giza", g: null, lv: "all" };
@@ -691,7 +705,7 @@
       pay.disabled = false;
       document.getElementById("jr-ok-h").textContent = "Payment received. Willkommen bei DFA, " + name.split(/\s+/)[0] + "!";
       document.getElementById("jr-ok-p").textContent = "Receipt and your login were sent by WhatsApp to " + jf.mobile.value.trim() + ".";
-      document.getElementById("jr-receipt").innerHTML = [["Receipt", "RC-26-10482"], ["Student no.", "DFA-26-4489"], ["Paid", fmt(p[2]) + " · " + m + " · 17 Dec 2026"], ["Seat", g[0] + " · " + g[1] + " · " + (online() ? "Online" : J.br + ", room " + g[3])], ["First class", g[5] + " · " + g[2].split(" · ")[1]], ["Still to pay", p[3] ? fmt(p[3]) + " · reminders by WhatsApp" : "Nothing, fully paid"]]
+      document.getElementById("jr-receipt").innerHTML = [["Receipt", "RC-26-10482"], ["Student no.", "DFA-26-4489"], ["Paid", fmt(p[2]) + " · " + m + " · 16 Dec 2026"], ["Seat", g[0] + " · " + g[1] + " · " + (online() ? "Online" : J.br + ", room " + g[3])], ["First class", g[5] + " · " + g[2].split(" · ")[1]], ["Still to pay", p[3] ? fmt(p[3]) + " · reminders by WhatsApp" : "Nothing, fully paid"]]
         .map(function (r) { return "<dt>" + r[0] + "</dt><dd>" + r[1] + "</dd>"; }).join("");
       var nx = ["<div><b>Upload your documents</b><div class=\"small muted\">Signed contract and national ID or passport, in your student account. Your profile is approved once both are in.</div></div>",
         "<div><b>Aya Hamdy calls you within 24 hours</b><div class=\"small muted\">Your learning consultant confirms the details and answers questions.</div></div>"];
