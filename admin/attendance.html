@@ -14,6 +14,16 @@
   .rate + .rate { margin-top: 9px; }
   .rate a { text-decoration: none; }
   .abs td:nth-child(6), .abs td:nth-child(7) { white-space: normal; min-width: 130px; }
+  .abs td:nth-child(7) { min-width: 140px; }
+  #t-calls td { white-space: normal; }
+  #t-calls td:first-child { white-space: nowrap; }
+  #t-fail td { white-space: normal; }
+  .abs th, .abs td { padding-inline: 10px; }
+  #t-sess td:nth-child(3), #t-sess td:nth-child(7) { white-space: normal; }
+  #t-sess td:nth-child(7) { min-width: 150px; }
+  .abs td:nth-child(5), .abs td:nth-child(6), .abs td:nth-child(7) { white-space: normal; }
+  #t-calls tr.new td { background: var(--gold-bg); }
+  .late { color: var(--warn); font-size: 12px; }
   .wa { background: #e7f6ec; border-radius: 12px 12px 12px 2px; padding: 12px 14px; font-size: 13.5px; max-width: 420px; }
 </style>
 </head>
@@ -28,13 +38,13 @@
   <section class="grid g4" aria-label="Attendance figures">
     <div class="kpi"><small>Sessions today</small><b>11</b><span class="delta">4 done · 2 running · 5 later today</span></div>
     <div class="kpi danger"><small>Attendance not taken</small><b>2</b><span class="delta down">G-104 (ended 13:00) · G-114</span></div>
-    <div class="kpi"><small>Present today so far</small><b>94%</b><span class="delta up">29 of 31 students</span></div>
+    <div class="kpi"><small>Present today so far</small><b>94%</b><span class="delta up">29 of 31 students · <span style="color:var(--warn)">4 late (10+ min)</span></span></div>
     <div class="kpi"><small>This week</small><b>86%</b><span class="delta up">▲ 2 pts vs last week</span></div>
   </section>
 
   <section class="card flush">
       <div class="card-h">
-        <h3>Today's sessions</h3>
+        <h3>Today's sessions</h3><span class="small muted">Late = arrived 10+ minutes after start</span>
         <div class="sp seg" data-tabs="sess-panes">
           <button class="on" data-tab="s-all">All branches</button>
           <button data-tab="s-missing">Missing only</button>
@@ -42,20 +52,20 @@
       </div>
       <div id="sess-panes" style="margin-top:12px">
         <div data-pane="s-all" class="tbl-wrap">
-          <table class="tbl">
-            <thead><tr><th>Time</th><th>Group</th><th>Branch · room</th><th>Teacher</th><th>Lesson</th><th>Present</th><th>Attendance</th><th></th></tr></thead>
+          <table class="tbl" id="t-sess">
+            <thead><tr><th>Time</th><th>Group</th><th>Branch · room</th><th>Teacher</th><th>Lesson</th><th>Present</th><th>Late ≥ 10 min</th><th>Attendance</th><th></th></tr></thead>
             <tbody>
-              <tr><td class="num">10:00</td><td><a href="group.html"><b>A1.1 · G-118</b></a></td><td>Giza · Kassel</td><td>Mona Hassan</td><td>6 of 16</td><td class="num">11 / 12</td><td><span class="pill ok">Taken 10:06</span></td><td><button class="btn ghost sm" data-open="m-sheet">View</button></td></tr>
-              <tr><td class="num">10:00</td><td><a href="group.html"><b>A1.2 · G-115</b></a></td><td>Nasr City · Köln</td><td>Omar Tarek</td><td>11 of 16</td><td class="num">9 / 10</td><td><span class="pill ok">Taken 10:12</span></td><td><button class="btn ghost sm" data-open="m-sheet">View</button></td></tr>
-              <tr><td class="num">10:00</td><td><a href="group.html"><b>B1.2 · G-104</b></a></td><td>Heliopolis · Frankfurt</td><td>Dina Ashraf</td><td>8 of 16</td><td class="muted">None</td><td><span class="pill bad">Missing</span></td><td><button class="btn sm" data-toast="Reminder sent to Dina Ashraf in the teacher app" data-toast-type="ok">Remind</button></td></tr>
-              <tr><td class="num">10:00</td><td><b>Placement tests</b></td><td>Giza · Hamburg</td><td>Ahmed Nabil</td><td class="muted">Test</td><td class="num">2 / 2</td><td><span class="pill ok">Checked in</span></td><td><a class="btn ghost sm" href="reception.html">Open</a></td></tr>
-              <tr><td class="num">13:30</td><td><a href="group.html"><b>A2.2 · G-114</b></a></td><td>Giza · Bremen</td><td>Ahmed Nabil</td><td>8 of 16</td><td class="muted">None</td><td><span class="pill warn">Not taken yet · 40 min in</span></td><td><button class="btn sm" data-toast="Reminder sent to Ahmed Nabil" data-toast-type="ok">Remind</button></td></tr>
-              <tr><td class="num">13:30</td><td><a href="group.html"><b>B2.1 · G-102</b></a></td><td>Giza · Leipzig</td><td>Hany Gamal</td><td>15 of 16</td><td class="num">7 / 7</td><td><span class="pill ok">Taken 13:34</span></td><td><button class="btn ghost sm" data-open="m-sheet">View</button></td></tr>
-              <tr><td class="num">17:00</td><td><a href="group.html"><b>B1.1 · G-109</b></a></td><td>Giza · Kassel</td><td>Karim Fawzy</td><td>12 of 16</td><td class="muted">13 expected</td><td><span class="pill plain">Later</span></td><td></td></tr>
-              <tr><td class="num">17:00</td><td><a href="group.html"><b>A1.2 · G-117</b></a></td><td>Giza · Bremen</td><td>Sara Mostafa</td><td>7 of 16</td><td class="muted">10 expected</td><td><span class="pill plain">Later</span></td><td></td></tr>
-              <tr><td class="num">17:00</td><td><b>End of A2.1 exam · G-112</b></td><td>Giza · Hamburg</td><td>Ahmed Nabil</td><td class="muted">Exam</td><td class="muted">11 expected</td><td><span class="pill gold">Exam check-in</span></td><td><a class="btn ghost sm" href="exams.html">Exam</a></td></tr>
-              <tr><td class="num">19:00</td><td><a href="group.html"><b>A2.1 · G-131</b></a></td><td><span class="pill online">Online</span> DFA-Online-3</td><td>Mona Hassan</td><td>9 of 16</td><td class="muted">11 expected</td><td><span class="pill plain">Auto from Zoom</span></td><td></td></tr>
-              <tr><td class="num">20:00</td><td><a href="group.html"><b>Konversation · G-123</b></a></td><td>Giza · Kassel</td><td>Laila Samir</td><td>5 of 12</td><td class="muted">8 expected</td><td><span class="pill plain">Later</span></td><td></td></tr>
+              <tr><td class="num">10:00</td><td><a href="group.html"><b>A1.1 · G-118</b></a></td><td>Giza · Kassel</td><td>Mona Hassan</td><td>6 of 16</td><td class="num">11 / 12</td><td><span class="late">2 · Omar Khaled 14 min, Farah Essam 22 min</span></td><td><span class="pill ok">Taken 10:06</span></td><td><button class="btn ghost sm" data-open="m-sheet">View</button></td></tr>
+              <tr><td class="num">10:00</td><td><a href="group.html"><b>A1.2 · G-115</b></a></td><td>Nasr City · Köln</td><td>Omar Tarek</td><td>11 of 16</td><td class="num">9 / 10</td><td><span class="late">1 · Amr Shawky 12 min</span></td><td><span class="pill ok">Taken 10:12</span></td><td><button class="btn ghost sm" data-open="m-sheet">View</button></td></tr>
+              <tr><td class="num">10:00</td><td><a href="group.html"><b>B1.2 · G-104</b></a></td><td>Heliopolis · Frankfurt</td><td>Dina Ashraf</td><td>8 of 16</td><td class="muted">None</td><td><span class="muted">Not yet</span></td><td><span class="pill bad">Missing</span></td><td><button class="btn sm" data-toast="Reminder sent to Dina Ashraf in the teacher app" data-toast-type="ok">Remind</button></td></tr>
+              <tr><td class="num">10:00</td><td><b>Placement tests</b></td><td>Giza · Hamburg</td><td>Ahmed Nabil</td><td class="muted">Test</td><td class="num">2 / 2</td><td><span class="muted">None</span></td><td><span class="pill ok">Checked in</span></td><td><a class="btn ghost sm" href="reception.html">Open</a></td></tr>
+              <tr><td class="num">13:30</td><td><a href="group.html"><b>A2.2 · G-114</b></a></td><td>Giza · Bremen</td><td>Ahmed Nabil</td><td>8 of 16</td><td class="muted">None</td><td><span class="muted">Not yet</span></td><td><span class="pill warn">Not taken yet · 40 min in</span></td><td><button class="btn sm" data-toast="Reminder sent to Ahmed Nabil" data-toast-type="ok">Remind</button></td></tr>
+              <tr><td class="num">13:30</td><td><a href="group.html"><b>B2.1 · G-102</b></a></td><td>Giza · Leipzig</td><td>Hany Gamal</td><td>15 of 16</td><td class="num">7 / 7</td><td><span class="late">1 · Kareem Ashraf 18 min</span></td><td><span class="pill ok">Taken 13:34</span></td><td><button class="btn ghost sm" data-open="m-sheet">View</button></td></tr>
+              <tr><td class="num">17:00</td><td><a href="group.html"><b>B1.1 · G-109</b></a></td><td>Giza · Kassel</td><td>Karim Fawzy</td><td>12 of 16</td><td class="muted">13 expected</td><td><span class="muted">Not yet</span></td><td><span class="pill plain">Later</span></td><td></td></tr>
+              <tr><td class="num">17:00</td><td><a href="group.html"><b>A1.2 · G-117</b></a></td><td>Giza · Bremen</td><td>Sara Mostafa</td><td>7 of 16</td><td class="muted">10 expected</td><td><span class="muted">Not yet</span></td><td><span class="pill plain">Later</span></td><td></td></tr>
+              <tr><td class="num">17:00</td><td><b>End of A2.1 exam · G-112</b></td><td>Giza · Hamburg</td><td>Ahmed Nabil</td><td class="muted">Exam</td><td class="muted">11 expected</td><td><span class="muted">Not yet</span></td><td><span class="pill gold">Exam check-in</span></td><td><a class="btn ghost sm" href="exams.html">Exam</a></td></tr>
+              <tr><td class="num">19:00</td><td><a href="group.html"><b>A2.1 · G-131</b></a></td><td><span class="pill online">Online</span> DFA-Online-3</td><td>Mona Hassan</td><td>9 of 16</td><td class="muted">11 expected</td><td><span class="muted">Not yet</span></td><td><span class="pill plain">Auto from Zoom</span></td><td></td></tr>
+              <tr><td class="num">20:00</td><td><a href="group.html"><b>Konversation · G-123</b></a></td><td>Giza · Kassel</td><td>Laila Samir</td><td>5 of 12</td><td class="muted">8 expected</td><td><span class="muted">Not yet</span></td><td><span class="pill plain">Later</span></td><td></td></tr>
             </tbody>
           </table>
         </div>
@@ -73,30 +83,53 @@
 
   <section class="card flush">
     <div class="card-h">
-      <h3>Absence alerts</h3><span class="pill bad">23 students with 3+ absences</span>
-      <span class="small muted">A WhatsApp reminder goes out automatically after the 2nd absence; you decide on the 3rd.</span>
+      <h3>Absence follow-up</h3><span class="pill warn">19 · follow-up call (3+ absences)</span><span class="pill bad">4 · dropout risk (5+ absences)</span>
       <div class="sp row" style="gap:6px"><button class="btn red sm" data-open="m-wa">Send WhatsApp reminder to all 6</button></div>
     </div>
+    <div class="alert info" style="margin:12px 18px 0"><span>ℹ</span><div><b>These flags are a guide for staff, not a judgement about the student.</b> 3 absences in a level = a follow-up call; 5 = dropout risk, call and offer options (recordings, freeze, group change). Nothing changes on the student's record automatically. A WhatsApp reminder goes out after the 2nd absence. Rules in <a href="settings.html">Settings · Attendance rules</a>.</div></div>
     <div class="tbl-wrap" style="margin-top:12px">
       <table class="tbl abs">
-        <thead><tr><th>Student</th><th>Group</th><th>Absences</th><th>Last attended</th><th>Attendance</th><th>Balance</th><th>Already done</th><th></th></tr></thead>
+        <thead><tr><th>Student</th><th>Group</th><th>Absences</th><th>Flag (guide)</th><th>Attendance</th><th>Balance</th><th>Already done</th><th></th></tr></thead>
         <tbody>
-          <tr><td><div class="person"><span class="avatar red">NS</span><b>Nada Sherif</b></div></td><td>A2.1 · G-121</td><td><span class="pill bad">4 · 3 in a row</span></td><td>Sat 6 Dec</td><td class="num">56%</td><td class="num" style="color:var(--bad)">EGP 2,400 overdue</td><td class="small">WhatsApp 16 Dec · no reply</td><td><button class="btn sm" data-open="m-wa">Send WhatsApp reminder</button></td></tr>
-          <tr><td><div class="person"><span class="avatar">AM</span><b>Ali Mahmoud</b></div></td><td>A1.1 · G-118</td><td><span class="pill bad">3</span></td><td>Sun 14 Dec</td><td class="num">63%</td><td class="num">EGP 0</td><td class="small">WhatsApp 10 Dec · “work trip”</td><td><button class="btn sm" data-open="m-wa">Send WhatsApp reminder</button></td></tr>
-          <tr><td><div class="person"><span class="avatar">DF</span><b>Dalia Fouad</b></div></td><td>A2.2 · G-114</td><td><span class="pill bad">4</span></td><td>Sun 7 Dec</td><td class="num">50%</td><td class="num">EGP 0</td><td class="small">Called 11 Dec · no answer</td><td><button class="btn sm" data-open="m-wa">Send WhatsApp reminder</button></td></tr>
-          <tr><td><div class="person"><span class="avatar">AS</span><b>Amr Shawky</b></div></td><td>A1.2 · G-115</td><td><span class="pill bad">3</span></td><td>Sun 14 Dec</td><td class="num">70%</td><td class="num" style="color:var(--warn)">EGP 2,400 due 3 Jan</td><td class="small">Auto WhatsApp 7 Dec</td><td><button class="btn sm" data-open="m-wa">Send WhatsApp reminder</button></td></tr>
-          <tr><td><div class="person"><span class="avatar">MH</span><b>Mohamed Hegazy</b></div></td><td>B1.1 · G-109</td><td><span class="pill bad">3</span></td><td>Wed 10 Dec</td><td class="num">73%</td><td class="num">EGP 0</td><td class="small">Teacher note: exam stress</td><td><button class="btn sm" data-open="m-wa">Send WhatsApp reminder</button></td></tr>
-          <tr><td><div class="person"><span class="avatar">RS</span><b>Reem Salah</b></div></td><td>B1.1 · G-103</td><td><span class="pill bad">3</span></td><td>Tue 9 Dec</td><td class="num">77%</td><td class="num">EGP 0</td><td class="small">None</td><td><button class="btn sm" data-open="m-wa">Send WhatsApp reminder</button></td></tr>
+          <tr><td><div class="person"><span class="avatar red">NS</span><b>Nada Sherif</b></div></td><td>A2.1 · G-121</td><td><span class="pill bad">4 · 3 in a row</span><div class="small muted">last here Sat 6 Dec</div></td><td><span class="pill warn">Follow-up call</span></td><td class="num">56%</td><td class="num" style="color:var(--bad)">EGP 2,400 overdue</td><td class="small">WhatsApp 16 Dec · no reply</td><td><button class="btn sm js-call" data-student="Nada Sherif">Log call</button> <button class="btn ghost sm" data-open="m-wa">WhatsApp</button></td></tr>
+          <tr><td><div class="person"><span class="avatar">AM</span><b>Ali Mahmoud</b></div></td><td>A1.1 · G-118</td><td><span class="pill bad">3</span><div class="small muted">last here Sun 14 Dec</div></td><td><span class="pill warn">Follow-up call</span></td><td class="num">63%</td><td class="num">EGP 0</td><td class="small">WhatsApp 10 Dec · “work trip”</td><td><button class="btn sm js-call" data-student="Ali Mahmoud">Log call</button> <button class="btn ghost sm" data-open="m-wa">WhatsApp</button></td></tr>
+          <tr><td><div class="person"><span class="avatar">DF</span><b>Dalia Fouad</b></div></td><td>A2.2 · G-114</td><td><span class="pill bad">5</span><div class="small muted">last here Sun 7 Dec</div></td><td><span class="pill bad">Dropout risk</span></td><td class="num">50%</td><td class="num">EGP 0</td><td class="small">Called 11 Dec · no answer</td><td><button class="btn sm js-call" data-student="Dalia Fouad">Log call</button> <button class="btn ghost sm" data-open="m-wa">WhatsApp</button></td></tr>
+          <tr><td><div class="person"><span class="avatar">AS</span><b>Amr Shawky</b></div></td><td>A1.2 · G-115</td><td><span class="pill bad">3</span><div class="small muted">last here Sun 14 Dec</div></td><td><span class="pill warn">Follow-up call</span></td><td class="num">70%</td><td class="num" style="color:var(--warn)">EGP 2,400 due 3 Jan</td><td class="small">Auto WhatsApp 7 Dec</td><td><button class="btn sm js-call" data-student="Amr Shawky">Log call</button> <button class="btn ghost sm" data-open="m-wa">WhatsApp</button></td></tr>
+          <tr><td><div class="person"><span class="avatar">MH</span><b>Mohamed Hegazy</b></div></td><td>B1.1 · G-109</td><td><span class="pill bad">3</span><div class="small muted">last here Wed 10 Dec</div></td><td><span class="pill warn">Follow-up call</span></td><td class="num">73%</td><td class="num">EGP 0</td><td class="small">Teacher note: exam stress</td><td><button class="btn sm js-call" data-student="Mohamed Hegazy">Log call</button> <button class="btn ghost sm" data-open="m-wa">WhatsApp</button></td></tr>
+          <tr><td><div class="person"><span class="avatar">RS</span><b>Reem Salah</b></div></td><td>B1.1 · G-103</td><td><span class="pill bad">3</span><div class="small muted">last here Tue 9 Dec</div></td><td><span class="pill warn">Follow-up call</span></td><td class="num">77%</td><td class="num">EGP 0</td><td class="small">None</td><td><button class="btn sm js-call" data-student="Reem Salah">Log call</button> <button class="btn ghost sm" data-open="m-wa">WhatsApp</button></td></tr>
         </tbody>
       </table>
     </div>
-    <div class="card-f"><span class="small muted">Showing 6 of 23 · Giza, Nasr City, Heliopolis</span><a class="sp btn ghost sm" href="students.html">All at-risk students</a></div>
+    <div class="card-f"><span class="small muted">Showing 6 of 23 · Giza, Nasr City, Heliopolis · group leaders: Rana Fawzy, Heba Nour, Yasmin Ezzat</span><a class="sp btn ghost sm" href="students.html">All at-risk students</a></div>
   </section>
+
+    <section class="card flush">
+      <div class="card-h"><h3>Follow-up call log</h3><span class="small muted">Operations · reasons for absence or withdrawal</span><button class="btn sm sp js-call" data-student="">+ Log call</button></div>
+      <div class="tbl-wrap">
+        <table class="tbl compact" id="t-calls">
+          <thead><tr><th>When</th><th>Student</th><th>Called by</th><th>Outcome</th><th>Reason given</th></tr></thead>
+          <tbody>
+            <tr><td>Today 12:20</td><td>Ali Mahmoud · G-118</td><td>Rana Fawzy</td><td><span class="pill ok">Reached · coming back</span></td><td>Work trip to Alexandria until 18 Dec; watching recordings</td></tr>
+            <tr><td>Today 11:05</td><td>Dalia Fouad · G-114</td><td>Rana Fawzy</td><td><span class="pill warn">No answer</span></td><td>Second try; WhatsApp sent, call again Thu 10:00</td></tr>
+            <tr><td>Tue 16 Dec</td><td>Mohamed Hegazy · G-109</td><td>Mai Khaled</td><td><span class="pill ok">Reached · coming back</span></td><td>University exams until 22 Dec; asked for the lesson 10 recording</td></tr>
+            <tr><td>Mon 15 Dec</td><td>Hassan Fathy · G-103</td><td>Yasmin Ezzat</td><td><span class="pill bad">Withdrawing</span></td><td>Family reunion visa approved, travels 5 Jan (excluded from retention)</td></tr>
+            <tr><td>Sun 14 Dec</td><td>Malak Ayman · G-115</td><td>Heba Nour</td><td><span class="pill gold">Wants to freeze</span></td><td>Health reasons; freeze request R-418 opened</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card-f"><span class="small muted">Every call is saved on the student's profile timeline</span><button class="btn ghost sm sp" data-toast="Call log exported to Excel (148 calls this term)">Export</button></div>
+    </section>
 
   <section class="grid g-main">
     <div class="card">
-      <div class="card-h"><h3>Attendance rate by group</h3><span class="small muted">Since each group started · branch target 85%</span><span class="sp pill warn">3 groups below target</span></div>
-      <div class="grid g2" style="gap:9px 28px">
+      <div class="card-h"><h3>Attendance reports</h3>
+        <div class="seg" data-tabs="rep-panes" id="rep-seg"><button class="on" data-tab="r-group">By group</button><button data-tab="r-student">By student</button><button data-tab="r-ins">By instructor</button><button data-tab="r-branch">By branch</button></div>
+        <button class="btn ghost sm sp" id="rep-export">Export Excel</button>
+      </div>
+      <div id="rep-panes">
+      <div data-pane="r-group">
+        <div class="row small muted" style="margin-bottom:10px">Since each group started · branch target 85% <span class="sp pill warn">3 groups below target</span></div>
+        <div class="grid g2" style="gap:9px 28px">
         <div>
           <div class="rate"><a href="group.html">G-102 · B2.1</a><div class="bar ok"><i style="width:93%"></i></div><b class="num">93%</b></div>
           <div class="rate"><a href="group.html">G-122 · B1.2</a><div class="bar ok"><i style="width:92%"></i></div><b class="num">92%</b></div>
@@ -114,15 +147,52 @@
           <div class="rate"><a href="group.html">G-114 · A2.2</a><div class="bar red"><i style="width:76%"></i></div><b class="num">76%</b></div>
         </div>
       </div>
-    </div>
-    <div class="card">
-      <div class="card-h"><h3>By branch · this week</h3></div>
+      </div>
+      <div data-pane="r-student" class="hidden tbl-wrap">
+        <table class="tbl compact">
+          <thead><tr><th>Student</th><th>Group</th><th>Present</th><th>Late</th><th>Absent</th><th>Rate</th></tr></thead>
+          <tbody>
+            <tr><td>Youssef Ibrahim</td><td>G-131</td><td class="num">8</td><td class="num">0</td><td class="num">1</td><td class="num"><b>89%</b></td></tr>
+            <tr><td>Mariam Adel</td><td>G-121</td><td class="num">9</td><td class="num">0</td><td class="num">0</td><td class="num"><b>100%</b></td></tr>
+            <tr><td>Omar Khaled</td><td>G-118</td><td class="num">5</td><td class="num" style="color:var(--warn)">2</td><td class="num">1</td><td class="num"><b>83%</b></td></tr>
+            <tr><td>Nada Sherif</td><td>G-121</td><td class="num">5</td><td class="num">0</td><td class="num" style="color:var(--bad)">4</td><td class="num"><b style="color:var(--bad)">56%</b></td></tr>
+            <tr><td>Dalia Fouad</td><td>G-114</td><td class="num">2</td><td class="num">1</td><td class="num" style="color:var(--bad)">5</td><td class="num"><b style="color:var(--bad)">50%</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div data-pane="r-ins" class="hidden">
+        <div class="rate"><span>Hany Gamal · 2 groups</span><div class="bar ok"><i style="width:90%"></i></div><b class="num">90%</b></div>
+        <div class="rate"><span>Mona Hassan · 4 groups</span><div class="bar ok"><i style="width:89%"></i></div><b class="num">89%</b></div>
+        <div class="rate"><span>Karim Fawzy · 2 groups</span><div class="bar"><i style="width:88%"></i></div><b class="num">88%</b></div>
+        <div class="rate"><span>Sara Mostafa · 3 groups</span><div class="bar"><i style="width:85%"></i></div><b class="num">85%</b></div>
+        <div class="rate"><span>Omar Tarek · 1 group</span><div class="bar"><i style="width:82%"></i></div><b class="num">82%</b></div>
+        <div class="rate"><span>Dina Ashraf · 2 groups</span><div class="bar gold"><i style="width:80%"></i></div><b class="num">80%</b></div>
+        <div class="rate"><span>Ahmed Nabil · 3 groups</span><div class="bar gold"><i style="width:79%"></i></div><b class="num">79%</b></div>
+      </div>
+      <div data-pane="r-branch" class="hidden">
       <div class="rate"><span>Giza</span><div class="bar"><i style="width:87%"></i></div><b class="num">87%</b></div>
       <div class="rate"><span>Nasr City</span><div class="bar"><i style="width:84%"></i></div><b class="num">84%</b></div>
       <div class="rate"><span>Heliopolis</span><div class="bar gold"><i style="width:81%"></i></div><b class="num">81%</b></div>
       <div class="rate"><span>Online</span><div class="bar ok"><i style="width:90%"></i></div><b class="num">90%</b></div>
       <div class="divider"></div>
       <p class="small muted">Online attendance is taken from Zoom join times; in-branch attendance by the teacher on the class tablet.</p>
+      </div>
+      </div>
+    </div>
+    <div class="card flush">
+      <div class="card-h"><h3>Failed students</h3><span class="pill bad">7 this term</span><span class="sp small muted">Latest 4 · retake EGP 500</span></div>
+      <div class="tbl-wrap">
+        <table class="tbl compact" id="t-fail">
+          <thead><tr><th>Student</th><th>Level · group</th><th>Why</th><th>Retake (EGP 500)</th></tr></thead>
+          <tbody>
+            <tr><td>Noura Hamdy</td><td>B1.2 · G-097</td><td>Exam 52 / 100</td><td><span class="pill ok">Paid 3 Dec</span></td></tr>
+            <tr><td>Omar Galal</td><td>A1.1 · G-106</td><td>Oral 9 / 20</td><td><span class="pill ok">Paid 1 Dec</span></td></tr>
+            <tr><td>Seif Amr</td><td>A2.2 · G-116</td><td>Exam 53 / 100</td><td><span class="pill ok">Paid 15 Dec</span></td></tr>
+            <tr><td>Ahmed Samy</td><td>A2.2 · G-114</td><td>Exam 52 / 100</td><td><span class="pill plain">Not offered yet</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card-f"><span class="small muted">Failure rate this term 6.8% · last term 8.1%</span><a class="btn ghost sm sp" href="results.html#failed">Open in Results</a></div>
     </div>
   </section>
 
@@ -142,6 +212,24 @@
   </div>
 </div>
 
+<!-- Log call -->
+<div class="overlay" id="m-call" role="dialog" aria-modal="true" aria-labelledby="m-call-t">
+  <div class="modal">
+    <div class="modal-h"><h3 id="m-call-t">Log follow-up call</h3><button class="x" data-close aria-label="Close">×</button></div>
+    <div class="modal-b">
+      <div class="grid g2" style="gap:0 12px">
+        <label class="field"><span>Student</span><select class="input" id="c-who"><option>Nada Sherif · G-121</option><option>Ali Mahmoud · G-118</option><option>Dalia Fouad · G-114</option><option>Amr Shawky · G-115</option><option>Mohamed Hegazy · G-109</option><option>Reem Salah · G-103</option></select></label>
+        <label class="field"><span>Called by</span><select class="input" id="c-by"><option>Rana Fawzy</option><option>Mai Khaled</option><option>Nourhan Adel</option><option>Heba Nour</option><option>Yasmin Ezzat</option></select></label>
+        <label class="field"><span>Outcome</span><select class="input" id="c-out"><option>Reached · coming back</option><option>No answer</option><option>Wants to freeze</option><option>Wants to change group</option><option>Withdrawing</option></select></label>
+        <label class="field"><span>Reason for absence or withdrawal</span><select class="input" id="c-why"><option>Work schedule</option><option>University exams</option><option>Health</option><option>Travel</option><option>Financial</option><option>Not happy with the course</option><option>Family reunion / moving to Germany</option></select></label>
+      </div>
+      <label class="field"><span>Notes</span><textarea class="input" id="c-note">Will attend Sat 20 Dec; asked for the recordings of lessons 7 – 9.</textarea></label>
+      <label class="check"><input type="checkbox" checked> Create a reminder to call again if the student misses the next class</label>
+    </div>
+    <div class="modal-f"><button class="btn ghost" data-close>Cancel</button><button class="btn" id="c-save">Save call</button></div>
+  </div>
+</div>
+
 <!-- Attendance sheet -->
 <div class="overlay" id="m-sheet" role="dialog" aria-modal="true" aria-labelledby="m-sheet-t">
   <div class="modal">
@@ -149,18 +237,46 @@
     <div class="modal-b">
       <ul class="list-plain">
         <li><label class="check"><input type="checkbox" checked> Reem Ashour</label><span class="sp small muted">96%</span></li>
-        <li><label class="check"><input type="checkbox" checked> Mahmoud Sobhy</label><span class="sp small muted">91%</span></li>
+        <li><label class="check"><input type="checkbox" checked> Mahmoud Sobhy</label><span class="pill warn">Late 13 min</span><span class="sp small muted">91%</span></li>
         <li><label class="check"><input type="checkbox"> Nadine Gaber</label><span class="sp small muted">78%</span></li>
         <li><label class="check"><input type="checkbox" checked> Omar Raafat</label><span class="sp small muted">88%</span></li>
         <li><label class="check"><input type="checkbox" checked> Sherine Khalil</label><span class="sp small muted">100%</span></li>
         <li><label class="check"><input type="checkbox" checked> Youssef Atef</label><span class="sp small muted">84%</span></li>
       </ul>
-      <p class="small muted" style="margin-top:8px">Late entries are marked with the staff name and time.</p>
+      <p class="small muted" style="margin-top:8px">Arriving 10+ minutes after start counts as late. Late entries are marked with the staff name and time.</p>
     </div>
     <div class="modal-f"><button class="btn ghost" data-close>Cancel</button><button class="btn" data-toast="Attendance saved for G-104 · 5 of 6 present" data-toast-type="ok" data-close-after>Save attendance</button></div>
   </div>
 </div>
 
 <script src="../assets/js/app.js"></script>
+<script>
+(function () {
+  var who = document.getElementById("c-who");
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest(".js-call"); if (!b) return;
+    var n = b.dataset.student;
+    if (n) [].forEach.call(who.options, function (o) { if (o.text.indexOf(n) === 0) who.value = o.value; });
+    DFAopen("m-call");
+  });
+  document.getElementById("c-save").addEventListener("click", function () {
+    var tr = document.createElement("tr"), out = document.getElementById("c-out").value;
+    var cls = /coming back/.test(out) ? "ok" : /Withdrawing/.test(out) ? "bad" : /No answer/.test(out) ? "warn" : "gold";
+    tr.className = "new";
+    tr.innerHTML = "<td>Today, now</td><td></td><td></td><td><span class=\"pill " + cls + "\"></span></td><td></td>";
+    tr.children[1].textContent = who.value;
+    tr.children[2].textContent = document.getElementById("c-by").value;
+    tr.querySelector(".pill").textContent = out;
+    tr.children[4].textContent = document.getElementById("c-why").value + "; " + document.getElementById("c-note").value;
+    document.querySelector("#t-calls tbody").prepend(tr);
+    DFAclose();
+    DFAtoast("Call logged for " + who.value.split(" · ")[0] + " · saved on the student's timeline", "ok");
+  });
+  document.getElementById("rep-export").addEventListener("click", function () {
+    var on = document.querySelector("#rep-seg .on").textContent.toLowerCase();
+    DFAtoast("Attendance report " + on + " exported to Excel", "ok");
+  });
+})();
+</script>
 </body>
 </html>

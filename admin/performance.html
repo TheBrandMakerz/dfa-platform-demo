@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Team performance · DFA demo</title>
+<link rel="icon" href="../assets/img/dfa-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/dfa.css">
+<style>
+  .tg { display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; }
+  .tg .bar { width: 72px; position: relative; overflow: visible; }
+  .tg .bar::after { content: ""; position: absolute; top: -3px; bottom: -3px; inset-inline-start: 55%; width: 2px; background: var(--muted); opacity: .6; }
+  .up { color: var(--ok); } .down { color: var(--bad); }
+  .defs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px 18px; font-size: 12px; color: var(--muted); border-top: 1px solid var(--line); padding: 12px 18px; }
+  .defs b { color: var(--ink); font-weight: 600; }
+  .mom { display: grid; grid-template-columns: 110px minmax(0, 1fr) 54px; gap: 10px; align-items: center; font-size: 13px; padding: 4px 0; }
+  .mom .pair { display: flex; flex-direction: column; gap: 3px; }
+  .mom .pair .bar { height: 7px; }
+  .cols { display: flex; align-items: flex-end; gap: 12px; height: 180px; border-bottom: 1px solid var(--line); padding-top: 14px; }
+  .cols > div { flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 4px; }
+  .cols .stk { width: 100%; max-width: 48px; display: flex; flex-direction: column-reverse; border-radius: 6px 6px 0 0; overflow: hidden; }
+  .cols .stk i { display: block; }
+  .cols small { font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .cols-l { display: flex; gap: 12px; }
+  .cols-l span { flex: 1; text-align: center; font-size: 12px; color: var(--muted); padding-top: 6px; }
+  .c1 { background: var(--ink); } .c2 { background: var(--red); } .c3 { background: var(--gold); } .c4 { background: #8a857a; }
+  .sw { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-inline-end: 6px; }
+  .tbl tbody tr.click { cursor: pointer; }
+  .tbl th.grp-h { text-align: center; border-inline-start: 1px solid var(--line); }
+</style>
+</head>
+<body data-app="admin" data-page="performance" data-root="../" data-title="Team performance" data-crumbs="Management · December 2026, month to date">
+
+<template id="top-actions">
+  <select class="branch-sel" aria-label="Period" id="period"><option>December 2026 (MTD)</option><option>November 2026</option><option>Q4 2026</option></select>
+  <button class="btn ghost sm" data-toast="Exported team-performance-Dec-2026.xlsx">Export to Excel</button>
+</template>
+
+<main id="content">
+
+  <section class="grid g4" aria-label="Team figures">
+    <div class="kpi"><small>LC conversion (lead → paid)</small><b>30.7%</b><span class="delta up">▲ 2.4 pts vs November</span></div>
+    <div class="kpi"><small>AVT · average transaction value</small><b>EGP 4,586</b><span class="delta up">▲ EGP 140 vs November</span></div>
+    <div class="kpi"><small>MTD sales vs target</small><b>76%</b><span class="delta">EGP 545,700 of 720,000 · 55% of month gone</span></div>
+    <div class="kpi"><small>RE · re-enrolment (all branches)</small><b>71%</b><span class="delta up">▲ 3 pts · 739 of 1,041 eligible</span></div>
+  </section>
+
+  <section class="card">
+    <div class="tabs" data-tabs role="tablist" style="margin-top:-6px">
+      <button class="on" data-tab="p-score">Team scorecard</button>
+      <button data-tab="p-prod">Operations productivity</button>
+    </div>
+
+    <!-- Scorecard -->
+    <div data-pane="p-score">
+      <div class="row" style="margin-bottom:10px"><h3 style="font-size:15px">Learning consultants (LC team · sales)</h3><span class="pill plain">Giza + Online desks</span><span class="sp small muted">Target line on each bar = where you should be today (55%)</span></div>
+      <div class="tbl-wrap">
+        <table class="tbl compact" id="t-lc">
+          <thead><tr><th>Consultant</th><th class="r">Leads</th><th class="r">Paid</th><th>Conversion</th><th class="r">AVT</th><th>MTD sales vs target</th><th class="r">MoM</th><th class="r">RE</th><th class="r">Contracts sent</th><th class="r">LC service rating</th></tr></thead>
+          <tbody>
+            <tr class="click" data-p="aya"><td><div class="person"><span class="avatar gold">AH</span><div><b>Aya Hamdy</b><div class="small muted">LC · corporate desk</div></div></div></td><td class="r num">142</td><td class="r num">48</td><td class="num">33.8%</td><td class="r num">4,710</td><td><div class="tg"><div class="bar ok"><i style="width:87%"></i></div><span class="num small">226,100 / 260,000 · <b>87%</b></span></div></td><td class="r num up">▲ 6%</td><td class="r num">74%</td><td class="r num">19</td><td class="r num">4.7 / 5</td></tr>
+            <tr class="click" data-p="kareem"><td><div class="person"><span class="avatar">KL</span><div><b>Kareem Lotfy</b><div class="small muted">LC · Giza</div></div></div></td><td class="r num">128</td><td class="r num">35</td><td class="num">27.3%</td><td class="r num">4,420</td><td><div class="tg"><div class="bar"><i style="width:64%"></i></div><span class="num small">154,700 / 240,000 · <b>64%</b></span></div></td><td class="r num down">▼ 4%</td><td class="r num">66%</td><td class="r num">13</td><td class="r num">4.4 / 5</td></tr>
+            <tr class="click" data-p="nesma"><td><div class="person"><span class="avatar">NA</span><div><b>Nesma Ali</b><div class="small muted">LC · Online</div></div></div></td><td class="r num">117</td><td class="r num">36</td><td class="num">30.8%</td><td class="r num">4,580</td><td><div class="tg"><div class="bar"><i style="width:75%"></i></div><span class="num small">164,900 / 220,000 · <b>75%</b></span></div></td><td class="r num up">▲ 2%</td><td class="r num">71%</td><td class="r num">9</td><td class="r num">4.6 / 5</td></tr>
+          </tbody>
+          <tfoot><tr><td><b>LC team</b></td><td class="r num"><b>387</b></td><td class="r num"><b>119</b></td><td class="num"><b>30.7%</b></td><td class="r num"><b>4,586</b></td><td><b class="num small">545,700 / 720,000 · 76%</b></td><td class="r num up"><b>▲ 2%</b></td><td class="r num"><b>71%</b></td><td class="r num"><b>41</b></td><td class="r num"><b>4.6 / 5</b></td></tr></tfoot>
+        </table>
+      </div>
+
+      <div class="row" style="margin:22px 0 10px"><h3 style="font-size:15px">Operations group leaders</h3><span class="pill plain">One per branch</span><span class="sp small muted">Renewal = next-level seats paid vs target; complaint SLA = closed within 48 h</span></div>
+      <div class="tbl-wrap">
+        <table class="tbl compact" id="t-ops">
+          <thead><tr><th>Group leader</th><th class="r">Groups</th><th class="r">Students</th><th>Renewal / re-enrolment vs target</th><th class="r">RE</th><th>Complaint SLA</th><th class="r">Completion</th><th class="r">Satisfaction</th><th class="r">NPS</th><th class="r">MoM</th></tr></thead>
+          <tbody>
+            <tr class="click" data-p="rana"><td><div class="person"><span class="avatar ink">RF</span><div><b>Rana Fawzy</b><div class="small muted">Giza</div></div></div></td><td class="r num">101</td><td class="r num">1,248</td><td><div class="tg"><div class="bar ok"><i style="width:85%"></i></div><span class="num small">204 / 240 · <b>85%</b></span></div></td><td class="r num">76%</td><td><span class="pill ok">10 / 11 · 91%</span></td><td class="r num">88%</td><td class="r num">4.6 / 5</td><td class="r num">62</td><td class="r num up">▲ 4%</td></tr>
+            <tr class="click" data-p="mahmoud"><td><div class="person"><span class="avatar">MS</span><div><b>Mahmoud Saeed</b><div class="small muted">Online</div></div></div></td><td class="r num">59</td><td class="r num">672</td><td><div class="tg"><div class="bar"><i style="width:75%"></i></div><span class="num small">99 / 132 · <b>75%</b></span></div></td><td class="r num">68%</td><td><span class="pill bad">11 / 14 · 79%</span></td><td class="r num">82%</td><td class="r num">4.3 / 5</td><td class="r num">48</td><td class="r num down">▼ 3%</td></tr>
+            <tr class="click" data-p="heba"><td><div class="person"><span class="avatar">HN</span><div><b>Heba Nour</b><div class="small muted">Nasr City</div></div></div></td><td class="r num">74</td><td class="r num">884</td><td><div class="tg"><div class="bar ok"><i style="width:90%"></i></div><span class="num small">162 / 180 · <b>90%</b></span></div></td><td class="r num">74%</td><td><span class="pill ok">7 / 7 · 100%</span></td><td class="r num">90%</td><td class="r num">4.8 / 5</td><td class="r num">71</td><td class="r num up">▲ 7%</td></tr>
+            <tr class="click" data-p="yasmin"><td><div class="person"><span class="avatar">YE</span><div><b>Yasmin Ezzat</b><div class="small muted">Heliopolis</div></div></div></td><td class="r num">52</td><td class="r num">612</td><td><div class="tg"><div class="bar red"><i style="width:70%"></i></div><span class="num small">84 / 120 · <b>70%</b></span></div></td><td class="r num">63%</td><td><span class="pill warn">5 / 6 · 83%</span></td><td class="r num">85%</td><td class="r num">4.5 / 5</td><td class="r num">57</td><td class="r num up">▲ 1%</td></tr>
+          </tbody>
+          <tfoot><tr><td><b>Operations</b></td><td class="r num"><b>286</b></td><td class="r num"><b>3,416</b></td><td><b class="num small">549 / 672 · 82%</b></td><td class="r num"><b>71%</b></td><td><b class="num small">33 / 38 · 87%</b></td><td class="r num"><b>87%</b></td><td class="r num"><b>4.6 / 5</b></td><td class="r num"><b>61</b></td><td class="r num up"><b>▲ 3%</b></td></tr></tfoot>
+        </table>
+      </div>
+
+      <div class="grid g2" style="margin-top:18px">
+        <div>
+          <div class="row" style="margin-bottom:8px"><span class="lbl" style="margin:0">Month over month · sales (EGP, same 17 days)</span><span class="sp small muted"><span class="sw c4"></span>Nov <span class="sw c1" style="margin-inline-start:10px"></span>Dec</span></div>
+          <div class="mom"><span>Aya Hamdy</span><div class="pair"><div class="bar"><i style="width:82%;background:#8a857a"></i></div><div class="bar"><i style="width:87%"></i></div></div><b class="num up r">▲ 6%</b></div>
+          <div class="mom"><span>Kareem Lotfy</span><div class="pair"><div class="bar"><i style="width:62%;background:#8a857a"></i></div><div class="bar"><i style="width:59%"></i></div></div><b class="num down r">▼ 4%</b></div>
+          <div class="mom"><span>Nesma Ali</span><div class="pair"><div class="bar"><i style="width:62%;background:#8a857a"></i></div><div class="bar"><i style="width:63%"></i></div></div><b class="num up r">▲ 2%</b></div>
+        </div>
+        <div>
+          <span class="lbl">Satisfaction survey · last 30 days (312 answers)</span>
+          <div class="mom"><span>Instructor</span><div class="pair"><div class="bar ok"><i style="width:94%"></i></div></div><b class="num r">4.7</b></div>
+          <div class="mom"><span>Course fit</span><div class="pair"><div class="bar ok"><i style="width:88%"></i></div></div><b class="num r">4.4</b></div>
+          <div class="mom"><span>LC service</span><div class="pair"><div class="bar ok"><i style="width:92%"></i></div></div><b class="num r">4.6</b></div>
+          <div class="mom"><span>Operations</span><div class="pair"><div class="bar ok"><i style="width:90%"></i></div></div><b class="num r">4.5</b></div>
+          <div class="mom"><span>NPS</span><div class="pair"><div class="bar gold"><i style="width:61%"></i></div></div><b class="num r">61</b></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Productivity -->
+    <div data-pane="p-prod" class="hidden">
+      <div class="toolbar">
+        <div class="seg" id="prod-per"><button class="on" data-per="today">Today · to 13:30</button><button data-per="yday">Yesterday</button><button data-per="week">This week</button></div>
+        <span class="small muted">Counted from what staff log in the system (calls, visits, messages, cases). No manual daily sheets.</span>
+        <button class="sp btn ghost sm" data-toast="Exported operations-activity-17-Dec-2026.xlsx">Export to Excel</button>
+      </div>
+      <div class="tbl-wrap">
+        <table class="tbl compact" id="t-prod">
+          <thead>
+            <tr><th rowspan="2">Person</th><th class="grp-h" colspan="4">Calls by type</th><th class="grp-h" rowspan="2">Visits</th><th rowspan="2">Announce&shy;ments</th><th rowspan="2">Bulk emails</th><th rowspan="2">Closed complaints</th><th rowspan="2">Answered inquiries</th><th rowspan="2" class="r">Total</th></tr>
+            <tr><th class="grp-h">Absence</th><th>Payment</th><th>Re-enrolment</th><th>Inbound</th></tr>
+          </thead>
+          <tbody></tbody>
+          <tfoot></tfoot>
+        </table>
+      </div>
+
+      <div class="grid g-main" style="margin-top:18px">
+        <div>
+          <div class="row small muted" style="gap:14px"><b style="color:var(--ink);font-size:13.5px">Daily activity · whole operations team</b><span class="sp"><span class="sw c1"></span>Calls</span><span><span class="sw c2"></span>Visits</span><span><span class="sw c3"></span>Messages</span><span><span class="sw c4"></span>Cases + inquiries</span></div>
+          <div class="cols" aria-label="Daily activity last 7 working days">
+            <div><small>312</small><div class="stk" style="height:88%"><i class="c1" style="height:44%"></i><i class="c2" style="height:9%"></i><i class="c3" style="height:12%"></i><i class="c4" style="height:35%"></i></div></div>
+            <div><small>288</small><div class="stk" style="height:81%"><i class="c1" style="height:45%"></i><i class="c2" style="height:8%"></i><i class="c3" style="height:11%"></i><i class="c4" style="height:36%"></i></div></div>
+            <div><small>341</small><div class="stk" style="height:96%"><i class="c1" style="height:43%"></i><i class="c2" style="height:11%"></i><i class="c3" style="height:13%"></i><i class="c4" style="height:33%"></i></div></div>
+            <div><small>356</small><div class="stk" style="height:100%"><i class="c1" style="height:46%"></i><i class="c2" style="height:9%"></i><i class="c3" style="height:12%"></i><i class="c4" style="height:33%"></i></div></div>
+            <div><small>329</small><div class="stk" style="height:92%"><i class="c1" style="height:44%"></i><i class="c2" style="height:10%"></i><i class="c3" style="height:11%"></i><i class="c4" style="height:35%"></i></div></div>
+            <div><small>347</small><div class="stk" style="height:97%"><i class="c1" style="height:45%"></i><i class="c2" style="height:9%"></i><i class="c3" style="height:12%"></i><i class="c4" style="height:34%"></i></div></div>
+            <div><small>225</small><div class="stk" style="height:63%;opacity:.85"><i class="c1" style="height:44%"></i><i class="c2" style="height:10%"></i><i class="c3" style="height:5%"></i><i class="c4" style="height:41%"></i></div></div>
+          </div>
+          <div class="cols-l"><span>Wed 10</span><span>Thu 11</span><span>Sat 13</span><span>Sun 14</span><span>Mon 15</span><span>Tue 16</span><span>Wed 17 · to 13:30</span></div>
+        </div>
+        <div class="card" style="background:var(--paper)">
+          <div class="card-h"><h3>Today in short</h3></div>
+          <ul class="list-plain small">
+            <li>111 calls, 35 of them absence follow-ups<b class="sp num">▲ 12%</b></li>
+            <li>26 walk-in visits handled at reception<b class="sp num">Giza 19</b></li>
+            <li>4 complaints closed, 2 still over SLA<a class="sp" href="requests.html">Open</a></li>
+            <li>73 inquiries answered, median reply 14 min<b class="sp num">WhatsApp 51</b></li>
+            <li>7 announcements, 4 bulk emails sent<a class="sp" href="messages.html">Messages</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="defs" style="margin:16px -18px -18px">
+      <div><b>AVT</b> · average transaction value: EGP collected ÷ number of paid enrolments.</div>
+      <div><b>MTD</b> · month to date: 1 – 17 Dec 2026, compared with the full monthly target.</div>
+      <div><b>RE</b> · re-enrolment: eligible students who paid for the next level within 30 days. Excludes C1, failed, dropped and family-reunion students.</div>
+      <div><b>MoM</b> · month over month: the same days of November. <b>Conversion</b> · leads that paid ÷ leads received.</div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Person drawer -->
+<aside class="drawer" id="d-person" aria-label="Person details">
+  <div class="modal-h"><span class="avatar ink" id="dp-ini">AH</span><div><h3 id="dp-name">Aya Hamdy</h3><div class="small muted" id="dp-role">LC</div></div><button class="x" data-close aria-label="Close">×</button></div>
+  <div class="modal-b">
+    <div class="grid g3" id="dp-kpis" style="margin-bottom:16px"></div>
+    <span class="lbl">Last 7 working days · actions logged</span>
+    <div class="cols" id="dp-cols" style="height:120px;margin-bottom:4px"></div>
+    <div class="cols-l" style="margin-bottom:16px"><span>Wed</span><span>Thu</span><span>Sat</span><span>Sun</span><span>Mon</span><span>Tue</span><span>Today</span></div>
+    <span class="lbl">Notes</span>
+    <ul class="list-plain small" id="dp-notes"></ul>
+    <label class="field" style="margin-top:12px"><span>December target</span><input class="input" id="dp-target"></label>
+  </div>
+  <div class="modal-f"><button class="btn ghost" data-toast="1:1 booked for Sun 21 Dec, 10:00">Book a 1:1</button><button class="btn" data-toast="Target saved" data-toast-type="ok" data-close-after>Save target</button></div>
+</aside>
+
+<script src="../assets/js/app.js"></script>
+<script>
+(function () {
+  // calls: absence, payment, re-enrolment, inbound; visits; announcements; bulk emails; closed complaints; answered inquiries
+  var PROD = {
+    today: [["Rana Fawzy", "Giza", 9, 6, 7, 5, 6, 2, 1, 2, 14], ["Mahmoud Saeed", "Online", 12, 4, 5, 3, 0, 3, 2, 1, 21], ["Heba Nour", "Nasr City", 7, 5, 8, 4, 4, 1, 0, 1, 11], ["Yasmin Ezzat", "Heliopolis", 5, 3, 4, 2, 3, 1, 1, 0, 8], ["Mai Khaled", "Reception · Giza", 2, 8, 1, 11, 13, 0, 0, 0, 19]],
+    yday: [["Rana Fawzy", "Giza", 14, 9, 11, 8, 9, 2, 1, 3, 22], ["Mahmoud Saeed", "Online", 17, 6, 9, 5, 0, 4, 1, 2, 33], ["Heba Nour", "Nasr City", 11, 8, 12, 6, 7, 2, 1, 2, 18], ["Yasmin Ezzat", "Heliopolis", 8, 6, 7, 4, 5, 1, 0, 1, 12], ["Mai Khaled", "Reception · Giza", 3, 12, 2, 17, 21, 0, 0, 0, 27]],
+    week: [["Rana Fawzy", "Giza", 58, 41, 49, 33, 38, 9, 4, 11, 96], ["Mahmoud Saeed", "Online", 71, 27, 38, 22, 0, 14, 7, 8, 141], ["Heba Nour", "Nasr City", 46, 35, 52, 27, 29, 6, 3, 9, 77], ["Yasmin Ezzat", "Heliopolis", 33, 24, 30, 17, 21, 5, 3, 5, 54], ["Mai Khaled", "Reception · Giza", 12, 49, 8, 71, 88, 0, 0, 0, 121]]
+  };
+  function ini(n) { return n.split(" ").map(function (w) { return w[0]; }).join(""); }
+  function drawProd(k) {
+    var rows = PROD[k], tot = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+    document.querySelector("#t-prod tbody").innerHTML = rows.map(function (r) {
+      var s = 0; for (var i = 2; i < 11; i++) { s += r[i]; tot[i - 2] += r[i]; } tot[9] += s;
+      return '<tr class="click" data-p="' + r[0].split(" ")[0].toLowerCase() + '"><td><div class="person"><span class="avatar">' + ini(r[0]) + "</span><div><b>" + r[0] + '</b><div class="small muted">' + r[1] + "</div></div></div></td>" +
+        r.slice(2).map(function (v, i) { return '<td class="num' + (i === 0 || i === 4 ? '" style="border-inline-start:1px solid var(--line)' : "") + '">' + v + "</td>"; }).join("") +
+        '<td class="r num"><b>' + s + "</b></td></tr>";
+    }).join("");
+    document.querySelector("#t-prod tfoot").innerHTML = "<tr><td><b>Team total</b></td>" + tot.map(function (v, i) { return '<td class="num' + (i === 9 ? " r" : "") + '"><b>' + v + "</b></td>"; }).join("") + "</tr>";
+  }
+  document.getElementById("prod-per").addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    this.querySelectorAll("button").forEach(function (x) { x.classList.toggle("on", x === b); });
+    drawProd(b.dataset.per);
+  });
+  drawProd("today");
+
+  var P = {
+    aya: ["Aya Hamdy", "Learning consultant · corporate desk", [["Conversion", "33.8%"], ["AVT", "EGP 4,710"], ["MTD", "87%"]], [44, 52, 49, 58, 61, 55, 38], ["Closed Nilecare Hospitals: 12 nurses, B1.1 in-house (pending 10% discount approval).", "Best conversion on WhatsApp leads: 46%.", "19 contracts sent this month, 15 signed."], "EGP 260,000"],
+    kareem: ["Kareem Lotfy", "Learning consultant · Giza", [["Conversion", "27.3%"], ["AVT", "EGP 4,420"], ["MTD", "64%"]], [39, 41, 36, 44, 40, 42, 27], ["11 leads waiting longer than 24 h for a first call.", "Lower AVT: more single instalments of EGP 2,400.", "Suggest: shadow Aya Hamdy on 3 calls this week."], "EGP 240,000"],
+    nesma: ["Nesma Ali", "Learning consultant · Online", [["Conversion", "30.8%"], ["AVT", "EGP 4,580"], ["MTD", "75%"]], [41, 38, 45, 47, 43, 46, 31], ["Online A1 evening groups convert best (38%).", "First reply median 9 min, the fastest in the team."], "EGP 220,000"],
+    rana: ["Rana Fawzy", "Operations group leader · Giza", [["Renewal", "85%"], ["Complaint SLA", "91%"], ["Satisfaction", "4.6"]], [58, 55, 64, 66, 61, 63, 46], ["G-121 re-enrolment offer goes out Thu 18 Dec (146 eligible A2.1 students).", "1 complaint over SLA: C-320, instructor late twice (G-117)."], "240 next-level seats"],
+    mahmoud: ["Mahmoud Saeed", "Operations group leader · Online", [["Renewal", "75%"], ["Complaint SLA", "79%"], ["Satisfaction", "4.3"]], [66, 61, 71, 74, 70, 72, 52], ["3 Zoom complaints this month; C-318 escalated after 26 h.", "Highest number of answered inquiries in the team (21 today)."], "132 next-level seats"],
+    heba: ["Heba Nour", "Operations group leader · Nasr City", [["Renewal", "90%"], ["Complaint SLA", "100%"], ["Satisfaction", "4.8"]], [52, 50, 57, 60, 55, 58, 41], ["All 7 complaints closed within 48 h.", "Room München AC: technician booked Thu 09:00."], "180 next-level seats"],
+    yasmin: ["Yasmin Ezzat", "Operations group leader · Heliopolis", [["Renewal", "70%"], ["Complaint SLA", "83%"], ["Satisfaction", "4.5"]], [33, 36, 38, 40, 37, 39, 26], ["Berlin room closed for repairs since October: 2 groups moved to Frankfurt.", "G-103 finishes 27 Dec: 9 students to re-enrol."], "120 next-level seats"],
+    mai: ["Mai Khaled", "Reception · Giza", [["Visits today", "13"], ["Inquiries", "19"], ["Calls", "22"]], [61, 58, 70, 72, 66, 69, 54], ["Handles most walk-in placement tests at Giza.", "Payment reminder calls: 8 today."], "No sales target"]
+  };
+  document.addEventListener("click", function (e) {
+    var r = e.target.closest("tr.click[data-p]"); if (!r || !P[r.dataset.p]) return;
+    var p = P[r.dataset.p];
+    document.getElementById("dp-name").textContent = p[0];
+    document.getElementById("dp-ini").textContent = ini(p[0]);
+    document.getElementById("dp-role").textContent = p[1];
+    document.getElementById("dp-kpis").innerHTML = p[2].map(function (k) { return '<div class="kpi"><small>' + k[0] + "</small><b style=\"font-size:22px\">" + k[1] + "</b></div>"; }).join("");
+    var mx = Math.max.apply(null, p[3]);
+    document.getElementById("dp-cols").innerHTML = p[3].map(function (v, i) { return '<div><small>' + v + '</small><div class="stk" style="height:' + Math.round(v / mx * 85) + "%" + (i === 6 ? ";opacity:.8" : "") + '"><i class="c1" style="height:100%"></i></div></div>'; }).join("");
+    document.getElementById("dp-notes").innerHTML = p[4].map(function (n) { return "<li>" + n + "</li>"; }).join("");
+    document.getElementById("dp-target").value = p[5];
+    window.DFAopen("d-person");
+  });
+  document.getElementById("period").addEventListener("change", function () { window.DFAtoast("Showing " + this.value); });
+})();
+</script>
+</body>
+</html>

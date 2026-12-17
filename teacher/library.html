@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Library &amp; training · DFA demo</title>
+<link rel="icon" href="../assets/img/dfa-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/dfa.css">
+<style>
+  .ftype { width: 34px; height: 34px; border-radius: 8px; display: grid; place-items: center; font-size: 10.5px; font-weight: 700; flex: none; letter-spacing: .02em; }
+  .ftype.plan { background: var(--ink); color: var(--gold); }
+  .ftype.ws { background: var(--gold-bg); color: #6b5600; }
+  .ftype.au { background: var(--bad-bg); color: var(--red); }
+  .ftype.ex { background: var(--ok-bg); color: var(--ok); }
+  #lib-tbl td { padding: 9px 12px; }
+  .hbar { display: grid; grid-template-columns: 200px 1fr 48px; gap: 10px; align-items: center; font-size: 13px; padding: 4px 0; }
+  .goal { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+  .goal + .goal { margin-top: 10px; }
+  .quote { border-inline-start: 3px solid var(--gold); padding: 4px 12px; font-size: 13.5px; }
+  .quote + .quote { margin-top: 10px; }
+  .quote small { display: block; color: var(--muted); }
+  .train { display: flex; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .train:last-child { border-bottom: 0; }
+  .date { width: 52px; text-align: center; border: 1px solid var(--line); border-radius: 8px; flex: none; line-height: 1.2; padding: 5px 0; }
+  .date b { display: block; font-size: 18px; }
+  .date small { font-size: 11px; color: var(--muted); text-transform: uppercase; }
+</style>
+</head>
+<body data-app="teacher" data-page="library" data-root="../" data-title="Library &amp; training">
+
+<main id="content">
+
+  <div class="phead">
+    <div>
+      <div class="muted small">Shared by all 31 DFA instructors</div>
+      <h1>Library &amp; training</h1>
+    </div>
+    <div class="sp row">
+      <button class="btn ghost" data-open="m-q">Suggest a question</button>
+      <button class="btn red" data-open="m-up">Share a material</button>
+    </div>
+  </div>
+
+  <section class="grid g4" aria-label="My development">
+    <div class="kpi"><small>Development plan</small><b>49%</b><span class="delta">4 goals · check-in 15 Jan</span></div>
+    <div class="kpi"><small>Last observation</small><b>4.6 / 5</b><span class="delta up">9 Dec · Dr. Amira Soliman</span></div>
+    <div class="kpi"><small>Student feedback</small><b>4.8 / 5</b><span class="delta">45 answers · 4 groups</span></div>
+    <div class="kpi"><small>Training hours 2026</small><b>16 h</b><span class="delta up">Target 12 h · reached</span></div>
+  </section>
+
+  <div class="tabs" data-tabs>
+    <button class="on" data-tab="p-lib">Teacher library</button>
+    <button data-tab="p-trn">Training</button>
+    <button data-tab="p-obs">My observations</button>
+    <button data-tab="p-dev">My development plan</button>
+    <button data-tab="p-fb">Feedback from students</button>
+  </div>
+
+  <!-- Library -->
+  <section data-pane="p-lib" class="grid g-side">
+    <div class="card flush">
+      <div class="card-h">
+        <div class="seg" id="lv-seg" role="group" aria-label="Level">
+          <button class="on" data-lv="">All</button><button data-lv="A1">A1</button><button data-lv="A2">A2</button><button data-lv="B1">B1</button><button data-lv="B2">B2</button><button data-lv="C1">C1</button>
+        </div>
+        <select class="input sm" id="ty" style="width:auto" aria-label="Type"><option value="">All types</option><option value="plan">Lesson plans</option><option value="ws">Worksheets</option><option value="au">Audio</option><option value="ex">Exam prep</option></select>
+        <label class="search sp" style="min-width:200px"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="lib-q" placeholder="Search, e.g. Perfekt" aria-label="Search library"></label>
+      </div>
+      <div class="tbl-wrap" style="margin-top:12px">
+        <table class="tbl" id="lib-tbl">
+          <thead><tr><th>Material</th><th>Level</th><th>Shared by</th><th>Updated</th><th class="r">Used</th><th></th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="card-f small muted"><span id="lib-n"></span><span class="sp">Book versions: Menschen A1 – B1 (2nd ed.), Aspekte neu B2 – C1</span></div>
+    </div>
+
+    <aside class="stack">
+      <div class="card">
+        <div class="card-h"><h3>My question bank contributions</h3></div>
+        <div class="row" style="gap:18px;margin-bottom:10px">
+          <div><b style="font-size:22px" class="num">14</b><div class="small muted">submitted</div></div>
+          <div><b style="font-size:22px;color:var(--ok)" class="num">11</b><div class="small muted">approved</div></div>
+          <div><b style="font-size:22px;color:var(--warn)" class="num">2</b><div class="small muted">in review</div></div>
+          <div><b style="font-size:22px;color:var(--red)" class="num">1</b><div class="small muted">changes</div></div>
+        </div>
+        <ul class="list-plain small">
+          <li><div><i class="de">„Wann ___ du gestern nach Hause gekommen?“</i><div class="muted">A2.1 · gap fill · used in 3 quizzes</div></div><span class="sp pill ok">Approved</span></li>
+          <li><div><i class="de">Hören: Durchsage am Bahnhof</i><div class="muted">B1.1 · listening · 4 items</div></div><span class="sp pill warn">In review</span></li>
+          <li><div><i class="de">„Ich habe das Buch ___ gelesen.“</i><div class="muted">A2.1 · two answers possible</div></div><button class="sp btn ghost sm" data-toast="Dr. Amira Soliman: please make only one answer correct">Changes</button></li>
+        </ul>
+        <div class="row" style="margin-top:10px"><button class="btn sm" data-open="m-q">Suggest a question</button><a class="btn ghost sm" href="../admin/question-bank.html">Open question bank</a></div>
+      </div>
+      <div class="card">
+        <div class="card-h"><h3>Most used this month</h3></div>
+        <ol class="small" style="margin:0;padding-inline-start:18px;line-height:2">
+          <li class="de">Lektion 9: Das Perfekt – Stundenplan</li>
+          <li class="de">Goethe B1 Sprechen – Modelltest</li>
+          <li class="de">Hören: Am Bahnhof</li>
+        </ol>
+      </div>
+    </aside>
+  </section>
+
+  <!-- Training -->
+  <section data-pane="p-trn" class="grid g2 hidden">
+    <div class="card">
+      <div class="card-h"><h3>Upcoming trainings</h3><span class="sp small muted">Invited by HR · Ghada Mansour</span></div>
+      <div class="train" data-card><div class="date"><small>Jan</small><b>10</b></div><div><b>AI-assisted grading: what the teacher approves</b><div class="small muted">Sat 13:30 – 15:30 · Online · Dr. Amira Soliman · 2 h</div></div><div class="sp acts"><span class="pill ok">Registered</span></div></div>
+      <div class="train" data-card><div class="date"><small>Jan</small><b>24</b></div><div><b>Teaching A1 to teenagers: games and routines</b><div class="small muted">Sat 13:30 – 16:00 · Giza, Kassel · Sara Mostafa · 2.5 h</div></div><div class="sp acts"><button class="btn sm" data-reg="Registered · added to your schedule">Register</button></div></div>
+      <div class="train" data-card><div class="date"><small>Feb</small><b>7</b></div><div><b>Goethe examiner licence B1 · module 4</b><div class="small muted">Sat 10:00 – 15:00 · Heliopolis, Berlin · external · 5 h</div></div><div class="sp acts"><button class="btn sm" data-reg="Registered · Ghada Mansour approves the training day">Register</button></div></div>
+      <div class="train" data-card><div class="date"><small>Feb</small><b>21</b></div><div><b>Using songs and podcasts in B1</b><div class="small muted">Sat 13:30 – 15:00 · Online · Laila Samir · 1.5 h</div></div><div class="sp acts"><button class="btn sm" data-reg="Registered · added to your schedule">Register</button></div></div>
+    </div>
+    <div class="stack">
+      <div class="card">
+        <div class="card-h"><h3>Training materials</h3></div>
+        <ul class="list-plain">
+          <li><span class="ftype plan">PDF</span><div><b>Teaching online: breakout rooms</b><div class="small muted">Slides + 6 templates · you were the trainer · 6 Dec</div></div><button class="sp btn ghost sm" data-toast="Slides opened">Open</button></li>
+          <li><span class="ftype au">VID</span><div><b>Goethe B1 speaking calibration</b><div class="small muted">Recording 1 h 52 min · 9 sample candidates · 22 Nov</div></div><button class="sp btn ghost sm" data-toast="Recording opened">Watch</button></li>
+          <li><span class="ftype ws">PDF</span><div><b>DFA classroom rubric v3</b><div class="small muted">The 5 criteria used in observations</div></div><button class="sp btn ghost sm" data-toast="Rubric opened">Open</button></li>
+          <li><span class="ftype ex">PDF</span><div><b>AI policy for teachers</b><div class="small muted">AI suggests scores · you approve · detection is only a flag</div></div><button class="sp btn ghost sm" data-toast="Policy opened">Open</button></li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-h"><h3>My trainings in 2026</h3><span class="sp pill ok">16 h of 12 h</span></div>
+        <table class="tbl compact">
+          <thead><tr><th>Session</th><th>Date</th><th class="r">Hours</th><th>My feedback</th></tr></thead>
+          <tbody>
+            <tr><td>Teaching online (trainer)</td><td>6 Dec</td><td class="r num">3</td><td class="muted">—</td></tr>
+            <tr><td>Platform onboarding</td><td>29 Nov</td><td class="r num">2</td><td>4 / 5</td></tr>
+            <tr><td>Goethe B1 speaking calibration</td><td>22 Nov</td><td class="r num">3</td><td>5 / 5</td></tr>
+            <tr><td>Goethe examiner licence · modules 1 – 3</td><td>Mar – Sep</td><td class="r num">8</td><td>5 / 5</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Observations -->
+  <section data-pane="p-obs" class="grid g-main hidden">
+    <div class="card">
+      <div class="card-h"><h3>G-131 · A2.1 Online · 9 Dec 2026</h3><span class="pill ok">4.6 / 5</span><span class="sp small muted">Observer: Dr. Amira Soliman</span></div>
+      <div class="hbar"><span>Planning</span><div class="bar ok"><i style="width:100%"></i></div><b class="num">5</b></div>
+      <div class="hbar"><span>German in class</span><div class="bar ok"><i style="width:100%"></i></div><b class="num">5</b></div>
+      <div class="hbar"><span>Student talk time</span><div class="bar"><i style="width:80%"></i></div><b class="num">4</b></div>
+      <div class="hbar"><span>Error correction</span><div class="bar"><i style="width:80%"></i></div><b class="num">4</b></div>
+      <div class="hbar"><span>Classroom management</span><div class="bar ok"><i style="width:100%"></i></div><b class="num">5</b></div>
+      <div class="divider"></div>
+      <div class="lbl">Strengths</div>
+      <p style="font-size:13.5px;margin-bottom:10px">Clear lesson aims on the Zoom whiteboard; Perfekt practice in breakout rooms of three; almost all instructions in German.</p>
+      <div class="lbl">To develop</div>
+      <p style="font-size:13.5px;margin-bottom:12px">Correction was mostly immediate; try delayed correction after speaking tasks so students keep talking.</p>
+      <label class="field"><span>My response</span><textarea class="input" style="min-height:70px">Will try delayed correction and a short error board at the end of the lesson.</textarea></label>
+      <button class="btn sm" data-toast="Response saved · Dr. Amira Soliman notified" data-toast-type="ok">Save response</button>
+    </div>
+    <div class="card">
+      <div class="card-h"><h3>All my observations</h3></div>
+      <ul class="list-plain">
+        <li><div><b>9 Dec 2026 · G-131</b><div class="small muted">A2.1 Online · Dr. Amira Soliman</div></div><span class="sp pill ok">4.6</span></li>
+        <li><div><b>14 May 2026 · G-121</b><div class="small muted">A2.1 Giza · Dr. Amira Soliman</div></div><span class="sp pill ok">4.4</span></li>
+        <li><div><b>3 Nov 2025 · G-096</b><div class="small muted">B1.1 Giza · Hany Gamal · peer</div></div><span class="sp pill ok">4.2</span></li>
+        <li><div><b>Next: Mar 2027</b><div class="small muted">You'll be told 48 hours before</div></div><span class="sp pill plain">Planned</span></li>
+      </ul>
+      <div class="alert info" style="margin-top:12px"><span>ⓘ</span><div>Observations, student feedback and training are part of your annual review on <b>15 Jan</b>.</div></div>
+    </div>
+  </section>
+
+  <!-- Development plan -->
+  <section data-pane="p-dev" class="grid g-main hidden">
+    <div class="card">
+      <div class="card-h"><h3>Development plan 2026 / 27</h3><span class="pill plain">Agreed with Dr. Amira Soliman · 15 Sep 2026</span></div>
+      <div class="goal">
+        <div class="row"><b>Use delayed error correction in speaking tasks</b><span class="sp pill gold">From observation 9 Dec</span></div>
+        <div class="row small muted" style="margin:6px 0">Try in 6 lessons, then ask for a short peer visit · due 28 Feb 2027<span class="sp num">2 of 6 lessons</span></div>
+        <div class="bar gold"><i style="width:33%"></i></div>
+      </div>
+      <div class="goal">
+        <div class="row"><b>Goethe-Zertifikat B1 examiner licence</b><span class="sp pill plain">External</span></div>
+        <div class="row small muted" style="margin:6px 0">Modules 1 – 3 done · module 4 on 7 Feb · due 31 Mar 2027<span class="sp num">3 of 5 modules</span></div>
+        <div class="bar"><i style="width:60%"></i></div>
+      </div>
+      <div class="goal">
+        <div class="row"><b>Mentor Ahmed Nabil: co-plan two A2 lessons</b><span class="sp pill plain">Mentoring</span></div>
+        <div class="row small muted" style="margin:6px 0">Before his follow-up observation on 14 Jan<span class="sp num">1 of 2 lessons</span></div>
+        <div class="bar"><i style="width:50%"></i></div>
+      </div>
+      <div class="goal">
+        <div class="row"><b>Write 20 B1 listening questions for the question bank</b><span class="sp pill plain">Question bank</span></div>
+        <div class="row small muted" style="margin:6px 0">Reviewed by Dr. Amira Soliman · due 30 Apr 2027<span class="sp num">11 of 20</span></div>
+        <div class="bar"><i style="width:55%"></i></div>
+      </div>
+      <div class="row" style="margin-top:14px"><button class="btn ghost sm" data-toast="Progress update sent to Dr. Amira Soliman">Send progress update</button><button class="btn ghost sm" data-toast="New goal drafted · your supervisor approves it">+ Propose a goal</button></div>
+    </div>
+    <div class="card">
+      <div class="card-h"><h3>Supervisor notes</h3></div>
+      <div class="quote">Mona is ready to train others. Next step: lead the online-teaching training for Heliopolis in spring.<small>Dr. Amira Soliman · 10 Dec 2026</small></div>
+      <div class="quote">Great progress on the examiner licence; keep module 4 on 7 Feb.<small>Dr. Amira Soliman · 15 Oct 2026</small></div>
+      <div class="divider"></div>
+      <dl class="dl"><dt>Annual review</dt><dd>15 Jan 2027 · self-review submitted</dd><dt>Overall progress</dt><dd>49%</dd></dl>
+    </div>
+  </section>
+
+  <!-- Student feedback -->
+  <section data-pane="p-fb" class="grid g-main hidden">
+    <div class="card">
+      <div class="card-h"><h3>Feedback from students</h3><span class="pill plain">End-of-level surveys · anonymous</span><span class="sp small muted">DFA average 4.5</span></div>
+      <div class="hbar"><span>Explains clearly</span><div class="bar gold"><i style="width:96%"></i></div><b class="num">4.8</b></div>
+      <div class="hbar"><span>Speaks German in class</span><div class="bar gold"><i style="width:98%"></i></div><b class="num">4.9</b></div>
+      <div class="hbar"><span>Useful feedback on my work</span><div class="bar gold"><i style="width:92%"></i></div><b class="num">4.6</b></div>
+      <div class="hbar"><span>Starts and ends on time</span><div class="bar gold"><i style="width:98%"></i></div><b class="num">4.9</b></div>
+      <div class="hbar"><span>Course fits my level</span><div class="bar gold"><i style="width:90%"></i></div><b class="num">4.5</b></div>
+      <div class="divider"></div>
+      <div class="lbl">By group</div>
+      <table class="tbl compact">
+        <thead><tr><th>Group</th><th class="r">Answers</th><th class="r">Average</th><th class="r">Would recommend DFA</th></tr></thead>
+        <tbody>
+          <tr><td>G-122 · B1.2 Giza</td><td class="r num">13</td><td class="r num">4.9</td><td class="r num">92%</td></tr>
+          <tr><td>G-131 · A2.1 Online</td><td class="r num">11</td><td class="r num">4.8</td><td class="r num">91%</td></tr>
+          <tr><td>G-121 · A2.1 Giza</td><td class="r num">9</td><td class="r num">4.7</td><td class="r num">89%</td></tr>
+          <tr><td>G-118 · A1.1 Giza</td><td class="r num">12</td><td class="r num">4.6</td><td class="r num">83%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+      <div class="card-h"><h3>Comments</h3></div>
+      <div class="quote">She makes the Perfekt easy and corrects us kindly.<small>G-131 · A2.1 · Nov 2026</small></div>
+      <div class="quote" dir="rtl" lang="ar">الشرح واضح جداً، ومستر منى بتخلينا نتكلم ألماني طول الحصة.<small dir="ltr" lang="en">G-121 · translated: "Very clear, she keeps us speaking German the whole class."</small></div>
+      <div class="quote">Sometimes the homework feedback comes late.<small>G-118 · A1.1 · Dec 2026</small></div>
+      <div class="quote">Best teacher I had at DFA. The breakout rooms really help online.<small>G-131 · A2.1 · Dec 2026</small></div>
+      <p class="small muted" style="margin-top:12px">You see averages and comments only when at least 5 students answered.</p>
+    </div>
+  </section>
+
+</main>
+
+<!-- Share material -->
+<div class="overlay" id="m-up" role="dialog" aria-modal="true" aria-labelledby="mu-t">
+  <div class="modal">
+    <div class="modal-h"><h3 id="mu-t">Share a material</h3><button class="x" data-close aria-label="Close">×</button></div>
+    <div class="modal-b">
+      <label class="field"><span>Title</span><input class="input" value="Lektion 10: Wechselpräpositionen – Spiel"></label>
+      <div class="grid g3" style="gap:0 12px">
+        <label class="field"><span>Type</span><select class="input"><option>Worksheet</option><option>Lesson plan</option><option>Audio</option><option>Exam prep</option></select></label>
+        <label class="field"><span>Level</span><select class="input"><option>A2.1</option><option>A2.2</option><option>B1.1</option></select></label>
+        <label class="field"><span>Book</span><select class="input"><option>Menschen A2.1</option><option>Menschen A2.2</option></select></label>
+      </div>
+      <div class="card" style="background:var(--paper);text-align:center;padding:22px"><b>wechselpraepositionen-spiel.pdf</b><div class="small muted">2 pages · 840 KB</div></div>
+    </div>
+    <div class="modal-f"><button class="btn ghost" data-close>Cancel</button><button class="btn red" data-toast="Shared with all instructors · Dr. Amira Soliman reviews new materials weekly" data-toast-type="ok" data-close-after>Share</button></div>
+  </div>
+</div>
+
+<!-- Suggest question -->
+<div class="overlay" id="m-q" role="dialog" aria-modal="true" aria-labelledby="mq-t">
+  <div class="modal">
+    <div class="modal-h"><h3 id="mq-t">Suggest a question</h3><button class="x" data-close aria-label="Close">×</button></div>
+    <div class="modal-b">
+      <div class="grid g2" style="gap:0 12px">
+        <label class="field"><span>Level · lesson</span><select class="input"><option>A2.1 · Lektion 9: Das Perfekt</option><option>B1.2 · Lektion 12: Arbeitswelt</option></select></label>
+        <label class="field"><span>Type</span><select class="input"><option>Multiple choice</option><option>Gap fill</option><option>Listening</option><option>Writing prompt</option></select></label>
+      </div>
+      <label class="field"><span>Question</span><input class="input de" value="Gestern ___ wir ins Kino gegangen."></label>
+      <div class="grid g2" style="gap:0 12px">
+        <label class="field"><span>Correct answer</span><input class="input" value="sind"></label>
+        <label class="field"><span>Wrong answers</span><input class="input" value="haben · hat · seid"></label>
+      </div>
+    </div>
+    <div class="modal-f"><button class="btn ghost" data-close>Cancel</button><button class="btn red" data-toast="Question sent for review · counts toward your development goal (12 of 20)" data-toast-type="ok" data-close-after>Send for review</button></div>
+  </div>
+</div>
+
+<script src="../assets/js/app.js"></script>
+<script>
+(function () {
+  const T = { plan: "Lesson plan", ws: "Worksheet", au: "Audio", ex: "Exam prep" };
+  const M = [
+    ["Lektion 9: Das Perfekt – Stundenplan", "plan", "A2.1", "Mona Hassan", "8 Dec", 41, "3 h plan · slides · Zoom version"],
+    ["Perfekt mit haben oder sein – Arbeitsblatt", "ws", "A2.1", "Ahmed Nabil", "2 Dec", 33, "2 pages · answer key"],
+    ["Lektion 12: Arbeitswelt – Stundenplan", "plan", "B1.2", "Mona Hassan", "14 Dec", 12, "3 h plan · role cards"],
+    ["Hören: Am Bahnhof", "au", "A1.2", "Sara Mostafa", "28 Nov", 27, "MP3 4:10 · transcript"],
+    ["Meine Familie – Bildkarten", "ws", "A1.1", "Sara Mostafa", "19 Nov", 22, "24 cards to print"],
+    ["Wechselpräpositionen – Übungen", "ws", "A2.2", "Bassem Naguib", "11 Nov", 18, "3 pages · answer key"],
+    ["Konjunktiv II: höflich bitten", "plan", "B1.2", "Karim Fawzy", "5 Dec", 15, "3 h plan · dialogues"],
+    ["Goethe-Zertifikat B1 Sprechen – Modelltest", "ex", "B1.2", "Dr. Amira Soliman", "22 Nov", 38, "Teil 1 – 3 · rubric"],
+    ["Podcast: Arbeiten in Deutschland", "au", "B1.1", "Laila Samir", "30 Nov", 14, "MP3 12:30 · questions"],
+    ["Passiv im Präsens – Arbeitsblatt", "ws", "B2.1", "Hany Gamal", "20 Oct", 9, "2 pages · answer key"],
+    ["Nominalisierung – Stundenplan", "plan", "C1.1", "Walid Farouk", "3 Nov", 6, "3 h plan · texts"],
+    ["Goethe-Zertifikat A2 Hören – Übungstest", "ex", "A2.2", "Ayman Hafez", "9 Dec", 21, "4 parts · MP3"]
+  ];
+  const tb = document.querySelector("#lib-tbl tbody");
+  tb.innerHTML = M.map((m, i) => '<tr data-i="' + i + '"><td class="wrap"><div class="row" style="gap:10px;flex-wrap:nowrap"><span class="ftype ' + m[1] + '">' + { plan: "PLAN", ws: "PDF", au: "MP3", ex: "EXAM" }[m[1]] + '</span><div><b style="font-weight:500" class="de">' + m[0] + '</b><div class="small muted">' + T[m[1]] + " · " + m[6] + "</div></div></div></td><td>" + m[2] + "</td><td>" + m[3] + "</td><td>" + m[4] + '</td><td class="r num">' + m[5] + '</td><td><div class="row" style="gap:6px;flex-wrap:nowrap"><button class="btn ghost sm" data-toast="Preview opened · ' + m[0].replace(/"/g, "") + '">Preview</button><button class="btn sm" data-toast="Added to your next ' + m[2] + ' class materials · students see it after the class">Use</button></div></td></tr>').join("");
+  let lv = "";
+  const ty = document.getElementById("ty"), q = document.getElementById("lib-q");
+  function apply() {
+    const s = q.value.trim().toLowerCase(); let n = 0;
+    tb.querySelectorAll("tr").forEach((tr) => {
+      const m = M[+tr.dataset.i];
+      const ok = (!lv || m[2].startsWith(lv)) && (!ty.value || m[1] === ty.value) && (!s || tr.textContent.toLowerCase().includes(s));
+      tr.hidden = !ok; if (ok) n++;
+    });
+    document.getElementById("lib-n").textContent = n + " of 486 materials shown";
+  }
+  apply();
+  ty.addEventListener("change", apply); q.addEventListener("input", apply);
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-reg]"); if (!b) return;
+    b.parentElement.innerHTML = '<span class="pill ok">Registered</span>';
+    DFAtoast(b.dataset.reg, "ok");
+  });
+  document.getElementById("lv-seg").addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    document.querySelectorAll("#lv-seg button").forEach((x) => x.classList.toggle("on", x === b));
+    lv = b.dataset.lv; apply();
+  });
+})();
+</script>
+</body>
+</html>

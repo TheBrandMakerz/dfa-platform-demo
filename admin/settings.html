@@ -10,7 +10,16 @@
 <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/dfa.css">
 <style>
-  .set-tabs { margin-bottom: 0; }
+  .set-tabs { margin-bottom: 0; flex-wrap: wrap; }
+  .rule-row { display: grid; grid-template-columns: minmax(0, 1fr) 92px 64px; gap: 10px; align-items: center; font-size: 13.5px; padding: 6px 0; }
+  .rule-row .input { padding: 6px 10px; text-align: end; }
+  .rule-row small { color: var(--muted); font-size: 12px; }
+  .cat td { white-space: normal; vertical-align: top; }
+  .cat td:first-child { white-space: nowrap; }
+  .tg { display: flex; gap: 10px; align-items: flex-start; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 13.5px; }
+  .tg:last-child { border-bottom: 0; }
+  .tg small { display: block; color: var(--muted); font-size: 12px; }
+  .policy { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; font-size: 13.5px; line-height: 1.65; }
   .br { display: flex; gap: 12px; align-items: center; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
   .br + .br { margin-top: 8px; }
   .br.on { border: 2px solid var(--gold); background: var(--gold-bg); }
@@ -46,10 +55,13 @@
   <div class="tabs set-tabs" data-tabs="set-panes" role="tablist">
     <button class="on" data-tab="rooms">Branches &amp; rooms</button>
     <button data-tab="levels">Levels &amp; courses</button>
-    <button data-tab="prices">Prices &amp; instalments</button>
-    <button data-tab="roles">Roles &amp; permissions</button>
+    <button data-tab="prices">Prices</button>
+    <button data-tab="roles">Roles</button>
     <button data-tab="notif">Notifications</button>
     <button data-tab="integ">Integrations</button>
+    <button data-tab="rules">Academic rules</button>
+    <button data-tab="ai">AI policy</button>
+    <button data-tab="paylinks">Payment links</button>
   </div>
 
   <div id="set-panes">
@@ -90,7 +102,24 @@
     </section>
 
     <!-- Levels & courses -->
-    <section class="card flush hidden" data-pane="levels">
+    <div class="hidden stack" data-pane="levels">
+    <section class="card flush">
+      <div class="card-h"><h3>Course catalogue · A1 – C2</h3><span class="pill plain">6 CEFR levels · 11 level steps</span><span class="sp small muted">Book editions apply to groups starting after the change date</span><button class="btn ghost sm" data-toast="Course catalogue exported to PDF for the website and LC team">Export PDF</button></div>
+      <div class="tbl-wrap" style="margin-top:12px">
+        <table class="tbl st cat">
+          <thead><tr><th>Level</th><th>Steps · duration</th><th class="r">Lessons</th><th>Objectives</th><th>Certificate requirements</th><th>Book · edition</th><th></th></tr></thead>
+          <tbody>
+            <tr><td><b style="font-weight:500">A1</b><small>Anfänger</small></td><td>A1.1 + A1.2 · 16 weeks</td><td class="r num">32</td><td class="small">Introduce yourself, everyday phrases, simple forms</td><td class="small">Pass both steps (rules in Academic rules) · DFA certificate A1 · Goethe Start Deutsch 1 optional</td><td class="small"><i class="de">Menschen A1.1 / A1.2</i>, 2nd ed. (Hueber, 2023) · Kursbuch + Arbeitsbuch</td><td><button class="btn ghost sm" data-toast="Edit A1 catalogue entry">Edit</button></td></tr>
+            <tr><td><b style="font-weight:500">A2</b><small>Grundlagen</small></td><td>A2.1 + A2.2 · 16 weeks</td><td class="r num">32</td><td class="small">Talk about past events (Perfekt), routines, work and travel</td><td class="small">Pass both steps · DFA certificate A2 · Goethe-Zertifikat A2 prep available</td><td class="small"><i class="de">Menschen A2.1 / A2.2</i>, 2nd ed. (Hueber, 2023)</td><td><button class="btn ghost sm" data-toast="Edit A2 catalogue entry">Edit</button></td></tr>
+            <tr><td><b style="font-weight:500">B1</b><small>Mittelstufe</small></td><td>B1.1 + B1.2 · 16 weeks</td><td class="r num">32</td><td class="small">Opinions, letters, Nebensätze; level asked for many work visas</td><td class="small">Pass both steps · oral ≥ 12 / 20 · DFA certificate B1</td><td class="small"><i class="de">Menschen B1.1 / B1.2</i>, 1st ed. (Hueber) · 2nd ed. from Feb 2027</td><td><button class="btn ghost sm" data-toast="Edit B1 catalogue entry">Edit</button></td></tr>
+            <tr><td><b style="font-weight:500">B2</b><small>Fortgeschritten</small></td><td>B2.1 + B2.2 · 16 weeks</td><td class="r num">32</td><td class="small">Arguing, reports, work and study in Germany</td><td class="small">Pass both steps · DFA certificate B2 · Goethe B2 mock recommended</td><td class="small"><i class="de">Sicher! aktuell B2.1 / B2.2</i> (Hueber, 2021)</td><td><button class="btn ghost sm" data-toast="Edit B2 catalogue entry">Edit</button></td></tr>
+            <tr><td><b style="font-weight:500">C1</b><small>Kompetent</small></td><td>C1.1 + C1.2 · 16 weeks</td><td class="r num">32</td><td class="small">Academic texts, presentations, professional writing</td><td class="small">Pass both steps · written project · DFA certificate C1</td><td class="small"><i class="de">Sicher! aktuell C1.1 / C1.2</i> (Hueber, 2022)</td><td><button class="btn ghost sm" data-toast="Edit C1 catalogue entry">Edit</button></td></tr>
+            <tr><td><b style="font-weight:500">C2</b><small>Muttersprachlich</small></td><td>On request · 12 weeks</td><td class="r num">24</td><td class="small">Nuanced style, literature, Goethe C2 GDS preparation</td><td class="small">Final project + oral exam · DFA certificate C2</td><td class="small"><i class="de">Mittelpunkt neu C2</i> (Klett, 2020) · teacher materials</td><td><button class="btn ghost sm" data-toast="Edit C2 catalogue entry">Edit</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section class="card flush">
       <div class="card-h"><h3>Levels &amp; courses</h3><span class="pill plain">11 courses</span><button class="sp btn sm" data-toast="New course form">+ Add course</button></div>
       <div class="tbl-wrap" style="margin-top:12px">
         <table class="tbl st">
@@ -112,6 +141,7 @@
       </div>
       <div class="card-f"><span class="small muted">Lesson titles and materials per level are managed by the academic lead. Changing lessons per level only affects new groups.</span></div>
     </section>
+    </div>
 
     <!-- Prices & instalments -->
     <section class="grid g3 hidden" data-pane="prices" style="align-items:start">
@@ -216,6 +246,123 @@
       <div class="card" style="border-style:dashed"><div class="integ"><span class="lg" style="background:var(--soft);color:var(--muted)">CSV</span><div style="flex:1"><div class="row"><h4>Goethe exam registration export</h4><span class="sp pill plain">Not connected</span></div><p>Export students who passed Prüfungsvorbereitung in the format the exam centre asks for.</p><div class="row" style="margin-top:12px"><button class="btn sm" data-toast="Export format set up · first export ready in Reports">Set up</button></div></div></div></div>
     </section>
 
+
+    <!-- Academic rules -->
+    <section class="grid g3 hidden" data-pane="rules" style="align-items:start">
+      <div class="card">
+        <div class="card-h"><h3>Passing rules</h3><span class="sp small muted">Next-level eligibility</span></div>
+        <div class="rule-row"><span>Quiz average</span><input class="input" data-k="quiz" value="60" aria-label="Quiz average"><small>%</small></div>
+        <div class="rule-row"><span>End-of-level exam</span><input class="input" data-k="exam" value="60" aria-label="End-of-level exam"><small>/ 100</small></div>
+        <div class="rule-row"><span>Oral assessment</span><input class="input" data-k="oral" value="12" aria-label="Oral assessment"><small>/ 20</small></div>
+        <div class="rule-row"><span>Attendance</span><input class="input" data-k="att" value="75" aria-label="Attendance"><small>%</small></div>
+        <div class="rule-row"><span>Participation</span><input class="input" data-k="part" value="50" aria-label="Participation"><small>%</small></div>
+        <label class="field" style="margin-top:8px"><span>Quiz threshold applies to</span><select class="input"><option>All general German levels (A1.1 – C1.2)</option><option>A2.1 and above</option><option>Not applied</option></select></label>
+        <div class="alert ok small" id="elig"><span>✓</span><div></div></div>
+        <div class="row" style="margin-top:12px"><button class="btn sm" data-toast="Passing rules saved · used for eligibility from today, already-released results stay as they are" data-toast-type="ok">Save</button></div>
+      </div>
+      <div class="card">
+        <div class="card-h"><h3>Attendance rules</h3></div>
+        <div class="rule-row"><span>Late after</span><input class="input" value="10" aria-label="Late after minutes"><small>min</small></div>
+        <div class="rule-row"><span>Auto WhatsApp reminder after</span><input class="input" value="2" aria-label="Reminder after absences"><small>absences</small></div>
+        <div class="rule-row"><span>Follow-up call at</span><input class="input" value="3" aria-label="Follow-up call at absences"><small>absences</small></div>
+        <div class="rule-row"><span>Dropout risk flag at</span><input class="input" value="5" aria-label="Dropout risk at absences"><small>absences</small></div>
+        <div class="rule-row"><span>Counted per</span><select class="input" style="text-align:start" aria-label="Counted per"><option>Level</option><option>Month</option></select><small></small></div>
+        <label class="check small" style="margin-top:8px"><input type="checkbox" checked disabled> Flags guide staff only; they never change a student's status automatically</label>
+        <div class="row" style="margin-top:12px"><button class="btn sm" data-toast="Attendance rules saved · Attendance page and group leaders' lists updated" data-toast-type="ok">Save</button><a class="btn ghost sm" href="attendance.html">See flags</a></div>
+      </div>
+      <div class="card">
+        <div class="card-h"><h3>Group planning</h3></div>
+        <div class="rule-row"><span>Plan next groups before current ones end</span><input class="input" value="30" aria-label="Days before end"><small>days</small></div>
+        <div class="rule-row"><span>Minimum students to start</span><input class="input" value="8" aria-label="Minimum students"><small>students</small></div>
+        <label class="field" style="margin-top:8px"><span>Confirmed by</span><select class="input"><option>Logistics · Sherif Adly</option><option>Branch manager</option></select></label>
+        <label class="check small"><input type="checkbox" checked> Notify primary, secondary and backup instructors on confirmation</label><br>
+        <label class="check small"><input type="checkbox" checked> Show 2nd start date when a start date moves</label>
+        <div class="row" style="margin-top:12px"><button class="btn sm" data-toast="Group planning rules saved" data-toast-type="ok">Save</button><a class="btn ghost sm" href="scheduling.html">Scheduling</a></div>
+      </div>
+      <div class="card">
+        <div class="card-h"><h3>Retention exclusions</h3></div>
+        <p class="small muted" style="margin-bottom:6px">Students excluded when calculating retention eligibility</p>
+        <label class="tg"><input type="checkbox" checked class="check"><div>C1 finishers<small>Finished the highest regular level</small></div></label>
+        <label class="tg"><input type="checkbox" checked class="check"><div>Failed students<small>Until they pass a retake</small></div></label>
+        <label class="tg"><input type="checkbox" checked class="check"><div>Dropped students<small>Withdrew during the level</small></div></label>
+        <label class="tg"><input type="checkbox" checked class="check"><div>Family reunion students<small>Leaving Egypt once they reach the visa level</small></div></label>
+        <label class="tg"><input type="checkbox" class="check"><div>Corporate groups<small>Company decides on continuation</small></div></label>
+        <div class="alert info small" style="margin-top:10px"><span>ⓘ</span><div>Retention-eligible this term: <b>412 of 498</b> students · retention rate 71%.</div></div>
+      </div>
+      <div class="card">
+        <div class="card-h"><h3>Recordings</h3></div>
+        <div class="rule-row"><span>Replays per recording, automatic</span><input class="input" value="3" aria-label="Replays per recording"><small>replays</small></div>
+        <div class="rule-row"><span>Extra replays per approved exception</span><input class="input" value="2" aria-label="Extra replays"><small>replays</small></div>
+        <div class="rule-row"><span>Available after the level ends</span><input class="input" value="30" aria-label="Days available"><small>days</small></div>
+        <label class="field" style="margin-top:8px"><span>Exceptions approved by</span><select class="input"><option>Group leader (Operations)</option><option>Branch manager</option><option>Education supervisor · Dr. Amira Soliman</option></select></label>
+        <label class="check small"><input type="checkbox" checked> Watermark with the student's name and mobile</label>
+        <div class="row" style="margin-top:12px"><button class="btn sm" data-toast="Recording rules saved" data-toast-type="ok">Save</button><span class="small muted">7 exception requests this month</span></div>
+      </div>
+      <div class="card" style="background:var(--paper)">
+        <div class="card-h"><h3>Where these rules are used</h3></div>
+        <ul class="list-plain small">
+          <li><span class="pill ink">Results</span><div>Pass / fail and next-level eligibility</div></li>
+          <li><span class="pill ink">Student account</span><div>Eligibility shown to the student, with each rule</div></li>
+          <li><span class="pill ink">Attendance</span><div>Late marks, follow-up and dropout-risk flags</div></li>
+          <li><span class="pill ink">Scheduling</span><div>Planning deadline and Logistics confirmation</div></li>
+          <li><span class="pill ink">Reports</span><div>Retention, dropout and failure rates</div></li>
+        </ul>
+        <p class="small muted" style="margin-top:8px">Every change is saved in the audit log with the old value.</p>
+      </div>
+    </section>
+
+    <!-- AI policy -->
+    <section class="grid g-main hidden" data-pane="ai" style="align-items:start">
+      <div class="card">
+        <div class="card-h"><h3>AI policy shown to students</h3><span class="pill ai">AI suggests · you approve</span><span class="sp small muted">Version 2 · approved by Dr. Amira Soliman · 1 Dec 2026</span></div>
+        <div class="policy">
+          <p style="margin-bottom:8px"><b>How DFA uses AI in your exams</b></p>
+          <p style="margin-bottom:8px">Reading, listening and grammar answers are scored automatically. For writing and speaking, an AI tool may suggest a score using the DFA rubric. <b>Your teacher always checks and approves every score</b> before you see it.</p>
+          <p style="margin-bottom:8px">We may use a tool that estimates whether a text was written with AI. This is only a signal for your teacher to look again. It is <b>never proof</b> and never the only reason for a lower grade or a fail. If your work is flagged, your teacher may ask you to explain it in a short conversation.</p>
+          <p>If you disagree with a score, use “Request review” on your result. A teacher reviews it within 3 working days.</p>
+        </div>
+        <div class="row" style="margin-top:12px"><button class="btn ghost sm" data-toast="Arabic version opened for review">Arabic version</button><button class="btn ghost sm" data-toast="Policy preview opened as a student sees it">Preview in student account</button><button class="btn sm sp" data-toast="Policy saved as version 3 · students see it before their next exam" data-toast-type="ok">Save new version</button></div>
+      </div>
+      <div class="card">
+        <div class="card-h"><h3>Where AI may be used</h3></div>
+        <label class="tg"><input type="checkbox" checked class="check"><div>Writing score suggestion<small>Rubric-based · teacher approves</small></div></label>
+        <label class="tg"><input type="checkbox" checked class="check"><div>Speaking score suggestion<small>From the oral recording · teacher approves</small></div></label>
+        <label class="tg"><input type="checkbox" checked class="check"><div>Feedback drafts for teachers<small>Teacher edits before sending</small></div></label>
+        <label class="tg"><input type="checkbox" checked class="check"><div>AI-writing indicator<small>Flag for review only · never proof, never the sole reason to fail</small></div></label>
+        <label class="tg"><input type="checkbox" disabled class="check"><div>Final grades or pass / fail<small>Not allowed · always a teacher decision</small></div></label>
+        <div class="rule-row" style="margin-top:8px"><span>Send to instructor review below confidence</span><input class="input" value="70" aria-label="Confidence threshold"><small>%</small></div>
+        <div class="rule-row"><span>Student disputes go to</span><select class="input" style="text-align:start" aria-label="Disputes go to"><option>Group instructor</option><option>Dr. Amira Soliman</option></select><small></small></div>
+      </div>
+    </section>
+
+    <!-- Payment links -->
+    <section class="grid g-main hidden" data-pane="paylinks" style="align-items:start">
+      <div class="card flush">
+        <div class="card-h"><h3>Payment links</h3><span class="sp small muted">Sent by SMS and WhatsApp · this month 312 links · 74% paid within 48 h</span></div>
+        <div class="tbl-wrap" style="margin-top:12px">
+          <table class="tbl st cat">
+            <thead><tr><th>Link type</th><th>Amount</th><th>Sent when</th><th>Validity</th><th></th></tr></thead>
+            <tbody>
+              <tr><td><b style="font-weight:500">New enrolment</b><small>After placement test or website booking</small></td><td class="num">EGP 4,800 · online 4,200<small>or 1st instalment EGP 2,400</small></td><td class="small">Learning consultant confirms a seat</td><td>48 h</td><td><button class="btn ghost sm" data-toast="Edit new enrolment link">Edit</button></td></tr>
+              <tr><td><b style="font-weight:500">Next level registration</b><small>Students who meet the passing rules</small></td><td class="num">EGP 4,800<small>5% off within 14 days</small></td><td class="small">Results released</td><td>48 h</td><td><button class="btn ghost sm" data-toast="Edit next-level link">Edit</button></td></tr>
+              <tr><td><b style="font-weight:500">Retake exam</b><small>Failed students</small></td><td class="num">EGP 500</td><td class="small">Staff offers a retake session</td><td>48 h</td><td><button class="btn ghost sm" data-toast="Edit retake link">Edit</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-h"><h3>Link settings</h3></div>
+        <div class="rule-row"><span>Link valid for</span><input class="input" value="48" aria-label="Link validity hours"><small>hours</small></div>
+        <div class="rule-row"><span>Reminder before expiry</span><input class="input" value="6" aria-label="Reminder hours"><small>hours</small></div>
+        <div class="lbl" style="margin-top:8px">Channels</div>
+        <div class="row small" style="gap:14px;margin-bottom:10px"><label class="check"><input type="checkbox" checked> SMS</label><label class="check"><input type="checkbox" checked> WhatsApp</label><label class="check"><input type="checkbox" checked> Student account</label></div>
+        <div class="lbl">Payment methods</div>
+        <div class="row small" style="gap:14px;margin-bottom:12px"><label class="check"><input type="checkbox" checked> Card</label><label class="check"><input type="checkbox" checked> Fawry</label><label class="check"><input type="checkbox" checked> Vodafone Cash</label><label class="check"><input type="checkbox" checked> InstaPay</label></div>
+        <div class="wa small">Hallo Youssef, your A2.2 seat in G-133 (Sun / Wed 19:00, online) is reserved. Pay EGP 3,990 (5% re-enrolment discount) within 48 h: pay.dfa-academy.com/n/9K2M · DFA</div>
+        <div class="row" style="margin-top:12px"><button class="btn sm" data-toast="Payment link settings saved" data-toast-type="ok">Save</button></div>
+      </div>
+    </section>
+
   </div>
 
 </main>
@@ -240,6 +387,19 @@
 
 <script src="../assets/js/app.js"></script>
 <script>
+  // Passing rules: live check against the hero student (Youssef Ibrahim)
+  (function () {
+    const y = { quiz: 78, exam: 82, oral: 18, att: 89, part: 85 }, box = document.getElementById("elig");
+    function check() {
+      const miss = [];
+      document.querySelectorAll("[data-k]").forEach((i) => { if (y[i.dataset.k] < parseFloat(i.value)) miss.push(i.getAttribute("aria-label")); });
+      box.className = "alert small " + (miss.length ? "warn" : "ok");
+      box.innerHTML = "<span>" + (miss.length ? "⚠" : "✓") + "</span><div></div>";
+      box.lastChild.textContent = miss.length ? "With these rules Youssef Ibrahim (A2.1) would not be eligible: " + miss.join(", ") + "." : "Check: Youssef Ibrahim (A2.1) is eligible · quizzes 78%, exam 82, oral 18 / 20, attendance 89%, participation 85%.";
+    }
+    document.querySelectorAll("[data-k]").forEach((i) => i.addEventListener("input", check));
+    check();
+  })();
   // "Templates" button on the WhatsApp card jumps to the Notifications tab
   document.querySelectorAll('#set-panes [data-tab]').forEach((b) => b.addEventListener("click", () => {
     const t = document.querySelector('.set-tabs [data-tab="' + b.dataset.tab + '"]');

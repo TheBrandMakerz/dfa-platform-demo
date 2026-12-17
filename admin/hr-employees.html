@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Employees · DFA demo</title>
+<link rel="icon" href="../assets/img/dfa-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/dfa.css">
+<style>
+  /* Org chart: nested lists with CSS connector lines */
+  .org { overflow-x: auto; padding: 4px 0 8px; }
+  .org ul { display: flex; justify-content: center; padding: 22px 0 0; margin: 0; position: relative; }
+  .org > ul { padding-top: 0; }
+  .org li { list-style: none; position: relative; padding: 22px 3px 0; text-align: center; display: flex; flex-direction: column; align-items: center; }
+  .org > ul > li { padding-top: 0; }
+  .org li::before, .org li::after { content: ""; position: absolute; top: 0; right: 50%; width: 50%; height: 22px; border-top: 1.5px solid #cfc8b8; }
+  .org li::after { right: auto; left: 50%; border-left: 1.5px solid #cfc8b8; }
+  .org li:only-child::before, .org li:only-child::after { display: none; }
+  .org li:only-child { padding-top: 0; }
+  .org li:first-child::before, .org li:last-child::after { border: 0; }
+  .org li:last-child::before { border-right: 1.5px solid #cfc8b8; border-radius: 0 6px 0 0; }
+  .org li:first-child::after { border-radius: 6px 0 0 0; }
+  .org ul ul::before { content: ""; position: absolute; top: 0; left: 50%; height: 22px; border-left: 1.5px solid #cfc8b8; }
+  .org > ul > li > ul > li > ul::before { height: 14px; }
+  .node { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 8px 9px; width: 146px; font-size: 12.5px; line-height: 1.35; cursor: pointer; text-align: start; }
+  .node:hover { border-color: var(--ink); }
+  .node b { display: block; font-weight: 600; font-size: 13px; }
+  .node small { color: var(--muted); display: block; }
+  .node.top { background: var(--ink); color: #fff; border-color: var(--ink); width: 200px; text-align: center; }
+  .node.top small { color: #cfc8b8; }
+  .node.head { border-top: 3px solid var(--red); }
+  .node.head.acad { border-top-color: var(--gold); }
+  .team { background: var(--paper); border: 1px dashed #d6cfbf; border-radius: 10px; padding: 8px 9px; width: 146px; font-size: 12px; text-align: start; margin-top: 14px; position: relative; }
+  .team::before { content: ""; position: absolute; top: -15px; left: 50%; height: 14px; border-left: 1.5px solid #cfc8b8; }
+  .team .t { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; font-weight: 600; margin-bottom: 4px; }
+  .team div + div { margin-top: 2px; }
+  .team a { text-decoration: none; }
+  .team a:hover { text-decoration: underline; }
+  #emp-tbl td.wrap { min-width: 150px; }
+  #emp-tbl tbody tr { cursor: pointer; }
+  .dept { display: inline-block; font-size: 12px; padding: 1px 8px; border-radius: 6px; background: var(--soft); }
+  .tl { list-style: none; margin: 0; padding: 0; }
+  .tl li { position: relative; padding-inline-start: 22px; padding-bottom: 12px; font-size: 13px; }
+  .tl li::before { content: ""; position: absolute; inset-inline-start: 2px; top: 5px; width: 10px; height: 10px; border-radius: 50%; border: 2.5px solid var(--ink); background: #fff; }
+  .tl li.g::before { border-color: var(--gold); }
+  .tl li.r::before { border-color: var(--red); }
+  .tl small { display: block; color: var(--muted); font-size: 12px; }
+</style>
+</head>
+<body data-app="admin" data-page="employees" data-root="../" data-title="Employees" data-crumbs="People · HR">
+
+<template id="top-actions">
+  <button class="btn ghost sm" data-toast="Employee list exported to Excel · 46 rows">Export</button>
+  <button class="btn red sm" data-open="m-new">+ Add employee</button>
+</template>
+
+<main id="content">
+
+  <section class="grid g4" aria-label="Headcount">
+    <div class="kpi"><small>Employee accounts</small><b>46</b><span class="delta">31 instructors · 15 staff</span></div>
+    <div class="kpi"><small>On leave today</small><b>1</b><span class="delta">Dina Ashraf (sick) · 3 more this week</span></div>
+    <div class="kpi"><small>On probation</small><b>3</b><span class="delta">Kareem Lotfy ends 22 Dec</span></div>
+    <div class="kpi danger"><small>Contracts ending ≤ 60 days</small><b>4</b><span class="delta down">First: Rami Shawky · 15 Jan 2027</span></div>
+  </section>
+
+  <section class="card" aria-labelledby="org-h">
+    <div class="card-h">
+      <h3 id="org-h">Organization chart</h3>
+      <span class="pill plain">Reporting lines · December 2026</span>
+      <span class="sp small muted">Click a person to open the profile</span>
+    </div>
+    <div class="org">
+      <ul>
+        <li>
+          <div class="node top" data-emp="Hesham Ragab"><b>Hesham Ragab</b><small>General manager · Management</small></div>
+          <ul>
+            <li>
+              <div class="node head" data-emp="Nourhan Adel"><b>Nourhan Adel</b><small>Branch manager Giza · Operations lead</small></div>
+              <div class="team"><div class="t">Group leaders</div>
+                <div><a href="#" data-emp="Rana Fawzy">Rana Fawzy</a> <span class="muted">· Giza</span></div>
+                <div><a href="#" data-emp="Mahmoud Saeed">Mahmoud Saeed</a> <span class="muted">· Online</span></div>
+                <div><a href="#" data-emp="Heba Nour">Heba Nour</a> <span class="muted">· Nasr City</span></div>
+                <div><a href="#" data-emp="Yasmin Ezzat">Yasmin Ezzat</a> <span class="muted">· Heliopolis</span></div>
+                <div class="t" style="margin-top:6px">Reception</div>
+                <div><a href="#" data-emp="Mai Khaled">Mai Khaled</a> <span class="muted">· Giza</span></div>
+              </div>
+            </li>
+            <li>
+              <div class="node head acad" data-emp="Amira Soliman"><b>Dr. Amira Soliman</b><small>Education supervisor · Academic</small></div>
+              <div class="team"><div class="t">Instructors · 31</div>
+                <div class="row" style="gap:4px"><span>Giza</span><b class="sp num">11</b></div>
+                <div class="row" style="gap:4px"><span>Nasr City</span><b class="sp num">6</b></div>
+                <div class="row" style="gap:4px"><span>Heliopolis</span><b class="sp num">6</b></div>
+                <div class="row" style="gap:4px"><span>Online</span><b class="sp num">8</b></div>
+                <div style="margin-top:6px"><a href="#" data-filter-to="Instructors">Show all instructors →</a></div>
+              </div>
+            </li>
+            <li>
+              <div class="node head" data-emp="Aya Hamdy"><b>Aya Hamdy</b><small>LC team lead · Sales/LC</small></div>
+              <div class="team"><div class="t">Learning consultants</div>
+                <div><a href="#" data-emp="Kareem Lotfy">Kareem Lotfy</a> <span class="muted">· Nasr City</span></div>
+                <div><a href="#" data-emp="Nesma Ali">Nesma Ali</a> <span class="muted">· Online</span></div>
+              </div>
+            </li>
+            <li><div class="node head" data-emp="Salma Fouad"><b>Salma Fouad</b><small>Marketing · Sales/LC</small></div></li>
+            <li><div class="node head" data-emp="Ghada Mansour"><b>Ghada Mansour</b><small>HR manager · HR</small></div></li>
+            <li><div class="node head" data-emp="Tamer Wahba"><b>Tamer Wahba</b><small>Accountant · Finance</small></div></li>
+            <li><div class="node head" data-emp="Sherif Adly"><b>Sherif Adly</b><small>Logistics coordinator · Logistics</small></div></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="card flush" aria-labelledby="list-h">
+    <div class="card-h">
+      <h3 id="list-h">Employee records</h3>
+      <div class="seg" id="kind-seg" role="group" aria-label="Employee type">
+        <button class="on" data-kind="All">All <span class="muted num">46</span></button>
+        <button data-kind="Instructors">Instructors <span class="muted num">31</span></button>
+        <button data-kind="Staff">Staff <span class="muted num">15</span></button>
+      </div>
+      <div class="sp row" style="gap:8px">
+        <label class="search"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="emp-q" placeholder="Search name or role" aria-label="Search employees"></label>
+        <select class="input sm" id="f-dept" style="width:auto" aria-label="Department"><option value="">All departments</option><option>Academic</option><option>Operations</option><option>Sales/LC</option><option>Finance</option><option>HR</option><option>Logistics</option><option>Management</option></select>
+        <select class="input sm" id="f-br" style="width:auto" aria-label="Branch"><option value="">All branches</option><option>Giza</option><option>Nasr City</option><option>Heliopolis</option><option>Online</option><option>Head office</option></select>
+        <select class="input sm" id="f-st" style="width:auto" aria-label="Status"><option value="">Any status</option><option>Active</option><option>On leave</option><option>Probation</option><option>Notice period</option></select>
+      </div>
+    </div>
+    <div class="tbl-wrap" style="margin-top:12px">
+      <table class="tbl" id="emp-tbl">
+        <thead><tr><th>Employee</th><th>Department</th><th>Branch</th><th>Reports to</th><th>Contract</th><th>Contract end</th><th>Status</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="card-f"><span class="small muted" id="emp-count">Showing 46 of 46</span><span class="sp small muted">Instructor teaching levels, availability and workload: <a href="teachers.html">Teachers</a></span></div>
+  </section>
+
+</main>
+
+<!-- Employee profile drawer -->
+<aside class="drawer" id="d-emp" aria-labelledby="de-name">
+  <div class="modal-h">
+    <span class="avatar ink" id="de-ini">MH</span>
+    <div><h3 id="de-name">Mona Hassan</h3><div class="small muted" id="de-sub">Senior instructor · Academic</div></div>
+    <button class="x" data-close aria-label="Close">×</button>
+  </div>
+  <div class="modal-b">
+    <div class="row" id="de-pills" style="margin-bottom:14px"></div>
+    <div class="tabs" data-tabs>
+      <button class="on" data-tab="de-info">Profile</button>
+      <button data-tab="de-contract">Contract</button>
+      <button data-tab="de-hist">History</button>
+    </div>
+    <div data-pane="de-info">
+      <dl class="dl" style="margin-bottom:16px">
+        <dt>Employee no.</dt><dd class="num" id="de-no">EMP-0107</dd>
+        <dt>Role</dt><dd id="de-role"></dd>
+        <dt>Department</dt><dd id="de-dept"></dd>
+        <dt>Branch</dt><dd id="de-br"></dd>
+        <dt>Reports to</dt><dd id="de-rep"></dd>
+        <dt>Direct reports</dt><dd id="de-dr"></dd>
+        <dt>Mobile</dt><dd class="num" id="de-ph"></dd>
+        <dt>Work email</dt><dd id="de-mail"></dd>
+        <dt>Joined</dt><dd id="de-join"></dd>
+        <dt>System account</dt><dd><span class="pill ok">Active</span> <a class="small" href="accounts.html">Manage access</a></dd>
+      </dl>
+      <div class="card" style="background:var(--paper)" id="de-teach">
+        <div class="lbl">Teaching (instructors only)</div>
+        <dl class="dl"><dt>Levels</dt><dd id="de-lv"></dd><dt>Groups now</dt><dd id="de-grp"></dd><dt>Hours this month</dt><dd class="num" id="de-hrs"></dd></dl>
+      </div>
+    </div>
+    <div data-pane="de-contract" class="hidden">
+      <dl class="dl" style="margin-bottom:16px">
+        <dt>Contract type</dt><dd id="de-ct"></dd>
+        <dt>Contract end</dt><dd id="de-end"></dd>
+        <dt>Probation</dt><dd id="de-prob"></dd>
+        <dt>Annual leave left</dt><dd><span id="de-leave">14</span> of 21 days · <a href="hr-leave.html">Leave</a></dd>
+        <dt>Payroll</dt><dd><a href="hr-payroll.html">December payslip</a> <span class="small muted">(HR / Finance only)</span></dd>
+        <dt>Documents</dt><dd>Signed contract · National ID · Graduation certificate</dd>
+      </dl>
+      <div class="row">
+        <button class="btn sm" data-toast="Renewal draft sent to Ghada Mansour for approval" data-toast-type="ok">Renew contract</button>
+        <button class="btn ghost sm" data-toast="Contract PDF opened">View signed contract</button>
+      </div>
+    </div>
+    <div data-pane="de-hist" class="hidden">
+      <ul class="tl" id="de-tl"></ul>
+    </div>
+  </div>
+  <div class="modal-f">
+    <a class="btn ghost sm" href="hr-reviews.html">Reviews &amp; training</a>
+    <button class="btn sm" data-toast="Profile saved" data-toast-type="ok" data-close-after>Save</button>
+  </div>
+</aside>
+
+<!-- New employee modal -->
+<div class="overlay" id="m-new" role="dialog" aria-modal="true" aria-labelledby="m-new-t">
+  <div class="modal">
+    <div class="modal-h"><h3 id="m-new-t">Add employee</h3><button class="x" data-close aria-label="Close">×</button></div>
+    <div class="modal-b">
+      <div class="grid g2" style="gap:0 14px">
+        <label class="field"><span>Full name</span><input class="input" value="Rania Elsayed"></label>
+        <label class="field"><span>Mobile</span><input class="input" value="010 9821 4467"></label>
+        <label class="field"><span>Role</span><select class="input"><option>Instructor</option><option>Group leader</option><option>Learning consultant</option><option>Reception</option><option>Accountant</option></select></label>
+        <label class="field"><span>Department</span><select class="input"><option>Academic</option><option>Operations</option><option>Sales/LC</option><option>Finance</option><option>HR</option><option>Logistics</option><option>Management</option></select></label>
+        <label class="field"><span>Branch</span><select class="input"><option>Heliopolis</option><option>Giza</option><option>Nasr City</option><option>Online</option></select></label>
+        <label class="field"><span>Reports to</span><select class="input"><option>Dr. Amira Soliman</option><option>Nourhan Adel</option><option>Aya Hamdy</option></select></label>
+        <label class="field"><span>Contract type</span><select class="input"><option>Part-time</option><option>Full-time</option><option>Freelance (hourly)</option></select></label>
+        <label class="field"><span>Start date</span><input class="input" value="3 Jan 2027"></label>
+      </div>
+      <div class="alert info"><span>ⓘ</span><div>Saving starts the <b>instructor setup</b> workflow: contract signature, system account, Zoom licence and a 3-month probation review in Reviews.</div></div>
+    </div>
+    <div class="modal-f"><button class="btn ghost" data-close>Cancel</button><button class="btn red" data-toast="Rania Elsayed added · setup tasks sent to Ghada Mansour and Sherif Adly" data-toast-type="ok" data-close-after>Create employee</button></div>
+  </div>
+</div>
+
+<script src="../assets/js/app.js"></script>
+<script>
+(function () {
+  // name, role, dept, branch, reports to, contract, end, status, joined, levels (instructors), groups
+  const A = "Dr. Amira Soliman";
+  const E = [
+    ["Hesham Ragab","General manager","Management","Head office","Board of directors","Full-time","Open-ended","Active","Mar 2015"],
+    ["Nourhan Adel","Branch manager · Giza","Management","Giza","Hesham Ragab","Full-time","Open-ended","Active","Sep 2018"],
+    ["Amira Soliman","Education supervisor","Academic","Head office","Hesham Ragab","Full-time","Open-ended","Active","Feb 2017"],
+    ["Ghada Mansour","HR manager","HR","Head office","Hesham Ragab","Full-time","Open-ended","Active","Jan 2020"],
+    ["Tamer Wahba","Accountant","Finance","Head office","Hesham Ragab","Full-time","Open-ended","Active","Jun 2019"],
+    ["Sherif Adly","Logistics coordinator","Logistics","Head office","Hesham Ragab","Full-time","30 Jun 2027","Active","Oct 2021"],
+    ["Salma Fouad","Marketing specialist","Sales/LC","Head office","Hesham Ragab","Full-time","30 Jun 2027","Active","Apr 2023"],
+    ["Aya Hamdy","LC team lead","Sales/LC","Giza","Hesham Ragab","Full-time","Open-ended","Active","Aug 2020"],
+    ["Kareem Lotfy","Learning consultant","Sales/LC","Nasr City","Aya Hamdy","Full-time","22 Sep 2027","Probation","Sep 2026"],
+    ["Nesma Ali","Learning consultant","Sales/LC","Online","Aya Hamdy","Full-time","10 Feb 2027","Active","Feb 2025"],
+    ["Rana Fawzy","Group leader","Operations","Giza","Nourhan Adel","Full-time","Open-ended","Active","Nov 2021"],
+    ["Mahmoud Saeed","Group leader","Operations","Online","Nourhan Adel","Full-time","31 Aug 2027","Active","Mar 2022"],
+    ["Heba Nour","Group leader","Operations","Nasr City","Nourhan Adel","Full-time","31 Aug 2027","Active","Jan 2023"],
+    ["Yasmin Ezzat","Group leader","Operations","Heliopolis","Nourhan Adel","Full-time","31 Aug 2027","Active","May 2023"],
+    ["Mai Khaled","Receptionist","Operations","Giza","Nourhan Adel","Full-time","Open-ended","Active","Jul 2022"],
+    ["Mona Hassan","Senior instructor","Academic","Giza","A","Full-time","Open-ended","Active","Sep 2019","A2 · B1","G-118, G-121, G-122, G-131",72],
+    ["Karim Fawzy","Instructor","Academic","Giza","A","Full-time","Open-ended","Active","Feb 2020","B1 · B2","G-109, G-102 (2nd), G-126",66],
+    ["Sara Mostafa","Instructor","Academic","Giza","A","Full-time","Open-ended","Active","Oct 2021","A1","G-117, G-125, G-106, G-110",78],
+    ["Ahmed Nabil","Instructor","Academic","Giza","A","Part-time","31 Jan 2027","Active","Feb 2024","A2","G-112, G-114, G-127, G-130",58],
+    ["Hany Gamal","Senior instructor","Academic","Giza","A","Full-time","Open-ended","Active","Jan 2016","B2 · C1","G-102, G-099",48],
+    ["Laila Samir","Instructor","Academic","Giza","A","Part-time","30 Jun 2027","Active","Mar 2022","Konversation","G-120, G-131 (2nd), G-099 (2nd)",40],
+    ["Mohamed Atef","Instructor","Academic","Giza","A","Full-time","Open-ended","Active","Jun 2021","A1","G-119",64],
+    ["Reem Abdelaziz","Instructor","Academic","Giza","A","Part-time","30 Jun 2027","Active","Sep 2023","Prüfungsvorbereitung","Goethe B1 prep",36],
+    ["Bassem Naguib","Instructor","Academic","Giza","A","Part-time","30 Jun 2027","Active","Jan 2024","A2","G-123",42],
+    ["Ola Mahrous","Instructor","Academic","Giza","A","Part-time","30 Jun 2027","Active","Mar 2024","B1","G-124",44],
+    ["Nermeen Fathallah","Instructor","Academic","Giza","A","Full-time","Open-ended","Active","Nov 2020","B2","G-105",62],
+    ["Omar Tarek","Instructor","Academic","Nasr City","A","Full-time","Open-ended","Active","Aug 2021","A1","G-115, G-117 (2nd)",68],
+    ["Rami Shawky","Instructor","Academic","Nasr City","A","Freelance","15 Jan 2027","Active","Jul 2025","A2","G-116",36],
+    ["Noha Gaber","Instructor","Academic","Nasr City","A","Full-time","Open-ended","Active","May 2022","B2","G-111",60],
+    ["Eman Saleh","Instructor","Academic","Nasr City","A","Part-time","30 Jun 2027","Active","Feb 2024","A1","G-129",40],
+    ["Marwa Hegazy","Instructor","Academic","Nasr City","A","Full-time","Open-ended","Active","Sep 2022","B1","G-113",64],
+    ["Asmaa Shalaby","Instructor","Academic","Nasr City","A","Freelance","31 Mar 2027","Active","Oct 2025","A2","G-132",30],
+    ["Dina Ashraf","Instructor","Academic","Heliopolis","A","Full-time","Open-ended","On leave","Jan 2021","B1","G-103, G-097, G-109 (2nd)",54],
+    ["Yara Mounir","Instructor","Academic","Heliopolis","A","Part-time","28 Jan 2027","Active","Jan 2025","B1","G-107",40],
+    ["Sherine Lotfy","Instructor","Academic","Heliopolis","A","Full-time","Open-ended","Active","Apr 2021","A1","G-101, G-108",66],
+    ["Dalia Kamel","Instructor","Academic","Heliopolis","A","Part-time","30 Jun 2027","Active","Aug 2024","A2","G-104",38],
+    ["Walid Farouk","Instructor","Academic","Heliopolis","A","Full-time","Open-ended","Active","Feb 2019","C1","G-100",52],
+    ["Islam Ramadan","Instructor","Academic","Heliopolis","A","Part-time","14 Aug 2027","Probation","Nov 2026","A1","G-133",24],
+    ["Nadia Fikry","Instructor","Academic","Online","A","Freelance","8 Jul 2027","Probation","Oct 2026","A1","G-134",30],
+    ["Tarek Helmy","Instructor","Academic","Online","A","Freelance","31 Mar 2027","Active","Jun 2023","C1","G-098",36],
+    ["Amr Saber","Instructor","Academic","Online","A","Freelance","31 Mar 2027","Active","Mar 2024","A2","G-135",42],
+    ["Hossam Badr","Instructor","Academic","Online","A","Freelance","31 Mar 2027","Active","Sep 2024","B1","G-126 (2nd), G-136",48],
+    ["Khaled Mansy","Instructor","Academic","Online","A","Freelance","31 Dec 2026","Notice period","May 2023","B2","G-137",33],
+    ["Injy Raafat","Instructor","Academic","Online","A","Freelance","31 Mar 2027","Active","Jan 2025","Konversation","Konversation online",27],
+    ["Sameh Zaki","Instructor","Academic","Online","A","Freelance","31 Mar 2027","Active","Apr 2025","A1","G-138",36],
+    ["Ayman Hafez","Instructor","Academic","Online","A","Freelance","31 Mar 2027","Active","Nov 2024","Prüfungsvorbereitung","Goethe A2 prep online",30]
+  ];
+  const EXPIRING = ["15 Jan 2027", "28 Jan 2027", "31 Jan 2027", "10 Feb 2027"];
+  const PROB = { "Kareem Lotfy": "ends 22 Dec 2026", "Islam Ramadan": "ends 14 Feb 2027", "Nadia Fikry": "ends 8 Jan 2027" };
+  const disp = (n) => (n === "Amira Soliman" ? "Dr. Amira Soliman" : n);
+  const ini = (n) => n.split(" ").map((w) => w[0]).join("").slice(0, 2);
+  const stPill = (s) => ({ Active: "ok", "On leave": "warn", Probation: "gold", "Notice period": "bad" }[s] || "plain");
+  const rows = E.map((e, i) => {
+    const rep = e[4] === "A" ? A : e[4];
+    const ins = e[2] === "Academic" && e[1] !== "Education supervisor";
+    const exp = EXPIRING.includes(e[6]);
+    const ctLabel = e[5] === "Freelance" ? "Freelance (hourly)" : e[5];
+    return { i, name: e[0], role: e[1], dept: e[2], br: e[3], rep, ct: ctLabel, end: e[6], st: e[7], join: e[8], lv: e[9], grp: e[10], hrs: e[11], ins, exp };
+  });
+  const tb = document.querySelector("#emp-tbl tbody");
+  tb.innerHTML = rows.map((r) =>
+    '<tr data-i="' + r.i + '"><td><div class="person"><span class="avatar' + (r.ins ? "" : " ink") + '">' + ini(r.name) + '</span><div><b>' + disp(r.name) + '</b><div class="small muted">' + r.role + (r.lv ? " · " + r.lv : "") + '</div></div></div></td>' +
+    '<td><span class="dept">' + r.dept + '</span></td><td>' + r.br + '</td><td>' + r.rep + '</td><td>' + r.ct + '</td>' +
+    '<td>' + (r.exp ? '<span class="pill bad">' + r.end + '</span>' : '<span class="num">' + r.end + '</span>') + '</td>' +
+    '<td><span class="pill ' + stPill(r.st) + '">' + r.st + '</span></td></tr>').join("");
+
+  let kind = "All";
+  const q = document.getElementById("emp-q"), fd = document.getElementById("f-dept"), fb = document.getElementById("f-br"), fs = document.getElementById("f-st");
+  function apply() {
+    const s = q.value.trim().toLowerCase();
+    let n = 0;
+    tb.querySelectorAll("tr").forEach((tr) => {
+      const r = rows[+tr.dataset.i];
+      const ok = (kind === "All" || (kind === "Instructors") === r.ins) &&
+        (!fd.value || r.dept === fd.value) && (!fb.value || r.br === fb.value) && (!fs.value || r.st === fs.value) &&
+        (!s || tr.textContent.toLowerCase().includes(s));
+      tr.hidden = !ok; if (ok) n++;
+    });
+    document.getElementById("emp-count").textContent = "Showing " + n + " of 46";
+  }
+  [q, fd, fb, fs].forEach((el) => el.addEventListener("input", apply));
+  const seg = document.getElementById("kind-seg");
+  function setKind(k) { kind = k; seg.querySelectorAll("button").forEach((b) => b.classList.toggle("on", b.dataset.kind === k)); apply(); }
+  seg.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) setKind(b.dataset.kind); });
+  document.querySelector("[data-filter-to]").addEventListener("click", (e) => { e.preventDefault(); setKind("Instructors"); document.getElementById("list-h").scrollIntoView({ behavior: "smooth" }); });
+
+  const set = (id, v) => { document.getElementById(id).textContent = v; };
+  function openEmp(r) {
+    set("de-ini", ini(r.name)); set("de-name", disp(r.name)); set("de-sub", r.role + " · " + r.dept + " · " + r.br);
+    document.getElementById("de-pills").innerHTML = '<span class="pill ' + stPill(r.st) + '">' + r.st + '</span><span class="pill plain">' + r.ct + '</span>' + (r.exp ? '<span class="pill bad">Contract ends ' + r.end + '</span>' : "");
+    set("de-no", "EMP-" + String(101 + r.i).padStart(4, "0")); set("de-role", r.role); set("de-dept", r.dept); set("de-br", r.br === "Giza" && r.name === "Mona Hassan" ? "Giza · Online" : r.br); set("de-rep", r.rep);
+    const drs = rows.filter((x) => x.rep === disp(r.name)).map((x) => disp(x.name));
+    set("de-dr", drs.length ? (drs.length > 4 ? drs.length + " people (" + drs.slice(0, 3).join(", ") + " …)" : drs.join(", ")) : "None");
+    set("de-ph", ["010", "011", "012", "015"][r.i % 4] + " " + (1000 + (2100 + r.i * 137) % 9000) + " " + (1000 + (4100 + r.i * 291) % 9000));
+    set("de-mail", r.name.toLowerCase().replace(/ /g, ".") + "@dfa-eg.com"); set("de-join", r.join);
+    document.getElementById("de-teach").hidden = !r.ins;
+    if (r.ins) { set("de-lv", r.lv); set("de-grp", r.grp); set("de-hrs", r.hrs + " h (December so far)"); }
+    set("de-ct", r.ct); set("de-end", r.end); set("de-prob", PROB[r.name] || "Completed"); set("de-leave", 6 + (r.i * 5) % 15);
+    document.getElementById("de-tl").innerHTML =
+      (r.exp ? '<li class="r"><b>Contract renewal due</b> — HR alert sent to Ghada Mansour<small>17 Dec 2026 · automatic</small></li>' : "") +
+      (r.st === "Notice period" ? '<li class="r"><b>Resignation received</b> — last working day 31 Dec 2026<small>1 Dec 2026 · Ghada Mansour</small></li>' : "") +
+      (r.ins ? '<li class="g"><b>Classroom observation</b> — see Reviews &amp; training<small>Nov 2026 · Dr. Amira Soliman</small></li>' : "") +
+      '<li><b>Annual leave taken</b><small>Oct 2026</small></li>' +
+      (r.join.indexOf("2026") === -1 ? '<li class="g"><b>Annual review completed</b> · meets expectations<small>Jan 2026 · ' + r.rep + '</small></li>' : "") +
+      '<li><b>Joined DFA</b> as ' + r.role.toLowerCase() + '<small>' + r.join + '</small></li>';
+    // reset drawer tabs
+    document.querySelectorAll('#d-emp [data-tab]').forEach((b, k) => b.classList.toggle("on", k === 0));
+    document.querySelectorAll('#d-emp [data-pane]').forEach((p, k) => p.classList.toggle("hidden", k !== 0));
+    DFAopen("d-emp");
+  }
+  tb.addEventListener("click", (e) => { const tr = e.target.closest("tr"); if (tr) openEmp(rows[+tr.dataset.i]); });
+  document.querySelectorAll("[data-emp]").forEach((el) => el.addEventListener("click", (e) => {
+    e.preventDefault();
+    const r = rows.find((x) => x.name === el.dataset.emp); if (r) openEmp(r);
+  }));
+})();
+</script>
+</body>
+</html>

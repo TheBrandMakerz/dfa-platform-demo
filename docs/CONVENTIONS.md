@@ -64,3 +64,27 @@ Dates: today is **Wednesday 17 December 2026**.
 ## What this demo must show (why the client buys it)
 
 The current setup is two disconnected systems (a Laravel admin portal and an ASP.NET evaluation portal) with duplicate data, no HTTPS, manual scheduling, quizzes that silently fail to start, teachers who can't edit grades, no review step before submitting an exam. The new platform is **one system**: one student record from first call → placement test → group → payments → classes → exams → certificate. Pages should quietly make that point (e.g. a student profile shows leads history, invoices, attendance and exam results together; an exam can't be opened unless the group dates are set and the page tells you why).
+
+## Additions for the client's requirements (December 2026)
+
+The client sent "System Upgrade Requirements" (8 sections: student services, academic, operations, logistics, management reporting, HR & payroll, finance, access & workflows). New pages and features must use these canonical facts:
+
+People:
+- Operations group leaders (every group has one, plus a primary and a secondary instructor): **Rana Fawzy** (Giza), **Mahmoud Saeed** (Online), **Heba Nour** (Nasr City), **Yasmin Ezzat** (Heliopolis).
+- Learning consultants (LC team, sales): **Aya Hamdy**, **Kareem Lotfy**, **Nesma Ali**. Reception: Mai Khaled.
+- Education supervisor (technical / academic complaints): **Dr. Amira Soliman**.
+- Logistics coordinator (confirms new groups): **Sherif Adly**.
+- HR manager: **Ghada Mansour**. Accountant: **Tamer Wahba**. Marketing: **Salma Fouad**.
+- Staff total: 46 accounts (31 instructors, 15 staff).
+- G-131: group leader Mahmoud Saeed, primary Mona Hassan, secondary Laila Samir. G-121: group leader Rana Fawzy, primary Mona Hassan, secondary Ahmed Nabil.
+
+Rules (configurable in Settings, shown wherever they apply):
+- Next-level eligibility: quiz average ≥ 60%, end-of-level exam ≥ 60 / 100, oral ≥ 12 / 20, attendance ≥ 75%, participation ≥ 50%. Youssef: quizzes 78%, exam 82, oral 18/20, attendance 89%, participation 85% → eligible.
+- Recording replays: 3 per recording automatically; more needs an approved exception.
+- Retake exam fee: EGP 500, booked and paid online.
+- Attendance: 10+ minutes late = late; 3 absences in a level = follow-up call; 5 = dropout risk (a guide for staff, never an automatic judgement).
+- Retention eligibility excludes: C1 finishers, failed, dropped, family-reunion students.
+- Required documents before a profile is approved: signed contract + national ID or passport.
+- Group planning: next groups planned ≥ 1 month before current groups end, then confirmed by Logistics.
+- Payment links: new enrolment, next level, retake exam (sent by SMS / WhatsApp, valid 48 h).
+- AI policy: AI may suggest scores for writing/speaking; a teacher always approves; AI-writing detection is only a flag for review, never a reason to fail.

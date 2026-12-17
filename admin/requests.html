@@ -33,23 +33,30 @@
   .chk li { font-size: 13px; align-items: flex-start; }
   .chk .t { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; flex: none; background: var(--ok-bg); color: var(--ok); font-weight: 700; }
   .chk .t.w { background: var(--warn-bg); color: var(--warn); }
+  .crec { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px 16px; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin-bottom: 14px; font-size: 13px; }
+  .crec span { display: block; color: var(--muted); font-size: 11.5px; }
+  .att-f { display: inline-flex; gap: 6px; align-items: center; border: 1px solid var(--line); border-radius: 8px; padding: 4px 10px; font-size: 12.5px; background: #fff; text-decoration: none; }
+  #t-rep td, #t-rep th { padding: 8px 10px; }
 </style>
 </head>
 <body data-app="admin" data-page="requests" data-root="../" data-title="Requests &amp; complaints" data-crumbs="Management">
 
 <template id="top-actions">
   <button class="btn ghost sm" data-toast="Exported requests-december-2026.xlsx">Export</button>
-  <button class="btn red sm" data-toast="New request form: choose a student first">+ New request</button>
+  <button class="btn ghost sm" data-toast="New request form: choose a student first">+ New request</button>
+  <button class="btn red sm" data-open="m-cmp">+ New complaint</button>
 </template>
 
 <main id="content">
 
   <section class="grid g4" aria-label="Request figures">
     <div class="kpi"><small>Open requests</small><b>7</b><span class="delta">4 Giza · 2 Online · 1 Nasr City</span></div>
-    <div class="kpi danger"><small>Past SLA</small><b>1</b><span class="delta down">Refund · Dalia Fekry</span></div>
+    <div class="kpi danger"><small>Past SLA</small><b>1</b><span class="delta down">Refund · Dalia Fekry · owner alerted</span></div>
     <div class="kpi"><small>Average first reply</small><b>1 h 48 m</b><span class="delta up">▼ 2 h faster than November</span></div>
     <div class="kpi"><small>Closed this week</small><b>23</b><span class="delta">91% within SLA · 4.6 / 5 satisfaction</span></div>
   </section>
+
+  <div class="alert bad" id="sla-alert"><span>⚠</span><div><b>SLA exceeded · REQ-2026-0409 · refund for Dalia Fekry.</b> SLA was 24 h, now overdue 1 h 10 m. Owner <b>Nourhan Adel</b> was alerted at 11:20 in the portal and by email; if still open at 16:00 it escalates to the Giza operations lead.</div><div class="sp row" style="gap:6px;flex:none"><button class="btn sm" id="open-rq2">Open case</button><button class="btn ghost sm" data-toast="Escalated · Rana Fawzy and Nourhan Adel notified">Escalate now</button></div></div>
 
   <section class="inbox">
     <div class="card rq-list">
@@ -60,11 +67,11 @@
       <div data-tabs="rq-detail" style="border-top:1px solid var(--line)">
         <button class="rq on" data-tab="rq1"><div class="top"><span class="pill gold">Group change</span><span class="sla warn sp">5 h 20 m left</span></div><div class="who" style="margin-top:6px">Youssef Ibrahim</div><p>Move from G-131 (Online) to G-121 (Giza, Sat / Tue 10:00) from January.</p><div class="meta"><span class="avatar" style="width:20px;height:20px;font-size:9px">MK</span>Mai Khaled<span class="sp" id="st-rq1"><span class="pill plain">New</span></span></div></button>
         <button class="rq" data-tab="rq2"><div class="top"><span class="pill bad">Refund</span><span class="sla bad sp">Overdue 1 h 10 m</span></div><div class="who" style="margin-top:6px">Dalia Fekry</div><p>Refund for Konversation — travelling to Germany on 5 Jan.</p><div class="meta"><span class="avatar ink" style="width:20px;height:20px;font-size:9px">NA</span>Nourhan Adel<span class="sp" id="st-rq2"><span class="pill warn">Needs approval</span></span></div></button>
-        <button class="rq" data-tab="rq3"><div class="top"><span class="pill ink">Complaint</span><span class="sla warn sp">2 h left</span></div><div class="who" style="margin-top:6px">Youmna Khaled</div><p>Air conditioning in Leipzig not working during the B2.1 class.</p><div class="meta"><span class="avatar ink" style="width:20px;height:20px;font-size:9px">NA</span>Nourhan Adel<span class="sp"><span class="pill warn">In progress</span></span></div></button>
+        <button class="rq" data-tab="rq3"><div class="top"><span class="pill ink">Complaint</span><span class="sla warn sp">2 h left</span></div><div class="who" style="margin-top:6px">Youmna Khaled</div><p>Air conditioning in Leipzig not working during the B2.1 class. 1 photo attached.</p><div class="meta"><span class="avatar ink" style="width:20px;height:20px;font-size:9px">NA</span>Nourhan Adel<span class="sp"><span class="pill warn">In progress</span></span></div></button>
         <button class="rq" data-tab="rq4"><div class="top"><span class="pill ok">Certificate</span><span class="sla ok sp">1 day left</span></div><div class="who" style="margin-top:6px">Nada Sherif</div><p>A2 certificate needed for a visa appointment on 5 Jan.</p><div class="meta"><span class="avatar" style="width:20px;height:20px;font-size:9px">MK</span>Mai Khaled<span class="sp"><span class="pill plain">New</span></span></div></button>
         <button class="rq" data-tab="rq5"><div class="top"><span class="pill online">Freeze</span><span class="sla ok sp">1 day 4 h left</span></div><div class="who" style="margin-top:6px">Bassel Nader</div><p>Freeze for one month — university exams in January.</p><div class="meta"><span class="avatar" style="width:20px;height:20px;font-size:9px">MK</span>Mai Khaled<span class="sp"><span class="pill plain">New</span></span></div></button>
         <button class="rq" data-tab="rq6"><div class="top"><span class="pill gold">Group change</span><span class="sla ok sp">9 h left</span></div><div class="who" style="margin-top:6px">Farah Essam</div><p>Switch Prüfungsvorbereitung from morning to evening.</p><div class="meta"><span class="avatar" style="width:20px;height:20px;font-size:9px">DA</span>Dina Ashraf<span class="sp"><span class="pill warn">Waiting for student</span></span></div></button>
-        <button class="rq" data-tab="rq7"><div class="top"><span class="pill ink">Complaint</span><span class="sla ok sp">6 h left</span></div><div class="who" style="margin-top:6px">Habiba Wael</div><p>Recording of the 15 Dec class is not in her account.</p><div class="meta"><span class="avatar red" style="width:20px;height:20px;font-size:9px">MH</span>Mona Hassan<span class="sp"><span class="pill warn">In progress</span></span></div></button>
+        <button class="rq" data-tab="rq7"><div class="top"><span class="pill ink">Complaint</span><span class="sla ok sp">6 h left</span></div><div class="who" style="margin-top:6px">Habiba Wael</div><p>Recording of the 15 Dec class is not in her account.</p><div class="meta"><span class="avatar ink" style="width:20px;height:20px;font-size:9px">AS</span>Dr. Amira Soliman · auto-routed<span class="sp"><span class="pill warn">In progress</span></span></div></button>
       </div>
     </div>
 
@@ -146,11 +153,22 @@
 
       <!-- Youmna: complaint -->
       <div class="card hidden" data-pane="rq3">
-        <div class="card-h"><span class="avatar">YK</span><div><h3>Youmna Khaled · complaint</h3><div class="small muted">REQ-2026-0411 · student account · 16 Dec 2026, 21:05 · G-102</div></div><span class="sp sla warn">2 h left</span></div>
+        <div class="card-h"><span class="avatar">YK</span><div><h3>Youmna Khaled · complaint</h3><div class="small muted">REQ-2026-0411 · submitted by the student in her account · 16 Dec 2026, 21:05 · G-102</div></div><span class="sp sla warn">2 h left</span></div>
+        <div class="crec">
+          <div><span>Type</span>Facilities · room equipment</div>
+          <div><span>Created by</span>Youmna Khaled (student)</div>
+          <div><span>Branch</span>Giza · Leipzig</div>
+          <div><span>Instructor</span>Hany Gamal · G-102</div>
+          <div><span>Owner</span>Nourhan Adel</div>
+          <div><span>Priority</span><span class="pill warn" style="display:inline-flex">High · 2nd time</span></div>
+          <div><span>SLA</span>24 h · due today 21:05</div>
+          <div><span>Attachments</span><a class="att-f" href="#" data-toast="leipzig-ac-16-dec.jpg · 1.2 MB · opened in viewer">leipzig-ac-16-dec.jpg</a></div>
+        </div>
         <div class="msg"><span class="avatar">YK</span><div><div class="bub">The air conditioning in Leipzig didn't work again yesterday. It was very hot for three hours and hard to concentrate. This is the second time this month.</div><small>Youmna · 16 Dec, 21:05</small></div></div>
         <div class="msg staff"><span class="avatar ink">NA</span><div><div class="bub">I'm sorry, Youmna. The technician comes today at 12:00. If it isn't fixed, G-102 moves to Kassel tomorrow — you'll get a message before class.</div><small>Nourhan Adel · 09:10</small></div></div>
         <div class="alert warn small"><span>⚠</span><div>2 complaints about Leipzig this month. Task created for maintenance: “Leipzig AC”, due today.</div></div>
-        <div class="card-f" style="margin:16px -18px -18px"><button class="btn ghost sm" data-toast="G-102 moved to Kassel for 18 Dec · students notified">Move class to Kassel</button><div class="sp row" style="gap:8px"><button class="btn red" data-req="rq3" data-res="Resolved">Mark resolved</button></div></div>
+        <label class="field" style="margin-top:12px"><span>Resolution (shown to the student when resolved)</span><textarea class="input" style="min-height:60px">Technician replaced the AC compressor on 17 Dec. G-102 stays in Leipzig; maintenance check added every month.</textarea></label>
+        <div class="card-f" style="margin:16px -18px -18px"><button class="btn ghost sm" data-toast="G-102 moved to Kassel for 18 Dec · students notified">Move class to Kassel</button><button class="btn ghost sm" data-toast="Internal note saved on REQ-2026-0411">Add note</button><div class="sp row" style="gap:8px"><button class="btn red" data-req="rq3" data-res="Resolved">Mark resolved</button></div></div>
       </div>
 
       <!-- Nada: certificate -->
@@ -189,16 +207,87 @@
 
       <!-- Habiba: recording -->
       <div class="card hidden" data-pane="rq7">
-        <div class="card-h"><span class="avatar red">HW</span><div><h3>Habiba Wael · complaint</h3><div class="small muted">REQ-2026-0414 · student account · 17 Dec 2026, 10:22</div></div><span class="sp sla ok">6 h left</span></div>
+        <div class="card-h"><span class="avatar red">HW</span><div><h3>Habiba Wael · complaint</h3><div class="small muted">REQ-2026-0414 · submitted by the student in her account · 17 Dec 2026, 10:22</div></div><span class="sp sla ok">6 h left</span></div>
+        <div class="alert info small" style="margin-bottom:12px"><span>↪</span><div><b>Auto-routed to the education supervisor.</b> Technical and academic complaints go to Dr. Amira Soliman automatically; the group leader (Rana Fawzy) is kept in copy.</div></div>
+        <div class="crec">
+          <div><span>Type</span>Technical · recordings</div>
+          <div><span>Created by</span>Habiba Wael (student)</div>
+          <div><span>Branch</span>Giza · G-121</div>
+          <div><span>Instructor</span>Mona Hassan</div>
+          <div><span>Owner</span>Dr. Amira Soliman</div>
+          <div><span>Priority</span><span class="pill plain" style="display:inline-flex">Normal</span></div>
+          <div><span>SLA</span>8 h · due today 18:22</div>
+          <div><span>Attachments</span><a class="att-f" href="#" data-toast="recordings-screenshot.png · 340 KB · opened in viewer">recordings-screenshot.png</a></div>
+        </div>
         <div class="msg"><span class="avatar red">HW</span><div><div class="bub">The recording of Monday's class isn't in my account. I missed the class and need it for the quiz.</div><small>Habiba · 10:22</small></div></div>
+        <div class="msg note"><span class="avatar ink">AS</span><div><div class="bub">Internal note: Zoom upload failed for G-121 on 15 Dec; re-uploaded manually. Asked IT to add an alert when an upload fails.</div><small>Dr. Amira Soliman · 11:05 · visible to staff only</small></div></div>
         <div class="alert info small"><span>ⓘ</span><div>Zoom finished processing the recording at 10:40. It is now in Recordings &amp; materials with her watermark.</div></div>
+        <label class="field" style="margin-top:12px"><span>Resolution</span><textarea class="input" style="min-height:60px">Recording of 15 Dec uploaded to your account; your 3 replays start counting from today.</textarea></label>
         <div class="card-f" style="margin:16px -18px -18px"><div class="sp row" style="gap:8px"><button class="btn red" data-req="rq7" data-res="Resolved">Reply and resolve</button></div></div>
       </div>
 
     </div>
   </section>
 
+  <section class="card">
+    <div class="card-h"><h3>Monthly complaints report · November 2026</h3><span class="small muted">All branches · 41 complaints · 26 submitted by students in their account</span>
+      <div class="sp row" style="gap:8px"><select class="input sm" style="width:auto" aria-label="Month"><option>November 2026</option><option>October 2026</option><option>December 2026 (so far)</option></select><button class="btn ghost sm" data-toast="complaints-november-2026.xlsx exported (41 cases, 3 sheets)">Export Excel</button></div></div>
+    <div class="grid" style="grid-template-columns:minmax(0,1.7fr) minmax(0,1fr) minmax(0,1fr)">
+      <div class="tbl-wrap">
+        <table class="tbl compact" id="t-rep">
+          <thead><tr><th>Type</th><th>Routed to</th><th class="r">Cases</th><th class="r">SLA met</th><th class="r">Avg. time</th></tr></thead>
+          <tbody>
+            <tr><td>Technical</td><td>Dr. Amira Soliman</td><td class="r num">9</td><td class="r num">89%</td><td class="r num">6 h</td></tr>
+            <tr><td>Academic</td><td>Dr. Amira Soliman</td><td class="r num">7</td><td class="r num">86%</td><td class="r num">1.5 days</td></tr>
+            <tr><td>Facilities</td><td>Branch manager</td><td class="r num">11</td><td class="r num">82%</td><td class="r num">20 h</td></tr>
+            <tr><td>Administrative</td><td>Group leader</td><td class="r num">8</td><td class="r num">100%</td><td class="r num">5 h</td></tr>
+            <tr><td>Financial</td><td>Tamer Wahba</td><td class="r num">6</td><td class="r num">67%</td><td class="r num">2.1 days</td></tr>
+            <tr><td><b>Total</b></td><td></td><td class="r num"><b>41</b></td><td class="r num"><b>85%</b></td><td class="r num"><b>17 h</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <div class="lbl">By branch · SLA met</div>
+        <div class="stack" style="font-size:13px">
+          <div><div class="row"><span>Giza · 17 cases</span><b class="sp num">88%</b></div><div class="bar ok"><i style="width:88%"></i></div></div>
+          <div><div class="row"><span>Nasr City · 9 cases</span><b class="sp num">78%</b></div><div class="bar gold"><i style="width:78%"></i></div></div>
+          <div><div class="row"><span>Heliopolis · 6 cases</span><b class="sp num">83%</b></div><div class="bar"><i style="width:83%"></i></div></div>
+          <div><div class="row"><span>Online · 9 cases</span><b class="sp num">89%</b></div><div class="bar ok"><i style="width:89%"></i></div></div>
+        </div>
+      </div>
+      <div>
+        <div class="lbl">Highlights</div>
+        <ul class="list-plain small">
+          <li><span class="pill bad">6</span><div>SLA exceeded; owners alerted each time, 2 escalated</div></li>
+          <li><span class="pill warn">3</span><div>Repeat complaints about Leipzig room equipment</div></li>
+          <li><span class="pill ok">4.4</span><div>Average student rating of how the complaint was handled</div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
 </main>
+
+<!-- New complaint -->
+<div class="overlay" id="m-cmp" role="dialog" aria-modal="true" aria-labelledby="m-cmp-t">
+  <div class="modal wide">
+    <div class="modal-h"><h3 id="m-cmp-t">New complaint</h3><button class="x" data-close aria-label="Close">×</button></div>
+    <div class="modal-b">
+      <div class="grid g3" style="gap:0 12px">
+        <label class="field"><span>Student</span><select class="input"><option>Omar Khaled · G-118</option><option>Mariam Adel · G-121</option><option>Youssef Ibrahim · G-131</option></select></label>
+        <label class="field"><span>Type</span><select class="input" id="cmp-type"><option>Academic</option><option>Technical</option><option>Facilities</option><option>Administrative</option><option>Financial</option></select></label>
+        <label class="field"><span>Priority</span><select class="input"><option>Normal · SLA 24 h</option><option>High · SLA 8 h</option><option>Urgent · SLA 2 h</option></select></label>
+        <label class="field"><span>Branch</span><select class="input"><option>Giza</option><option>Nasr City</option><option>Heliopolis</option><option>Online</option></select></label>
+        <label class="field"><span>Instructor</span><select class="input"><option>Mona Hassan</option><option>Ahmed Nabil</option><option>Sara Mostafa</option><option>None</option></select></label>
+        <label class="field"><span>Created by</span><select class="input"><option>Nourhan Adel (on behalf of student)</option><option>Mai Khaled (reception)</option></select></label>
+      </div>
+      <label class="field"><span>Description</span><textarea class="input" style="min-height:70px">The pace in G-118 feels too fast since Lektion 5; several students cannot follow the grammar parts.</textarea></label>
+      <div class="row" style="margin-bottom:12px"><button class="btn ghost sm" data-toast="Attachment added: notes-from-call.pdf (84 KB)">+ Attach file</button><span class="small muted">Photos, screenshots or PDF · max 10 MB</span></div>
+      <div class="alert ok" id="cmp-route"><span>↪</span><div></div></div>
+    </div>
+    <div class="modal-f"><button class="btn ghost" data-close>Cancel</button><button class="btn red" id="cmp-save">Create complaint</button></div>
+  </div>
+</div>
 
 <script src="../assets/js/app.js"></script>
 <script>
@@ -207,6 +296,12 @@
     rq1: { Approved: "Youssef moved to G-121 from 20 Dec · invoice adjusted +EGP 600 · WhatsApp sent", Rejected: "Request rejected · Youssef notified with the reason" },
     rq2: { Approved: "Refund EGP 1,485 approved · card refund started · INV-2026-1862 marked Refunded", Rejected: "Refund rejected · Dalia notified" },
   };
+  const ty = document.getElementById("cmp-type"), route = document.querySelector("#cmp-route div");
+  const owners = { Academic: "Dr. Amira Soliman (education supervisor)", Technical: "Dr. Amira Soliman (education supervisor)", Facilities: "Nourhan Adel (branch manager)", Administrative: "the group leader (Rana Fawzy for Giza)", Financial: "Tamer Wahba (accountant)" };
+  const showRoute = () => { route.innerHTML = "<b>Routed automatically to " + owners[ty.value] + ".</b> The owner is alerted if the SLA is exceeded."; };
+  ty.addEventListener("change", showRoute); showRoute();
+  document.getElementById("cmp-save").addEventListener("click", () => { DFAclose(); DFAtoast("REQ-2026-0415 created · " + ty.value + " complaint routed to " + owners[ty.value].split(" (")[0], "ok"); });
+  document.getElementById("open-rq2").addEventListener("click", () => { document.querySelector('.rq[data-tab="rq2"]').click(); document.querySelector('.rq[data-tab="rq2"]').scrollIntoView({ block: "center" }); });
   document.addEventListener("click", (e) => {
     const b = e.target.closest("[data-req]");
     if (!b) return;

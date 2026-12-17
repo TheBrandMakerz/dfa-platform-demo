@@ -24,6 +24,29 @@
   .pay-pick label:has(input:checked) { border: 2px solid var(--ink); background: var(--soft); }
   #t-today td:nth-child(4) { white-space: normal; min-width: 150px; }
   .sms { background: var(--soft); border-radius: 12px; padding: 14px; font-size: 13px; max-width: 360px; }
+  /* role handoffs */
+  .handoff { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+  .ho { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; position: relative; background: #fff; min-width: 0; }
+  .ho .k { font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+  .ho .k i { width: 18px; height: 18px; border-radius: 50%; background: var(--soft); color: var(--muted); display: grid; place-items: center; font-style: normal; font-size: 10.5px; }
+  .ho b { display: block; font-size: 13.5px; font-weight: 500; margin-top: 4px; }
+  .ho .who { display: flex; align-items: center; gap: 6px; font-size: 12.5px; margin-top: 6px; }
+  .ho .who .avatar { width: 22px; height: 22px; font-size: 9.5px; }
+  .ho small { display: block; color: var(--muted); font-size: 11.5px; margin-top: 4px; line-height: 1.4; }
+  .ho.done { background: #f4faf6; border-color: #cfe7d9; }
+  .ho.done .k i { background: var(--ok); color: #fff; }
+  .ho.now { border: 2px solid var(--gold); background: #fffdf3; }
+  .ho.now .k i { background: var(--ink); color: var(--gold); }
+  .ho .btn.link { font-size: 12px; margin-top: 4px; }
+  /* documents */
+  .ficon { width: 34px; height: 40px; border-radius: 6px; background: var(--bad-bg); color: var(--bad); font-size: 10px; font-weight: 700; display: grid; place-items: center; flex: none; }
+  .ficon.id { background: #e6eefc; color: #1f4fa8; }
+  li.got .ficon { background: var(--ok-bg); color: var(--ok); }
+  .chan { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .chan label { border: 1px solid var(--line); border-radius: 8px; padding: 10px; cursor: pointer; font-size: 13px; font-weight: 500; position: relative; }
+  .chan input { position: absolute; opacity: 0; }
+  .chan label:has(input:checked) { border: 2px solid var(--ink); background: var(--soft); }
+  .rep td.sc { font-weight: 600; text-align: end; }
 </style>
 </head>
 <body data-app="admin" data-page="reception" data-root="../" data-title="Register a new student" data-crumbs="Today · Reception · Giza branch">
@@ -34,6 +57,23 @@
 </template>
 
 <main id="content">
+
+  <!-- Role handoffs: who owns each stage of this registration -->
+  <section class="card" aria-label="Registration handoffs" style="padding:14px 16px">
+    <div class="row" style="margin-bottom:10px;gap:10px">
+      <h3 style="font-size:15px">Registration handoffs · Habiba Wael</h3>
+      <span class="small muted">Each team sees the case the moment the previous stage is done. No paper forms, no WhatsApp forwarding.</span>
+      <span class="sp pill plain" id="ho-sla">Workflow REG-26-0912 · on time</span>
+    </div>
+    <div class="handoff" id="handoff">
+      <div class="ho done" data-ho="1"><div class="k"><i>✓</i>Inquiry · LC</div><b>Lead qualified</b><div class="who"><span class="avatar gold">AH</span>Aya Hamdy</div><small>Facebook lead L-3382 · called 12 Dec · test booked</small></div>
+      <div class="ho done" data-ho="2"><div class="k"><i>✓</i>Academic</div><b>Placement &amp; level</b><div class="who"><span class="avatar red">AN</span>Ahmed Nabil</div><small>Written + oral today · recommends A2.1</small><button class="btn link" data-open="m-report">Instructor report</button></div>
+      <div class="ho now" data-ho="3"><div class="k"><i>3</i>Finance</div><b>Payment</b><div class="who"><span class="avatar ink">TW</span>Tamer Wahba</div><small data-ho-note>Desk payment or payment link · Mai Khaled at the desk</small></div>
+      <div class="ho" data-ho="4"><div class="k"><i>4</i>Operations</div><b>Group assignment</b><div class="who"><span class="avatar">RF</span><span data-ho-gl>Rana Fawzy</span></div><small data-ho-note>Group leader confirms the seat once documents are in</small></div>
+      <div class="ho" data-ho="5"><div class="k"><i>5</i>Instructor</div><b>Course start</b><div class="who"><span class="avatar red">MH</span><span data-ho-in>Mona Hassan</span></div><small data-ho-note>Notified when the student joins the group</small></div>
+      <div class="ho" data-ho="6"><div class="k"><i>6</i>Operations</div><b>Follow-up</b><div class="who"><span class="avatar">RF</span><span data-ho-gl>Rana Fawzy</span></div><small>Day-7 call, then after every absence streak</small></div>
+    </div>
+  </section>
 
   <!-- Registration wizard -->
   <section class="card hl" aria-label="Registration">
@@ -53,7 +93,7 @@
       <li class="done" data-go="1">Test result</li>
       <li class="now" data-go="2">Group</li>
       <li data-go="3">Payment</li>
-      <li data-go="4">Account</li>
+      <li data-go="4">Account &amp; documents</li>
     </ol>
 
     <!-- Step 1 + 2 : result and groups -->
@@ -76,6 +116,7 @@
           <div class="skill"><span>Oral</span><div class="bar gold"><i style="width:70%"></i></div><b class="num">14/20</b></div>
           <div class="divider"></div>
           <p class="small muted">Oral interview by Ahmed Nabil: “Good basic communication, needs Perfekt and Nebensätze.” Test fee EGP 300 is waived if she enrols by Wed 24 Dec 2026.</p>
+          <button class="btn ghost sm" style="margin-top:10px" data-open="m-report">Open instructor's assessment report</button>
         </div>
 
         <div>
@@ -128,7 +169,7 @@
     <div data-step="3" class="hidden">
       <div class="grid" style="grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)">
         <div>
-          <div class="alert ok" style="margin-bottom:14px"><span>✓</span><div><b>Seat held:</b> <span id="sel-group">A2.1 · G-121</span>. The seat is reserved for 30 minutes while you take the payment.</div></div>
+          <div class="alert ok" style="margin-bottom:14px"><span>✓</span><div><b>Seat held:</b> <span id="sel-group">A2.1 · G-121</span>. <span id="hold-txt">The seat is reserved for 30 minutes while you take the payment.</span></div></div>
           <div class="grid g2">
             <label class="field"><span>Course</span><select class="input" id="pay-course"><option>A2.1 · 16 lessons · 48 hours</option></select></label>
             <label class="field"><span>Payment plan</span>
@@ -147,14 +188,36 @@
             </label>
             <label class="field"><span>Placement test fee</span><select class="input"><option>Waived (enrols within 7 days)</option><option>Charge EGP 300</option></select></label>
           </div>
-          <div class="lbl">Payment method</div>
-          <div class="pay-pick" style="margin-bottom:14px">
-            <label><input type="radio" name="pm" checked><span>Cash</span></label>
-            <label><input type="radio" name="pm"><span>Card (POS)</span></label>
-            <label><input type="radio" name="pm"><span>InstaPay</span></label>
-            <label><input type="radio" name="pm"><span>Vodafone Cash</span></label>
+          <div class="row" style="margin-bottom:10px">
+            <div class="lbl" style="margin:0">How does she pay?</div>
+            <div class="seg" id="pay-mode" role="group" aria-label="Payment channel">
+              <button class="on" data-mode="desk">At the desk now</button>
+              <button data-mode="link">Send payment link</button>
+            </div>
           </div>
-          <label class="field"><span>Note on receipt</span><input class="input" value="A2.1 · placement test 17 Dec waived"></label>
+          <div id="mode-desk">
+            <div class="pay-pick" style="margin-bottom:14px">
+              <label><input type="radio" name="pm" checked><span>Cash</span></label>
+              <label><input type="radio" name="pm"><span>Card (POS)</span></label>
+              <label><input type="radio" name="pm"><span>InstaPay</span></label>
+              <label><input type="radio" name="pm"><span>Vodafone Cash</span></label>
+            </div>
+            <label class="field"><span>Note on receipt</span><input class="input" value="A2.1 · placement test 17 Dec waived"></label>
+          </div>
+          <div id="mode-link" class="hidden">
+            <div class="grid g2" style="gap:12px">
+              <div><div class="lbl">Send by</div>
+                <div class="chan"><label><input type="radio" name="ch" value="WhatsApp" checked>WhatsApp</label><label><input type="radio" name="ch" value="SMS">SMS</label></div></div>
+              <label class="field"><span>To mobile</span><input class="input num" id="link-mobile" value="011 4589 2210"></label>
+            </div>
+            <div class="sms" style="max-width:none;margin-bottom:10px" id="link-preview">
+              Hallo Habiba, here is your DFA payment link for <b id="lp-group">A2.1 (G-121)</b>: <b id="lp-amt">EGP 4,800</b>.<br>
+              pay.dfa.academy/l/PL-26-3342 · Card, Vodafone Cash, InstaPay or Fawry.<br>
+              Valid 48 hours, until Fri 19 Dec 2026, 10:41. Your seat is held until then.
+            </div>
+            <div class="alert info hidden" id="link-wait"><span>ℹ</span><div style="flex:1"><b>Link PL-26-3342 sent · waiting for payment.</b> Finance (Tamer Wahba) sees it as open; the seat is released automatically if it expires.
+              <div class="row" style="margin-top:8px;gap:8px"><button class="btn sm" id="link-paid">Student paid (demo)</button><button class="btn ghost sm" data-toast="Link sent again by WhatsApp · still valid until Fri 19 Dec, 10:41">Resend</button></div></div></div>
+          </div>
         </div>
         <div class="card" style="background:var(--paper)">
           <div class="card-h"><h3>Summary</h3><span class="sp pill plain" id="sum-branch">In branch</span></div>
@@ -189,6 +252,7 @@
             <dt>Next instalment</dt><dd class="num" id="acc-next">None</dd>
             <dt>Student account</dt><dd>Login: <span class="kbd">011 4589 2210</span> · one-time password sent</dd>
             <dt>Added automatically</dt><dd>Attendance list, catch-up recordings 1 – 8, quiz schedule, invoice</dd>
+            <dt>Profile status</dt><dd id="acc-status"><span class="pill warn">Waiting for documents</span></dd>
           </dl>
           <div class="row">
             <a class="btn" href="students.html">Open student profile</a>
@@ -198,6 +262,15 @@
           </div>
         </div>
         <div>
+          <div class="card" id="docs" style="margin-bottom:14px">
+            <div class="card-h"><h3>Required documents</h3><span class="sp pill warn" id="docs-pill">0 of 2 received</span></div>
+            <ul class="list-plain">
+              <li data-doc="contract"><span class="ficon">PDF</span><div style="flex:1;min-width:0"><b>Signed contract</b><div class="small muted" data-st>Contract DFA-C-26-4471 printed · sign, scan and attach</div></div><button class="btn ghost sm" data-up="contract">Upload scan</button></li>
+              <li data-doc="id"><span class="ficon id">ID</span><div style="flex:1;min-width:0"><b>National ID or passport</b><div class="small muted" data-st>Front and back · JPG or PDF</div></div><button class="btn ghost sm" data-up="id">Scan ID</button></li>
+            </ul>
+            <div class="alert bad" id="docs-alert" style="margin:10px 0 12px"><span>⚠</span><div><b>Profile cannot be approved yet.</b> Both documents are required before Operations confirms the group.</div></div>
+            <button class="btn block" id="docs-approve" disabled>Approve profile</button>
+          </div>
           <div class="lbl">SMS sent to 011 4589 2210 · 10:41</div>
           <div class="sms">
             Welcome to DFA, Habiba! Your class <b id="sms-group">A2.1 (G-121)</b> starts <span id="sms-when">Sat 20 Dec at 10:00, Giza – room Bremen</span>.<br>
@@ -272,12 +345,69 @@
       <label class="field"><span>Student or lead</span><input class="input" value="Rana Magdy · 012 2876 0193"></label>
       <div class="grid g2">
         <label class="field"><span>Type</span><select class="input"><option>In branch · Hamburg room</option><option>Online (link by SMS)</option></select></label>
-        <label class="field"><span>Slot</span><select class="input"><option>Thu 18 Dec · 10:00 (14 seats left)</option><option>Thu 18 Dec · 15:00 (9 seats left)</option><option>Sat 20 Dec · 10:00 (18 seats left)</option></select></label>
+        <label class="field"><span>Written test slot</span><select class="input"><option>Thu 18 Dec · 10:00 (14 seats left)</option><option>Thu 18 Dec · 15:00 (9 seats left)</option><option>Sat 20 Dec · 10:00 (18 seats left)</option></select></label>
+      </div>
+      <div class="grid g2">
+        <label class="field"><span>Oral interview slot</span><select class="input"><option>Thu 18 Dec · 10:50 · Ahmed Nabil</option><option>Thu 18 Dec · 15:50 · Ahmed Nabil</option><option>Sat 20 Dec · 11:00 · Mona Hassan</option></select></label>
+        <label class="field"><span>Booking link for the student</span><select class="input"><option>Send by WhatsApp so she can change the slot</option><option>Do not send</option></select></label>
       </div>
       <label class="field"><span>Fee</span><select class="input"><option>EGP 300 · pay at desk</option><option>EGP 300 · paid online</option></select></label>
       <p class="small muted">The fee is refunded as credit if the student enrols within 7 days.</p>
     </div>
-    <div class="modal-f"><button class="btn ghost" data-close>Cancel</button><button class="btn" data-toast="Placement test booked · SMS confirmation sent" data-toast-type="ok" data-close-after>Book test</button></div>
+    <div class="modal-f"><button class="btn ghost" data-close>Cancel</button><button class="btn" data-toast="Written test and oral interview booked · confirmation and booking link sent by WhatsApp" data-toast-type="ok" data-close-after>Book test</button></div>
+  </div>
+</div>
+
+<!-- Instructor placement assessment report -->
+<div class="overlay" id="m-report" role="dialog" aria-modal="true" aria-labelledby="m-report-t">
+  <div class="modal wide">
+    <div class="modal-h"><h3 id="m-report-t">Placement assessment report · Habiba Wael</h3><span class="pill ok">Submitted</span><button class="x" data-close aria-label="Close">×</button></div>
+    <div class="modal-b">
+      <div class="small muted" style="margin-bottom:14px">PT-26-1198 · Wed 17 Dec 2026 · written test 10:00, Hamburg test room · oral interview 10:40, room Leipzig · submitted from the teacher portal by Ahmed Nabil at 10:58</div>
+      <div class="grid g2" style="gap:18px">
+        <div>
+          <div class="lbl">Written test · 57 / 80</div>
+          <table class="tbl compact rep">
+            <tbody>
+              <tr><td>Reading <span class="muted small">· auto-graded</span></td><td class="sc num">16 / 20</td></tr>
+              <tr><td>Listening <span class="muted small">· auto-graded</span></td><td class="sc num">14 / 20</td></tr>
+              <tr><td>Grammar <span class="muted small">· auto-graded</span></td><td class="sc num">15 / 20</td></tr>
+              <tr><td>Writing <span class="muted small">· rubric, Ahmed Nabil</span></td><td class="sc num">12 / 20</td></tr>
+            </tbody>
+          </table>
+          <p class="small muted" style="margin-top:8px">Writing task: <span lang="de">„Stellen Sie sich vor“</span> (64 words). Clear ideas, Präsens correct, no Perfekt yet, word order errors after <span lang="de">weil</span>.</p>
+        </div>
+        <div>
+          <div class="lbl">Oral interview · 14 / 20</div>
+          <table class="tbl compact rep">
+            <tbody>
+              <tr><td>Fluency</td><td class="sc num">4 / 5</td></tr>
+              <tr><td>Pronunciation</td><td class="sc num">3 / 5</td></tr>
+              <tr><td>Vocabulary</td><td class="sc num">3 / 5</td></tr>
+              <tr><td>Interaction</td><td class="sc num">4 / 5</td></tr>
+            </tbody>
+          </table>
+          <p class="small muted" style="margin-top:8px">Interview topics: <span lang="de">Familie, Arbeit, Wochenende</span>. Understands questions at normal speed, answers in short sentences.</p>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <div class="grid" style="grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px">
+        <div>
+          <div class="lbl">Instructor comments</div>
+          <p style="font-size:14px">Good basic communication and a solid A1 base. Needs the Perfekt and subordinate clauses (<span lang="de">weil, dass</span>) before A2.2. A1.2 would be too easy; A2.1 from lesson 1 or a mid-level group with the catch-up pack both work.</p>
+        </div>
+        <div class="card" style="background:var(--paper)">
+          <div class="lbl">Recommended level</div>
+          <div class="row" style="gap:10px"><span class="lvl-big" style="font-size:34px">A2.1</span><span class="pill ok">Total 71 / 100</span></div>
+          <div class="small muted" style="margin-top:6px">Recommended by Ahmed Nabil · instructor, A2</div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-f">
+      <span class="small muted" style="margin-inline-end:auto">Saved in Habiba's student record with the test papers</span>
+      <button class="btn ghost" data-toast="Review requested from the academic team · Ahmed Nabil is notified">Ask for a second opinion</button>
+      <button class="btn" data-toast="Recommendation accepted · A2.1 groups shown below" data-toast-type="ok" data-close-after>Accept A2.1</button>
+    </div>
   </div>
 </div>
 
@@ -303,7 +433,27 @@
 (function () {
   var cur = 2, sel = { id: "G-121", desc: "A2.1 · G-121 · Sat / Tue 10:00 – 13:00 · Giza, Bremen · Mona Hassan", online: false };
   var WHEN = { "G-121": "Sat 20 Dec at 10:00, Giza – room Bremen", "G-130": "Sat 3 Jan at 13:30, Giza – room Leipzig", "G-131": "Sun 21 Dec at 19:00, online – Zoom DFA-Online-3" };
+  // group leader (Operations) and primary instructor per group
+  var TEAM = { "G-121": ["Rana Fawzy", "RF", "Mona Hassan", "MH"], "G-130": ["Rana Fawzy", "RF", "Ahmed Nabil", "AN"], "G-131": ["Mahmoud Saeed", "MS", "Mona Hassan", "MH"] };
+  var mode = "desk", linkSent = false, docs = {};
+  var $ = function (id) { return document.getElementById(id); };
   var fmt = function (n) { return "EGP " + n.toLocaleString("en-US"); };
+
+  /* handoff strip */
+  function ho(n, state, note) {
+    var el = document.querySelector('[data-ho="' + n + '"]');
+    el.classList.remove("done", "now");
+    if (state) el.classList.add(state);
+    el.querySelector(".k i").textContent = state === "done" ? "✓" : n;
+    var s = el.querySelector("[data-ho-note]");
+    if (note && s) s.textContent = note;
+  }
+  function team() {
+    var t = TEAM[sel.id];
+    document.querySelectorAll("[data-ho-gl]").forEach(function (e) { e.textContent = t[0]; e.previousElementSibling.textContent = t[1]; });
+    document.querySelectorAll("[data-ho-in]").forEach(function (e) { e.textContent = t[2]; e.previousElementSibling.textContent = t[3]; });
+  }
+
   function go(n) {
     cur = n;
     document.querySelectorAll("[data-step]").forEach(function (p) { p.classList.toggle("hidden", +p.dataset.step !== (n === 1 ? 2 : n)); });
@@ -314,38 +464,105 @@
   }
   function calc() {
     var price = sel.online ? 4200 : 4800;
-    var d = Math.round(price * (+document.getElementById("pay-disc").value) / 100);
-    var total = price - d, inst = document.getElementById("pay-plan").value === "inst";
+    var d = Math.round(price * (+$("pay-disc").value) / 100);
+    var total = price - d, inst = $("pay-plan").value === "inst";
     var today = inst ? Math.ceil(total / 2) : total;
-    document.getElementById("sum-price").textContent = fmt(price);
-    document.getElementById("sum-disc").textContent = d ? "− " + fmt(d) : "EGP 0";
-    document.getElementById("sum-total").textContent = fmt(total);
-    document.getElementById("sum-today").textContent = fmt(today);
-    document.getElementById("sum-next").textContent = inst ? fmt(total - today) + " · due Sun 4 Jan 2027" : "None";
-    document.getElementById("sum-branch").textContent = sel.online ? "Online price" : "In branch";
-    document.getElementById("acc-paid").textContent = fmt(today) + " · " + document.querySelector(".pay-pick input:checked + span").textContent;
-    document.getElementById("acc-next").textContent = inst ? fmt(total - today) + " · due Sun 4 Jan 2027" : "None";
+    $("sum-price").textContent = fmt(price);
+    $("sum-disc").textContent = d ? "− " + fmt(d) : "EGP 0";
+    $("sum-total").textContent = fmt(total);
+    $("sum-today").textContent = fmt(today);
+    $("sum-next").textContent = inst ? fmt(total - today) + " · due Sun 4 Jan 2027" : "None";
+    $("sum-branch").textContent = sel.online ? "Online price" : "In branch";
+    $("lp-amt").textContent = fmt(today);
+    $("lp-group").textContent = "A2.1 (" + sel.id + ")";
+    var how = mode === "link" ? "Payment link · Vodafone Cash" : document.querySelector(".pay-pick input:checked + span").textContent;
+    $("acc-paid").textContent = fmt(today) + " · " + how;
+    $("acc-next").textContent = inst ? fmt(total - today) + " · due Sun 4 Jan 2027" : "None";
   }
+  function setMode(m) {
+    mode = m;
+    document.querySelectorAll("#pay-mode button").forEach(function (b) { b.classList.toggle("on", b.dataset.mode === m); });
+    $("mode-desk").classList.toggle("hidden", m !== "desk");
+    $("mode-link").classList.toggle("hidden", m !== "link");
+    $("hold-txt").textContent = m === "link" ? "The seat is held for 48 hours while the payment link is valid." : "The seat is reserved for 30 minutes while you take the payment.";
+    $("pay-confirm").textContent = m === "link" ? (linkSent ? "Waiting for payment …" : "Send link & hold seat 48 h") : "Take payment & create account";
+    $("pay-confirm").disabled = m === "link" && linkSent;
+    ho(3, "now", m === "link" ? (linkSent ? "Link PL-26-3342 sent · waiting for payment" : "Payment link by WhatsApp or SMS · valid 48 h") : "Desk payment or payment link · Mai Khaled at the desk");
+    calc();
+  }
+  function paid(viaLink) {
+    calc();
+    window.DFAtoast(viaLink ? "Paid through link PL-26-3342 · account created · SMS sent" : "Payment recorded · account created · SMS sent", "ok");
+    ho(3, "done", viaLink ? "Paid by link · Vodafone Cash · receipt R-24-08817" : "Paid at the desk · receipt R-24-08817");
+    ho(4, "now", "Waiting for contract + ID, then confirms " + sel.id);
+    go(4);
+  }
+
+  /* required documents */
+  var FILES = { contract: ["Contract_DFA-C-26-4471_signed.pdf · 1.2 MB", "Signed by Habiba Wael and Mai Khaled"], id: ["National_ID_front_back.jpg · 860 KB", "Name and date of birth match the profile"] };
+  function docState() {
+    var n = Object.keys(docs).length;
+    $("docs-pill").textContent = n + " of 2 received";
+    $("docs-pill").className = "sp pill " + (n === 2 ? "ok" : "warn");
+    $("docs-approve").disabled = n < 2;
+    var a = $("docs-alert");
+    if (n === 2) { a.className = "alert ok"; a.innerHTML = "<span>✓</span><div><b>Both documents are in.</b> You can approve the profile now.</div>"; }
+    else { a.innerHTML = "<span>⚠</span><div><b>Profile cannot be approved yet.</b> " + (2 - n) + " of 2 required documents missing: " + ["contract", "id"].filter(function (k) { return !docs[k]; }).map(function (k) { return k === "id" ? "national ID or passport" : "signed contract"; }).join(" and ") + ".</div>"; }
+  }
+
   document.addEventListener("click", function (e) {
     var p = e.target.closest("[data-place]");
     if (p) {
       sel = { id: p.dataset.place, desc: p.dataset.desc, online: p.dataset.online === "1" };
-      document.getElementById("sel-group").textContent = sel.desc;
-      document.getElementById("acc-group").textContent = sel.desc;
-      document.getElementById("sms-group").textContent = "A2.1 (" + sel.id + ")";
-      document.getElementById("sms-when").textContent = WHEN[sel.id];
-      calc(); go(3); return;
+      $("sel-group").textContent = sel.desc;
+      $("acc-group").textContent = sel.desc;
+      $("sms-group").textContent = "A2.1 (" + sel.id + ")";
+      $("sms-when").textContent = WHEN[sel.id];
+      team(); calc(); go(3); return;
     }
-    var b = e.target.closest("[data-go-btn]");
-    if (b) {
-      if (b.dataset.goBtn === "reset") { go(2); window.DFAtoast("Ready for the next student"); return; }
-      if (b.dataset.goBtn === "4") { calc(); window.DFAtoast("Payment recorded · account created · SMS sent", "ok"); }
-      go(+b.dataset.goBtn); return;
+    var md = e.target.closest("#pay-mode [data-mode]");
+    if (md) { setMode(md.dataset.mode); return; }
+    if (e.target.closest("#link-paid")) { paid(true); return; }
+    var up = e.target.closest("[data-up]");
+    if (up) {
+      var k = up.dataset.up, li = up.closest("li");
+      docs[k] = true; li.classList.add("got");
+      li.querySelector("[data-st]").textContent = FILES[k][0] + " · uploaded 10:4" + (k === "id" ? "6" : "4") + " by Mai Khaled · " + FILES[k][1];
+      up.outerHTML = '<span class="pill ok">Received</span>';
+      window.DFAtoast((k === "id" ? "ID" : "Signed contract") + " attached to Habiba Wael's record", "ok");
+      docState(); return;
+    }
+    if (e.target.closest("#docs-approve")) {
+      var b = $("docs-approve");
+      $("docs-alert").classList.add("hidden");
+      b.outerHTML = '<div class="alert ok"><span>✓</span><div><b>Profile approved</b> by Mai Khaled · 10:47. ' + TEAM[sel.id][0] + " (Operations) confirmed the seat in " + sel.id + ".</div></div>";
+      $("acc-status").innerHTML = '<span class="pill ok">Approved · documents complete</span>';
+      ho(4, "done", TEAM[sel.id][0] + " confirmed " + sel.id + " · 10:47");
+      ho(5, "now", TEAM[sel.id][2] + " notified: new student from " + WHEN[sel.id].split(",")[0]);
+      window.DFAtoast("Profile approved · " + TEAM[sel.id][2] + " and the group leader are notified", "ok");
+      return;
+    }
+    var b2 = e.target.closest("[data-go-btn]");
+    if (b2) {
+      if (b2.dataset.goBtn === "reset") {
+        window.DFAtoast("Ready for the next student"); go(2); return;
+      }
+      if (b2.dataset.goBtn === "4") {
+        if (mode === "link") {
+          linkSent = true; setMode("link");
+          $("link-wait").classList.remove("hidden");
+          window.DFAtoast("Payment link sent by " + document.querySelector('input[name="ch"]:checked').value + " to " + $("link-mobile").value + " · valid 48 h", "ok");
+          return;
+        }
+        paid(false); return;
+      }
+      go(+b2.dataset.goBtn); return;
     }
     var s = e.target.closest("#steps li[data-go]");
     if (s && +s.dataset.go <= cur) go(+s.dataset.go);
   });
   document.addEventListener("change", function (e) { if (e.target.closest("[data-step='3']")) calc(); });
+  docState();
 })();
 </script>
 </body>

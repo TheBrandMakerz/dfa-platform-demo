@@ -12,7 +12,12 @@
 <style>
   .drawer.wide { width: min(820px, 100%); }
   #t-teachers tbody tr { cursor: pointer; }
-  #t-teachers td:nth-child(3) { white-space: normal; min-width: 110px; }
+  #t-teachers td:nth-child(2) { white-space: normal; min-width: 120px; }
+  #t-teachers th, #t-teachers td { padding: 9px 10px; }
+  .hrs .bar { width: 56px !important; }
+  #t-teachers td:last-child { white-space: normal; min-width: 130px; }
+  .yes { color: var(--ok); font-weight: 600; }
+  .no { color: var(--muted); }
   .hrs { display: flex; align-items: center; gap: 8px; }
   .hrs .bar { width: 80px; }
   .av { border-collapse: collapse; width: 100%; font-size: 12.5px; }
@@ -38,30 +43,27 @@
     <div class="kpi"><small>Teaching hours this week</small><b>142 h</b><span class="delta">Average 17.8 h per teacher</span></div>
     <div class="kpi"><small>Average student rating</small><b>4.6 / 5</b><span class="delta up">▲ 0.1 vs last term</span></div>
     <div class="kpi danger"><small>Papers waiting to be graded</small><b>20</b><span class="delta down">14 with Ahmed Nabil</span></div>
-    <div class="kpi"><small>Free slots next term</small><b>31</b><span class="delta">Used by Scheduling suggestions</span></div>
+    <div class="kpi"><small>Backup instructors</small><b>6 of 8</b><span class="delta">7 of 8 teach on weekends (Fri / Sat)</span></div>
   </section>
 
   <section class="card flush">
     <div class="toolbar" style="padding:16px 18px 0">
       <div class="search"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input placeholder="Search teacher or level" data-filter="t-teachers" aria-label="Search teachers"></div>
-      <button class="chip on" data-chip>Giza</button>
-      <button class="chip on" data-chip>Nasr City</button>
-      <button class="chip on" data-chip>Heliopolis</button>
-      <button class="chip on" data-chip>Online</button>
-      <span class="sp small muted">Click a teacher for profile, schedule and availability</span>
+      <div class="seg" id="f-emp" aria-label="Employment status"><button class="on" data-f="">All</button><button data-f="Full-time">Full-time</button><button data-f="Part-time">Part-time</button><button data-f="Freelance">Freelance</button><button data-f="backup">Backup</button><button data-f="weekend">Weekends</button></div>
+      <span class="sp small muted">Click a teacher for qualifications, workload, tasks and training</span>
     </div>
     <div class="tbl-wrap">
       <table class="tbl" id="t-teachers">
-        <thead><tr><th>Teacher</th><th>Levels</th><th>Branches</th><th>Groups</th><th>Hours / week</th><th>Attendance</th><th>Pass rate</th><th>Rating</th><th>Grading backlog</th></tr></thead>
+        <thead><tr><th>Teacher</th><th>Levels · branches</th><th>Status</th><th>Weekends · backup</th><th>Groups</th><th>Workload</th><th>Attend. · pass</th><th>Rating</th><th>Results &amp; reports</th></tr></thead>
         <tbody>
-          <tr data-ini="MH" data-lv="A2 / B1" data-br="Giza · Online"><td><div class="person"><span class="avatar red">MH</span><div><b>Mona Hassan</b><div class="small muted">Senior teacher · full time</div></div></div></td><td>A2 · B1</td><td>Giza · Online</td><td class="num">4</td><td><div class="hrs"><div class="bar"><i style="width:75%"></i></div><span class="num">24 h</span></div></td><td class="num">91%</td><td class="num">88%</td><td class="num">4.8</td><td><span class="pill ok">Up to date</span></td></tr>
-          <tr data-ini="KF" data-lv="B1 / B2" data-br="Giza · Nasr City · Online"><td><div class="person"><span class="avatar">KF</span><div><b>Karim Fawzy</b><div class="small muted">Full time</div></div></div></td><td>B1 · B2</td><td>Giza · Nasr City · Online</td><td class="num">3</td><td><div class="hrs"><div class="bar"><i style="width:56%"></i></div><span class="num">18 h</span></div></td><td class="num">84%</td><td class="num">81%</td><td class="num">4.5</td><td><span class="pill warn">6 papers</span></td></tr>
-          <tr data-ini="SM" data-lv="A1" data-br="Giza · Online"><td><div class="person"><span class="avatar gold">SM</span><div><b>Sara Mostafa</b><div class="small" style="color:var(--bad)">⚠ Double-booked Sat 17:00</div></div></div></td><td>A1</td><td>Giza · Online</td><td class="num">5</td><td><div class="hrs"><div class="bar red"><i style="width:94%"></i></div><span class="num">30 h</span></div></td><td class="num">88%</td><td class="num">90%</td><td class="num">4.7</td><td><span class="pill ok">Up to date</span></td></tr>
-          <tr data-ini="AN" data-lv="A2" data-br="Giza"><td><div class="person"><span class="avatar">AN</span><div><b>Ahmed Nabil</b><div class="small muted">Full time · oral examiner</div></div></div></td><td>A2</td><td>Giza</td><td class="num">3</td><td><div class="hrs"><div class="bar"><i style="width:56%"></i></div><span class="num">18 h</span></div></td><td class="num">72%</td><td class="num">69%</td><td class="num">4.1</td><td><span class="pill bad">14 papers</span></td></tr>
-          <tr data-ini="HG" data-lv="B2 / C1" data-br="Giza"><td><div class="person"><span class="avatar ink">HG</span><div><b>Hany Gamal</b><div class="small muted">Part time · Goethe examiner</div></div></div></td><td>B2 · C1 · Prüfung</td><td>Giza</td><td class="num">2</td><td><div class="hrs"><div class="bar"><i style="width:38%"></i></div><span class="num">12 h</span></div></td><td class="num">93%</td><td class="num">94%</td><td class="num">4.9</td><td><span class="pill ok">Up to date</span></td></tr>
-          <tr data-ini="LS" data-lv="Konversation" data-br="Giza · Nasr City"><td><div class="person"><span class="avatar">LS</span><div><b>Laila Samir</b><div class="small muted">Part time · native speaker</div></div></div></td><td>Konversation</td><td>Giza · Nasr City</td><td class="num">2</td><td><div class="hrs"><div class="bar"><i style="width:22%"></i></div><span class="num">7 h</span></div></td><td class="num">89%</td><td class="muted">None</td><td class="num">4.8</td><td><span class="pill ok">No exams</span></td></tr>
-          <tr data-ini="OT" data-lv="A1" data-br="Nasr City"><td><div class="person"><span class="avatar">OT</span><div><b>Omar Tarek</b><div class="small muted">Full time</div></div></div></td><td>A1</td><td>Nasr City</td><td class="num">3</td><td><div class="hrs"><div class="bar"><i style="width:56%"></i></div><span class="num">18 h</span></div></td><td class="num">82%</td><td class="num">86%</td><td class="num">4.4</td><td><span class="pill ok">Up to date</span></td></tr>
-          <tr data-ini="DA" data-lv="B1" data-br="Heliopolis"><td><div class="person"><span class="avatar">DA</span><div><b>Dina Ashraf</b><div class="small muted">Full time</div></div></div></td><td>B1</td><td>Heliopolis</td><td class="num">2</td><td><div class="hrs"><div class="bar"><i style="width:38%"></i></div><span class="num">12 h</span></div></td><td class="num">80%</td><td class="num">83%</td><td class="num">4.3</td><td><span class="pill warn">1 sheet missing</span></td></tr>
+          <tr data-ini="MH" data-lv="A2 / B1" data-br="Giza · Online" data-emp="Full-time" data-backup="yes" data-we="yes"><td><div class="person"><span class="avatar red">MH</span><div><b>Mona Hassan</b><div class="small muted">Senior teacher</div></div></div></td><td>A2 · B1<div class="small muted">Giza · Online</div></td><td><span class="pill ink">Full-time</span></td><td><span class="yes">✓</span> Sat<div><span class="pill ok">Backup</span></div></td><td class="num">4</td><td><div class="hrs"><div class="bar"><i style="width:75%"></i></div><span class="num">24 / 32 h</span></div></td><td class="num">91%<div class="small muted">pass 88%</div></td><td class="num">4.8</td><td><span class="pill ok">Up to date</span></td></tr>
+          <tr data-ini="KF" data-lv="B1 / B2" data-br="Giza · Nasr City · Online" data-emp="Full-time" data-backup="yes" data-we="yes"><td><div class="person"><span class="avatar">KF</span><div><b>Karim Fawzy</b><div class="small muted">Goethe C1 · DaF</div></div></div></td><td>B1 · B2<div class="small muted">Giza · Nasr City · Online</div></td><td><span class="pill ink">Full-time</span></td><td><span class="yes">✓</span> Fri online<div><span class="pill ok">Backup</span></div></td><td class="num">3</td><td><div class="hrs"><div class="bar"><i style="width:56%"></i></div><span class="num">18 / 32 h</span></div></td><td class="num">84%<div class="small muted">pass 81%</div></td><td class="num">4.5</td><td><span class="pill warn">6 papers</span> <button class="btn ghost sm js-remind" data-who="Karim Fawzy">Remind</button></td></tr>
+          <tr data-ini="SM" data-lv="A1" data-br="Giza · Online" data-emp="Full-time" data-backup="no" data-we="yes"><td><div class="person"><span class="avatar gold">SM</span><div><b>Sara Mostafa</b><div class="small" style="color:var(--bad)">⚠ Double-booked Sat 17:00</div></div></div></td><td>A1<div class="small muted">Giza · Online</div></td><td><span class="pill ink">Full-time</span></td><td><span class="yes">✓</span> Sat</td><td class="num">5</td><td><div class="hrs"><div class="bar red"><i style="width:94%"></i></div><span class="num">30 / 32 h</span></div></td><td class="num">88%<div class="small muted">pass 90%</div></td><td class="num">4.7</td><td><span class="pill ok">Up to date</span></td></tr>
+          <tr data-ini="AN" data-lv="A2" data-br="Giza" data-emp="Full-time" data-backup="yes" data-we="yes"><td><div class="person"><span class="avatar">AN</span><div><b>Ahmed Nabil</b><div class="small muted">Oral examiner</div></div></div></td><td>A2<div class="small muted">Giza</div></td><td><span class="pill ink">Full-time</span></td><td><span class="yes">✓</span> Sat<div><span class="pill ok">Backup</span></div></td><td class="num">3</td><td><div class="hrs"><div class="bar"><i style="width:56%"></i></div><span class="num">18 / 32 h</span></div></td><td class="num">72%<div class="small muted">pass 69%</div></td><td class="num">4.1</td><td><span class="pill bad">14 papers · overdue</span> <button class="btn sm js-remind" data-who="Ahmed Nabil">Remind</button></td></tr>
+          <tr data-ini="HG" data-lv="B2 / C1" data-br="Giza" data-emp="Part-time" data-backup="yes" data-we="yes"><td><div class="person"><span class="avatar ink">HG</span><div><b>Hany Gamal</b><div class="small muted">Goethe examiner</div></div></div></td><td>B2 · C1 · Prüfung<div class="small muted">Giza</div></td><td><span class="pill gold">Part-time</span></td><td><span class="yes">✓</span> Fri · Sat<div><span class="pill ok">Backup</span></div></td><td class="num">2</td><td><div class="hrs"><div class="bar"><i style="width:38%"></i></div><span class="num">12 / 16 h</span></div></td><td class="num">93%<div class="small muted">pass 94%</div></td><td class="num">4.9</td><td><span class="pill ok">Up to date</span></td></tr>
+          <tr data-ini="LS" data-lv="Konversation" data-br="Giza · Nasr City" data-emp="Freelance" data-backup="yes" data-we="yes"><td><div class="person"><span class="avatar">LS</span><div><b>Laila Samir</b><div class="small muted">Native speaker</div></div></div></td><td>Konversation<div class="small muted">Giza · Nasr City</div></td><td><span class="pill plain">Freelance</span></td><td><span class="yes">✓</span> Fri · Sat<div><span class="pill ok">Backup</span></div></td><td class="num">2</td><td><div class="hrs"><div class="bar"><i style="width:22%"></i></div><span class="num">7 h</span></div></td><td class="num">89%<div class="small muted">no exams</div></td><td class="num">4.8</td><td><span class="pill ok">No exams</span></td></tr>
+          <tr data-ini="OT" data-lv="A1" data-br="Nasr City" data-emp="Full-time" data-backup="no" data-we="no"><td><div class="person"><span class="avatar">OT</span><div><b>Omar Tarek</b><div class="small muted">Goethe C1 · DaF</div></div></div></td><td>A1<div class="small muted">Nasr City</div></td><td><span class="pill ink">Full-time</span></td><td><span class="no">No</span></td><td class="num">3</td><td><div class="hrs"><div class="bar"><i style="width:56%"></i></div><span class="num">18 / 32 h</span></div></td><td class="num">82%<div class="small muted">pass 86%</div></td><td class="num">4.4</td><td><span class="pill ok">Up to date</span></td></tr>
+          <tr data-ini="DA" data-lv="B1" data-br="Heliopolis" data-emp="Part-time" data-backup="yes" data-we="yes"><td><div class="person"><span class="avatar">DA</span><div><b>Dina Ashraf</b><div class="small muted">Goethe C1 · DaF</div></div></div></td><td>B1<div class="small muted">Heliopolis</div></td><td><span class="pill gold">Part-time</span></td><td><span class="yes">✓</span> Sat<div><span class="pill ok">Backup</span></div></td><td class="num">2</td><td><div class="hrs"><div class="bar"><i style="width:38%"></i></div><span class="num">12 / 20 h</span></div></td><td class="num">80%<div class="small muted">pass 83%</div></td><td class="num">4.3</td><td><span class="pill warn">1 sheet missing</span></td></tr>
         </tbody>
       </table>
     </div>
@@ -113,6 +115,7 @@
         <button class="btn sm" data-toast="Message sent in the teacher app">Message</button>
         <a class="btn ghost sm" href="scheduling.html">Plan a group</a>
         <button class="btn ghost sm" data-toast="Leave request form opened">Add leave</button>
+        <button class="btn red sm js-remind" id="t-remind" data-who="Mona Hassan">Send reminder to enter results</button>
       </div>
     </div>
     <button class="x" data-close aria-label="Close">×</button>
@@ -122,27 +125,31 @@
       <button class="on" data-tab="tp">Profile</button>
       <button data-tab="ts">Weekly schedule</button>
       <button data-tab="ta">Availability</button>
+      <button data-tab="tt">Tasks &amp; training</button>
     </div>
   </div>
   <div class="modal-b">
     <div data-pane="tp">
       <div class="grid g4" style="margin-bottom:16px">
-        <div class="kpi"><small>Groups</small><b>4</b></div>
-        <div class="kpi"><small>Hours / week</small><b>24</b></div>
-        <div class="kpi"><small>Rating</small><b>4.8</b></div>
-        <div class="kpi"><small>Pass rate</small><b>88%</b></div>
+        <div class="kpi"><small>Groups</small><b id="k-groups">4</b></div>
+        <div class="kpi"><small>Workload / week</small><b id="k-load">24 / 32 h</b></div>
+        <div class="kpi"><small>Rating</small><b id="k-rate">4.8</b></div>
+        <div class="kpi"><small>Pass rate</small><b id="k-pass">88%</b></div>
       </div>
       <div class="grid g2">
         <dl class="dl">
-          <dt>Mobile</dt><dd class="num">010 6612 0934</dd>
-          <dt>Email</dt><dd>mona.hassan@dfa-academy.com</dd>
-          <dt>Contract</dt><dd>Full time · up to 32 h / week</dd>
-          <dt>Qualifications</dt><dd>Goethe C2 · DaF certificate</dd>
-          <dt>Exams</dt><dd>Grades A2 / B1 writing and oral</dd>
+          <dt>Email</dt><dd id="d-mail">mona.hassan@dfa-academy.com</dd>
+          <dt>Employment</dt><dd id="d-emp">Full-time · up to 32 h / week</dd>
+          <dt>Qualifications</dt><dd id="d-qual">Goethe C2 · DaF certificate (Goethe-Institut)</dd>
+          <dt>Teaching levels</dt><dd id="d-lv">A2.1 – B1.2</dd>
+          <dt>Branch</dt><dd id="d-br">Giza (home) · Online</dd>
+          <dt>Availability</dt><dd id="d-av">Sat – Thu mornings · online evenings</dd>
+          <dt>Weekends</dt><dd id="d-we">Sat yes · Fri no</dd>
+          <dt>Backup instructor</dt><dd id="d-bk"><span class="pill ok">Yes</span> A2 mornings, Giza</dd>
         </dl>
         <div>
           <div class="lbl">Current groups</div>
-          <ul class="list-plain small">
+          <ul class="list-plain small" id="d-groups">
             <li><a href="group.html"><b>G-121</b></a> A2.1 · Giza, Bremen · Sat / Tue 10:00<span class="sp muted">9 / 16</span></li>
             <li><a href="group.html"><b>G-118</b></a> A1.1 · Giza, Kassel · Sun / Wed 10:00<span class="sp muted">6 / 16</span></li>
             <li><a href="group.html"><b>G-122</b></a> B1.2 · Giza, Kassel · Mon / Thu 17:00<span class="sp muted">12 / 16</span></li>
@@ -195,6 +202,16 @@
       <p class="small muted" style="margin-top:10px">Same schedule the teacher sees in the teacher portal. Changes made in Scheduling appear here right away.</p>
     </div>
 
+    <div data-pane="tt" class="hidden">
+      <div class="lbl">Open tasks</div>
+      <ul class="list-plain small" id="d-tasks"></ul>
+      <div class="divider"></div>
+      <div class="lbl">Training &amp; development</div>
+      <ul class="list-plain small" id="d-train"></ul>
+      <div class="divider"></div>
+      <div class="row"><a class="btn ghost sm" href="hr-reviews.html">Observation records</a><button class="btn ghost sm" data-toast="Training invitation sent: DaF-Methodik workshop, Goethe-Institut Kairo, Sat 10 Jan">Invite to training</button></div>
+    </div>
+
     <div data-pane="ta" class="hidden">
       <p class="small muted" style="margin-bottom:10px">Set by the teacher for the January term · last updated 12 Dec 2026. Scheduling only suggests green or blue slots.</p>
       <table class="av">
@@ -234,13 +251,68 @@
 
 <script src="../assets/js/app.js"></script>
 <script>
-document.getElementById("t-teachers").addEventListener("click", function (e) {
-  var r = e.target.closest("tbody tr"); if (!r) return;
-  document.getElementById("t-name").textContent = r.querySelector("b").textContent;
-  document.getElementById("t-ini").textContent = r.dataset.ini;
-  document.getElementById("t-sub").textContent = r.dataset.lv + " · " + r.dataset.br;
-  window.DFAopen("d-teacher");
-});
+(function () {
+  // Per-teacher profile data (sample)
+  var T = {
+    MH: { mail: "mona.hassan", emp: "Full-time · up to 32 h / week", qual: "Goethe C2 · DaF certificate (Goethe-Institut)", lv: "A2.1 – B1.2", br: "Giza (home) · Online", av: "Sat – Thu mornings · online evenings", we: "Sat yes · Fri no", bk: "A2 mornings, Giza", load: "24 / 32 h", g: 4, rate: "4.8", pass: "88%",
+      groups: ["G-121 A2.1 · Giza, Bremen · Sat / Tue 10:00", "G-118 A1.1 · Giza, Kassel · Sun / Wed 10:00", "G-122 B1.2 · Giza, Kassel · Mon / Thu 17:00", "G-131 A2.1 · Online · Sun / Wed 19:00"],
+      tasks: ["Enter Quiz 3 results for G-121 · due Mon 29 Dec", "Course feedback report G-122 · due Fri 2 Jan", "Cover G-114 on Sun 21 Dec 13:30 (backup)"],
+      train: ["DaF-Methodik workshop · Goethe-Institut Kairo · Sat 10 Jan · registered", "Using AI rubric suggestions · completed 2 Dec", "Class observation by Dr. Amira Soliman · 26 Nov · 4.5 / 5"] },
+    KF: { mail: "karim.fawzy", emp: "Full-time · up to 32 h / week", qual: "Goethe C1 · DaF certificate · MA German Studies, Cairo University", lv: "B1.1 – B2.2", br: "Giza (home) · Nasr City · Online", av: "Sun / Wed mornings online, evenings in branch", we: "Fri online only", bk: "B1 evenings, Giza", load: "18 / 32 h", g: 3, rate: "4.5", pass: "81%",
+      groups: ["G-109 B1.1 · Giza, Kassel · Sun / Wed 17:00", "G-126 B1.1 · Online · Sun / Wed 10:00", "G-108 B2.2 · Nasr City, Dresden · Mon / Thu 13:30"],
+      tasks: ["Grade G-109 Quiz 3 writing (6 papers) · due Thu 18 Dec", "Hand over G-109 for annual leave 4 – 8 Jan"],
+      train: ["Goethe B1 examiner licence renewal · 20 Jan", "Class observation · 3 Dec · 4.2 / 5"] },
+    SM: { mail: "sara.mostafa", emp: "Full-time · up to 32 h / week", qual: "Goethe C1 · DaF certificate", lv: "A1.1 – A1.2", br: "Giza (home) · Online", av: "Mornings and evenings, not Fri", we: "Sat yes · Fri no", bk: "Not available (near 32 h limit)", load: "30 / 32 h", g: 5, rate: "4.7", pass: "90%",
+      groups: ["G-117 A1.2 · Giza, Bremen · Sat / Wed 17:00", "G-125 A1.1 · Giza, Leipzig · Sat / Tue 17:00 · conflict", "G-110 A1.2 · Online · Mon / Thu 10:00"],
+      tasks: ["Resolve Sat 17:00 double booking (G-117 / G-125)", "Enter G-110 end-of-level results · Thu 18 Dec"],
+      train: ["Teaching A1 to teenagers · online course · in progress", "Class observation · 19 Nov · 4.7 / 5"] },
+    AN: { mail: "ahmed.nabil", emp: "Full-time · up to 32 h / week", qual: "Goethe C2 · licensed Goethe oral examiner A1 – B1", lv: "A2.1 – A2.2", br: "Giza", av: "Mornings and afternoons, Sat – Thu", we: "Sat yes · Fri no", bk: "A2, Giza", load: "18 / 32 h", g: 3, rate: "4.1", pass: "69%",
+      groups: ["G-112 A2.1 · Giza, Bremen · Mon / Thu 17:00 · exam today", "G-114 A2.2 · Giza, Bremen · Sun / Wed 13:30", "G-127 A2.1 · Giza, Bremen · starts Mon 22 Dec"],
+      tasks: ["Approve 2 writing results for G-114 · due 16 Dec · overdue", "Grade 14 G-112 writing papers · oldest 6 days", "Course feedback report G-112 · due Fri 19 Dec"],
+      train: ["Goethe examiner training · Sun 21 Dec (cover arranged)", "Development plan: feedback on writing · agreed 1 Dec"] },
+    HG: { mail: "hany.gamal", emp: "Part-time · up to 16 h / week", qual: "Goethe C2 · licensed Goethe examiner B2 – C1 · PhD Germanistik", lv: "B2.1 – C1.2 · Prüfungsvorbereitung", br: "Giza", av: "Mon / Thu mornings, Sun / Wed afternoons", we: "Fri and Sat", bk: "B2 / C1, Giza", load: "12 / 16 h", g: 2, rate: "4.9", pass: "94%",
+      groups: ["G-102 B2.1 · Giza, Leipzig · Sun / Wed 13:30", "G-099 C1.1 · Giza, Leipzig · Mon / Thu 10:00"],
+      tasks: ["Enter G-102 oral results · due Sat 20 Dec"], train: ["Goethe examining day · 11 Jan (covered)"] },
+    LS: { mail: "laila.samir", emp: "Freelance · paid per session", qual: "Native speaker (Leipzig) · DaF certificate", lv: "Konversation · all levels from B1", br: "Giza · Nasr City", av: "Evenings and weekends", we: "Fri and Sat", bk: "Any level from A2 (conversation), Giza", load: "7 h", g: 2, rate: "4.8", pass: "No exams",
+      groups: ["G-123 Konversation · Giza, Kassel · Wed 20:00", "G-120 Konversation · Nasr City, München · Sat 12:00"],
+      tasks: ["Secondary instructor for G-131 · oral practice Sun 4 Jan"], train: ["Freelance contract renewal · 31 Jan"] },
+    OT: { mail: "omar.tarek", emp: "Full-time · up to 32 h / week", qual: "Goethe C1 · DaF certificate", lv: "A1.1 – A1.2", br: "Nasr City", av: "Mornings, Sat – Thu", we: "No", bk: "Not a backup this term", load: "18 / 32 h", g: 3, rate: "4.4", pass: "86%",
+      groups: ["G-115 A1.2 · Nasr City, Köln · Sun / Wed 10:00"], tasks: ["Sick leave Sun 28 Dec · cover by Sara Mostafa"], train: ["Class observation · 8 Dec · 4.3 / 5"] },
+    DA: { mail: "dina.ashraf", emp: "Part-time · up to 20 h / week", qual: "Goethe C1 · DaF certificate · BA Al-Alsun, Ain Shams", lv: "B1.1 – B1.2", br: "Heliopolis", av: "Evenings Sat – Thu", we: "Sat yes · Fri no", bk: "B1, Heliopolis and Giza", load: "12 / 20 h", g: 2, rate: "4.3", pass: "83%",
+      groups: ["G-103 B1.1 · Heliopolis, Frankfurt · Sat / Tue 17:00", "G-104 B1.2 · Heliopolis, Frankfurt · Sun / Wed 10:00"],
+      tasks: ["Take today's G-104 attendance (missing)", "Cover G-109 on Wed 24 Dec 17:00"], train: ["Online teaching with Zoom breakout rooms · completed 28 Nov"] },
+  };
+  function li(list, el) { el.innerHTML = ""; list.forEach(function (t) { var x = document.createElement("li"); x.textContent = t; el.append(x); }); }
+  function set(id, v) { document.getElementById(id).textContent = v; }
+  document.getElementById("t-teachers").addEventListener("click", function (e) {
+    if (e.target.closest("button")) return;
+    var r = e.target.closest("tbody tr"); if (!r) return;
+    var d = T[r.dataset.ini], name = r.querySelector("b").textContent;
+    set("t-name", name); set("t-ini", r.dataset.ini);
+    document.getElementById("t-sub").textContent = r.dataset.lv + " · " + r.dataset.br + " · " + r.dataset.emp;
+    document.getElementById("t-remind").dataset.who = name;
+    set("d-mail", d.mail + "@dfa-academy.com"); set("d-emp", d.emp); set("d-qual", d.qual); set("d-lv", d.lv); set("d-br", d.br); set("d-av", d.av); set("d-we", d.we);
+    document.getElementById("d-bk").innerHTML = (r.dataset.backup === "yes" ? '<span class="pill ok">Yes</span> ' : '<span class="pill plain">No</span> ');
+    document.getElementById("d-bk").append(d.bk);
+    set("k-groups", d.g); set("k-load", d.load); set("k-rate", d.rate); set("k-pass", d.pass);
+    li(d.groups, document.getElementById("d-groups")); li(d.tasks, document.getElementById("d-tasks")); li(d.train, document.getElementById("d-train"));
+    window.DFAopen("d-teacher");
+  });
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest(".js-remind"); if (!b) return;
+    DFAtoast("Reminder sent to " + b.dataset.who + ": enter pending exam results and complete reports · teacher portal + WhatsApp", "ok");
+  });
+  document.getElementById("f-emp").addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    this.querySelectorAll("button").forEach(function (x) { x.classList.toggle("on", x === b); });
+    var f = b.dataset.f;
+    document.querySelectorAll("#t-teachers tbody tr").forEach(function (r) {
+      r.hidden = f && !(f === "backup" ? r.dataset.backup === "yes" : f === "weekend" ? r.dataset.we === "yes" : r.dataset.emp === f);
+    });
+  });
+  // fill Mona's tasks on first open
+  li(T.MH.tasks, document.getElementById("d-tasks")); li(T.MH.train, document.getElementById("d-train"));
+})();
 </script>
 </body>
 </html>

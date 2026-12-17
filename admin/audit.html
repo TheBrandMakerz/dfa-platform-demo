@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audit log · DFA demo</title>
+<link rel="icon" href="../assets/img/dfa-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/dfa.css">
+<style>
+  .chg { display: inline-flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .chg .b { color: var(--bad); text-decoration: line-through; text-decoration-thickness: 1px; }
+  .chg .a { color: var(--ok); font-weight: 600; }
+  #log-tbl td, #login-tbl td { padding: 9px 12px; }
+  #log-tbl tbody tr { cursor: pointer; }
+  .type { font-size: 11.5px; font-weight: 600; letter-spacing: .03em; text-transform: uppercase; color: var(--muted); }
+  .ip { font-family: ui-monospace, Menlo, monospace; font-size: 12px; }
+  .diff { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; font-size: 13px; }
+  .diff > div { display: grid; grid-template-columns: 130px 1fr 1fr; border-top: 1px solid var(--line); }
+  .diff > div:first-child { border-top: 0; background: var(--soft); color: var(--muted); font-size: 12px; font-weight: 500; }
+  .diff > div > span { padding: 7px 10px; }
+  .diff .b { background: #fdf1ef; }
+  .diff .a { background: #f0f8f3; }
+</style>
+</head>
+<body data-app="admin" data-page="audit" data-root="../" data-title="Audit log" data-crumbs="System">
+
+<template id="top-actions">
+  <button class="btn ghost sm" data-toast="Audit log exported to Excel · current filters · 1,284 rows">Export Excel</button>
+  <button class="btn ghost sm" data-toast="Signed PDF report generated for 1 – 17 Dec 2026">PDF</button>
+</template>
+
+<main id="content">
+
+  <section class="grid g4" aria-label="Audit figures">
+    <div class="kpi"><small>Sign-ins today</small><b>312</b><span class="delta">58 staff · 254 students</span></div>
+    <div class="kpi danger"><small>Failed sign-ins today</small><b>9</b><span class="delta down">1 account locked · 3 blocked from abroad</span></div>
+    <div class="kpi"><small>Important changes today</small><b>47</b><span class="delta">Grades 21 · invoices 12 · groups 6 · other 8</span></div>
+    <div class="kpi"><small>Permission changes · December</small><b>6</b><span class="delta">All by Ghada Mansour or Hesham Ragab</span></div>
+  </section>
+
+  <div class="alert info"><span>🔒</span><div>Audit records can't be edited or deleted by anyone, including administrators. Kept for 5 years. Viewing this page is itself recorded.</div></div>
+
+  <section class="card flush">
+    <div class="card-h">
+      <div class="tabs" data-tabs style="margin-bottom:0;border:0">
+        <button class="on" data-tab="l-chg">Changes to records</button>
+        <button data-tab="l-login">Sign-in history</button>
+      </div>
+    </div>
+
+    <div data-pane="l-chg">
+      <div class="toolbar" style="padding:0 18px">
+        <label class="search"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="log-q" placeholder="Search person, record or value" aria-label="Search changes"></label>
+        <div class="row" style="gap:6px" id="types">
+          <button class="chip on" data-t="">All</button>
+          <button class="chip" data-t="Grade">Grades</button>
+          <button class="chip" data-t="Invoice">Invoices</button>
+          <button class="chip" data-t="Group">Groups</button>
+          <button class="chip" data-t="Student">Students</button>
+          <button class="chip" data-t="Permission">Permissions</button>
+          <button class="chip" data-t="HR">HR &amp; payroll</button>
+        </div>
+        <select class="input sm sp" id="log-who" style="width:auto" aria-label="Changed by"><option value="">Anyone</option><option>Mona Hassan</option><option>Tamer Wahba</option><option>Nourhan Adel</option><option>Ghada Mansour</option><option>Rana Fawzy</option><option>Dr. Amira Soliman</option><option>Hany Gamal</option><option>System</option></select>
+        <select class="input sm" style="width:auto" aria-label="Period"><option>1 – 17 Dec 2026</option><option>Today</option><option>Last 7 days</option><option>November 2026</option></select>
+      </div>
+      <div class="tbl-wrap">
+        <table class="tbl" id="log-tbl">
+          <thead><tr><th>When</th><th>Changed by</th><th>Record</th><th>Field</th><th>Before → after</th><th>Reason</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="card-f"><span class="small muted" id="log-count"></span><span class="sp small muted">Click a row for full details</span></div>
+    </div>
+
+    <div data-pane="l-login" class="hidden">
+      <div class="toolbar" style="padding:0 18px">
+        <label class="search"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input data-filter="login-tbl" placeholder="Search user, IP or city" aria-label="Search sign-ins"></label>
+        <div class="seg" id="res-seg" role="group" aria-label="Result"><button class="on" data-r="">All</button><button data-r="ok">Successful</button><button data-r="bad">Failed</button></div>
+        <span class="sp small muted">Today · Wednesday 17 December 2026</span>
+      </div>
+      <div class="tbl-wrap">
+        <table class="tbl" id="login-tbl">
+          <thead><tr><th>Time</th><th>User</th><th>Account type</th><th>IP · city</th><th>Device</th><th>Result</th></tr></thead>
+          <tbody>
+            <tr data-r="ok"><td>11:32</td><td>Ahmed Nabil</td><td>Instructor</td><td><span class="ip">156.205.41.18</span> · Giza</td><td>Chrome · Windows</td><td><span class="pill ok">Success · 2-step</span></td></tr>
+            <tr data-r="ok"><td>10:20</td><td>Tamer Wahba</td><td>Staff · Finance</td><td><span class="ip">41.33.120.7</span> · Cairo</td><td>Edge · Windows</td><td><span class="pill ok">Success · 2-step</span></td></tr>
+            <tr data-r="ok"><td>10:05</td><td>Aya Hamdy</td><td>Staff · Sales/LC</td><td><span class="ip">197.34.88.201</span> · Giza</td><td>Chrome · Android</td><td><span class="pill ok">Success</span></td></tr>
+            <tr data-r="bad"><td>09:58</td><td>admin</td><td>Unknown user</td><td><span class="ip">185.220.101.44</span> · Frankfurt, DE</td><td>Script · no browser</td><td><span class="pill bad">Blocked · outside Egypt, unknown user</span></td></tr>
+            <tr data-r="bad"><td>09:57</td><td>admin</td><td>Unknown user</td><td><span class="ip">185.220.101.44</span> · Frankfurt, DE</td><td>Script · no browser</td><td><span class="pill bad">Blocked</span></td></tr>
+            <tr data-r="bad"><td>09:57</td><td>nourhan.adel</td><td>Staff · Management</td><td><span class="ip">185.220.101.44</span> · Frankfurt, DE</td><td>Script · no browser</td><td><span class="pill bad">Blocked · Nourhan alerted</span></td></tr>
+            <tr data-r="ok"><td>09:40</td><td>Rana Fawzy</td><td>Staff · Operations</td><td><span class="ip">156.205.41.18</span> · Giza</td><td>Chrome · macOS</td><td><span class="pill ok">Success · 2-step</span></td></tr>
+            <tr data-r="ok"><td>09:14</td><td>Mona Hassan</td><td>Instructor</td><td><span class="ip">156.205.41.18</span> · Giza</td><td>Safari · macOS</td><td><span class="pill ok">Success · 2-step</span></td></tr>
+            <tr data-r="bad"><td>09:12</td><td>Omar Khaled</td><td>Student</td><td><span class="ip">41.43.17.92</span> · Cairo</td><td>Chrome · Android</td><td><span class="pill bad">Failed 5 × · account locked 15 min</span></td></tr>
+            <tr data-r="bad"><td>09:10</td><td>Omar Khaled</td><td>Student</td><td><span class="ip">41.43.17.92</span> · Cairo</td><td>Chrome · Android</td><td><span class="pill bad">Failed · wrong password</span></td></tr>
+            <tr data-r="ok"><td>09:02</td><td>Ghada Mansour</td><td>Staff · HR</td><td><span class="ip">41.33.120.7</span> · Cairo</td><td>Chrome · Windows</td><td><span class="pill ok">Success · 2-step</span></td></tr>
+            <tr data-r="ok"><td>08:52</td><td>Nourhan Adel</td><td>Staff · Management</td><td><span class="ip">156.205.41.18</span> · Giza</td><td>Chrome · Windows</td><td><span class="pill ok">Success · 2-step</span></td></tr>
+            <tr data-r="ok"><td>08:47</td><td>Mai Khaled</td><td>Staff · Operations</td><td><span class="ip">156.205.41.18</span> · Giza</td><td>Chrome · Windows · reception PC</td><td><span class="pill ok">Success · 2-step</span></td></tr>
+            <tr data-r="ok"><td>08:31</td><td>Dr. Amira Soliman</td><td>Staff · Academic</td><td><span class="ip">102.41.66.140</span> · Heliopolis</td><td>Safari · iPad</td><td><span class="pill ok">Success · 2-step</span></td></tr>
+            <tr data-r="ok"><td>07:58</td><td>Youssef Ibrahim</td><td>Student</td><td><span class="ip">197.43.9.215</span> · 6th of October</td><td>DFA app · iPhone</td><td><span class="pill ok">Success</span></td></tr>
+            <tr data-r="ok"><td>06:40</td><td>Ziad Osama</td><td>Student</td><td><span class="ip">41.40.212.3</span> · Nasr City</td><td>Chrome · Android</td><td><span class="pill ok">Success</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card-f small muted">Staff sign-ins need 2-step verification. Sign-ins from outside Egypt are blocked for staff unless HR allows travel. 5 failed attempts lock an account for 15 minutes. <a href="accounts.html">Manage accounts</a></div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Change detail drawer -->
+<aside class="drawer" id="d-chg" aria-labelledby="dc-h">
+  <div class="modal-h"><div><span class="type" id="dc-type"></span><h3 id="dc-h"></h3><div class="small muted" id="dc-sub"></div></div><button class="x" data-close aria-label="Close">×</button></div>
+  <div class="modal-b">
+    <div class="diff" id="dc-diff"></div>
+    <dl class="dl" style="margin-top:16px">
+      <dt>Reason given</dt><dd id="dc-why"></dd>
+      <dt>Approved by</dt><dd id="dc-appr"></dd>
+      <dt>IP · device</dt><dd id="dc-dev"></dd>
+      <dt>Event id</dt><dd class="ip" id="dc-id"></dd>
+    </dl>
+    <div class="alert info" style="margin-top:16px"><span>ⓘ</span><div id="dc-note">Undoing a change creates a new audit entry; the original is never overwritten.</div></div>
+  </div>
+  <div class="modal-f"><a class="btn ghost sm" id="dc-link" href="results.html">Open record</a><button class="btn sm" id="dc-undo" data-toast="Change reverted · new audit entry created" data-toast-type="ok" data-close-after>Revert change</button></div>
+</aside>
+
+<script src="../assets/js/app.js"></script>
+<script>
+(function () {
+  // when, who, type, record, field, before, after, reason, approver, ip/device, link, [extra diff rows]
+  const L = [
+    ["Today 11:42", "Mona Hassan", "Grade", "Youssef Ibrahim · Quiz 3 · G-131", "Score", "14 / 20", "16 / 20", "Re-marked writing task 2 after the student's review request", "—  (own group)", "156.205.41.18 · Safari, macOS", "results.html", [["Feedback", "—", "Gute Struktur, Perfekt richtig"]]],
+    ["Today 11:20", "Tamer Wahba", "Invoice", "INV-2026-1832 · Jana Tamer", "Discount", "EGP 0", "EGP 480 (10%)", "Sibling discount · brother enrolled in G-127", "Nourhan Adel · 11:18", "41.33.120.7 · Edge, Windows", "invoices.html", [["Total", "EGP 4,800", "EGP 4,320"]]],
+    ["Today 10:58", "Nourhan Adel", "Group", "G-125 · A1.1", "Room · time", "Leipzig · Sat 17:00", "Bremen · Sat 20:00", "Fix Sara Mostafa's double booking (AI suggestion approved)", "—", "156.205.41.18 · Chrome, Windows", "groups.html", [["Students notified", "—", "8 by SMS + portal"]]],
+    ["Today 10:31", "Ghada Mansour", "Permission", "Role · Instructor", "Question bank", "View", "View · Edit (own questions)", "Instructors can contribute questions for review", "Hesham Ragab · 16 Dec", "41.33.120.7 · Chrome, Windows", "accounts.html", []],
+    ["Today 10:05", "Rana Fawzy", "Student", "Omar Khaled", "Group", "G-121 · Sat / Tue 10:00", "G-127 · Mon / Thu 13:30", "New work schedule · request REQ-2291", "Nourhan Adel · 09:58", "156.205.41.18 · Chrome, macOS", "students.html", [["Instructors notified", "—", "Mona Hassan, Ahmed Nabil"]]],
+    ["Today 09:30", "Dr. Amira Soliman", "Grade", "End of A2.1 exam · G-112", "Results published", "No", "Yes · 11 students", "Second marking of writing finished", "—", "102.41.66.140 · Safari, iPad", "results.html", []],
+    ["Today 09:12", "System", "Student", "Omar Khaled · account", "Status", "Active", "Locked 15 min", "5 failed sign-ins from 41.43.17.92", "Automatic", "—", "accounts.html", []],
+    ["16 Dec 21:15", "Hany Gamal", "Grade", "Nada Sherif · C1.1 oral · G-099", "Oral score", "15 / 20", "17 / 20", "Second rater (Laila Samir) agreed after recording review", "Dr. Amira Soliman · 16 Dec", "197.34.12.88 · Chrome, Windows", "results.html", []],
+    ["16 Dec 18:02", "Tamer Wahba", "Invoice", "INV-2026-1779 · Habiba Wael", "Amount due", "EGP 4,800", "EGP 4,320", "Early payment discount 10% · paid in full", "Nourhan Adel · 16 Dec", "41.33.120.7 · Edge, Windows", "invoices.html", []],
+    ["16 Dec 16:40", "Ghada Mansour", "Permission", "Tamer Wahba · override", "Payroll", "No access", "View · Edit", "Prepares the monthly payroll run", "Hesham Ragab · 16 Dec", "41.33.120.7 · Chrome, Windows", "accounts.html", []],
+    ["16 Dec 14:22", "Nourhan Adel", "Student", "Rawan Ehab", "Status", "Active · G-130", "Withdrawn", "Work schedule · follow-up call logged by Heba Nour", "—", "156.205.41.18 · Chrome, Windows", "students.html", []],
+    ["15 Dec 12:10", "Ghada Mansour", "HR", "Khaled Mansy · contract", "End date", "31 Mar 2027", "31 Dec 2026", "Resignation received 1 Dec", "Hesham Ragab · 15 Dec", "41.33.120.7 · Chrome, Windows", "hr-employees.html", [["Account closes", "—", "31 Dec 2026 23:59"]]],
+    ["15 Dec 11:05", "Tamer Wahba", "HR", "Payroll · December 2026", "Status", "Not started", "Draft prepared", "Monthly run · 46 employees", "—", "41.33.120.7 · Edge, Windows", "hr-payroll.html", []],
+    ["14 Dec 19:40", "Mona Hassan", "Grade", "Mariam Adel · Quiz 3 · G-131", "Score", "11 / 20", "12 / 20", "Typing error corrected", "— (own group)", "197.43.77.5 · Safari, macOS", "results.html", []],
+    ["12 Dec 13:15", "Rana Fawzy", "Group", "G-131 · A2.1 Online", "Secondary instructor", "—", "Laila Samir", "Every group gets a secondary instructor", "Dr. Amira Soliman · 12 Dec", "156.205.41.18 · Chrome, macOS", "groups.html", []],
+    ["10 Dec 10:22", "Hesham Ragab", "Permission", "Role · Branch manager", "Invoices · discounts", "Approve up to 10%", "Approve up to 15%", "Corporate groups need higher discounts", "—", "41.33.120.7 · Safari, macOS", "accounts.html", []]
+  ];
+  const tb = document.querySelector("#log-tbl tbody");
+  tb.innerHTML = L.map((r, i) => '<tr data-i="' + i + '"><td>' + r[0] + "</td><td>" + r[1] + '</td><td class="wrap" style="min-width:180px"><span class="type">' + r[2] + "</span><br>" + r[3] + "</td><td>" + r[4] + '</td><td class="wrap"><span class="chg"><span class="b">' + r[5] + "</span>→<span class=\"a\">" + r[6] + '</span></span></td><td class="wrap small muted" style="min-width:200px">' + r[7] + "</td></tr>").join("");
+
+  let type = "";
+  const q = document.getElementById("log-q"), who = document.getElementById("log-who");
+  function apply() {
+    const s = q.value.trim().toLowerCase(); let n = 0;
+    tb.querySelectorAll("tr").forEach((tr) => {
+      const r = L[+tr.dataset.i];
+      const ok = (!type || r[2] === type) && (!who.value || r[1] === who.value) && (!s || tr.textContent.toLowerCase().includes(s));
+      tr.hidden = !ok; if (ok) n++;
+    });
+    document.getElementById("log-count").textContent = "Showing " + n + " of " + L.length + " latest changes · 1,284 in this period";
+  }
+  apply();
+  q.addEventListener("input", apply); who.addEventListener("change", apply);
+  document.getElementById("types").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-t]"); if (!b) return;
+    document.querySelectorAll("#types .chip").forEach((c) => c.classList.toggle("on", c === b));
+    type = b.dataset.t; apply();
+  });
+
+  const $ = (id) => document.getElementById(id);
+  tb.addEventListener("click", (e) => {
+    const tr = e.target.closest("tr"); if (!tr) return;
+    const r = L[+tr.dataset.i];
+    $("dc-type").textContent = r[2]; $("dc-h").textContent = r[3]; $("dc-sub").textContent = r[0] + " · " + r[1];
+    $("dc-diff").innerHTML = "<div><span>Field</span><span>Before</span><span>After</span></div>" + [[r[4], r[5], r[6]]].concat(r[11]).map((d) => "<div><span>" + d[0] + '</span><span class="b">' + d[1] + '</span><span class="a">' + d[2] + "</span></div>").join("");
+    $("dc-why").textContent = r[7]; $("dc-appr").textContent = r[8]; $("dc-dev").textContent = r[9];
+    $("dc-id").textContent = "AUD-2026-12-" + String(48213 - +tr.dataset.i * 37);
+    $("dc-link").href = r[10];
+    const sys = r[1] === "System";
+    $("dc-undo").hidden = sys;
+    $("dc-note").textContent = sys ? "Automatic security event. Unlock the account from Accounts if the student calls." : "Undoing a change creates a new audit entry; the original is never overwritten.";
+    DFAopen("d-chg");
+  });
+
+  // Login result filter
+  document.getElementById("res-seg").addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    document.querySelectorAll("#res-seg button").forEach((x) => x.classList.toggle("on", x === b));
+    document.querySelectorAll("#login-tbl tbody tr").forEach((tr) => { tr.hidden = b.dataset.r && tr.dataset.r !== b.dataset.r; });
+  });
+})();
+</script>
+</body>
+</html>

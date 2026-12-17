@@ -26,6 +26,32 @@
     <div class="kpi danger"><small>Overdue payments</small><b>54</b><span class="delta down">EGP 96,400 outstanding</span></div>
   </section>
 
+  <!-- Next best actions -->
+  <section class="card" aria-label="Next best actions" style="padding:14px 18px">
+    <div class="card-h" style="margin-bottom:10px">
+      <h3>Next best actions</h3><span class="pill ai">AI suggests · you approve</span>
+      <span class="small muted">Based on attendance, quiz and payment activity. A guide for follow-up, never a judgement about the student.</span>
+      <a class="sp btn ghost sm" href="tasks.html">All tasks</a>
+    </div>
+    <div class="grid g3">
+      <div class="sug" data-nba style="margin-top:0">
+        <p>Call Ali Mahmoud · A1.1 · G-118</p>
+        <small>3 absences this level, last seen Sun 14 Dec. The 3-absence rule suggests a friendly check-in call. Group leader: Rana Fawzy.</small>
+        <div class="acts row" style="gap:6px"><button class="btn sm" data-nba-do="Call task created for Rana Fawzy · due today 17:00">Do it</button><button class="btn ghost sm" data-nba-skip>Skip</button></div>
+      </div>
+      <div class="sug" data-nba style="margin-top:0">
+        <p>Invite Youssef Ibrahim to reserve A2.2</p>
+        <small>Engaged: attendance 89%, participation 85%, quizzes 78%. Meets the next-level rules so far. Same-time online A2.2 group (Sun / Wed 19:00) has seats.</small>
+        <div class="acts row" style="gap:6px"><button class="btn sm" data-nba-do="Re-enrolment offer queued for Youssef Ibrahim · portal + WhatsApp">Do it</button><button class="btn ghost sm" data-nba-skip>Skip</button></div>
+      </div>
+      <div class="sug" data-nba style="margin-top:0">
+        <p>Remind Salma Hany about her instalment</p>
+        <small>EGP 2,400 due Sat 20 Dec. Last instalment was paid 4 days late. Send the payment link (valid 48 h) on WhatsApp.</small>
+        <div class="acts row" style="gap:6px"><button class="btn sm" data-nba-do="Payment link sent to Salma Hany on WhatsApp">Do it</button><button class="btn ghost sm" data-nba-skip>Skip</button></div>
+      </div>
+    </div>
+  </section>
+
   <section class="grid g-side">
     <div class="stack">
 
@@ -161,5 +187,14 @@
 
 </main>
 <script src="../assets/js/app.js"></script>
+<script>
+document.addEventListener("click", function (e) {
+  var b = e.target.closest("[data-nba-do],[data-nba-skip]"); if (!b) return;
+  var card = b.closest("[data-nba]"), ok = b.hasAttribute("data-nba-do");
+  card.classList.add(ok ? "is-done" : "is-dismissed");
+  card.querySelector(".acts").innerHTML = ok ? '<span class="pill ok">Done · logged on the student record</span>' : '<span class="pill plain">Skipped · will not show again this week</span>';
+  window.DFAtoast(ok ? b.dataset.nbaDo : "Suggestion skipped", ok ? "ok" : "");
+});
+</script>
 </body>
 </html>

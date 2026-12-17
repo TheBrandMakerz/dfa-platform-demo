@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accounts · DFA demo</title>
+<link rel="icon" href="../assets/img/dfa-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/dfa.css">
+<style>
+  .roles { display: flex; flex-direction: column; gap: 2px; }
+  .roles button { text-align: start; background: none; border: 0; padding: 8px 10px; border-radius: 8px; font-size: 13.5px; display: flex; gap: 8px; align-items: center; }
+  .roles button:hover { background: var(--soft); }
+  .roles button.on { background: var(--ink); color: #fff; }
+  .roles button .n { margin-inline-start: auto; font-size: 12px; opacity: .7; }
+  #perm td, #perm th { padding: 8px 10px; }
+  #perm td.c, #perm th.c { text-align: center; width: 56px; padding-inline: 4px; }
+  #perm input[type=checkbox] { width: 17px; height: 17px; accent-color: var(--ink); }
+  #perm select { padding: 4px 6px; font-size: 12.5px; min-width: 140px; }
+  .tgl { position: relative; width: 36px; height: 20px; border-radius: 99px; background: #cfc8b8; border: 0; padding: 0; flex: none; }
+  .tgl::after { content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: left .15s; }
+  .tgl.on { background: var(--ok); }
+  .tgl.on::after { left: 18px; }
+  #st-tbl td, #staff-tbl td, #fin-tbl td { padding: 9px 12px; }
+  #staff-tbl td:nth-child(3), #staff-tbl td:nth-child(4) { white-space: normal; min-width: 120px; max-width: 190px; }
+</style>
+</head>
+<body data-app="admin" data-page="accounts" data-root="../" data-title="Accounts &amp; permissions" data-crumbs="System">
+
+<template id="top-actions">
+  <button class="btn red sm" data-open="m-new">+ Create account</button>
+</template>
+
+<main id="content">
+
+  <section class="grid g4" aria-label="Accounts">
+    <div class="kpi"><small>Staff &amp; instructor accounts</small><b>46</b><span class="delta">+1 invited · 1 closing 31 Dec</span></div>
+    <div class="kpi"><small>Active student accounts</small><b>1,248</b><span class="delta up">▲ 74 this month</span></div>
+    <div class="kpi danger"><small>Waiting for documents</small><b>6</b><span class="delta down">Contract or ID missing · can't be approved</span></div>
+    <div class="kpi"><small>Finished students still active</small><b id="k-fin">18</b><span class="delta">Ready to deactivate</span></div>
+  </section>
+
+  <section class="card flush">
+    <div class="card-h">
+      <div class="tabs" data-tabs style="margin-bottom:0;border:0">
+        <button class="on" data-tab="a-staff">Staff &amp; instructors</button>
+        <button data-tab="a-stu">Students</button>
+        <button data-tab="a-perm">Roles &amp; permissions</button>
+        <button data-tab="a-fin">Finished students <span class="badge-num" id="fin-badge">18</span></button>
+      </div>
+    </div>
+
+    <!-- Staff -->
+    <div data-pane="a-staff">
+      <div class="toolbar" style="padding:0 18px">
+        <label class="search"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input data-filter="staff-tbl" placeholder="Search account" aria-label="Search staff accounts"></label>
+        <button class="chip on" data-chip>Active</button><button class="chip on" data-chip>Invited</button><button class="chip" data-chip>Deactivated</button>
+        <span class="sp small muted">Showing 12 of 46 · <a href="hr-employees.html">Employee records</a></span>
+      </div>
+      <div class="tbl-wrap">
+        <table class="tbl" id="staff-tbl">
+          <thead><tr><th>Account</th><th>Role</th><th>Department · branch</th><th>Scope</th><th>Last sign-in</th><th>2-step</th><th>Active</th></tr></thead>
+          <tbody>
+            <tr><td><b style="font-weight:500">Nourhan Adel</b><div class="small muted">nourhan.adel@dfa-eg.com</div></td><td>Branch manager</td><td>Management · Giza</td><td>Giza branch</td><td>Today 08:52</td><td><span class="pill ok">On</span></td><td><button class="tgl on" aria-label="Deactivate Nourhan Adel" data-acc="Nourhan Adel"></button></td></tr>
+            <tr><td><b style="font-weight:500">Mona Hassan</b><div class="small muted">mona.hassan@dfa-eg.com</div></td><td>Instructor</td><td>Academic · Giza, Online</td><td>Groups G-118, G-121, G-122, G-131</td><td>Today 09:14</td><td><span class="pill ok">On</span></td><td><button class="tgl on" aria-label="Deactivate Mona Hassan" data-acc="Mona Hassan"></button></td></tr>
+            <tr><td><b style="font-weight:500">Dr. Amira Soliman</b><div class="small muted">amira.soliman@dfa-eg.com</div></td><td>Education supervisor</td><td>Academic · all</td><td>All branches</td><td>Today 08:31</td><td><span class="pill ok">On</span></td><td><button class="tgl on" aria-label="Deactivate Dr. Amira Soliman" data-acc="Dr. Amira Soliman"></button></td></tr>
+            <tr><td><b style="font-weight:500">Ghada Mansour</b><div class="small muted">ghada.mansour@dfa-eg.com</div></td><td>HR manager</td><td>HR · head office</td><td>All employees</td><td>Today 09:02</td><td><span class="pill ok">On</span></td><td><button class="tgl on" aria-label="Deactivate Ghada Mansour" data-acc="Ghada Mansour"></button></td></tr>
+            <tr><td><b style="font-weight:500">Tamer Wahba</b><div class="small muted">tamer.wahba@dfa-eg.com</div></td><td>Accountant</td><td>Finance · head office</td><td>All branches</td><td>Today 10:20</td><td><span class="pill ok">On</span></td><td><button class="tgl on" aria-label="Deactivate Tamer Wahba" data-acc="Tamer Wahba"></button></td></tr>
+            <tr><td><b style="font-weight:500">Rana Fawzy</b><div class="small muted">rana.fawzy@dfa-eg.com</div></td><td>Group leader</td><td>Operations · Giza</td><td>Her groups · 14</td><td>Today 09:40</td><td><span class="pill ok">On</span></td><td><button class="tgl on" aria-label="Deactivate Rana Fawzy" data-acc="Rana Fawzy"></button></td></tr>
+            <tr><td><b style="font-weight:500">Mahmoud Saeed</b><div class="small muted">mahmoud.saeed@dfa-eg.com</div></td><td>Group leader</td><td>Operations · Online</td><td>His groups · 9</td><td>Yesterday 22:10</td><td><span class="pill ok">On</span></td><td><button class="tgl on" aria-label="Deactivate Mahmoud Saeed" data-acc="Mahmoud Saeed"></button></td></tr>
+            <tr><td><b style="font-weight:500">Aya Hamdy</b><div class="small muted">aya.hamdy@dfa-eg.com</div></td><td>LC team lead</td><td>Sales/LC · Giza</td><td>All leads</td><td>Today 10:05</td><td><span class="pill warn">Off</span></td><td><button class="tgl on" aria-label="Deactivate Aya Hamdy" data-acc="Aya Hamdy"></button></td></tr>
+            <tr><td><b style="font-weight:500">Mai Khaled</b><div class="small muted">mai.khaled@dfa-eg.com</div></td><td>Reception</td><td>Operations · Giza</td><td>Giza branch</td><td>Today 08:47</td><td><span class="pill ok">On</span></td><td><button class="tgl on" aria-label="Deactivate Mai Khaled" data-acc="Mai Khaled"></button></td></tr>
+            <tr><td><b style="font-weight:500">Ahmed Nabil</b><div class="small muted">ahmed.nabil@dfa-eg.com</div></td><td>Instructor</td><td>Academic · Giza</td><td>Groups G-112, G-114, G-127, G-130</td><td>Today 11:32</td><td><span class="pill ok">On</span></td><td><button class="tgl on" aria-label="Deactivate Ahmed Nabil" data-acc="Ahmed Nabil"></button></td></tr>
+            <tr><td><b style="font-weight:500">Khaled Mansy</b><div class="small muted">khaled.mansy@dfa-eg.com</div></td><td>Instructor · freelance</td><td>Academic · Online</td><td>Group G-137</td><td>16 Dec 21:55</td><td><span class="pill ok">On</span></td><td class="row" style="gap:8px;flex-wrap:nowrap"><button class="tgl on" aria-label="Deactivate Khaled Mansy" data-acc="Khaled Mansy"></button><span class="pill bad">Ends 31 Dec</span></td></tr>
+            <tr><td><b style="font-weight:500">Rania Elsayed</b><div class="small muted">rania.elsayed@dfa-eg.com</div></td><td>Instructor · part-time</td><td>Academic · Heliopolis</td><td>No groups yet</td><td class="muted">Never</td><td><span class="pill plain">—</span></td><td class="row" style="gap:8px;flex-wrap:nowrap"><span class="pill gold">Invited 16 Dec</span><button class="btn ghost sm" data-toast="Invitation sent again by SMS and email">Resend</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card-f small muted">Deactivating keeps the person's history (grades, invoices, audit records) and signs them out everywhere. Accounts close automatically on the contract end date.</div>
+    </div>
+
+    <!-- Students -->
+    <div data-pane="a-stu" class="hidden">
+      <div class="toolbar" style="padding:0 18px">
+        <label class="search"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input data-filter="st-tbl" placeholder="Search student" aria-label="Search student accounts"></label>
+        <span class="sp small muted">A student account is approved only with a <b>signed contract</b> and <b>national ID or passport</b>.</span>
+      </div>
+      <div class="tbl-wrap">
+        <table class="tbl" id="st-tbl">
+          <thead><tr><th>Student</th><th>Level · group</th><th>Documents</th><th>Portal account</th><th>Last sign-in</th><th></th></tr></thead>
+          <tbody>
+            <tr data-card><td><b style="font-weight:500">Youssef Ibrahim</b><div class="small muted">DFA-24-0917 · 010 2345 6781</div></td><td>A2.1 · G-131</td><td><span class="pill ok">Contract · ID</span></td><td><span class="pill ok">Active</span></td><td>Today 07:58</td><td class="acts"><button class="btn ghost sm" data-toast="Password reset link sent by SMS to 010 2345 6781">Reset password</button></td></tr>
+            <tr data-card><td><b style="font-weight:500">Malak Ayman</b><div class="small muted">DFA-26-1411 · 011 4820 3317</div></td><td>A1.1 · G-125</td><td><span class="pill bad">ID missing</span></td><td><span class="pill warn">Waiting for documents</span></td><td class="muted">Never</td><td class="acts"><button class="btn ghost sm" data-toast="WhatsApp reminder sent: please upload your national ID">Ask for ID</button></td></tr>
+            <tr data-card><td><b style="font-weight:500">Seif Amr</b><div class="small muted">DFA-26-1415 · 012 7735 9012</div></td><td>A1.1 · G-125</td><td><span class="pill bad">Contract not signed</span></td><td><span class="pill warn">Waiting for documents</span></td><td class="muted">Never</td><td class="acts"><button class="btn ghost sm" data-toast="Contract sent for e-signature by SMS">Send contract</button></td></tr>
+            <tr data-card><td><b style="font-weight:500">Jana Tamer</b><div class="small muted">DFA-26-1418 · 010 6643 1189</div></td><td>A1.1 · G-125</td><td><span class="pill ok">Contract · ID</span></td><td><span class="pill gold">Ready to approve</span></td><td class="muted">Never</td><td class="acts"><button class="btn sm" data-approve="Jana Tamer's account approved · welcome SMS sent">Approve</button></td></tr>
+            <tr data-card><td><b style="font-weight:500">Habiba Wael</b><div class="small muted">DFA-25-0644 · 015 5521 0846</div></td><td>B1.1 · G-109</td><td><span class="pill ok">Contract · passport</span></td><td><span class="pill ok">Active</span></td><td>Yesterday 21:12</td><td class="acts"><button class="btn ghost sm" data-toast="Password reset link sent by SMS">Reset password</button></td></tr>
+            <tr data-card><td><b style="font-weight:500">Omar Khaled</b><div class="small muted">DFA-25-0233 · 010 9914 2207</div></td><td>A2.1 · G-121</td><td><span class="pill ok">Contract · ID</span></td><td><span class="pill bad">Locked · 5 failed sign-ins</span></td><td>Today 09:12 · failed</td><td class="acts"><button class="btn sm" data-toast="Omar Khaled unlocked · reset link sent by SMS" data-toast-type="ok">Unlock</button></td></tr>
+            <tr data-card><td><b style="font-weight:500">Ziad Osama</b><div class="small muted">DFA-24-0388 · 011 2290 4471</div></td><td>B2.1 · G-102</td><td><span class="pill ok">Contract · ID</span></td><td><span class="pill ok">Active</span></td><td>Today 06:40</td><td class="acts"><button class="btn ghost sm" data-toast="Password reset link sent by SMS">Reset password</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Permissions -->
+    <div data-pane="a-perm" class="hidden" style="padding:0 18px 18px">
+      <div class="grid" style="grid-template-columns:190px minmax(0,1fr) 260px">
+        <div>
+          <div class="lbl">Roles</div>
+          <div class="roles" id="roles"></div>
+          <button class="btn ghost sm block" style="margin-top:10px" data-toast="New role created from 'Reception' as a copy">+ New role</button>
+        </div>
+        <div>
+          <div class="row" style="margin-bottom:10px"><h3 id="role-h" style="font-size:16px">Instructor</h3><span class="pill plain" id="role-n"></span><span class="sp small muted">Applies to everyone with this role</span></div>
+          <table class="tbl" id="perm">
+            <thead><tr><th>Area</th><th class="c">View</th><th class="c">Edit</th><th class="c">Delete</th><th class="c">Approve</th><th>Scope</th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <div class="row" style="margin-top:12px"><span class="small muted" id="perm-dirty">No unsaved changes</span><button class="sp btn ghost sm" data-toast="Changes discarded">Discard</button><button class="btn sm" id="perm-save">Save role</button></div>
+        </div>
+        <div class="stack">
+          <div class="card" style="background:var(--paper)">
+            <div class="lbl">Scope example</div>
+            <p style="font-size:13.5px"><b>Mona Hassan can edit grades only for her groups.</b></p>
+            <ul class="list-plain small">
+              <li>✓ Edit grades · G-118, G-121, G-122, G-131</li>
+              <li>✓ View students in those groups</li>
+              <li style="color:var(--bad)">✕ G-112 grades: view only (secondary instructor)</li>
+              <li style="color:var(--bad)">✕ Invoices, payroll, other branches</li>
+            </ul>
+            <button class="btn ghost sm" data-open="m-test">Test as Mona Hassan</button>
+          </div>
+          <div class="card">
+            <div class="lbl">Individual overrides</div>
+            <ul class="list-plain small">
+              <li><div><b>Hany Gamal</b> · approve C1 results<div class="muted">All branches · until 31 Mar 2027</div></div></li>
+              <li><div><b>Rana Fawzy</b> · approve replay exceptions<div class="muted">Giza groups</div></div></li>
+              <li><div><b>Tamer Wahba</b> · view payroll<div class="muted">With Ghada Mansour (HR)</div></div></li>
+            </ul>
+            <button class="btn ghost sm" data-toast="Choose a person and an area to add an override">+ Add override</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Finished students -->
+    <div data-pane="a-fin" class="hidden">
+      <div class="toolbar" style="padding:0 18px">
+        <label class="check"><input type="checkbox" id="fin-all" checked> Select all</label>
+        <select class="input sm" style="width:auto" aria-label="Reason"><option>All reasons</option><option>Finished C1</option><option>Withdrew</option><option>No enrolment for 90 days</option></select>
+        <span class="sp small muted"><span id="fin-sel">18</span> selected · certificates and invoices stay downloadable for 12 months</span>
+        <button class="btn red sm" id="fin-go" data-open="m-deact">Deactivate selected</button>
+      </div>
+      <div class="tbl-wrap">
+        <table class="tbl" id="fin-tbl">
+          <thead><tr><th></th><th>Student</th><th>Last level · group</th><th>Finished</th><th>Reason</th><th class="r">Balance</th><th>Certificate</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Create account -->
+<div class="overlay" id="m-new" role="dialog" aria-modal="true" aria-labelledby="mn-t">
+  <div class="modal">
+    <div class="modal-h"><h3 id="mn-t">Create account</h3><button class="x" data-close aria-label="Close">×</button></div>
+    <div class="modal-b">
+      <div class="seg" data-tabs style="margin-bottom:14px">
+        <button class="on" data-tab="n-emp">Employee</button><button data-tab="n-ins">Instructor</button><button data-tab="n-stu">Student</button>
+      </div>
+      <div data-pane="n-emp">
+        <div class="grid g2" style="gap:0 12px">
+          <label class="field"><span>Employee</span><select class="input"><option>Rania Elsayed · from HR record</option></select></label>
+          <label class="field"><span>Role</span><select class="input"><option>Reception</option><option>Group leader</option><option>Learning consultant</option><option>Accountant</option></select></label>
+          <label class="field"><span>Branch</span><select class="input"><option>Heliopolis</option><option>Giza</option><option>Nasr City</option><option>Online</option></select></label>
+          <label class="field"><span>Work email</span><input class="input" value="rania.elsayed@dfa-eg.com"></label>
+        </div>
+      </div>
+      <div data-pane="n-ins" class="hidden">
+        <div class="grid g2" style="gap:0 12px">
+          <label class="field"><span>Instructor</span><select class="input"><option>Islam Ramadan · Heliopolis</option></select></label>
+          <label class="field"><span>Assigned groups</span><input class="input" value="G-133"></label>
+        </div>
+        <div class="alert info"><span>ⓘ</span><div>Instructors get <b>edit grades</b> and <b>attendance</b> only for assigned groups.</div></div>
+      </div>
+      <div data-pane="n-stu" class="hidden">
+        <label class="field"><span>Student</span><select class="input"><option>Malak Ayman · A1.1 · G-125</option></select></label>
+        <div class="alert bad"><span>⚠</span><div>National ID missing. The account will be created as <b>pending</b> and activated once the ID is uploaded.</div></div>
+      </div>
+      <label class="check" style="margin-top:6px"><input type="checkbox" checked> Send sign-in link by SMS and email (valid 48 h)</label>
+    </div>
+    <div class="modal-f"><button class="btn ghost" data-close>Cancel</button><button class="btn red" data-toast="Account created · sign-in link sent" data-toast-type="ok" data-close-after>Create</button></div>
+  </div>
+</div>
+
+<!-- Test as user -->
+<div class="overlay" id="m-test" role="dialog" aria-modal="true" aria-labelledby="mt-t">
+  <div class="modal">
+    <div class="modal-h"><h3 id="mt-t">Test permissions · Mona Hassan</h3><button class="x" data-close aria-label="Close">×</button></div>
+    <div class="modal-b">
+      <table class="tbl compact">
+        <thead><tr><th>Action</th><th>Result</th></tr></thead>
+        <tbody>
+          <tr><td>Edit Youssef Ibrahim's Quiz 3 grade · G-131</td><td><span class="pill ok">Allowed · primary instructor</span></td></tr>
+          <tr><td>Edit Omar Khaled's grade · G-121</td><td><span class="pill ok">Allowed · primary instructor</span></td></tr>
+          <tr><td>Edit a grade in G-112 (Ahmed Nabil's group)</td><td><span class="pill bad">Blocked · view only</span></td></tr>
+          <tr><td>Open invoice INV-2026-1796</td><td><span class="pill bad">Blocked · Finance only</span></td></tr>
+          <tr><td>Approve a replay exception</td><td><span class="pill bad">Blocked · group leader</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="modal-f"><button class="btn" data-close>Done</button></div>
+  </div>
+</div>
+
+<!-- Confirm deactivation -->
+<div class="overlay" id="m-deact" role="dialog" aria-modal="true" aria-labelledby="md-t">
+  <div class="modal">
+    <div class="modal-h"><h3 id="md-t">Deactivate <span id="md-n">18</span> student accounts?</h3><button class="x" data-close aria-label="Close">×</button></div>
+    <div class="modal-b">
+      <ul class="list-plain small">
+        <li>Students can no longer sign in to classes, recordings or exams.</li>
+        <li>Certificates, attendance letters and invoices stay available by request for 12 months.</li>
+        <li>Records stay in the system for reports and retention; you can reactivate any time.</li>
+        <li>Students with an open balance are skipped and sent to Finance.</li>
+      </ul>
+    </div>
+    <div class="modal-f"><button class="btn ghost" data-close>Cancel</button><button class="btn red" id="md-go">Deactivate</button></div>
+  </div>
+</div>
+
+<script src="../assets/js/app.js"></script>
+<script>
+(function () {
+  // Permissions: area -> "VEDA" letters + scope
+  const AREAS = ["Students", "Groups & schedule", "Attendance", "Grades & exams", "Question bank", "Invoices & payments", "Leads", "Complaints & requests", "Employees (HR)", "Payroll", "Reports", "Accounts & settings"];
+  const SCOPES = ["All branches", "Own branch", "Own department", "Assigned groups", "Own record", "—"];
+  const ROLES = {
+    "General manager": [1, ["V", "V", "V", "VA", "V", "VA", "V", "VA", "V", "VA", "V", "VEDA"], ["All branches"]],
+    "Branch manager": [4, ["VED", "VEA", "VE", "VA", "V", "VEA", "VE", "VEA", "V", "", "V", "V"], ["Own branch"]],
+    "Education supervisor": [1, ["VE", "VEA", "V", "VEDA", "VEDA", "", "", "VEA", "V", "", "V", ""], ["All branches"]],
+    "Instructor": [31, ["V", "V", "VE", "VE", "VE", "", "", "V", "", "", "V", ""], ["Assigned groups", "Assigned groups", "Assigned groups", "Assigned groups", "Own record", "—", "—", "Assigned groups", "—", "—", "Assigned groups", "—"]],
+    "Group leader": [4, ["VE", "VE", "VE", "V", "", "V", "", "VEA", "", "", "V", ""], ["Assigned groups"]],
+    "Learning consultant": [3, ["VE", "V", "", "", "", "VE", "VEA", "VE", "", "", "V", ""], ["Own branch"]],
+    "Reception": [1, ["VE", "V", "VE", "", "", "VE", "VE", "VE", "", "", "", ""], ["Own branch"]],
+    "Accountant": [1, ["V", "", "", "", "", "VEDA", "", "V", "V", "VE", "V", ""], ["All branches"]],
+    "HR manager": [1, ["", "", "", "", "", "", "", "", "VEDA", "VEA", "V", "VE"], ["All branches"]],
+    "Logistics": [1, ["", "VEA", "V", "", "", "", "", "", "V", "", "V", ""], ["All branches"]],
+    "Student": [1248, ["V", "V", "V", "V", "", "V", "", "VE", "", "", "", ""], ["Own record"]]
+  };
+  const roles = document.getElementById("roles");
+  roles.innerHTML = Object.keys(ROLES).map((r, i) => '<button data-role="' + r + '"' + (r === "Instructor" ? ' class="on"' : "") + ">" + r + '<span class="n">' + ROLES[r][0].toLocaleString("en-US") + "</span></button>").join("");
+  const tb = document.querySelector("#perm tbody");
+  function show(r) {
+    const [n, p, sc] = ROLES[r];
+    document.getElementById("role-h").textContent = r;
+    document.getElementById("role-n").textContent = n.toLocaleString("en-US") + (n === 1 ? " person" : " people");
+    tb.innerHTML = AREAS.map((a, i) => {
+      const s = p[i];
+      const scope = s ? (sc[i] || sc[0]) : "—";
+      const box = (L) => '<td class="c"><input type="checkbox" aria-label="' + L + " " + a + '"' + (s.includes(L[0]) ? " checked" : "") + "></td>";
+      return "<tr><td>" + a + "</td>" + box("View") + box("Edit") + box("Delete") + box("Approve") +
+        '<td><select class="input" aria-label="Scope for ' + a + '">' + SCOPES.map((o) => "<option" + (o === scope ? " selected" : "") + ">" + o + "</option>").join("") + "</select></td></tr>";
+    }).join("");
+    document.getElementById("perm-dirty").textContent = "No unsaved changes";
+  }
+  show("Instructor");
+  roles.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-role]"); if (!b) return;
+    roles.querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b)); show(b.dataset.role);
+  });
+  tb.addEventListener("change", () => { document.getElementById("perm-dirty").innerHTML = '<span style="color:var(--warn)">● Unsaved changes</span>'; });
+  document.getElementById("perm-save").addEventListener("click", () => {
+    document.getElementById("perm-dirty").textContent = "Saved just now";
+    DFAtoast("Role '" + document.getElementById("role-h").textContent + "' saved · change written to the audit log", "ok");
+  });
+
+  // Activate / deactivate toggles
+  document.querySelectorAll(".tgl").forEach((t) => t.addEventListener("click", () => {
+    t.classList.toggle("on");
+    const on = t.classList.contains("on");
+    t.setAttribute("aria-label", (on ? "Deactivate " : "Activate ") + t.dataset.acc);
+    DFAtoast(t.dataset.acc + (on ? " · account activated" : " · account deactivated and signed out everywhere"), on ? "ok" : "");
+  }));
+
+  // Finished students
+  const F = [
+    ["Rana Magdy", "C1.1 · G-099", "28 Nov", "Finished C1", 0, "Issued"],
+    ["Hassan Fathy", "C1.1 · G-099", "28 Nov", "Finished C1", 0, "Issued"],
+    ["Farah Essam", "B2.2 · G-093", "14 Sep", "No enrolment for 90 days", 0, "Issued"],
+    ["Kareem Ashraf", "A2.2 · G-091", "2 Sep", "No enrolment for 90 days", 0, "Issued"],
+    ["Mostafa Reda", "B1.1 · G-103", "6 Nov", "Withdrew · moved to Alexandria", 0, "Attendance letter"],
+    ["Nada Sherif", "C1.1 · G-099", "28 Nov", "Finished C1", 0, "Requested"],
+    ["Ali Mahmoud", "A1.2 · G-090", "21 Aug", "No enrolment for 90 days", 1200, "Issued"],
+    ["Salma Hany", "B2.1 · G-095", "10 Sep", "No enrolment for 90 days", 0, "Issued"],
+    ["Rawan Ehab", "A1.2 · G-130", "3 Dec", "Withdrew · work schedule", 0, "—"],
+    ["Mariam Adel", "C1.1 · G-099", "28 Nov", "Finished C1", 0, "Issued"],
+    ["Ahmed Samy", "B1.2 · G-097", "1 Sep", "Family reunion visa granted", 0, "Issued"],
+    ["Nour Hesham", "A2.1 · G-089", "18 Aug", "No enrolment for 90 days", 0, "Issued"],
+    ["Yassin Tarek", "B1.1 · G-094", "4 Sep", "No enrolment for 90 days", 0, "Issued"],
+    ["Lina Sameh", "C1.1 · G-092", "15 Sep", "Finished C1", 0, "Issued"],
+    ["Adham Wael", "A1.1 · G-106", "26 Nov", "Withdrew · fees", 2400, "—"],
+    ["Dalia Mostafa", "B2.2 · G-093", "14 Sep", "No enrolment for 90 days", 0, "Issued"],
+    ["Karim Hossam", "A2.2 · G-091", "2 Sep", "No enrolment for 90 days", 0, "Issued"],
+    ["Hagar Saad", "B1.2 · G-097", "1 Sep", "Family reunion visa granted", 0, "Issued"]
+  ];
+  const ft = document.querySelector("#fin-tbl tbody");
+  ft.innerHTML = F.map((f, i) => '<tr><td><input type="checkbox" class="fin-c" checked aria-label="Select ' + f[0] + '"></td><td><b style="font-weight:500">' + f[0] + "</b></td><td>" + f[1] + "</td><td>" + f[2] + "</td><td>" + f[3] + '</td><td class="r num">' + (f[4] ? '<span class="pill bad">EGP ' + f[4].toLocaleString("en-US") + "</span>" : "0") + "</td><td>" + f[5] + "</td></tr>").join("");
+  const cnt = () => { const n = ft.querySelectorAll(".fin-c:checked").length; document.getElementById("fin-sel").textContent = n; document.getElementById("md-n").textContent = n; return n; };
+  ft.addEventListener("change", cnt);
+  document.getElementById("fin-all").addEventListener("change", (e) => { ft.querySelectorAll(".fin-c").forEach((c) => (c.checked = e.target.checked)); cnt(); });
+  document.getElementById("md-go").addEventListener("click", () => {
+    const rows = [...ft.querySelectorAll("tr")].filter((tr) => tr.querySelector(".fin-c:checked"));
+    let skipped = 0, done = 0;
+    rows.forEach((tr) => {
+      if (tr.querySelector(".pill.bad")) { skipped++; return; }
+      tr.remove(); done++;
+    });
+    const left = ft.querySelectorAll("tr").length;
+    document.getElementById("fin-badge").textContent = left; document.getElementById("k-fin").textContent = left; cnt();
+    DFAclose();
+    DFAtoast(done + " accounts deactivated" + (skipped ? " · " + skipped + " with open balance sent to Tamer Wahba" : ""), "ok");
+  });
+})();
+</script>
+</body>
+</html>

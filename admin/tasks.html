@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tasks &amp; workflows · DFA demo</title>
+<link rel="icon" href="../assets/img/dfa-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/dfa.css">
+<style>
+  .kb { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .kcol { background: var(--soft); border-radius: 10px; padding: 10px; min-height: 260px; }
+  .kcol > header { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; padding: 2px 4px 10px; }
+  .kcol > header .n { font-weight: 500; color: var(--muted); }
+  .kcard { display: block; width: 100%; text-align: start; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; cursor: pointer; }
+  .kcard:hover { border-color: var(--ink); }
+  .kcard.over { border-inline-start: 4px solid var(--red); }
+  .kcard.done-c { opacity: .7; }
+  .kcard .t { font-size: 13.5px; font-weight: 500; line-height: 1.4; margin: 6px 0 4px; }
+  .kcard .m { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); flex-wrap: wrap; }
+  .kcard .bar { margin-top: 8px; }
+  .av-s { width: 22px; height: 22px; font-size: 9.5px; }
+  .wf-tag { font-size: 11px; font-weight: 600; letter-spacing: .03em; text-transform: uppercase; color: var(--muted); }
+  .ho-strip { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0; margin-bottom: 18px; }
+  .ho-st { position: relative; background: var(--soft); padding: 12px 14px 12px 22px; clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 0 100%, 14px 50%); }
+  .ho-st:first-child { clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 0 100%); padding-inline-start: 14px; border-radius: 10px 0 0 10px; }
+  .ho-st:nth-child(odd) { background: #ece7da; }
+  .ho-st b { display: block; font-size: 13px; }
+  .ho-st .big { font-size: 22px; font-weight: 600; line-height: 1.2; font-variant-numeric: tabular-nums; }
+  .ho-st small { display: block; color: var(--muted); font-size: 11.5px; line-height: 1.4; }
+  .trk { display: inline-flex; gap: 3px; vertical-align: middle; }
+  .trk i { width: 12px; height: 8px; border-radius: 2px; background: var(--soft); }
+  .trk i.d { background: var(--ink); }
+  .trk i.n { background: var(--red); }
+  .wfc h4 { font-size: 15px; margin-bottom: 2px; }
+  .wfc .nums { display: flex; gap: 16px; margin: 10px 0; }
+  .wfc .nums b { display: block; font-size: 20px; font-variant-numeric: tabular-nums; line-height: 1.2; }
+  .wfc .nums span { font-size: 11.5px; color: var(--muted); }
+  .ck { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 13.5px; cursor: pointer; }
+  .ck:last-child { border-bottom: 0; }
+  .ck input { width: 16px; height: 16px; margin-top: 3px; accent-color: var(--ink); flex: none; }
+  .ck.is-on span.tx { color: var(--muted); text-decoration: line-through; }
+  .ck small { display: block; color: var(--muted); font-size: 11.5px; }
+  .tl { list-style: none; margin: 0; padding: 0; position: relative; }
+  .tl::before { content: ""; position: absolute; top: 6px; bottom: 6px; inset-inline-start: 11px; width: 2px; background: var(--line); }
+  .tl li { position: relative; padding-inline-start: 34px; padding-bottom: 14px; font-size: 13.5px; }
+  .tl li::before { content: ""; position: absolute; inset-inline-start: 5px; top: 4px; width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 3px solid var(--ink); }
+  .tl li.g::before { border-color: var(--gold); }
+  .tl li.r::before { border-color: var(--red); }
+  .tl li.o::before { border-color: var(--ok); }
+  .tl small { display: block; color: var(--muted); font-size: 12px; }
+  .cmt { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: 13.5px; margin-bottom: 8px; }
+  .cmt header { display: flex; gap: 8px; align-items: center; font-size: 12.5px; margin-bottom: 4px; }
+  .cmt header small { color: var(--muted); }
+  #t-team td.wrap { min-width: 230px; }
+  #t-team td:nth-child(2), #t-team td:nth-child(8) { white-space: normal; min-width: 104px; }
+  #t-ho td:nth-child(2) { white-space: normal; min-width: 104px; }
+  #t-ho td:nth-child(3) { min-width: 160px; }
+  #t-ho td:nth-child(6), #t-ho td:nth-child(7) { white-space: normal; min-width: 80px; }
+  #t-team tbody tr, #t-ho tbody tr { cursor: pointer; }
+</style>
+</head>
+<body data-app="admin" data-page="tasks" data-root="../" data-title="Tasks &amp; workflows" data-crumbs="Today · Giza branch">
+
+<template id="top-actions">
+  <button class="btn ghost sm" data-open="m-wf-all">Workflow rules</button>
+  <button class="btn red sm" data-open="m-new">+ New task</button>
+</template>
+
+<main id="content">
+
+  <section class="grid g4" aria-label="Task figures">
+    <div class="kpi"><small>My open tasks</small><b>9</b><span class="delta">4 to do · 3 in progress · 2 waiting</span></div>
+    <div class="kpi"><small>Due today (branch)</small><b>14</b><span class="delta">6 done so far</span></div>
+    <div class="kpi danger"><small>Overdue</small><b>3</b><span class="delta down">2 escalated to branch manager</span></div>
+    <div class="kpi"><small>Workflows running</small><b>82</b><span class="delta up">▲ on time 91% this month</span></div>
+  </section>
+
+  <section class="card">
+    <div class="tabs" data-tabs role="tablist" style="margin-top:-6px">
+      <button class="on" data-tab="p-mine">My tasks</button>
+      <button data-tab="p-team">Team tasks</button>
+      <button data-tab="p-wf">By workflow</button>
+      <button data-tab="p-ho">Registration handoffs</button>
+    </div>
+
+    <!-- My tasks: board -->
+    <div data-pane="p-mine">
+      <div class="toolbar">
+        <span class="small muted">Priority</span>
+        <button class="chip on" data-chip data-pf="High">High</button>
+        <button class="chip on" data-chip data-pf="Medium">Medium</button>
+        <button class="chip on" data-chip data-pf="Low">Low</button>
+        <select class="input sm" style="width:auto" id="mine-wf" aria-label="Workflow"><option value="">All workflows</option></select>
+        <span class="sp small muted">Escalation rule: overdue tasks go to the branch manager after 24 h</span>
+      </div>
+      <div class="kb" id="kb">
+        <div class="kcol" data-col="todo"><header>To do <span class="n"></span></header></div>
+        <div class="kcol" data-col="doing"><header>In progress <span class="n"></span></header></div>
+        <div class="kcol" data-col="wait"><header>Waiting on others <span class="n"></span></header></div>
+        <div class="kcol" data-col="done"><header>Done today <span class="n"></span></header></div>
+      </div>
+    </div>
+
+    <!-- Team tasks: table -->
+    <div data-pane="p-team" class="hidden">
+      <div class="toolbar">
+        <div class="search"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input placeholder="Search task, student, group" data-filter="t-team" aria-label="Search tasks"></div>
+        <select class="input sm" style="width:auto" id="f-owner" aria-label="Owner"><option value="">All owners</option></select>
+        <select class="input sm" style="width:auto" id="f-wf" aria-label="Workflow"><option value="">All workflows</option></select>
+        <select class="input sm" style="width:auto" id="f-st" aria-label="Status"><option value="">All statuses</option><option value="todo">To do</option><option value="doing">In progress</option><option value="wait">Waiting</option><option value="done">Done</option><option value="over">Overdue only</option></select>
+        <span class="sp small muted" id="team-count"></span>
+      </div>
+      <div class="tbl-wrap">
+        <table class="tbl compact" id="t-team">
+          <thead><tr><th>Task</th><th>Workflow</th><th>Owner</th><th>Due</th><th>Priority</th><th>Status</th><th>Checklist</th><th>Escalation</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- By workflow -->
+    <div data-pane="p-wf" class="hidden">
+      <p class="small muted" style="margin-bottom:12px">Standard workflows. Every new case starts from the same checklist, with an owner per step and the same escalation rules for all branches. Edit them in <a href="settings.html">Settings</a>.</p>
+      <div class="grid g4" id="wf-cards"></div>
+    </div>
+
+    <!-- Registration handoffs -->
+    <div data-pane="p-ho" class="hidden">
+      <div class="row" style="margin-bottom:12px">
+        <p class="small muted">Student registration, from first inquiry to the first weeks in class. Each team sees what it holds and hands over in the system: no Excel sheets, no forwarding on WhatsApp.</p>
+        <span class="sp pill plain">Giza · 93 students in registration</span>
+      </div>
+      <div class="ho-strip" aria-label="Registration handoff stages">
+        <div class="ho-st"><b>Marketing &amp; Sales (LC)</b><span class="big">38</span><small>Inquiry, follow-up, test booked<br>avg 2.1 days</small></div>
+        <div class="ho-st"><b>Academic</b><span class="big">26</span><small>Placement test, level recommendation<br>avg 1.4 days</small></div>
+        <div class="ho-st"><b>Finance</b><span class="big">9</span><small>Payment link or desk payment<br>avg 1.6 days</small></div>
+        <div class="ho-st"><b>Operations</b><span class="big">4</span><small>Documents, group assignment<br>avg 0.7 days</small></div>
+        <div class="ho-st"><b>Instructor</b><span class="big">5</span><small>Notified, course start<br>avg 0.5 days</small></div>
+        <div class="ho-st"><b>Student</b><span class="big">11</span><small>Portal, first class, day-7 call<br>14 days</small></div>
+      </div>
+      <div class="tbl-wrap">
+        <table class="tbl compact" id="t-ho">
+          <thead><tr><th>Student</th><th>Wants</th><th>Current step</th><th>Progress</th><th>Held by</th><th>Waiting</th><th>Handoff SLA</th><th></th></tr></thead>
+          <tbody>
+            <tr><td><div class="person"><span class="avatar">AM</span><b>Ali Mahmoud</b></div></td><td>Konversation</td><td class="wrap">LC · first call after WhatsApp inquiry</td><td><span class="trk"><i class="n"></i><i></i><i></i><i></i><i></i><i></i></span></td><td>Nesma Ali</td><td class="num">4 h</td><td><span class="pill ok">Within 24 h</span></td><td><button class="btn ghost sm" data-toast="Placement test booked for Ali Mahmoud · handed over to Academic">Hand over</button></td></tr>
+            <tr><td><div class="person"><span class="avatar">JT</span><b>Jana Tamer</b></div></td><td>A1.1 · evenings</td><td class="wrap">LC · call back today 16:00</td><td><span class="trk"><i class="n"></i><i></i><i></i><i></i><i></i><i></i></span></td><td>Aya Hamdy</td><td class="num">6 days</td><td><span class="pill warn">Follow-up 3 of 4</span></td><td><button class="btn ghost sm" data-toast="Placement test booked for Jana Tamer · handed over to Academic">Hand over</button></td></tr>
+            <tr><td><div class="person"><span class="avatar">ZO</span><b>Ziad Osama</b></div></td><td>Online · A2</td><td class="wrap">LC · online placement test not booked yet</td><td><span class="trk"><i class="n"></i><i></i><i></i><i></i><i></i><i></i></span></td><td>Nesma Ali</td><td class="num">2 days</td><td><span class="pill bad">Overdue · escalated</span></td><td><button class="btn ghost sm" data-toast="Online placement test booked for Ziad Osama · Thu 18 Dec 19:00 · handed over to Academic">Book test</button></td></tr>
+            <tr><td><div class="person"><span class="avatar">FE</span><b>Farah Essam</b></div></td><td>A1.2 · Saturdays</td><td class="wrap">Academic · placement test today 15:00, Hamburg</td><td><span class="trk"><i class="d"></i><i class="n"></i><i></i><i></i><i></i><i></i></span></td><td>Sara Mostafa</td><td class="num">1 day</td><td><span class="pill ok">On time</span></td><td><button class="btn ghost sm" data-toast="Farah Essam checked in · Sara Mostafa notified">Check in</button></td></tr>
+            <tr><td><div class="person"><span class="avatar">HF</span><b>Hassan Fathy</b></div></td><td>Prüfungsvorbereitung B2</td><td class="wrap">Academic · written test 13:00, oral 14:00</td><td><span class="trk"><i class="d"></i><i class="n"></i><i></i><i></i><i></i><i></i></span></td><td>Hany Gamal</td><td class="num">Today</td><td><span class="pill ok">On time</span></td><td><button class="btn ghost sm" data-toast="Reminder sent to Hany Gamal">Remind</button></td></tr>
+            <tr><td><div class="person"><span class="avatar">RM</span><b>Rana Magdy</b></div></td><td>A1.1 · evenings</td><td class="wrap">Academic · level recommendation due 15:00</td><td><span class="trk"><i class="d"></i><i class="n"></i><i></i><i></i><i></i><i></i></span></td><td>Sara Mostafa</td><td class="num">3 h</td><td><span class="pill warn">Due in 2 h</span></td><td><button class="btn ghost sm" data-toast="Reminder sent to Sara Mostafa: assessment report for Rana Magdy">Remind</button></td></tr>
+            <tr><td><div class="person"><span class="avatar">KA</span><b>Kareem Ashraf</b></div></td><td>Online · B1</td><td class="wrap">Finance · payment link sent 16 Dec, valid until 18 Dec 09:00</td><td><span class="trk"><i class="d"></i><i class="d"></i><i class="n"></i><i></i><i></i><i></i></span></td><td>Tamer Wahba</td><td class="num">1 day</td><td><span class="pill warn">Link expires in 20 h</span></td><td><button class="btn ghost sm" data-toast="Payment link re-sent to Kareem Ashraf by WhatsApp · valid 48 h">Re-send link</button></td></tr>
+            <tr><td><div class="person"><span class="avatar">YH</span><b>Yara Hossam</b></div></td><td>Online · A1</td><td class="wrap">Operations · paid; national ID copy missing before the seat is confirmed</td><td><span class="trk"><i class="d"></i><i class="d"></i><i class="d"></i><i class="n"></i><i></i><i></i></span></td><td>Mahmoud Saeed</td><td class="num">2 days</td><td><span class="pill bad">Profile blocked</span></td><td><button class="btn ghost sm" data-toast="Upload link for the ID copy sent to Yara Hossam · Mahmoud Saeed confirms the seat once it is in">Ask for ID</button></td></tr>
+            <tr><td><div class="person"><span class="avatar">OK</span><b>Omar Khaled</b></div></td><td>B1.1 · G-109</td><td class="wrap">Instructor · added to G-109, Karim Fawzy notified</td><td><span class="trk"><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="n"></i><i></i></span></td><td>Karim Fawzy</td><td class="num">Today</td><td><span class="pill ok">On time</span></td><td><button class="btn ghost sm" data-toast="Course start confirmed · Omar Khaled handed over to student follow-up">Hand over</button></td></tr>
+            <tr><td><div class="person"><span class="avatar">MA</span><b>Malak Ayman</b></div></td><td>A1.1 · G-125</td><td class="wrap">Student · first class Sat 20 Dec, day-7 call Sat 27 Dec</td><td><span class="trk"><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="n"></i></span></td><td>Rana Fawzy</td><td class="num">Starts in 3 days</td><td><span class="pill ok">On time</span></td><td><button class="btn ghost sm" data-toast="Welcome message sent to Malak Ayman on WhatsApp and portal">Welcome</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="row small muted" style="margin-top:10px;gap:14px"><span><span class="trk"><i class="d"></i></span> done</span><span><span class="trk"><i class="n"></i></span> current stage</span><span class="sp">Handoff SLA: each stage hands over within 24 h; the 4th follow-up without an answer closes the lead.</span></div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Task drawer -->
+<aside class="drawer" id="d-task" aria-label="Task details">
+  <div class="modal-h">
+    <div><div class="small muted" id="dt-id">T-2047</div><h3 id="dt-title">Task</h3></div>
+    <button class="x" data-close aria-label="Close">×</button>
+  </div>
+  <div class="modal-b">
+    <div class="row" id="dt-pills" style="margin-bottom:14px"></div>
+    <dl class="dl" style="margin-bottom:14px">
+      <dt>Linked to</dt><dd id="dt-link"></dd>
+      <dt>Owner</dt><dd><select class="input sm" id="dt-owner" style="width:auto"></select></dd>
+      <dt>Due</dt><dd id="dt-due"></dd>
+      <dt>Status</dt><dd><select class="input sm" id="dt-status" style="width:auto"><option value="todo">To do</option><option value="doing">In progress</option><option value="wait">Waiting on others</option><option value="done">Done</option></select></dd>
+    </dl>
+    <div class="alert warn small" id="dt-esc" style="margin-bottom:16px"></div>
+
+    <div class="row" style="margin-bottom:6px"><span class="lbl" style="margin:0">Checklist</span><span class="sp small muted num" id="dt-ckn"></span></div>
+    <div class="bar ok thin" style="margin-bottom:6px"><i id="dt-ckbar" style="width:0%"></i></div>
+    <div id="dt-ck" style="margin-bottom:18px"></div>
+
+    <span class="lbl">Comments</span>
+    <div id="dt-cmts"></div>
+    <textarea class="input" id="dt-cmt-in" style="min-height:60px" placeholder="Write a comment · use @ to mention a colleague" aria-label="New comment"></textarea>
+    <div class="row" style="margin:8px 0 18px"><button class="btn sm" id="dt-cmt-btn">Post comment</button><span class="small muted">Comments are saved on the task and the linked record</span></div>
+
+    <span class="lbl">History</span>
+    <ul class="tl" id="dt-hist"></ul>
+  </div>
+  <div class="modal-f">
+    <button class="btn ghost" data-toast="Task escalated to Nourhan Adel, branch manager" data-toast-type="bad">Escalate now</button>
+    <button class="btn ghost" data-toast="Task reassigned and owner notified">Reassign</button>
+    <button class="btn red" id="dt-done">Mark done</button>
+  </div>
+</aside>
+
+<!-- Workflow steps modal -->
+<div class="overlay" id="m-wf" role="dialog" aria-modal="true" aria-labelledby="m-wf-t">
+  <div class="modal">
+    <div class="modal-h"><h3 id="m-wf-t">Workflow</h3><button class="x" data-close aria-label="Close">×</button></div>
+    <div class="modal-b">
+      <p class="small muted" id="m-wf-sub" style="margin-bottom:10px"></p>
+      <ol class="list-plain" id="m-wf-steps"></ol>
+      <div class="alert info small" id="m-wf-esc" style="margin-top:12px"></div>
+    </div>
+    <div class="modal-f"><a class="btn ghost" href="settings.html">Edit in Settings</a><button class="btn" data-open="m-new">Start this workflow</button></div>
+  </div>
+</div>
+
+<!-- All workflow rules -->
+<div class="overlay" id="m-wf-all" role="dialog" aria-modal="true" aria-labelledby="m-wf-all-t">
+  <div class="modal wide">
+    <div class="modal-h"><h3 id="m-wf-all-t">Escalation rules</h3><button class="x" data-close aria-label="Close">×</button></div>
+    <div class="modal-b">
+      <table class="tbl compact">
+        <thead><tr><th>Workflow</th><th>Default owner</th><th>Target time</th><th>Escalation</th></tr></thead>
+        <tbody id="m-wf-all-b"></tbody>
+      </table>
+    </div>
+    <div class="modal-f"><a class="btn ghost" href="settings.html">Edit in Settings</a><button class="btn" data-close>Close</button></div>
+  </div>
+</div>
+
+<!-- New task modal -->
+<div class="overlay" id="m-new" role="dialog" aria-modal="true" aria-labelledby="m-new-t">
+  <div class="modal">
+    <div class="modal-h"><h3 id="m-new-t">New task</h3><button class="x" data-close aria-label="Close">×</button></div>
+    <div class="modal-b">
+      <label class="field"><span>Title</span><input class="input" value="Re-enrolment A1.2 → A2.1 · G-117"></label>
+      <div class="grid g2">
+        <label class="field"><span>Workflow</span><select class="input" id="n-wf"></select></label>
+        <label class="field"><span>Linked to</span><input class="input" value="Group G-117 · 10 students"></label>
+        <label class="field"><span>Owner</span><select class="input"><option>Rana Fawzy · Operations, Giza</option><option>Nourhan Adel · Branch manager</option><option>Aya Hamdy · LC</option><option>Mai Khaled · Reception</option></select></label>
+        <label class="field"><span>Due</span><input class="input" type="date" value="2026-12-28"></label>
+        <label class="field"><span>Priority</span><select class="input"><option>High</option><option selected>Medium</option><option>Low</option></select></label>
+        <label class="field"><span>Escalation</span><select class="input"><option>To branch manager after 24 h overdue</option><option>To education supervisor after 24 h</option><option>No escalation</option></select></label>
+      </div>
+      <label class="check"><input type="checkbox" checked> Add the standard checklist for this workflow</label>
+    </div>
+    <div class="modal-f"><button class="btn ghost" data-close>Cancel</button><button class="btn" data-toast="Task T-2058 created and Rana Fawzy notified" data-toast-type="ok" data-close-after>Create task</button></div>
+  </div>
+</div>
+
+<script src="../assets/js/app.js"></script>
+<script>
+(function () {
+  var BM = "escalate to branch manager after 24 h overdue";
+  var WF = {
+    reg: { n: "Student registration", owner: "LC → Academic → Finance → Operations", time: "7 days to first class", esc: "Each handoff within 24 h; " + BM + ".", run: 31, over: 1, avg: "6.4 days", s: [
+      ["Inquiry qualified, placement test booked", "LC"], ["Written + oral test, level recommendation", "Academic"], ["Payment received (link or desk)", "Finance"],
+      ["Signed contract + national ID / passport uploaded", "Operations"], ["Group assigned, seat confirmed by group leader", "Operations"], ["Instructors notified, course start", "Instructor"],
+      ["Portal account and welcome message", "Student"], ["Day-7 follow-up call", "Operations"]] },
+    inst: { n: "Instructor setup", owner: "HR → Operations", time: "5 working days", esc: "Escalate to HR manager after 48 h overdue.", run: 3, over: 0, avg: "4.2 days", s: [
+      ["Contract signed", "HR"], ["Staff account created, permissions by role", "System admin"], ["Levels, branches and availability entered", "Logistics"],
+      ["Platform onboarding training", "HR"], ["Teacher library and question bank access", "Academic"], ["First observation scheduled", "Education supervisor"]] },
+    exam: { n: "Exam preparation", owner: "Operations", time: "Exam date − 3 days", esc: "Escalate to branch manager 24 h before the exam if not ready.", run: 9, over: 0, avg: "3.0 days", s: [
+      ["Group dates confirmed", "Operations"], ["Exam built from the question bank", "Instructor"], ["Reviewed by the education supervisor", "Academic"],
+      ["Room or Zoom booked", "Logistics"], ["Students notified (portal + WhatsApp)", "Operations"], ["Results entered within 48 h", "Instructor"]] },
+    comp: { n: "Complaint handling", owner: "Group leader", time: "SLA 48 h", esc: "Technical complaints go to Dr. Amira Soliman; " + BM + ".", run: 12, over: 2, avg: "31 h", s: [
+      ["Complaint logged with type and priority", "Operations"], ["Owner assigned (technical → education supervisor)", "Operations"], ["Student contacted within 24 h", "Owner"],
+      ["Root cause noted", "Owner"], ["Resolution agreed and done", "Owner"], ["Student confirms it is closed", "Student"]] },
+    compl: { n: "Course completion", owner: "Group leader", time: "Level end + 5 days", esc: BM.charAt(0).toUpperCase() + BM.slice(1) + ".", run: 7, over: 0, avg: "4.1 days", s: [
+      ["Final exam results entered", "Instructor"], ["Next-level eligibility checked (configured rules)", "System"], ["Certificates issued after payment check", "Operations"],
+      ["Course feedback survey sent (incl. NPS)", "Operations"], ["Feedback report saved to each student record", "Instructor"]] },
+    reen: { n: "Re-enrollment", owner: "Group leader", time: "Plan ≥ 1 month before level end", esc: "New group plans go to Logistics (Sherif Adly); " + BM + ".", run: 14, over: 0, avg: "18 days", s: [
+      ["Eligible students listed (exclusions applied)", "System"], ["Next-level groups planned", "Operations"], ["Confirmed by Logistics", "Logistics"],
+      ["Offer and payment link sent", "Operations"], ["Seat reserved or paid", "Finance"]] },
+    train: { n: "Training", owner: "HR", time: "Session date", esc: "Escalate to HR manager after 48 h overdue.", run: 4, over: 0, avg: "9 days", s: [
+      ["Session and trainer scheduled", "HR"], ["Invitations sent to staff", "HR"], ["Attendance recorded", "Trainer"], ["Feedback collected", "HR"]] },
+    adhoc: { n: "Ad hoc", owner: "Anyone", time: "Set per task", esc: BM.charAt(0).toUpperCase() + BM.slice(1) + ".", run: 2, over: 0, avg: "1.5 days", s: [
+      ["Review the details", "Owner"], ["Decide or act", "Owner"], ["Notify the people involved", "Owner"], ["Close with a note", "Owner"]] }
+  };
+  // id, title, workflow, linked, owner, due, overdue(0/1/2 warn), priority, status, done count, mine, escalation note, comments
+  var T = [
+    ["T-2047", "Complaint C-318 · Zoom link failed for G-110 (A1.2 Online)", "comp", "Case C-318 · G-110 · 11 students", "Nourhan Adel", "Yesterday 12:00", 1, "High", "todo", 3, 1, "Escalated from Mahmoud Saeed · 26 h overdue",
+      [["Mahmoud Saeed", "16 Dec 13:40", "Called 4 students. DFA-Online-1 had an expired link; it was reissued. Waiting for the technical review."], ["Dr. Amira Soliman", "Today 09:15", "Technical part solved. I recommend a make-up session for Lektion 6 for the 11 students."]]],
+    ["T-2041", "Approve plan for new B1.1 group G-128 and send to Logistics", "reen", "G-109 → G-128 · 14 on the waiting list", "Nourhan Adel", "Today 14:00", 2, "High", "todo", 2, 1, "", [["Rana Fawzy", "Today 08:50", "Karim Fawzy is free Sun / Wed 20:00. Kassel is free at that time."]]],
+    ["T-2052", "Approve 4th replay exception · Habiba Wael · Lektion 7", "adhoc", "Request REQ-2026-0414 · G-121", "Nourhan Adel", "Today 17:00", 0, "Medium", "todo", 1, 1, "", [["Mona Hassan", "Today 10:40", "The recording was missing from her account for 2 days, so 1 extra replay is fair."]]],
+    ["T-2050", "Instructor setup · Reem Fathi, new A1 instructor (Giza)", "inst", "Employee E-047 · starts 3 Jan", "Nourhan Adel", "Thu 18 Dec", 0, "Medium", "todo", 3, 1, "", []],
+    ["T-2033", "Exam preparation · end of A2.1 exam G-112 (today 17:00)", "exam", "G-112 · 11 students · Hamburg", "Nourhan Adel", "Today 17:00", 2, "High", "doing", 5, 1, "", [["Ahmed Nabil", "Yesterday 19:10", "Exam reviewed. Oral part runs 18:30 – 20:00 in Bremen."]]],
+    ["T-2038", "Re-enrolment A2.1 → A2.2 · G-121", "reen", "G-121 · 9 students eligible so far", "Nourhan Adel", "Sat 20 Dec", 0, "Medium", "doing", 2, 1, "", []],
+    ["T-2029", "Approve 10% corporate discount · Nilecare Hospitals (12 nurses)", "reg", "Corporate · Nilecare Hospitals · B1.1 in-house", "Nourhan Adel", "Today 16:00", 2, "High", "doing", 2, 1, "", [["Aya Hamdy", "Today 09:30", "Contract sent to their HR, Dina Farouk. They asked for 10% for 12 seats."]]],
+    ["T-2025", "Confirm G-125 A1.1 start · needs 2 more students", "reg", "G-125 · 8 / 12 seats · Sat 20 Dec", "Nourhan Adel", "Thu 18 Dec", 0, "High", "wait", 4, 1, "Waiting on Sherif Adly (Logistics)", []],
+    ["T-2019", "Training · platform onboarding for 6 instructors (Sat 20 Dec)", "train", "6 instructors · Giza + Online", "Nourhan Adel", "Sat 20 Dec", 0, "Low", "wait", 1, 1, "Waiting on Ghada Mansour (HR) for invitations", []],
+    ["T-2017", "Complaint C-311 · certificate delay · Nada Sherif", "comp", "Case C-311", "Nourhan Adel", "Today 10:00", 0, "Medium", "done", 6, 1, "", []],
+    ["T-2044", "Registration · Omar Khaled → B1.1 G-109", "reg", "Student S-20981 · G-109", "Nourhan Adel", "Today 12:00", 0, "Medium", "done", 8, 1, "", []],
+    ["T-2012", "Course completion · G-106 A1.1 feedback reports", "compl", "G-106 · 14 students", "Nourhan Adel", "Today 11:00", 0, "Low", "done", 5, 1, "", []],
+    ["T-2055", "Absence follow-up calls · 6 students with 3 absences", "adhoc", "G-118, G-121, G-117", "Rana Fawzy", "Today 15:00", 2, "High", "doing", 2, 0, "", [["Rana Fawzy", "Today 11:20", "3 of 6 reached. Ali Mahmoud (G-118) says his work shifts changed; asked about an evening group."]]],
+    ["T-2054", "Registration · Jana Tamer · A1.1 evenings", "reg", "Lead L-3391", "Aya Hamdy", "Today 16:00", 2, "Medium", "doing", 0, 0, "", []],
+    ["T-2053", "Registration · Kareem Ashraf · payment link expires 18 Dec", "reg", "Lead L-3377 · Online B1", "Tamer Wahba", "Thu 18 Dec", 0, "Medium", "wait", 2, 0, "Waiting on the student's payment", []],
+    ["T-2056", "Registration · Rana Magdy · level recommendation", "reg", "Lead L-3388 · placement test", "Sara Mostafa", "Today 15:00", 2, "Medium", "doing", 1, 0, "", []],
+    ["T-2049", "Complaint C-320 · instructor late twice · G-117", "comp", "Case C-320 · G-117", "Rana Fawzy", "Yesterday 18:00", 1, "High", "doing", 3, 0, "Escalates to branch manager at 24 h · in 5 h", []],
+    ["T-2036", "Complaint C-316 · AC not working in room München", "comp", "Case C-316 · Nasr City", "Heba Nour", "15 Dec", 1, "High", "doing", 4, 0, "Escalated to branch manager · 50 h overdue", [["Heba Nour", "Yesterday 17:05", "Technician booked for Thursday 09:00. Classes moved to Köln until then."]]],
+    ["T-2048", "Exam preparation · end of A1.2 exam G-110 (Thu 10:00 Online)", "exam", "G-110 · 10 students · DFA-Online-1", "Mahmoud Saeed", "Thu 18 Dec", 0, "Medium", "doing", 4, 0, "", []],
+    ["T-2046", "Re-enrolment B1.1 → B1.2 · G-109", "reen", "G-109 · 13 students", "Rana Fawzy", "Sun 21 Dec", 0, "Medium", "todo", 1, 0, "", []],
+    ["T-2043", "Instructor setup · January availability · Karim Fawzy", "inst", "Instructor profile", "Sherif Adly", "Sat 20 Dec", 0, "Low", "doing", 4, 0, "", []],
+    ["T-2040", "Course completion · G-103 B1.1 certificates", "compl", "G-103 · 9 students · ends 27 Dec", "Yasmin Ezzat", "Mon 29 Dec", 0, "Medium", "todo", 1, 0, "", []],
+    ["T-2031", "Training · writing rubric calibration (B1)", "train", "8 instructors", "Dr. Amira Soliman", "Mon 22 Dec", 0, "Low", "todo", 1, 0, "", []],
+    ["T-2057", "Corporate proposal · Kemet Software, A1 online group", "adhoc", "Corporate · Kemet Software", "Aya Hamdy", "Sat 20 Dec", 0, "Medium", "todo", 1, 0, "", []]
+  ];
+  var ST = { todo: "To do", doing: "In progress", wait: "Waiting", done: "Done" };
+  var PRI = { High: "bad", Medium: "warn", Low: "plain" };
+  function ini(n) { return n.replace("Dr. ", "").split(" ").map(function (w) { return w[0]; }).join("").slice(0, 2); }
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+  function dueHTML(t) { return t[6] === 1 ? '<span class="pill bad">' + t[5] + "</span>" : t[6] === 2 ? '<span class="pill warn">' + t[5] + "</span>" : esc(t[5]); }
+  function byId(id) { for (var i = 0; i < T.length; i++) if (T[i][0] === id) return T[i]; }
+
+  /* Board */
+  function card(t) {
+    var w = WF[t[2]], n = w.s.length, p = Math.round(t[9] / n * 100);
+    return '<button class="kcard' + (t[6] === 1 ? " over" : "") + (t[8] === "done" ? " done-c" : "") + '" data-task="' + t[0] + '" data-pri="' + t[7] + '" data-wf="' + t[2] + '">' +
+      '<div class="row" style="gap:6px"><span class="wf-tag">' + w.n + '</span><span class="sp pill ' + PRI[t[7]] + '">' + t[7] + "</span></div>" +
+      '<div class="t">' + esc(t[1]) + "</div>" +
+      '<div class="m"><span>' + t[0] + "</span>·<span>" + esc(t[3]) + "</span></div>" +
+      '<div class="m" style="margin-top:6px">' + (t[8] === "done" ? '<span class="pill ok">Done</span>' : dueHTML(t)) + '<span class="sp num">☑ ' + t[9] + " / " + n + "</span></div>" +
+      '<div class="bar thin ' + (t[8] === "done" ? "ok" : "") + '"><i style="width:' + p + '%"></i></div>' +
+      (t[11] ? '<div class="m" style="margin-top:6px;color:' + (t[6] === 1 ? "var(--bad)" : "var(--muted)") + '">' + esc(t[11]) + "</div>" : "") +
+      "</button>";
+  }
+  function drawBoard() {
+    var on = [].map.call(document.querySelectorAll("[data-pf].on"), function (c) { return c.dataset.pf; });
+    var wf = document.getElementById("mine-wf").value;
+    document.querySelectorAll("#kb .kcol").forEach(function (col) {
+      col.querySelectorAll(".kcard").forEach(function (c) { c.remove(); });
+      var list = T.filter(function (t) { return t[10] && t[8] === col.dataset.col && on.indexOf(t[7]) > -1 && (!wf || t[2] === wf); });
+      col.insertAdjacentHTML("beforeend", list.map(card).join(""));
+      col.querySelector(".n").textContent = list.length;
+    });
+  }
+
+  /* Team table */
+  function drawTeam() {
+    var o = document.getElementById("f-owner").value, w = document.getElementById("f-wf").value, s = document.getElementById("f-st").value;
+    var list = T.filter(function (t) { return (!o || t[4] === o) && (!w || t[2] === w) && (!s || (s === "over" ? t[6] === 1 : t[8] === s)); });
+    document.querySelector("#t-team tbody").innerHTML = list.map(function (t) {
+      var n = WF[t[2]].s.length;
+      return '<tr data-task="' + t[0] + '"><td class="wrap"><b>' + esc(t[1]) + '</b><div class="small muted">' + t[0] + " · " + esc(t[3]) + "</div></td>" +
+        "<td>" + WF[t[2]].n + '</td><td><div class="person"><span class="avatar av-s">' + ini(t[4]) + "</span>" + t[4] + "</div></td>" +
+        "<td>" + dueHTML(t) + '</td><td><span class="pill ' + PRI[t[7]] + '">' + t[7] + "</span></td>" +
+        '<td><span class="pill ' + (t[8] === "done" ? "ok" : t[8] === "wait" ? "gold" : "plain") + '">' + ST[t[8]] + "</span></td>" +
+        '<td><div class="row" style="gap:6px;flex-wrap:nowrap"><div class="bar thin" style="width:56px"><i style="width:' + Math.round(t[9] / n * 100) + '%"></i></div><span class="num small">' + t[9] + "/" + n + "</span></div></td>" +
+        '<td class="small">' + (t[11] ? '<span style="color:' + (t[6] === 1 ? "var(--bad)" : "inherit") + '">' + esc(t[11]) + "</span>" : '<span class="muted">After 24 h overdue</span>') + "</td></tr>";
+    }).join("");
+    document.getElementById("team-count").textContent = list.length + " of " + T.length + " tasks · Giza + Online";
+  }
+
+  /* Workflow cards */
+  document.getElementById("wf-cards").innerHTML = Object.keys(WF).filter(function (k) { return k !== "adhoc"; }).map(function (k) {
+    var w = WF[k];
+    return '<div class="card wfc"><h4>' + w.n + '</h4><div class="small muted">' + w.s.length + " steps · owner: " + w.owner + "</div>" +
+      '<div class="nums"><div><b>' + w.run + '</b><span>running</span></div><div><b style="color:' + (w.over ? "var(--red)" : "inherit") + '">' + w.over + '</b><span>overdue</span></div><div><b>' + w.avg + '</b><span>avg time</span></div></div>' +
+      '<div class="small muted" style="margin-bottom:10px">' + esc(w.esc) + "</div>" +
+      '<button class="btn ghost sm" data-wfopen="' + k + '">View steps</button></div>';
+  }).join("") + '<div class="card wfc" style="border-style:dashed;background:transparent"><h4>Add a workflow</h4><div class="small muted" style="margin:6px 0 12px">Copy a standard workflow and change its steps, owners and escalation for your branch.</div><button class="btn sm" data-toast="Workflow builder: steps, owners, target times and escalation">New workflow</button></div>';
+  document.getElementById("m-wf-all-b").innerHTML = Object.keys(WF).map(function (k) {
+    var w = WF[k]; return "<tr><td><b>" + w.n + "</b></td><td>" + w.owner + "</td><td>" + w.time + '</td><td class="wrap">' + esc(w.esc) + "</td></tr>";
+  }).join("");
+
+  /* Selects */
+  var wfOpts = Object.keys(WF).map(function (k) { return '<option value="' + k + '">' + WF[k].n + "</option>"; }).join("");
+  document.getElementById("mine-wf").insertAdjacentHTML("beforeend", wfOpts);
+  document.getElementById("f-wf").insertAdjacentHTML("beforeend", wfOpts);
+  document.getElementById("n-wf").innerHTML = wfOpts.replace('value="reen"', 'value="reen" selected');
+  var owners = []; T.forEach(function (t) { if (owners.indexOf(t[4]) < 0) owners.push(t[4]); });
+  document.getElementById("f-owner").insertAdjacentHTML("beforeend", owners.map(function (o) { return "<option>" + o + "</option>"; }).join(""));
+  document.getElementById("dt-owner").innerHTML = owners.map(function (o) { return "<option>" + o + "</option>"; }).join("");
+
+  /* Drawer */
+  var cur = null;
+  function ckCount() {
+    var all = document.querySelectorAll("#dt-ck input"), on = document.querySelectorAll("#dt-ck input:checked").length;
+    document.getElementById("dt-ckn").textContent = on + " of " + all.length + " done";
+    document.getElementById("dt-ckbar").style.width = Math.round(on / all.length * 100) + "%";
+  }
+  function openTask(id) {
+    var t = byId(id); if (!t) return; cur = t;
+    var w = WF[t[2]];
+    document.getElementById("dt-id").textContent = t[0] + " · " + w.n;
+    document.getElementById("dt-title").textContent = t[1];
+    document.getElementById("dt-pills").innerHTML = '<span class="pill ink">' + w.n + '</span><span class="pill ' + PRI[t[7]] + '">' + t[7] + " priority</span>" + (t[6] === 1 ? '<span class="pill bad">Overdue</span>' : "");
+    document.getElementById("dt-link").textContent = t[3];
+    document.getElementById("dt-owner").value = t[4];
+    document.getElementById("dt-due").innerHTML = dueHTML(t);
+    document.getElementById("dt-status").value = t[8];
+    document.getElementById("dt-esc").innerHTML = "<span>⚠</span><div><b>Escalation rule:</b> " + esc(w.esc) + (t[11] ? "<br>" + esc(t[11]) : "") + "</div>";
+    document.getElementById("dt-ck").innerHTML = w.s.map(function (s, i) {
+      return '<label class="ck' + (i < t[9] ? " is-on" : "") + '"><input type="checkbox"' + (i < t[9] ? " checked" : "") + '><span><span class="tx">' + esc(s[0]) + "</span><small>" + s[1] + "</small></span></label>";
+    }).join("");
+    ckCount();
+    document.getElementById("dt-cmts").innerHTML = t[12].length ? t[12].map(function (c) {
+      return '<div class="cmt"><header><span class="avatar av-s">' + ini(c[0]) + "</span><b>" + c[0] + "</b><small>" + c[1] + "</small></header>" + esc(c[2]) + "</div>";
+    }).join("") : '<p class="small muted" style="margin-bottom:8px">No comments yet.</p>';
+    var h = [];
+    if (t[8] === "done") h.push(['o', "Marked done", "Today · " + t[4]]);
+    if (t[11]) h.push(["r", t[11], "Automatic · escalation rule"]);
+    if (t[9] > 0) h.push(["g", "Checklist: “" + w.s[t[9] - 1][0] + "” ticked", "Today 09:40 · " + t[4]]);
+    h.push(["", "Assigned to " + t[4], "15 Dec 2026 10:05 · Nourhan Adel"]);
+    h.push(["o", "Created from the “" + w.n + "” workflow", "15 Dec 2026 10:02 · automatic"]);
+    document.getElementById("dt-hist").innerHTML = h.map(function (x) { return '<li class="' + x[0] + '"><b>' + esc(x[1]) + "</b><small>" + x[2] + "</small></li>"; }).join("");
+    window.DFAopen("d-task");
+  }
+  document.getElementById("dt-ck").addEventListener("change", function (e) {
+    var l = e.target.closest(".ck"); l.classList.toggle("is-on", e.target.checked); ckCount();
+    if (cur) { cur[9] = document.querySelectorAll("#dt-ck input:checked").length; drawBoard(); drawTeam(); }
+  });
+  document.getElementById("dt-cmt-btn").addEventListener("click", function () {
+    var v = document.getElementById("dt-cmt-in").value.trim(); if (!v) { window.DFAtoast("Write a comment first"); return; }
+    var box = document.getElementById("dt-cmts"); if (box.querySelector("p")) box.innerHTML = "";
+    box.insertAdjacentHTML("beforeend", '<div class="cmt"><header><span class="avatar ink av-s">NA</span><b>Nourhan Adel</b><small>Just now</small></header>' + esc(v) + "</div>");
+    if (cur) cur[12].push(["Nourhan Adel", "Just now", v]);
+    document.getElementById("dt-cmt-in").value = "";
+    window.DFAtoast("Comment posted · task owner notified", "ok");
+  });
+  document.getElementById("dt-status").addEventListener("change", function () {
+    if (!cur) return; cur[8] = this.value; drawBoard(); drawTeam(); window.DFAtoast("Status changed to " + ST[this.value], "ok");
+  });
+  document.getElementById("dt-done").addEventListener("click", function () {
+    if (!cur) return; cur[8] = "done"; cur[9] = WF[cur[2]].s.length; cur[6] = 0; drawBoard(); drawTeam(); window.DFAclose(); window.DFAtoast(cur[0] + " marked done · logged in history", "ok");
+  });
+
+  document.addEventListener("click", function (e) {
+    var k = e.target.closest("[data-task]"); if (k) { openTask(k.dataset.task); return; }
+    var w = e.target.closest("[data-wfopen]");
+    if (w) {
+      var f = WF[w.dataset.wfopen];
+      document.getElementById("m-wf-t").textContent = f.n;
+      document.getElementById("m-wf-sub").textContent = f.s.length + " steps · default owner: " + f.owner + " · target: " + f.time;
+      document.getElementById("m-wf-steps").innerHTML = f.s.map(function (s, i) { return '<li><span class="avatar av-s ink">' + (i + 1) + "</span><span>" + esc(s[0]) + '</span><span class="sp pill plain">' + s[1] + "</span></li>"; }).join("");
+      document.getElementById("m-wf-esc").innerHTML = "<span>ⓘ</span><div><b>Escalation:</b> " + esc(f.esc) + "</div>";
+      window.DFAopen("m-wf");
+    }
+    if (e.target.closest("[data-pf]")) setTimeout(drawBoard, 0);
+  });
+  ["mine-wf"].forEach(function (id) { document.getElementById(id).addEventListener("change", drawBoard); });
+  ["f-owner", "f-wf", "f-st"].forEach(function (id) { document.getElementById(id).addEventListener("change", drawTeam); });
+  drawBoard(); drawTeam();
+})();
+</script>
+</body>
+</html>

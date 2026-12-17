@@ -30,7 +30,7 @@
 
   <div class="phead">
     <div>
-      <div class="muted small">Youssef Ibrahim · student no. DFA-26-08412</div>
+      <div class="muted small">Youssef Ibrahim · student no. DFA-26-4102</div>
       <h1>Payments</h1>
     </div>
     <button class="sp btn red" data-open="pay-modal">Pay EGP 1,200 now</button>
@@ -66,12 +66,29 @@
           <table class="tbl tight" id="inv-tbl">
             <thead><tr><th>Invoice</th><th>For</th><th>Date · method</th><th>Amount</th><th>Status</th><th class="r"></th></tr></thead>
             <tbody>
+              <tr><td class="num">INV-2026-05371</td><td class="wrap">Retake fee · <span lang="de">Hörtest 2</span><div class="small muted">54% · pass mark 60%</div></td><td>Not booked yet</td><td class="num">EGP 500</td><td><span class="pill plain">Optional</span></td><td class="r"><a class="btn ghost sm" href="results.html">Book</a></td></tr>
               <tr><td class="num">INV-2026-04978</td><td class="wrap">Menschen A2.1 · Kursbuch + Arbeitsbuch</td><td>13 Nov 2026<div class="small muted">Vodafone Cash</div></td><td class="num">EGP 650</td><td><span class="pill ok">Paid</span></td><td class="r"><button class="btn ghost sm" data-toast="Downloading INV-2026-04978.pdf">Download</button></td></tr>
               <tr><td class="num">INV-2026-04977</td><td class="wrap">A2.1 Online · instalment 1 of 3<div class="small muted">EGP 1,800 − EGP 300 placement-test credit</div></td><td>13 Nov 2026<div class="small muted">Card · Visa ••42</div></td><td class="num">EGP 1,500</td><td><span class="pill ok">Paid</span></td><td class="r"><button class="btn ghost sm" data-toast="Downloading INV-2026-04977.pdf">Download</button></td></tr>
               <tr><td class="num">INV-2026-04812</td><td class="wrap">Placement test · Giza</td><td>10 Nov 2026<div class="small muted">Fawry</div></td><td class="num">EGP 300</td><td><span class="pill ok">Credited</span></td><td class="r"><button class="btn ghost sm" data-toast="Downloading INV-2026-04812.pdf">Download</button></td></tr>
             </tbody>
           </table>
         </div>
+      </div>
+
+      <div class="card flush">
+        <div class="card-h"><h3>Payment links</h3><span class="pill plain">Sent by WhatsApp or SMS · valid 48 hours</span></div>
+        <div class="tbl-wrap" style="margin-top:12px">
+          <table class="tbl tight compact">
+            <thead><tr><th>Link</th><th>For</th><th>Sent</th><th>Amount</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr id="pl-3318"><td class="num">PL-26-3318</td><td>Instalment 2 of 3</td><td>Today 09:00<div class="small muted">WhatsApp · automatic</div></td><td class="num">EGP 1,200</td><td class="st" style="white-space:normal"><div class="row" style="gap:6px"><span class="pill warn">Open · until Fri 09:00</span><button class="btn sm" data-open="pay-modal">Pay</button></div></td></tr>
+              <tr><td class="num">PL-26-2975</td><td>Retake · <span lang="de">Hörtest 2</span></td><td>Sat 13 Dec<div class="small muted">WhatsApp · Mahmoud Saeed</div></td><td class="num">EGP 500</td><td style="white-space:normal"><div class="row" style="gap:6px"><span class="pill plain">Expired · not used</span><a class="btn ghost sm" href="results.html">Book</a></div></td></tr>
+              <tr><td class="num">PL-26-1902</td><td>Enrolment · A2.1</td><td>Tue 11 Nov<div class="small muted">WhatsApp · Mai Khaled</div></td><td class="num">EGP 1,500</td><td><span class="pill ok">Paid 13 Nov</span></td></tr>
+              <tr><td class="num">PL-26-1867</td><td>Placement test</td><td>Sun 9 Nov<div class="small muted">SMS · website booking</div></td><td class="num">EGP 300</td><td><span class="pill ok">Paid 10 Nov</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card-f small muted">Links are created for new enrolment, the next level and retake exams. An unused link expires after 48 hours and the held seat is released.</div>
       </div>
     </div>
 
@@ -92,6 +109,7 @@
         <dl class="dl">
           <dt>Total paid to DFA</dt><dd class="num" id="tot">EGP 2,450</dd>
           <dt>Credit</dt><dd>Placement test EGP 300</dd>
+          <dt>Retake fees</dt><dd>EGP 500 each · paid online when you book</dd>
           <dt>Next level A2.2</dt><dd>EGP 4,200 online · from 18 Jan</dd>
         </dl>
       </div>
@@ -189,6 +207,10 @@
       DFAclose();
       var paidNow = left.splice(0, n);
       paidNow.forEach(function (i) { markPaid(i, method); });
+      if (paidNow.indexOf(2) > -1) {
+        var pl = document.getElementById("pl-3318");
+        pl.querySelector(".st").innerHTML = '<span class="pill ok">Paid today</span>';
+      }
       var inv = "INV-2026-0" + (5390 + paidNow[0]);
       DFAtoast("Payment received · " + fmt(a) + " by " + method + " · receipt " + inv, "ok");
       var paid = 4200 - left.length * 1200, bal = left.length * 1200, pct = Math.round(paid / 42);

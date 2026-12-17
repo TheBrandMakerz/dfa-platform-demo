@@ -36,6 +36,13 @@
   .ficon { width: 34px; height: 40px; border-radius: 6px; background: var(--bad-bg); color: var(--bad); font-size: 10px; font-weight: 700; display: grid; place-items: center; flex: none; }
   .ficon.mp3 { background: var(--gold-bg); color: #6b5600; }
   .ficon.doc { background: #e6eefc; color: #1f4fa8; }
+  button.rec { display: flex; flex-direction: column; justify-content: flex-start; }
+  button.rec > * { width: 100%; }
+  .rec .rp { display: block; font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .rec .rp b { display: inline; font-size: 12px; color: var(--ink); font-weight: 600; }
+  .rec.out .thumb { background: #2a2925; }
+  .rec .req { position: relative; z-index: 1; background: var(--red); color: #fff; padding: 7px 12px; border-radius: 8px; font-size: 12.5px; font-weight: 600; }
+  .rec .req.wait { background: var(--gold); color: var(--ink); }
 </style>
 </head>
 <body data-app="student" data-page="materials" data-root="../">
@@ -52,7 +59,7 @@
   </div>
 
   <div class="alert info">
-    <div><b>Protected recordings.</b> Every class is recorded and appears here the morning after. Videos stream only (no download) and show your name and mobile as a watermark. They stay available until the end of your level (14 Jan 2027); after you pass, the next level's recordings take their place.</div>
+    <div><b>Protected recordings.</b> Every class is recorded and appears here the morning after. Videos stream only (no download) and show your name and mobile as a watermark. They stay available until the end of your level (14 Jan 2027). <b>Each recording can be replayed 3 times</b>; if you need more, ask for an extra replay and your group leader approves it.</div>
   </div>
 
   <section class="grid g4" aria-label="Summary">
@@ -92,40 +99,40 @@
           <div class="thumb"><span class="ln">LEKTION 9</span><span class="pl"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span></div>
           <div class="body"><b class="de" lang="de">Das Perfekt</b><span class="small muted">Today 19:00 · available Thu 18 Dec, 09:00</span></div>
         </div>
-        <button class="rec" data-lesson="8" data-play="Lektion 8 · Präteritum von sein und haben" data-dur="2:48:12">
+        <button class="rec" data-lesson="8" data-left="3" data-play="Lektion 8 · Präteritum von sein und haben" data-dur="2:48:12">
           <div class="thumb watermark" data-wm="Youssef Ibrahim · 010 2345 6781"><span class="ln">LEKTION 8</span><span class="pl"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span><span class="dur num">2:48:12</span></div>
-          <div class="body"><b class="de" lang="de">Präteritum von sein und haben</b><span class="small muted">Sun 14 Dec · <span class="pill gold" style="font-size:11px">New</span></span><div class="bar thin"><i style="width:0%"></i></div></div>
+          <div class="body"><b class="de" lang="de">Präteritum von sein und haben</b><span class="small muted">Sun 14 Dec · <span class="pill gold" style="font-size:11px">New</span></span><span class="rp"></span><div class="bar thin"><i style="width:0%"></i></div></div>
         </button>
-        <button class="rec" data-lesson="7" data-play="Lektion 7 · Kleidung: Komparativ und Superlativ" data-dur="2:55:40">
+        <button class="rec" data-lesson="7" data-left="2" data-play="Lektion 7 · Kleidung: Komparativ und Superlativ" data-dur="2:55:40">
           <div class="thumb watermark" data-wm="Youssef Ibrahim · 010 2345 6781"><span class="ln">LEKTION 7</span><span class="pl"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span><span class="dur num">2:55:40</span></div>
-          <div class="body"><b class="de" lang="de">Kleidung: Komparativ und Superlativ</b><span class="small muted">Wed 10 Dec · watched 62%</span><div class="bar thin gold"><i style="width:62%"></i></div></div>
+          <div class="body"><b class="de" lang="de">Kleidung: Komparativ und Superlativ</b><span class="small muted">Wed 10 Dec · watched 62%</span><span class="rp"></span><div class="bar thin gold"><i style="width:62%"></i></div></div>
         </button>
-        <button class="rec" data-lesson="6" data-play="Lektion 6 · Einkaufen: Adjektive nach ein/kein" data-dur="2:51:05">
+        <button class="rec" data-lesson="6" data-left="1" data-play="Lektion 6 · Einkaufen: Adjektive nach ein/kein" data-dur="2:51:05">
           <div class="thumb watermark" data-wm="Youssef Ibrahim · 010 2345 6781"><span class="ln">LEKTION 6</span><span class="pl"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span><span class="dur num">2:51:05</span></div>
-          <div class="body"><b class="de" lang="de">Einkaufen: Adjektive nach ein/kein</b><span class="small muted">Sun 7 Dec · watched</span><div class="bar thin ok"><i style="width:100%"></i></div></div>
+          <div class="body"><b class="de" lang="de">Einkaufen: Adjektive nach ein/kein</b><span class="small muted">Sun 7 Dec · watched</span><span class="rp"></span><div class="bar thin ok"><i style="width:100%"></i></div></div>
         </button>
-        <button class="rec" data-lesson="5" data-play="Lektion 5 · Freizeit: Reflexive Verben" data-dur="2:57:30">
+        <button class="rec" data-lesson="5" data-left="0" data-play="Lektion 5 · Freizeit: Reflexive Verben" data-dur="2:57:30">
           <div class="thumb watermark" data-wm="Youssef Ibrahim · 010 2345 6781"><span class="ln">LEKTION 5</span><span class="pl"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span><span class="dur num">2:57:30</span></div>
-          <div class="body"><b class="de" lang="de">Freizeit: Reflexive Verben</b><span class="small muted">Wed 3 Dec · watched</span><div class="bar thin ok"><i style="width:100%"></i></div></div>
+          <div class="body"><b class="de" lang="de">Freizeit: Reflexive Verben</b><span class="small muted">Wed 3 Dec · watched</span><span class="rp"></span><div class="bar thin ok"><i style="width:100%"></i></div></div>
         </button>
-        <button class="rec" data-lesson="4" data-play="Lektion 4 · Wohnen: stellen, stehen, legen, liegen" data-dur="2:46:18">
+        <button class="rec" data-lesson="4" data-left="1" data-play="Lektion 4 · Wohnen: stellen, stehen, legen, liegen" data-dur="2:46:18">
           <div class="thumb watermark" data-wm="Youssef Ibrahim · 010 2345 6781"><span class="ln">LEKTION 4</span><span class="pl"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span><span class="dur num">2:46:18</span></div>
-          <div class="body"><b class="de" lang="de">Wohnen: stellen, stehen, legen, liegen</b><span class="small muted">Sun 30 Nov · you were absent · watched</span><div class="bar thin ok"><i style="width:100%"></i></div></div>
+          <div class="body"><b class="de" lang="de">Wohnen: stellen, stehen, legen, liegen</b><span class="small muted">Sun 30 Nov · you were absent · watched</span><span class="rp"></span><div class="bar thin ok"><i style="width:100%"></i></div></div>
         </button>
-        <button class="rec" data-lesson="3" data-play="Lektion 3 · Wohnen: Wechselpräpositionen" data-dur="2:53:47">
+        <button class="rec" data-lesson="3" data-left="2" data-play="Lektion 3 · Wohnen: Wechselpräpositionen" data-dur="2:53:47">
           <div class="thumb watermark" data-wm="Youssef Ibrahim · 010 2345 6781"><span class="ln">LEKTION 3</span><span class="pl"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span><span class="dur num">2:53:47</span></div>
-          <div class="body"><b class="de" lang="de">Wohnen: Wechselpräpositionen</b><span class="small muted">Wed 26 Nov · watched</span><div class="bar thin ok"><i style="width:100%"></i></div></div>
+          <div class="body"><b class="de" lang="de">Wohnen: Wechselpräpositionen</b><span class="small muted">Wed 26 Nov · watched</span><span class="rp"></span><div class="bar thin ok"><i style="width:100%"></i></div></div>
         </button>
-        <button class="rec" data-lesson="2" data-play="Lektion 2 · Familie: Possessivartikel im Dativ" data-dur="2:49:02">
+        <button class="rec" data-lesson="2" data-left="2" data-play="Lektion 2 · Familie: Possessivartikel im Dativ" data-dur="2:49:02">
           <div class="thumb watermark" data-wm="Youssef Ibrahim · 010 2345 6781"><span class="ln">LEKTION 2</span><span class="pl"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span><span class="dur num">2:49:02</span></div>
-          <div class="body"><b class="de" lang="de">Familie: Possessivartikel im Dativ</b><span class="small muted">Sun 23 Nov · watched 35%</span><div class="bar thin gold"><i style="width:35%"></i></div></div>
+          <div class="body"><b class="de" lang="de">Familie: Possessivartikel im Dativ</b><span class="small muted">Sun 23 Nov · watched 35%</span><span class="rp"></span><div class="bar thin gold"><i style="width:35%"></i></div></div>
         </button>
-        <button class="rec" data-lesson="1" data-play="Lektion 1 · Wiederholung: Präsens und Akkusativ" data-dur="2:58:21">
+        <button class="rec" data-lesson="1" data-left="1" data-play="Lektion 1 · Wiederholung: Präsens und Akkusativ" data-dur="2:58:21">
           <div class="thumb watermark" data-wm="Youssef Ibrahim · 010 2345 6781"><span class="ln">LEKTION 1</span><span class="pl"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span><span class="dur num">2:58:21</span></div>
-          <div class="body"><b class="de" lang="de">Wiederholung: Präsens und Akkusativ</b><span class="small muted">Wed 19 Nov · watched</span><div class="bar thin ok"><i style="width:100%"></i></div></div>
+          <div class="body"><b class="de" lang="de">Wiederholung: Präsens und Akkusativ</b><span class="small muted">Wed 19 Nov · watched</span><span class="rp"></span><div class="bar thin ok"><i style="width:100%"></i></div></div>
         </button>
       </div>
-      <p class="small muted" style="margin-top:14px">Available until end of level · 14 Jan 2027. Streaming only. Sharing your account is against the student rules.</p>
+      <p class="small muted" style="margin-top:14px">Available until end of level · 14 Jan 2027. Streaming only. Opening a recording uses one of its 3 replays. Sharing your account is against the student rules.</p>
     </div>
 
     <!-- PDFs -->
@@ -208,9 +215,30 @@
         <span>Streaming only · no download</span>
         <span>Watermark: your name and mobile</span>
         <span>Available until 14 Jan 2027</span>
+        <span id="vleft">Replays left: 2 of 3</span>
         <button class="sp btn ghost sm" data-toast="Question sent to Mona Hassan with the time stamp">Ask about this moment</button>
       </div>
     </div>
+  </div>
+</div>
+
+<!-- Extra replay request -->
+<div class="overlay" id="replay-modal" role="dialog" aria-modal="true" aria-labelledby="replay-title">
+  <div class="modal">
+    <div class="modal-h"><h3 id="replay-title">Request an extra replay</h3><button class="x" data-close aria-label="Close">×</button></div>
+    <form class="modal-b" id="replay-form">
+      <div class="alert warn" style="margin-bottom:14px"><span>⚠</span><div>You have used all <b>3 replays</b> of <b class="de" lang="de" id="replay-lesson">Lektion 5</b>. Extra replays need an approved exception from your group leader, Mahmoud Saeed.</div></div>
+      <label class="field"><span>Reason</span>
+        <select class="input" name="reason">
+          <option>Revising for the end-of-level exam</option>
+          <option>I was absent and need to catch up</option>
+          <option>Technical problem while watching</option>
+          <option>Something else</option>
+        </select></label>
+      <label class="field"><span>Details (optional)</span><textarea class="input" name="details" placeholder="The sound stopped at 1:10:00 during my third replay."></textarea></label>
+      <label class="field"><span>How many extra replays?</span><select class="input" name="n"><option>1</option><option selected>2</option><option>3</option></select></label>
+    </form>
+    <div class="modal-f"><button class="btn ghost" data-close>Cancel</button><button class="btn" id="replay-send">Send request</button></div>
   </div>
 </div>
 
@@ -270,13 +298,42 @@
   var bar = document.getElementById("vbar"), time = document.getElementById("vtime"), play = document.getElementById("vplay");
   function fmt(s) { var h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return h + ":" + String(m).padStart(2, "0") + ":" + String(x).padStart(2, "0"); }
   function stop() { clearInterval(timer); timer = null; play.style.opacity = 1; }
+  // replays: 3 per recording, more only with an approved exception
+  var PLAY = '<span class="pl"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span>';
+  var asking = null;
+  function paint(b) {
+    var left = +b.dataset.left, rp = b.querySelector(".rp"), slot = b.querySelector(".pl, .req");
+    b.classList.toggle("out", left === 0);
+    if (left > 0) { rp.innerHTML = "Replays left: <b>" + left + "</b> of 3"; slot.outerHTML = PLAY; return; }
+    var wait = b.dataset.req === "pending";
+    rp.innerHTML = wait ? '<span class="pill warn">Extra replay requested · pending approval</span>' : '<span class="pill bad">0 of 3 replays left</span>';
+    slot.outerHTML = '<span class="req' + (wait ? " wait" : "") + '">' + (wait ? "Waiting for approval" : "Request extra replay") + "</span>";
+  }
   document.querySelectorAll("[data-play]").forEach(function (b) {
+    paint(b);
     b.addEventListener("click", function () {
+      var left = +b.dataset.left;
+      if (left === 0) {
+        if (b.dataset.req === "pending") { DFAtoast("Your extra replay request is with Mahmoud Saeed · usually answered within 1 working day"); return; }
+        asking = b;
+        document.getElementById("replay-lesson").textContent = b.dataset.play.split(" · ")[0];
+        DFAopen("replay-modal"); return;
+      }
+      b.dataset.left = left - 1; paint(b);
       stop(); secs = 0; bar.style.width = "0%"; time.textContent = fmt(0);
       document.getElementById("video-title").textContent = b.dataset.play;
       document.getElementById("vdur").textContent = b.dataset.dur;
+      document.getElementById("vleft").textContent = "Replays left after this one: " + (left - 1) + " of 3";
       DFAopen("video-modal");
     });
+  });
+  document.getElementById("replay-send").addEventListener("click", function () {
+    if (!asking) return;
+    var f = document.getElementById("replay-form");
+    asking.dataset.req = "pending"; paint(asking);
+    DFAclose();
+    DFAtoast("Request for " + f.n.value + " extra replay" + (f.n.value === "1" ? "" : "s") + " sent · Mahmoud Saeed (group leader) approves exceptions", "ok");
+    f.reset(); asking = null;
   });
   play.addEventListener("click", function () {
     if (timer) { stop(); return; }

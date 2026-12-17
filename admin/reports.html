@@ -62,7 +62,11 @@
     <div class="card rc"><h4>Teacher performance</h4><b>4.6 / 5</b><span class="small muted">student rating · 24 teachers</span><div class="spark"><i style="height:84%"></i><i style="height:86%"></i><i style="height:88%"></i><i style="height:87%"></i><i style="height:90%"></i><i style="height:92%"></i></div><div class="foot"><span class="small muted">20 papers to grade</span><a class="btn ghost sm sp" href="teachers.html">Open</a></div></div>
     <div class="card rc"><h4>Exam pass rates</h4><b>84%</b><span class="small muted">end-of-level exams · 41 groups</span><div class="spark"><i style="height:78%"></i><i style="height:80%"></i><i style="height:77%"></i><i style="height:82%"></i><i style="height:83%"></i><i style="height:84%"></i></div><div class="foot"><span class="small muted">Writing weakest</span><a class="btn ghost sm sp" href="results.html">Open</a></div></div>
     <div class="card rc on"><h4>Lead conversion by source</h4><b>28.0%</b><span class="small muted">lead → enrolled · 1,331 leads</span><div class="spark"><i style="height:50%"></i><i style="height:55%"></i><i style="height:53%"></i><i style="height:60%"></i><i style="height:62%"></i><i style="height:66%"></i></div><div class="foot"><span class="pill gold">Expanded below</span><a class="btn ghost sm sp" href="#leads">View</a></div></div>
-    <div class="card rc" style="border-style:dashed;background:transparent"><h4>Build your own</h4><span class="small muted">Pick any fields from students, groups, payments, attendance and exams — they all live in one place now.</span><div class="foot"><button class="btn sm" data-toast="Report builder: choose rows, columns and filters">New report</button></div></div>
+    <div class="card rc on"><h4>Dropout &amp; evaluation</h4><b>5.9%</b><span class="small muted">dropped this quarter · 214 students · failed 7.4%</span><div class="spark"><i style="height:72%"></i><i style="height:66%"></i><i style="height:70%"></i><i style="height:61%"></i><i style="height:58%"></i><i style="height:52%"></i></div><div class="foot"><span class="pill gold">Expanded below</span><a class="btn ghost sm sp" href="#dropout">View</a></div></div>
+    <div class="card rc on"><h4>Group capacity</h4><b>82%</b><span class="small muted">seats filled · 286 active groups</span><div class="spark"><i style="height:74%"></i><i style="height:76%"></i><i style="height:79%"></i><i style="height:78%"></i><i style="height:81%"></i><i style="height:82%"></i></div><div class="foot"><span class="pill gold">Expanded below</span><a class="btn ghost sm sp" href="#capacity">View</a></div></div>
+    <div class="card rc on"><h4>Logistics · monthly</h4><b>15 / 18</b><span class="small muted">groups started vs planned · 11 cover sessions</span><div class="spark"><i style="height:80%"></i><i style="height:88%"></i><i style="height:75%"></i><i style="height:92%"></i><i style="height:86%"></i><i style="height:83%"></i></div><div class="foot"><span class="pill gold">Expanded below</span><a class="btn ghost sm sp" href="#logistics">View</a></div></div>
+    <div class="card rc on"><h4>Student recognition</h4><b>27</b><span class="small muted">students meet the award criteria this quarter</span><div class="spark"><i style="height:50%"></i><i style="height:58%"></i><i style="height:55%"></i><i style="height:64%"></i><i style="height:70%"></i><i style="height:76%"></i></div><div class="foot"><span class="pill gold">Expanded below</span><a class="btn ghost sm sp" href="#recognition">View</a></div></div>
+    <div class="card rc" style="border-style:dashed;background:transparent"><h4>Build your own</h4><span class="small muted">Pick any fields from students, groups, payments, attendance, exams, staff and leads — they all live in one place now.</span><div class="foot"><button class="btn sm" data-toast="Report builder: choose rows, columns and filters">New report</button></div></div>
   </section>
 
   <!-- Revenue by branch -->
@@ -157,8 +161,232 @@
     </div>
   </section>
 
+  <!-- Attendance, dropout and evaluation -->
+  <section class="card" id="dropout">
+    <div class="card-h">
+      <h3>Attendance, dropout &amp; evaluation summary</h3><span class="pill plain">Q4 to date · all branches</span>
+      <div class="sp row" style="gap:8px">
+        <select class="input sm" style="width:auto" data-rf="t-drop" data-k="lv" aria-label="Level"><option>All levels</option><option>A1</option><option>A2</option><option>B1</option><option>B2</option></select>
+        <select class="input sm" style="width:auto" data-rf="t-drop" data-k="ins" aria-label="Instructor"><option>All instructors</option><option>Mona Hassan</option><option>Karim Fawzy</option><option>Sara Mostafa</option><option>Ahmed Nabil</option><option>Hany Gamal</option><option>Omar Tarek</option><option>Dina Ashraf</option></select>
+        <select class="input sm" style="width:auto" data-rf="t-drop" data-k="gl" aria-label="Group leader"><option>All group leaders</option><option>Rana Fawzy</option><option>Mahmoud Saeed</option><option>Heba Nour</option><option>Yasmin Ezzat</option></select>
+        <button class="btn ghost sm" data-toast="Exported dropout-evaluation-Q4-2026.xlsx">Export to Excel</button>
+      </div>
+    </div>
+    <div class="grid g4" style="margin-bottom:16px">
+      <div class="kpi"><small>Dropped this quarter</small><b>214</b><span class="delta">5.9% of 3,630 who started a level</span></div>
+      <div class="kpi"><small>Failed end-of-level exams</small><b>7.4%</b><span class="delta">64 of 865 exam takers</span></div>
+      <div class="kpi"><small>Average final score</small><b>76 / 100</b><span class="delta up">▲ 2 vs Q3</span></div>
+      <div class="kpi"><small>Attendance</small><b>84%</b><span class="delta">late (10+ min) 6% of check-ins</span></div>
+    </div>
+    <div class="tbl-wrap">
+      <table class="tbl rp" id="t-drop">
+        <thead><tr><th>Group</th><th>Instructor</th><th>Group leader</th><th class="r">Started</th><th class="r">Now</th><th>Attendance</th><th class="r">Dropped</th><th class="r">Avg score</th><th class="r">Failed</th><th>Performance</th></tr></thead>
+        <tbody>
+          <tr data-lv="A1" data-ins="Sara Mostafa" data-gl="Rana Fawzy"><td><b>G-106</b> <span class="small muted">A1.1 · Giza · finished</span></td><td>Sara Mostafa</td><td>Rana Fawzy</td><td class="r num">14</td><td class="r num">14</td><td class="num">93%</td><td class="r num">0</td><td class="r num">84</td><td class="r num">0%</td><td><span class="pill ok">Strong</span></td></tr>
+          <tr data-lv="A2" data-ins="Ahmed Nabil" data-gl="Rana Fawzy"><td><b>G-112</b> <span class="small muted">A2.1 · Giza · exam today</span></td><td>Ahmed Nabil</td><td>Rana Fawzy</td><td class="r num">12</td><td class="r num">11</td><td class="num">82%</td><td class="r num">1 · 8%</td><td class="r num">71</td><td class="r muted">Today</td><td><span class="pill warn">Below average</span></td></tr>
+          <tr data-lv="A1" data-ins="Sara Mostafa" data-gl="Mahmoud Saeed"><td><b>G-110</b> <span class="small muted">A1.2 · Online · exam Thu</span></td><td>Sara Mostafa</td><td>Mahmoud Saeed</td><td class="r num">12</td><td class="r num">10</td><td class="num">78%</td><td class="r num" style="color:var(--bad)">2 · 17%</td><td class="r num">74</td><td class="r muted">Thu</td><td><span class="pill bad">Follow up</span></td></tr>
+          <tr data-lv="A2" data-ins="Mona Hassan" data-gl="Mahmoud Saeed"><td><b>G-131</b> <span class="small muted">A2.1 · Online · lesson 9 / 16</span></td><td>Mona Hassan</td><td>Mahmoud Saeed</td><td class="r num">11</td><td class="r num">11</td><td class="num">89%</td><td class="r num">0</td><td class="r num">80</td><td class="r muted">Running</td><td><span class="pill ok">Strong</span></td></tr>
+          <tr data-lv="A2" data-ins="Mona Hassan" data-gl="Rana Fawzy"><td><b>G-121</b> <span class="small muted">A2.1 · Giza · lesson 9 / 16</span></td><td>Mona Hassan</td><td>Rana Fawzy</td><td class="r num">10</td><td class="r num">9</td><td class="num">86%</td><td class="r num">1 · 10%</td><td class="r num">77</td><td class="r muted">Running</td><td><span class="pill ok">On track</span></td></tr>
+          <tr data-lv="B1" data-ins="Karim Fawzy" data-gl="Rana Fawzy"><td><b>G-109</b> <span class="small muted">B1.1 · Giza</span></td><td>Karim Fawzy</td><td>Rana Fawzy</td><td class="r num">13</td><td class="r num">13</td><td class="num">84%</td><td class="r num">0</td><td class="r num">75</td><td class="r muted">Running</td><td><span class="pill ok">On track</span></td></tr>
+          <tr data-lv="B2" data-ins="Hany Gamal" data-gl="Rana Fawzy"><td><b>G-102</b> <span class="small muted">B2.1 · Giza</span></td><td>Hany Gamal</td><td>Rana Fawzy</td><td class="r num">8</td><td class="r num">7</td><td class="num">93%</td><td class="r num">1 · 13%</td><td class="r num">81</td><td class="r muted">Running</td><td><span class="pill ok">Strong</span></td></tr>
+          <tr data-lv="B1" data-ins="Dina Ashraf" data-gl="Yasmin Ezzat"><td><b>G-103</b> <span class="small muted">B1.1 · Heliopolis</span></td><td>Dina Ashraf</td><td>Yasmin Ezzat</td><td class="r num">10</td><td class="r num">9</td><td class="num">81%</td><td class="r num">1 · 10%</td><td class="r num">72</td><td class="r muted">Running</td><td><span class="pill warn">Below average</span></td></tr>
+          <tr data-lv="A1" data-ins="Omar Tarek" data-gl="Heba Nour"><td><b>G-115</b> <span class="small muted">A1.2 · Nasr City</span></td><td>Omar Tarek</td><td>Heba Nour</td><td class="r num">11</td><td class="r num">10</td><td class="num">88%</td><td class="r num">1 · 9%</td><td class="r num">78</td><td class="r muted">Running</td><td><span class="pill ok">On track</span></td></tr>
+        </tbody>
+        <tfoot><tr><td><b>All 286 groups</b></td><td colspan="2" class="muted small">31 instructors · 4 group leaders</td><td class="r num"><b>3,630</b></td><td class="r num"><b>3,416</b></td><td class="num"><b>84%</b></td><td class="r num"><b>214 · 5.9%</b></td><td class="r num"><b>76</b></td><td class="r num"><b>7.4%</b></td><td></td></tr></tfoot>
+      </table>
+    </div>
+    <div class="grid g2" style="margin-top:16px">
+      <div>
+        <span class="lbl">Dropout rate by level</span>
+        <div class="hb"><span>A1</span><div class="bar"><i style="width:37%"></i></div><b class="num r">4.1%</b></div>
+        <div class="hb"><span>A2</span><div class="bar"><i style="width:46%"></i></div><b class="num r">5.2%</b></div>
+        <div class="hb"><span>B1</span><div class="bar"><i style="width:61%"></i></div><b class="num r">6.8%</b></div>
+        <div class="hb"><span>B2</span><div class="bar red"><i style="width:79%"></i></div><b class="num r">8.9%</b></div>
+        <div class="hb"><span>C1</span><div class="bar"><i style="width:27%"></i></div><b class="num r">3.0%</b></div>
+        <div class="hb"><span>Konversation</span><div class="bar red"><i style="width:100%"></i></div><b class="num r">11.2%</b></div>
+      </div>
+      <div>
+        <span class="lbl">Reasons given in follow-up calls (214)</span>
+        <div class="hb"><span>Work schedule</span><div class="bar"><i style="width:100%"></i></div><b class="num r">31%</b></div>
+        <div class="hb"><span>Travel / moved</span><div class="bar"><i style="width:71%"></i></div><b class="num r">22%</b></div>
+        <div class="hb"><span>Financial</span><div class="bar"><i style="width:58%"></i></div><b class="num r">18%</b></div>
+        <div class="hb"><span>Not reached</span><div class="bar gold"><i style="width:45%"></i></div><b class="num r">14%</b></div>
+        <div class="hb"><span>Health</span><div class="bar"><i style="width:23%"></i></div><b class="num r">7%</b></div>
+        <div class="hb"><span>Other</span><div class="bar"><i style="width:26%"></i></div><b class="num r">8%</b></div>
+      </div>
+    </div>
+    <div class="alert info small" style="margin-top:12px"><span>ⓘ</span><div>Absence flags (3 absences = follow-up call, 5 = dropout risk) guide staff follow-up. They never change a student's status on their own.</div></div>
+  </section>
+
+  <!-- Capacity and retention -->
+  <section class="grid g-main" id="capacity" style="align-items:start">
+    <div class="card">
+      <div class="card-h">
+        <h3>Group capacity</h3><span class="pill plain">Active groups now</span>
+        <div class="sp row" style="gap:8px">
+          <select class="input sm" style="width:auto" data-rf="t-fill" data-k="gl" aria-label="Representative"><option>All representatives</option><option>Rana Fawzy</option><option>Mahmoud Saeed</option><option>Heba Nour</option><option>Yasmin Ezzat</option></select>
+          <select class="input sm" style="width:auto" data-rf="t-fill" data-k="ins" aria-label="Instructor"><option>All instructors</option><option>Mona Hassan</option><option>Sara Mostafa</option><option>Ahmed Nabil</option><option>Hany Gamal</option><option>Dina Ashraf</option></select>
+          <button class="btn ghost sm" data-toast="Exported group-capacity-17-Dec-2026.xlsx">Export to Excel</button>
+        </div>
+      </div>
+      <table class="tbl rp">
+        <thead><tr><th>Representative (group leader)</th><th class="r">Groups</th><th class="r">Students</th><th class="r">Seats</th><th>Filling ratio</th></tr></thead>
+        <tbody>
+          <tr><td>Rana Fawzy <span class="small muted">· Giza</span></td><td class="r num">101</td><td class="r num">1,248</td><td class="r num">1,456</td><td><div class="row" style="gap:8px;flex-wrap:nowrap"><div class="bar ok" style="width:110px"><i style="width:86%"></i></div><span class="num">86%</span></div></td></tr>
+          <tr><td>Heba Nour <span class="small muted">· Nasr City</span></td><td class="r num">74</td><td class="r num">884</td><td class="r num">1,092</td><td><div class="row" style="gap:8px;flex-wrap:nowrap"><div class="bar" style="width:110px"><i style="width:81%"></i></div><span class="num">81%</span></div></td></tr>
+          <tr><td>Mahmoud Saeed <span class="small muted">· Online</span></td><td class="r num">59</td><td class="r num">672</td><td class="r num">826</td><td><div class="row" style="gap:8px;flex-wrap:nowrap"><div class="bar" style="width:110px"><i style="width:81%"></i></div><span class="num">81%</span></div></td></tr>
+          <tr><td>Yasmin Ezzat <span class="small muted">· Heliopolis</span></td><td class="r num">52</td><td class="r num">612</td><td class="r num">780</td><td><div class="row" style="gap:8px;flex-wrap:nowrap"><div class="bar red" style="width:110px"><i style="width:78%"></i></div><span class="num">78%</span></div></td></tr>
+        </tbody>
+        <tfoot><tr><td><b>Total</b></td><td class="r num"><b>286</b></td><td class="r num"><b>3,416</b></td><td class="r num"><b>4,154</b></td><td><b class="num">82%</b></td></tr></tfoot>
+      </table>
+      <span class="lbl" style="margin-top:16px">Groups at or under 75% full</span>
+      <table class="tbl rp" id="t-fill">
+        <thead><tr><th>Group</th><th>Instructor</th><th>Leader</th><th>Seats</th><th></th></tr></thead>
+        <tbody>
+          <tr data-gl="Rana Fawzy" data-ins="Ahmed Nabil"><td><b>G-130</b><div class="small muted">A2.1 · Giza · starts 3 Jan</div></td><td>Ahmed Nabil</td><td>Rana Fawzy</td><td><div class="row" style="gap:8px;flex-wrap:nowrap"><div class="bar red" style="width:50px"><i style="width:60%"></i></div><span class="num small">6 / 10</span></div></td><td><button class="btn ghost sm" data-toast="Waiting list checked: 3 A2.1 students fit Sat / Tue 13:30">Fill</button></td></tr>
+          <tr data-gl="Rana Fawzy" data-ins="Sara Mostafa"><td><b>G-125</b><div class="small muted">A1.1 · Giza · starts 20 Dec</div></td><td>Sara Mostafa</td><td>Rana Fawzy</td><td><div class="row" style="gap:8px;flex-wrap:nowrap"><div class="bar red" style="width:50px"><i style="width:67%"></i></div><span class="num small">8 / 12</span></div></td><td><button class="btn ghost sm" data-toast="Merge proposal with G-119 sent to Rana Fawzy">Merge</button></td></tr>
+          <tr data-gl="Rana Fawzy" data-ins="Hany Gamal"><td><b>G-102</b><div class="small muted">B2.1 · Giza</div></td><td>Hany Gamal</td><td>Rana Fawzy</td><td><div class="row" style="gap:8px;flex-wrap:nowrap"><div class="bar" style="width:50px"><i style="width:70%"></i></div><span class="num small">7 / 10</span></div></td><td><button class="btn ghost sm" data-toast="Opening group G-102">Open</button></td></tr>
+          <tr data-gl="Mahmoud Saeed" data-ins="Sara Mostafa"><td><b>G-110</b><div class="small muted">A1.2 · Online</div></td><td>Sara Mostafa</td><td>Mahmoud Saeed</td><td><div class="row" style="gap:8px;flex-wrap:nowrap"><div class="bar" style="width:50px"><i style="width:71%"></i></div><span class="num small">10 / 14</span></div></td><td><button class="btn ghost sm" data-toast="Opening group G-110">Open</button></td></tr>
+          <tr data-gl="Yasmin Ezzat" data-ins="Dina Ashraf"><td><b>G-103</b><div class="small muted">B1.1 · Heliopolis</div></td><td>Dina Ashraf</td><td>Yasmin Ezzat</td><td><div class="row" style="gap:8px;flex-wrap:nowrap"><div class="bar" style="width:50px"><i style="width:75%"></i></div><span class="num small">9 / 12</span></div></td><td><button class="btn ghost sm" data-toast="Opening group G-103">Open</button></td></tr>
+          <tr data-gl="Rana Fawzy" data-ins="Mona Hassan"><td><b>G-121</b><div class="small muted">A2.1 · Giza</div></td><td>Mona Hassan</td><td>Rana Fawzy</td><td><div class="row" style="gap:8px;flex-wrap:nowrap"><div class="bar" style="width:50px"><i style="width:75%"></i></div><span class="num small">9 / 12</span></div></td><td><button class="btn ghost sm" data-toast="Opening group G-121">Open</button></td></tr>
+        </tbody>
+      </table>
+      <p class="small muted" id="t-fill-empty" hidden style="padding:10px 0">No groups at or under 75% for this filter.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-h"><h3>Retention eligibility</h3><span class="sp pill plain">Q4 to date</span></div>
+      <p class="small muted" style="margin-bottom:10px">Students whose level ended this quarter, minus the exclusions configured in <a href="settings.html">Settings</a>.</p>
+      <table class="tbl rp">
+        <tbody>
+          <tr><td><b>Level ended in Q4</b></td><td class="r num"><b>1,398</b></td></tr>
+          <tr><td class="muted">− Finished C1 (no next level)</td><td class="r num muted">38</td></tr>
+          <tr><td class="muted">− Failed the end-of-level exam</td><td class="r num muted">64</td></tr>
+          <tr><td class="muted">− Dropped during the level</td><td class="r num muted">214</td></tr>
+          <tr><td class="muted">− Family reunion (left for Germany)</td><td class="r num muted">41</td></tr>
+          <tr><td><b>Eligible to re-enrol</b></td><td class="r num"><b>1,041</b></td></tr>
+          <tr><td><b>Re-enrolled within 30 days</b></td><td class="r num"><b>739 · 71%</b></td></tr>
+        </tbody>
+      </table>
+      <div class="bar ok" style="margin:12px 0 6px"><i style="width:71%"></i></div>
+      <div class="small muted">Target 75% · <a href="performance.html">by group leader in Team performance</a></div>
+      <div class="divider"></div>
+      <span class="lbl">Excluded, by branch</span>
+      <div class="hb"><span>Giza</span><div class="bar"><i style="width:100%"></i></div><b class="num r">131</b></div>
+      <div class="hb"><span>Nasr City</span><div class="bar"><i style="width:69%"></i></div><b class="num r">91</b></div>
+      <div class="hb"><span>Online</span><div class="bar"><i style="width:56%"></i></div><b class="num r">73</b></div>
+      <div class="hb"><span>Heliopolis</span><div class="bar"><i style="width:47%"></i></div><b class="num r">62</b></div>
+    </div>
+  </section>
+
+  <!-- Logistics monthly -->
+  <section class="card" id="logistics">
+    <div class="card-h">
+      <h3>Logistics · monthly report</h3><span class="pill plain">Prepared for Sherif Adly</span>
+      <div class="sp row" style="gap:8px">
+        <select class="input sm" style="width:auto" aria-label="Month" data-toast-change="Showing"><option>December 2026 (to date)</option><option>November 2026</option><option>October 2026</option></select>
+        <button class="btn ghost sm" data-toast="Exported logistics-Dec-2026.xlsx · 3 sheets: cover, groups, hours">Export to Excel</button>
+      </div>
+    </div>
+    <div class="grid" style="align-items:start;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)">
+      <div>
+        <div class="row" style="margin-bottom:6px"><span class="lbl" style="margin:0">Cover plans</span><span class="sp small muted">11 cover sessions · 9 confirmed</span></div>
+        <table class="tbl compact">
+          <thead><tr><th>Date</th><th>Group</th><th>Absent</th><th>Cover</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>Thu 18 Dec</td><td>G-110 · Online</td><td>Sara Mostafa</td><td>Omar Tarek</td><td><span class="pill ok">Confirmed</span></td></tr>
+            <tr><td>Sat 20 Dec</td><td>G-121 · Giza</td><td>Mona Hassan</td><td>Ahmed Nabil</td><td><span class="pill ok">Confirmed</span></td></tr>
+            <tr><td>Sun 21 Dec</td><td>G-109 · Giza</td><td>Karim Fawzy</td><td>Dina Ashraf</td><td><span class="pill warn">Waiting reply</span></td></tr>
+            <tr><td>Tue 23 Dec</td><td>G-103 · Heliopolis</td><td>Dina Ashraf</td><td>Karim Fawzy</td><td><span class="pill ok">Confirmed</span></td></tr>
+            <tr><td>Wed 24 Dec</td><td>G-102 · Giza</td><td>Hany Gamal</td><td class="muted">Searching</td><td><span class="pill bad">Needs cover</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <div class="row" style="margin-bottom:6px"><span class="lbl" style="margin:0">Planned vs started groups</span><span class="sp small muted"><span class="sw c-o"></span>planned <span class="sw c-g" style="margin-inline-start:8px"></span>started</span></div>
+        <div class="hb"><span>Giza</span><div><div class="bar" style="height:7px"><i style="width:100%;background:#8a857a"></i></div><div class="bar" style="height:7px;margin-top:3px"><i style="width:86%"></i></div></div><b class="num r">6 / 7</b></div>
+        <div class="hb"><span>Nasr City</span><div><div class="bar" style="height:7px"><i style="width:57%;background:#8a857a"></i></div><div class="bar" style="height:7px;margin-top:3px"><i style="width:57%"></i></div></div><b class="num r">4 / 4</b></div>
+        <div class="hb"><span>Heliopolis</span><div><div class="bar" style="height:7px"><i style="width:43%;background:#8a857a"></i></div><div class="bar" style="height:7px;margin-top:3px"><i style="width:29%"></i></div></div><b class="num r">2 / 3</b></div>
+        <div class="hb"><span>Online</span><div><div class="bar" style="height:7px"><i style="width:57%;background:#8a857a"></i></div><div class="bar" style="height:7px;margin-top:3px"><i style="width:43%"></i></div></div><b class="num r">3 / 4</b></div>
+        <ul class="list-plain small" style="margin-top:8px">
+          <li><span class="pill warn">Moved</span>G-130 A2.1 Giza: 1st start 27 Dec → 2nd start 3 Jan, needs 2 more</li>
+          <li><span class="pill plain">Draft</span>G-128 B1.1 Giza: waiting for Logistics confirmation</li>
+          <li><span class="pill bad">Not started</span>Heliopolis A1.1: Berlin room closed for repairs</li>
+        </ul>
+      </div>
+    </div>
+    <div class="row" style="margin:18px 0 6px"><span class="lbl" style="margin:0">Instructor working hours · December to date</span><span class="sp small muted">Each class = 3 h · weekend = Fri / Sat</span></div>
+    <div class="tbl-wrap">
+      <table class="tbl rp">
+        <thead><tr><th>Instructor</th><th>Branches</th><th class="r">Scheduled</th><th class="r">Delivered</th><th class="r">Cover given</th><th class="r">Weekend</th><th>Load vs contract (96 h / month)</th></tr></thead>
+        <tbody>
+          <tr><td>Sara Mostafa</td><td>Giza · Online</td><td class="r num">78 h</td><td class="r num">75 h</td><td class="r num">0 h</td><td class="r num">24 h</td><td><div class="row" style="gap:8px;flex-wrap:nowrap"><div class="bar red" style="width:120px"><i style="width:100%"></i></div><span class="num small">On pace for 142 h · over</span></div></td></tr>
+          <tr><td>Mona Hassan</td><td>Giza · Online</td><td class="r num">72 h</td><td class="r num">66 h</td><td class="r num">3 h</td><td class="r num">18 h</td><td><div class="row" style="gap:8px;flex-wrap:nowrap"><div class="bar red" style="width:120px"><i style="width:100%"></i></div><span class="num small">On pace for 131 h · over</span></div></td></tr>
+          <tr><td>Omar Tarek</td><td>Nasr City · Online</td><td class="r num">66 h</td><td class="r num">63 h</td><td class="r num">3 h</td><td class="r num">18 h</td><td><div class="row" style="gap:8px;flex-wrap:nowrap"><div class="bar gold" style="width:120px"><i style="width:100%"></i></div><span class="num small">On pace for 120 h</span></div></td></tr>
+          <tr><td>Karim Fawzy</td><td>Giza · Heliopolis</td><td class="r num">60 h</td><td class="r num">57 h</td><td class="r num">6 h</td><td class="r num">12 h</td><td><div class="row" style="gap:8px;flex-wrap:nowrap"><div class="bar gold" style="width:120px"><i style="width:100%"></i></div><span class="num small">On pace for 109 h</span></div></td></tr>
+          <tr><td>Ahmed Nabil</td><td>Giza</td><td class="r num">54 h</td><td class="r num">48 h</td><td class="r num">3 h</td><td class="r num">12 h</td><td><div class="row" style="gap:8px;flex-wrap:nowrap"><div class="bar gold" style="width:120px"><i style="width:100%"></i></div><span class="num small">On pace for 98 h</span></div></td></tr>
+          <tr><td>Dina Ashraf</td><td>Heliopolis</td><td class="r num">48 h</td><td class="r num">45 h</td><td class="r num">3 h</td><td class="r num">12 h</td><td><div class="row" style="gap:8px;flex-wrap:nowrap"><div class="bar ok" style="width:120px"><i style="width:91%"></i></div><span class="num small">On pace for 88 h</span></div></td></tr>
+          <tr><td>Hany Gamal</td><td>Giza</td><td class="r num">42 h</td><td class="r num">42 h</td><td class="r num">0 h</td><td class="r num">6 h</td><td><div class="row" style="gap:8px;flex-wrap:nowrap"><div class="bar ok" style="width:120px"><i style="width:80%"></i></div><span class="num small">On pace for 77 h</span></div></td></tr>
+          <tr><td>Laila Samir</td><td>Giza · Nasr City · Online</td><td class="r num">36 h</td><td class="r num">33 h</td><td class="r num">6 h</td><td class="r num">12 h</td><td><div class="row" style="gap:8px;flex-wrap:nowrap"><div class="bar ok" style="width:120px"><i style="width:68%"></i></div><span class="num small">On pace for 66 h</span></div></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Student recognition -->
+  <section class="card" id="recognition">
+    <div class="card-h">
+      <h3>Student recognition</h3><span class="pill gold">Quiz ≥ 90% · attendance ≥ 95% · participation ≥ 90%</span>
+      <div class="sp row" style="gap:8px">
+        <select class="input sm" style="width:auto" data-rf="t-rec" data-k="lv" aria-label="Level"><option>All levels</option><option>A1</option><option>A2</option><option>B1</option><option>B2</option></select>
+        <select class="input sm" style="width:auto" data-rf="t-rec" data-k="br" aria-label="Branch"><option>All branches</option><option>Giza</option><option>Online</option><option>Nasr City</option><option>Heliopolis</option></select>
+        <button class="btn ghost sm" data-toast="Exported student-recognition-Q4-2026.xlsx · 27 students">Export to Excel</button>
+      </div>
+    </div>
+    <p class="small muted" style="margin-bottom:10px">27 students meet all three criteria this quarter (criteria are set in <a href="settings.html">Settings</a>). Top 8 shown. A nomination goes to the branch manager for approval before anyone is told.</p>
+    <div class="tbl-wrap">
+      <table class="tbl rp" id="t-rec">
+        <thead><tr><th class="r">#</th><th>Student</th><th>Group</th><th>Quiz average</th><th>Attendance</th><th>Participation</th><th>Instructor's note</th><th></th></tr></thead>
+        <tbody>
+          <tr data-lv="B2" data-br="Giza"><td class="r num">1</td><td><b>Hana Medhat</b></td><td>G-102 · B2.1</td><td class="num">97%</td><td class="num">100%</td><td class="num">96%</td><td class="small wrap">Leads the Diskussion every class</td><td><button class="btn sm" data-nom>Nominate for award</button></td></tr>
+          <tr data-lv="A2" data-br="Giza"><td class="r num">2</td><td><b>Mariam Adel</b></td><td>G-121 · A2.1</td><td class="num">96%</td><td class="num">100%</td><td class="num">95%</td><td class="small wrap">Helps classmates with Perfekt</td><td><button class="btn sm" data-nom>Nominate for award</button></td></tr>
+          <tr data-lv="A2" data-br="Giza"><td class="r num">3</td><td><b>Nour Hegazy</b></td><td>G-112 · A2.1</td><td class="num">95%</td><td class="num">96%</td><td class="num">91%</td><td class="small wrap">Best writing in the group</td><td><button class="btn sm" data-nom>Nominate for award</button></td></tr>
+          <tr data-lv="A2" data-br="Giza"><td class="r num">4</td><td><b>Habiba Wael</b></td><td>G-121 · A2.1</td><td class="num">94%</td><td class="num">100%</td><td class="num">92%</td><td class="small wrap">Never misses homework</td><td><button class="btn sm" data-nom>Nominate for award</button></td></tr>
+          <tr data-lv="B1" data-br="Giza"><td class="r num">5</td><td><b>Mostafa Reda</b></td><td>G-109 · B1.1</td><td class="num">93%</td><td class="num">100%</td><td class="num">94%</td><td class="small wrap">Strong speaker, Goethe B1 in March</td><td><button class="btn sm" data-nom>Nominate for award</button></td></tr>
+          <tr data-lv="A2" data-br="Online"><td class="r num">6</td><td><b>Salma Hany</b></td><td>G-131 · A2.1</td><td class="num">92%</td><td class="num">100%</td><td class="num">90%</td><td class="small wrap">Camera on, always prepared</td><td><button class="btn sm" data-nom>Nominate for award</button></td></tr>
+          <tr data-lv="A1" data-br="Giza"><td class="r num">7</td><td><b>Karim Emad</b></td><td>G-106 · A1.1</td><td class="num">91%</td><td class="num">100%</td><td class="num">93%</td><td class="small wrap">Finished A1.1 with 94 / 100</td><td><button class="btn sm" data-nom>Nominate for award</button></td></tr>
+          <tr data-lv="A1" data-br="Nasr City"><td class="r num">8</td><td><b>Yara Fathy</b></td><td>G-115 · A1.2</td><td class="num">91%</td><td class="num">97%</td><td class="num">92%</td><td class="small wrap">Most improved oral score</td><td><button class="btn sm" data-nom>Nominate for award</button></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
 </main>
 
 <script src="../assets/js/app.js"></script>
+<script>
+(function () {
+  // Report filters: <select data-rf="tableId" data-k="attr">; first option = no filter
+  function applyRF(id) {
+    var sels = document.querySelectorAll('select[data-rf="' + id + '"]'), n = 0;
+    document.querySelectorAll("#" + id + " tbody tr").forEach(function (r) {
+      var ok = true;
+      sels.forEach(function (s) { if (s.selectedIndex > 0 && (r.dataset[s.dataset.k] || "").indexOf(s.value) < 0) ok = false; });
+      r.hidden = !ok; if (ok) n++;
+    });
+    var empty = document.getElementById(id + "-empty"); if (empty) empty.hidden = n > 0;
+  }
+  document.addEventListener("change", function (e) {
+    var s = e.target.closest("select[data-rf]"); if (s) { applyRF(s.dataset.rf); return; }
+    var m = e.target.closest("select[data-toast-change]"); if (m) window.DFAtoast(m.dataset.toastChange + " " + m.value);
+  });
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-nom]"); if (!b) return;
+    var name = b.closest("tr").querySelector("b").textContent;
+    b.outerHTML = '<span class="pill gold">Nominated · waiting approval</span>';
+    window.DFAtoast(name + " nominated · sent to Nourhan Adel for approval", "ok");
+  });
+})();
+</script>
 </body>
 </html>

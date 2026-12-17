@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leave · DFA demo</title>
+<link rel="icon" href="../assets/img/dfa-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/dfa.css">
+<style>
+  /* Month calendar (Sat – Fri week, Friday = weekly off) */
+  .cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #fff; }
+  .cal .h { background: var(--soft); color: var(--muted); font-size: 12px; font-weight: 500; padding: 7px 8px; }
+  .cal .d { min-height: 92px; border-top: 1px solid var(--line); border-inline-start: 1px solid var(--line); padding: 5px 6px; font-size: 11.5px; }
+  .cal .d:nth-child(7n + 1) { border-inline-start: 0; }
+  .cal .d .n { font-weight: 600; font-size: 12.5px; display: flex; gap: 6px; align-items: center; }
+  .cal .d.out { background: #fbfaf6; color: #b9b3a6; }
+  .cal .d.off { background: repeating-linear-gradient(-45deg, #fbfaf6 0 6px, #f4f1e9 6px 12px); }
+  .cal .d.hol { background: var(--gold-bg); }
+  .cal .d.today .n span { background: var(--red); color: #fff; border-radius: 99px; padding: 0 7px; }
+  .cal .hl { display: block; font-size: 11px; color: #6b5600; font-weight: 500; line-height: 1.3; }
+  .ab { display: block; border-radius: 4px; padding: 1px 5px; margin-top: 3px; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; border-inline-start: 3px solid var(--ink); background: var(--soft); }
+  .ab.sick { border-color: var(--red); background: var(--bad-bg); }
+  .ab.casual { border-color: var(--gold); background: var(--gold-bg); }
+  .ab.unpaid { border-color: #4a4740; background: #ece9e2; }
+  .ab.pend { border-style: dashed; border-inline-start-width: 3px; opacity: .85; }
+  .ab .w { color: var(--red); font-weight: 600; }
+  .legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-inline-end: 5px; vertical-align: -1px; }
+  .cover { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+  .cover + .cover { margin-top: 8px; }
+  .cover.need { border-inline-start: 4px solid var(--red); }
+  .cover.done { border-inline-start: 4px solid var(--ok); }
+  .cover.pend { border-inline-start: 4px solid var(--gold); }
+  .req { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+  .req + .req { margin-top: 8px; }
+  .req.is-done { background: #f4faf6; }
+  .req.is-dismissed { opacity: .55; }
+</style>
+</head>
+<body data-app="admin" data-page="leave" data-root="../" data-title="Leave & absences" data-crumbs="People · HR">
+
+<template id="top-actions">
+  <button class="btn ghost sm" data-toast="Leave report exported to Excel · Dec 2026">Export</button>
+  <button class="btn red sm" data-open="m-leave">+ Record leave</button>
+</template>
+
+<main id="content">
+
+  <section class="grid g4" aria-label="Leave figures">
+    <div class="kpi"><small>Requests waiting for approval</small><b id="k-pend">4</b><span class="delta">Oldest: Rami Shawky · today</span></div>
+    <div class="kpi"><small>Absent today</small><b>1</b><span class="delta">Dina Ashraf · sick · cover arranged</span></div>
+    <div class="kpi danger"><small>Class sessions needing cover</small><b>3</b><span class="delta down">G-126 on 21 &amp; 24 Dec · G-115 on 4 Jan</span></div>
+    <div class="kpi"><small>Annual leave used in 2026</small><b>71%</b><span class="delta">684 of 966 days · 46 employees</span></div>
+  </section>
+
+  <section class="grid g-side">
+    <div class="stack">
+    <div class="card">
+      <div class="card-h">
+        <h3>Who is absent</h3>
+        <div class="seg" id="mon-seg" role="group" aria-label="Month">
+          <button class="on" data-m="11">December 2026</button>
+          <button data-m="12">January 2027</button>
+        </div>
+        <select class="input sm sp" id="cal-f" style="width:auto" aria-label="Show">
+          <option value="all">Everyone</option><option value="ins">Instructors only</option><option value="staff">Staff only</option>
+        </select>
+      </div>
+      <div class="cal" id="cal" aria-label="Absence calendar"></div>
+      <div class="row" style="margin-top:10px">
+        <div class="legend">
+          <span><i style="background:var(--ink)"></i>Annual</span><span><i style="background:var(--red)"></i>Sick</span><span><i style="background:var(--gold)"></i>Casual</span><span><i style="background:#4a4740"></i>Unpaid</span><span><i style="background:var(--gold-bg);border:1px solid #e3cf6a"></i>Public holiday</span><span>Dashed = waiting for approval</span><span><b style="color:var(--red)">⚠</b> = instructor with classes</span>
+        </div>
+      </div>
+    </div>
+  <div class="card">
+        <div class="card-h"><h3>Public holidays</h3><span class="sp small muted">Egypt · Dec 2026 – Jan 2027</span></div>
+        <ul class="list-plain" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 16px">
+          <li><span class="avatar gold" style="font-size:10.5px;width:44px;height:44px;line-height:1.1;text-align:center">1 Jan</span><div><b>New Year's Day</b><div class="small muted">Thursday · branches closed · online groups move to Sat</div></div></li>
+          <li><span class="avatar gold" style="font-size:10.5px;width:44px;height:44px;line-height:1.1;text-align:center">7 Jan</span><div><b>Coptic Christmas</b><div class="small muted">Wednesday · all branches closed</div></div></li>
+          <li><span class="avatar gold" style="font-size:10.5px;width:44px;height:44px;line-height:1.1;text-align:center">25 Jan</span><div><b>Revolution Day · Police Day</b><div class="small muted">Sunday · all branches closed</div></div></li>
+        </ul>
+        <div class="small muted" style="margin-top:8px">Weekly day off: Friday. Islamic holidays are added when the official date is announced. <button class="btn link small" data-toast="Holiday calendar opened in Settings">Edit holidays</button></div>
+      </div>
+    </div>
+
+    <aside class="stack" aria-label="Leave approvals">
+      <div class="card">
+        <div class="card-h"><h3>Waiting for approval</h3><span class="sp pill warn" id="pend-pill">4</span></div>
+        <div class="req" data-card>
+          <div class="row" style="gap:8px"><span class="avatar">RS</span><div><b>Rami Shawky</b><div class="small muted">Sick · Thu 18 Dec · 1 day · medical note attached</div></div></div>
+          <div class="small" style="margin:6px 0 8px">Instructor · G-116 has no class on Thursday. Approver: Dr. Amira Soliman → HR</div>
+          <div class="acts row" style="gap:6px"><button class="btn sm" data-approve="Rami Shawky · sick leave 18 Dec approved">Approve</button><button class="btn ghost sm" data-reject="Rami Shawky · request rejected">Reject</button></div>
+        </div>
+        <div class="req" data-card>
+          <div class="row" style="gap:8px"><span class="avatar ink">KL</span><div><b>Kareem Lotfy</b><div class="small muted">Casual · Tue 23 Dec · 1 day · 2 of 6 casual used</div></div></div>
+          <div class="small" style="margin:6px 0 8px">Learning consultant · leads go to Nesma Ali for the day. Approver: Aya Hamdy → HR</div>
+          <div class="acts row" style="gap:6px"><button class="btn sm" data-approve="Kareem Lotfy · casual leave 23 Dec approved">Approve</button><button class="btn ghost sm" data-reject="Kareem Lotfy · request rejected">Reject</button></div>
+        </div>
+        <div class="req" data-card>
+          <div class="row" style="gap:8px"><span class="avatar ink">TW</span><div><b>Tamer Wahba</b><div class="small muted">Annual · 29 – 31 Dec · 3 days · 9 left</div></div></div>
+          <div class="alert warn" style="margin:6px 0 8px;padding:7px 10px"><span>⚠</span><div>Overlaps the December payroll close (payment 25 Dec is before; year-end close 31 Dec).</div></div>
+          <div class="acts row" style="gap:6px"><button class="btn sm" data-approve="Tamer Wahba · annual leave 29 – 31 Dec approved">Approve</button><button class="btn ghost sm" data-reject="Tamer Wahba · asked to move leave after 3 Jan">Reject</button></div>
+        </div>
+        <div class="req" data-card>
+          <div class="row" style="gap:8px"><span class="avatar red">MH</span><div><b>Mona Hassan</b><div class="small muted">Annual · Sat 3 – Tue 6 Jan · 4 days · 11 left</div></div></div>
+          <div class="small" style="margin:6px 0 4px">Affects <b>G-131, G-118, G-122, G-121</b> · 5 sessions. Each group's secondary instructor is free:</div>
+          <div class="small muted" style="margin-bottom:8px">G-131 → Laila Samir · G-121 → Ahmed Nabil · G-118 → Sara Mostafa · G-122 → Karim Fawzy</div>
+          <div class="acts row" style="gap:6px"><button class="btn sm" data-approve="Mona Hassan · leave approved · cover requests sent to 4 secondary instructors">Approve with cover</button><button class="btn ghost sm" data-reject="Mona Hassan · request rejected">Reject</button></div>
+        </div>
+      </div>
+
+    </aside>
+  </section>
+
+  <section class="card" aria-labelledby="cov-h">
+    <div class="card-h"><h3 id="cov-h">Instructor absences that affect classes</h3><span class="pill plain">Group leaders are notified automatically</span><a class="sp btn ghost sm" href="../admin/scheduling.html">Open scheduling</a></div>
+    <div class="grid g2">
+      <div>
+        <div class="cover done"><div class="row"><b>Dina Ashraf · sick 16 – 17 Dec</b><span class="sp pill ok">Covered</span></div><div class="small muted">G-103 B1.1 Heliopolis · Wed 17 Dec 10:00 → Yara Mounir · confirmed by Yasmin Ezzat</div></div>
+        <div class="cover need"><div class="row"><b>Karim Fawzy · annual 20 – 24 Dec</b><span class="sp pill bad">2 of 4 covered</span></div><div class="small muted">G-109 B1.1 Giza · Sat 20 &amp; Tue 23 Dec → Dina Ashraf (secondary) ✓ · G-126 B1.1 Online · Sun 21 &amp; Wed 24 Dec → <b style="color:var(--red)">no cover yet</b></div><a class="btn sm red" style="margin-top:8px" href="../admin/scheduling.html">Arrange cover</a></div>
+        <div class="cover done"><div class="row"><b>Hany Gamal · annual 27 – 31 Dec</b><span class="sp pill ok">Covered</span></div><div class="small muted">G-102 B2.1 → Karim Fawzy (secondary) · G-099 C1.1 → Walid Farouk · students informed by Rana Fawzy</div></div>
+      </div>
+      <div>
+        <div class="cover need"><div class="row"><b>Omar Tarek · unpaid 3 – 4 Jan</b><span class="sp pill bad">Needs cover</span></div><div class="small muted">G-115 A1.2 Nasr City · Sun 4 Jan → suggested: Eman Saleh (A1, free) · group leader Heba Nour</div><a class="btn sm ghost" style="margin-top:8px" href="../admin/scheduling.html">Arrange cover</a></div>
+        <div class="cover pend"><div class="row"><b>Mona Hassan · annual 3 – 6 Jan</b><span class="sp pill warn">Waiting for approval</span></div><div class="small muted">G-131, G-118, G-122, G-121 · 5 sessions · cover by secondary instructors once approved</div><a class="btn sm ghost" style="margin-top:8px" href="../admin/scheduling.html">Arrange cover</a></div>
+        <div class="alert info" style="margin-top:8px"><span>ⓘ</span><div>Cover sessions count in the cover instructor's teaching hours for payroll and in the monthly <b>cover plan report</b>.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card flush">
+    <div class="card-h">
+      <div class="tabs" data-tabs style="margin-bottom:0;border:0">
+        <button class="on" data-tab="p-bal">Balances</button>
+        <button data-tab="p-hist">Request history</button>
+        <button data-tab="p-types">Leave types &amp; rules</button>
+      </div>
+      <label class="search sp"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input data-filter="bal-tbl" placeholder="Search employee" aria-label="Search balances"></label>
+    </div>
+
+    <div data-pane="p-bal">
+      <div class="tbl-wrap">
+        <table class="tbl" id="bal-tbl">
+          <thead><tr><th>Employee</th><th>Department</th><th>Annual leave (2026)</th><th class="r">Left</th><th class="r">Casual used</th><th class="r">Sick days</th><th class="r">Unpaid</th><th>Next leave</th></tr></thead>
+          <tbody>
+            <tr><td>Mona Hassan</td><td>Academic</td><td><div class="row" style="gap:8px"><div class="bar" style="width:140px"><i style="width:48%"></i></div><span class="small num">10 of 21</span></div></td><td class="r num">11</td><td class="r num">1 / 6</td><td class="r num">2</td><td class="r num">0</td><td><span class="pill warn">3 – 6 Jan · pending</span></td></tr>
+            <tr><td>Karim Fawzy</td><td>Academic</td><td><div class="row" style="gap:8px"><div class="bar" style="width:140px"><i style="width:76%"></i></div><span class="small num">16 of 21</span></div></td><td class="r num">5</td><td class="r num">2 / 6</td><td class="r num">0</td><td class="r num">0</td><td>20 – 24 Dec</td></tr>
+            <tr><td>Hany Gamal</td><td>Academic</td><td><div class="row" style="gap:8px"><div class="bar" style="width:140px"><i style="width:70%"></i></div><span class="small num">21 of 30</span></div></td><td class="r num">9</td><td class="r num">0 / 6</td><td class="r num">3</td><td class="r num">0</td><td>27 – 31 Dec</td></tr>
+            <tr><td>Dina Ashraf</td><td>Academic</td><td><div class="row" style="gap:8px"><div class="bar" style="width:140px"><i style="width:62%"></i></div><span class="small num">13 of 21</span></div></td><td class="r num">8</td><td class="r num">3 / 6</td><td class="r num">5</td><td class="r num">0</td><td><span class="pill bad">Sick today</span></td></tr>
+            <tr><td>Omar Tarek</td><td>Academic</td><td><div class="row" style="gap:8px"><div class="bar red" style="width:140px"><i style="width:100%"></i></div><span class="small num">21 of 21</span></div></td><td class="r num">0</td><td class="r num">6 / 6</td><td class="r num">1</td><td class="r num">2</td><td>3 – 4 Jan · unpaid</td></tr>
+            <tr><td>Sara Mostafa</td><td>Academic</td><td><div class="row" style="gap:8px"><div class="bar" style="width:140px"><i style="width:57%"></i></div><span class="small num">12 of 21</span></div></td><td class="r num">9</td><td class="r num">2 / 6</td><td class="r num">0</td><td class="r num">0</td><td class="muted">None booked</td></tr>
+            <tr><td>Ahmed Nabil</td><td>Academic · part-time</td><td><div class="row" style="gap:8px"><div class="bar" style="width:140px"><i style="width:40%"></i></div><span class="small num">6 of 15</span></div></td><td class="r num">9</td><td class="r num">1 / 6</td><td class="r num">0</td><td class="r num">0</td><td class="muted">None booked</td></tr>
+            <tr><td>Laila Samir</td><td>Academic · part-time</td><td><div class="row" style="gap:8px"><div class="bar" style="width:140px"><i style="width:60%"></i></div><span class="small num">9 of 15</span></div></td><td class="r num">6</td><td class="r num">1 / 6</td><td class="r num">2</td><td class="r num">0</td><td class="muted">None booked</td></tr>
+            <tr><td>Nourhan Adel</td><td>Management</td><td><div class="row" style="gap:8px"><div class="bar" style="width:140px"><i style="width:57%"></i></div><span class="small num">12 of 21</span></div></td><td class="r num">9</td><td class="r num">1 / 6</td><td class="r num">0</td><td class="r num">0</td><td>14 – 15 Jan</td></tr>
+            <tr><td>Ghada Mansour</td><td>HR</td><td><div class="row" style="gap:8px"><div class="bar" style="width:140px"><i style="width:81%"></i></div><span class="small num">17 of 21</span></div></td><td class="r num">4</td><td class="r num">2 / 6</td><td class="r num">0</td><td class="r num">0</td><td>22 – 24 Dec</td></tr>
+            <tr><td>Tamer Wahba</td><td>Finance</td><td><div class="row" style="gap:8px"><div class="bar" style="width:140px"><i style="width:57%"></i></div><span class="small num">12 of 21</span></div></td><td class="r num">9</td><td class="r num">0 / 6</td><td class="r num">1</td><td class="r num">0</td><td><span class="pill warn">29 – 31 Dec · pending</span></td></tr>
+            <tr><td>Sherif Adly</td><td>Logistics</td><td><div class="row" style="gap:8px"><div class="bar" style="width:140px"><i style="width:52%"></i></div><span class="small num">11 of 21</span></div></td><td class="r num">10</td><td class="r num">1 / 6</td><td class="r num">0</td><td class="r num">0</td><td>10 – 12 Jan</td></tr>
+            <tr><td>Mai Khaled</td><td>Operations</td><td><div class="row" style="gap:8px"><div class="bar" style="width:140px"><i style="width:67%"></i></div><span class="small num">14 of 21</span></div></td><td class="r num">7</td><td class="r num">4 / 6</td><td class="r num">2</td><td class="r num">0</td><td>18 Dec · casual</td></tr>
+            <tr><td>Rana Fawzy</td><td>Operations</td><td><div class="row" style="gap:8px"><div class="bar" style="width:140px"><i style="width:43%"></i></div><span class="small num">9 of 21</span></div></td><td class="r num">12</td><td class="r num">0 / 6</td><td class="r num">0</td><td class="r num">0</td><td class="muted">None booked</td></tr>
+            <tr><td>Kareem Lotfy</td><td>Sales/LC · probation</td><td><div class="row" style="gap:8px"><div class="bar" style="width:140px"><i style="width:0%"></i></div><span class="small num">0 of 6 (pro rata)</span></div></td><td class="r num">6</td><td class="r num">2 / 6</td><td class="r num">0</td><td class="r num">0</td><td><span class="pill warn">23 Dec · pending</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card-f"><span class="small muted">15 of 46 employees · balances reset on 1 Jan · up to 7 unused annual days carry over</span><button class="sp btn ghost sm" data-toast="Showing all 46 employees">Show all</button></div>
+    </div>
+
+    <div data-pane="p-hist" class="hidden">
+      <div class="tbl-wrap">
+        <table class="tbl" id="hist-tbl">
+          <thead><tr><th>Employee</th><th>Type</th><th>Dates</th><th class="r">Days</th><th>Submitted</th><th>Approver</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr data-card><td>Mona Hassan</td><td>Annual</td><td>3 – 6 Jan 2027</td><td class="r num">4</td><td>16 Dec</td><td>Dr. Amira Soliman → Ghada Mansour</td><td class="acts"><div class="row" style="gap:6px"><button class="btn sm" data-approve="Mona Hassan · leave approved">Approve</button><button class="btn ghost sm" data-reject="Mona Hassan · request rejected">Reject</button></div></td></tr>
+            <tr data-card><td>Tamer Wahba</td><td>Annual</td><td>29 – 31 Dec</td><td class="r num">3</td><td>15 Dec</td><td>Hesham Ragab → Ghada Mansour</td><td class="acts"><div class="row" style="gap:6px"><button class="btn sm" data-approve="Tamer Wahba · leave approved">Approve</button><button class="btn ghost sm" data-reject="Tamer Wahba · request rejected">Reject</button></div></td></tr>
+            <tr data-card><td>Kareem Lotfy</td><td>Casual</td><td>23 Dec</td><td class="r num">1</td><td>17 Dec</td><td>Aya Hamdy → Ghada Mansour</td><td class="acts"><div class="row" style="gap:6px"><button class="btn sm" data-approve="Kareem Lotfy · leave approved">Approve</button><button class="btn ghost sm" data-reject="Kareem Lotfy · request rejected">Reject</button></div></td></tr>
+            <tr data-card><td>Rami Shawky</td><td>Sick</td><td>18 Dec</td><td class="r num">1</td><td>17 Dec</td><td>Dr. Amira Soliman → Ghada Mansour</td><td class="acts"><div class="row" style="gap:6px"><button class="btn sm" data-approve="Rami Shawky · leave approved">Approve</button><button class="btn ghost sm" data-reject="Rami Shawky · request rejected">Reject</button></div></td></tr>
+            <tr><td>Mai Khaled</td><td>Casual</td><td>18 Dec</td><td class="r num">1</td><td>14 Dec</td><td>Nourhan Adel</td><td><span class="pill ok">Approved 14 Dec</span></td></tr>
+            <tr><td>Dina Ashraf</td><td>Sick</td><td>16 – 17 Dec</td><td class="r num">2</td><td>16 Dec 07:40</td><td>Dr. Amira Soliman</td><td><span class="pill ok">Approved · note received</span></td></tr>
+            <tr><td>Karim Fawzy</td><td>Annual</td><td>20 – 24 Dec</td><td class="r num">4</td><td>1 Dec</td><td>Dr. Amira Soliman</td><td><span class="pill ok">Approved 2 Dec</span></td></tr>
+            <tr><td>Hany Gamal</td><td>Annual</td><td>27 – 31 Dec</td><td class="r num">5</td><td>24 Nov</td><td>Dr. Amira Soliman</td><td><span class="pill ok">Approved 25 Nov</span></td></tr>
+            <tr><td>Ghada Mansour</td><td>Annual</td><td>22 – 24 Dec</td><td class="r num">3</td><td>20 Nov</td><td>Hesham Ragab</td><td><span class="pill ok">Approved 21 Nov</span></td></tr>
+            <tr><td>Omar Tarek</td><td>Unpaid</td><td>3 – 4 Jan 2027</td><td class="r num">2</td><td>10 Dec</td><td>Dr. Amira Soliman → Ghada Mansour</td><td><span class="pill ok">Approved 11 Dec</span></td></tr>
+            <tr><td>Heba Nour</td><td>Casual</td><td>11 Dec</td><td class="r num">1</td><td>11 Dec 08:15</td><td>Nourhan Adel</td><td><span class="pill ok">Approved</span></td></tr>
+            <tr><td>Nesma Ali</td><td>Annual</td><td>7 – 9 Dec</td><td class="r num">3</td><td>25 Nov</td><td>Aya Hamdy</td><td><span class="pill ok">Approved</span></td></tr>
+            <tr><td>Bassem Naguib</td><td>Annual</td><td>13 – 15 Dec</td><td class="r num">3</td><td>9 Dec</td><td>Dr. Amira Soliman</td><td><span class="pill bad">Rejected · G-123 exam week</span></td></tr>
+            <tr><td>Laila Samir</td><td>Sick</td><td>2 – 3 Dec</td><td class="r num">2</td><td>2 Dec</td><td>Dr. Amira Soliman</td><td><span class="pill ok">Approved · note received</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div data-pane="p-types" class="hidden" style="padding:0 18px 18px">
+      <div class="grid g4">
+        <div class="card"><span class="pill ink">Annual</span><p style="margin-top:8px"><b>21 days a year</b></p><p class="small muted">30 days after 10 years of service or from age 50. Part-time: 15 days. Book at least 2 weeks ahead for instructors with groups. Up to 7 days carry over.</p></div>
+        <div class="card"><span class="pill bad">Sick</span><p style="margin-top:8px"><b>With a medical note</b></p><p class="small muted">Report before 08:00 on the day. Note uploaded within 48 hours. Group leader arranges same-day cover.</p></div>
+        <div class="card"><span class="pill gold">Casual</span><p style="margin-top:8px"><b>6 days a year</b></p><p class="small muted">Counted from annual leave, at most 2 days at a time. Can be requested on the day.</p></div>
+        <div class="card"><span class="pill plain">Unpaid</span><p style="margin-top:8px"><b>Manager + HR approval</b></p><p class="small muted">Deducted from the month's payroll pro rata. Only once annual leave is used.</p></div>
+      </div>
+      <div class="alert info" style="margin-top:14px"><span>ⓘ</span><div>Approval path: <b>instructors</b> → Dr. Amira Soliman → HR · <b>operations</b> → Nourhan Adel → HR · <b>LC team</b> → Aya Hamdy → HR · <b>department heads</b> → Hesham Ragab → HR. Approved leave flows to payroll and blocks the person in scheduling.</div></div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Absence detail modal -->
+<div class="overlay" id="m-abs" role="dialog" aria-modal="true" aria-labelledby="m-abs-t">
+  <div class="modal">
+    <div class="modal-h"><h3 id="m-abs-t">Absence</h3><button class="x" data-close aria-label="Close">×</button></div>
+    <div class="modal-b">
+      <dl class="dl" id="abs-dl"></dl>
+      <div id="abs-grp" style="margin-top:14px"></div>
+    </div>
+    <div class="modal-f"><button class="btn ghost" data-close>Close</button><a class="btn red" id="abs-cover" href="../admin/scheduling.html">Arrange cover</a></div>
+  </div>
+</div>
+
+<!-- Record leave modal -->
+<div class="overlay" id="m-leave" role="dialog" aria-modal="true" aria-labelledby="m-leave-t">
+  <div class="modal">
+    <div class="modal-h"><h3 id="m-leave-t">Record leave</h3><button class="x" data-close aria-label="Close">×</button></div>
+    <div class="modal-b">
+      <label class="field"><span>Employee</span><select class="input"><option>Sara Mostafa · Instructor · Giza</option><option>Rana Fawzy · Group leader · Giza</option><option>Mai Khaled · Reception · Giza</option></select></label>
+      <div class="grid g3" style="gap:0 12px">
+        <label class="field"><span>Type</span><select class="input"><option>Annual</option><option>Sick</option><option>Casual</option><option>Unpaid</option></select></label>
+        <label class="field"><span>From</span><input class="input" value="10 Jan 2027"></label>
+        <label class="field"><span>To</span><input class="input" value="11 Jan 2027"></label>
+      </div>
+      <label class="field"><span>Note</span><input class="input" value="Family wedding in Alexandria"></label>
+      <div class="alert warn"><span>⚠</span><div>Sara Mostafa teaches <b>G-125</b> on Sat 10 Jan at 17:00. Secondary instructor Omar Tarek is free at that time.</div></div>
+    </div>
+    <div class="modal-f"><button class="btn ghost" data-close>Cancel</button><button class="btn red" data-toast="Leave sent to Dr. Amira Soliman for approval · 9 days left after this" data-toast-type="ok" data-close-after>Submit</button></div>
+  </div>
+</div>
+
+<script src="../assets/js/app.js"></script>
+<script>
+(function () {
+  // [name, type, from(y,m,d), to, instructor?, pending?, affected groups]
+  const AB = [
+    ["Laila Samir", "sick", [2026,11,2], [2026,11,3], 1, 0, "G-120 · cover by Hany Gamal"],
+    ["Nesma Ali", "annual", [2026,11,7], [2026,11,9], 0, 0, ""],
+    ["Heba Nour", "casual", [2026,11,11], [2026,11,11], 0, 0, ""],
+    ["Dina Ashraf", "sick", [2026,11,16], [2026,11,17], 1, 0, "G-103 · covered by Yara Mounir"],
+    ["Mai Khaled", "casual", [2026,11,18], [2026,11,18], 0, 0, ""],
+    ["Rami Shawky", "sick", [2026,11,18], [2026,11,18], 1, 1, "No class on Thursday"],
+    ["Karim Fawzy", "annual", [2026,11,20], [2026,11,24], 1, 0, "G-109 covered by Dina Ashraf · G-126 needs cover"],
+    ["Ghada Mansour", "annual", [2026,11,22], [2026,11,24], 0, 0, ""],
+    ["Kareem Lotfy", "casual", [2026,11,23], [2026,11,23], 0, 1, ""],
+    ["Hany Gamal", "annual", [2026,11,27], [2026,11,31], 1, 0, "G-102 → Karim Fawzy · G-099 → Walid Farouk"],
+    ["Tamer Wahba", "annual", [2026,11,29], [2026,11,31], 0, 1, ""],
+    ["Mona Hassan", "annual", [2027,0,3], [2027,0,6], 1, 1, "G-131, G-118, G-122, G-121 · 5 sessions"],
+    ["Omar Tarek", "unpaid", [2027,0,3], [2027,0,4], 1, 0, "G-115 needs cover"],
+    ["Sherif Adly", "annual", [2027,0,10], [2027,0,12], 0, 0, ""],
+    ["Nourhan Adel", "annual", [2027,0,14], [2027,0,15], 0, 0, ""],
+    ["Yasmin Ezzat", "annual", [2027,0,17], [2027,0,18], 0, 0, ""]
+  ];
+  const HOL = { "2027-0-1": "New Year's Day", "2027-0-7": "Coptic Christmas", "2027-0-25": "Revolution Day" };
+  const D = (a) => new Date(a[0], a[1], a[2]);
+  const key = (d) => d.getFullYear() + "-" + d.getMonth() + "-" + d.getDate();
+  const fmt = (d) => ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][new Date(d.getFullYear() - 1, d.getMonth(), d.getDate()).getDay()] + " " + d.getDate() + " " + ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][d.getMonth()];
+  const TODAY = "2026-11-17";
+  let month = [2026, 11], filt = "all";
+  const cal = document.getElementById("cal");
+
+  function render() {
+    const [y, m] = month;
+    // The demo's calendar: Wednesday 17 December 2026, so weekdays follow the year before.
+    const wd = (d) => new Date(d.getFullYear() - 1, d.getMonth(), d.getDate()).getDay();
+    const first = new Date(y, m, 1);
+    const lead = (wd(first) + 1) % 7; // Saturday-first
+    const days = new Date(y, m + 1, 0).getDate();
+    let h = ["Sat", "Sun", "Mon", "Tue", "Wed", "Thu", "Fri"].map((d) => '<div class="h">' + d + "</div>").join("");
+    const cells = Math.ceil((lead + days) / 7) * 7;
+    for (let c = 0; c < cells; c++) {
+      const d = new Date(y, m, c - lead + 1);
+      const inM = d.getMonth() === m;
+      const fri = wd(d) === 5;
+      const hol = HOL[key(d)];
+      let cls = "d" + (inM ? "" : " out") + (fri && inM ? " off" : "") + (hol ? " hol" : "") + (key(d) === TODAY ? " today" : "");
+      let inner = '<div class="n"><span>' + d.getDate() + "</span>" + (fri && inM ? '<small class="muted" style="font-weight:400">off</small>' : "") + "</div>";
+      if (hol) inner += '<span class="hl">' + hol + "</span>";
+      if (inM && !fri && !hol) {
+        AB.forEach((a, i) => {
+          if (filt === "ins" && !a[4]) return;
+          if (filt === "staff" && a[4]) return;
+          if (d >= D(a[2]) && d <= D(a[3]))
+            inner += '<span class="ab ' + a[1] + (a[5] ? " pend" : "") + '" data-ab="' + i + '" title="' + a[0] + " · " + a[1] + '">' + (a[4] && a[6] && a[6].indexOf("No class") < 0 ? '<span class="w">⚠ </span>' : "") + a[0] + "</span>";
+        });
+      }
+      h += '<div class="' + cls + '">' + inner + "</div>";
+    }
+    cal.innerHTML = h;
+  }
+  render();
+  document.getElementById("mon-seg").addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    document.querySelectorAll("#mon-seg button").forEach((x) => x.classList.toggle("on", x === b));
+    month = b.dataset.m === "11" ? [2026, 11] : [2027, 0]; render();
+  });
+  document.getElementById("cal-f").addEventListener("change", (e) => { filt = e.target.value; render(); });
+  cal.addEventListener("click", (e) => {
+    const s = e.target.closest("[data-ab]"); if (!s) return;
+    const a = AB[+s.dataset.ab];
+    document.getElementById("m-abs-t").textContent = a[0] + " · " + a[1] + " leave";
+    document.getElementById("abs-dl").innerHTML = "<dt>Dates</dt><dd>" + fmt(D(a[2])) + (a[2].join() === a[3].join() ? "" : " – " + fmt(D(a[3]))) + "</dd><dt>Status</dt><dd>" + (a[5] ? '<span class="pill warn">Waiting for approval</span>' : '<span class="pill ok">Approved</span>') + "</dd><dt>Role</dt><dd>" + (a[4] ? "Instructor" : "Staff") + "</dd>";
+    document.getElementById("abs-grp").innerHTML = a[4] && a[6] ? '<div class="alert ' + (/needs/i.test(a[6]) ? "bad" : "info") + '"><span>' + (/needs/i.test(a[6]) ? "⚠" : "ⓘ") + "</span><div><b>Classes:</b> " + a[6] + "</div></div>" : '<p class="small muted">No classes affected. Work is handed over inside the team.</p>';
+    document.getElementById("abs-cover").hidden = !a[4];
+    DFAopen("m-abs");
+  });
+
+  // Reject (approve is handled by app.js data-approve)
+  let pending = 4;
+  document.addEventListener("click", (e) => {
+    const r = e.target.closest("[data-reject]");
+    const ap = e.target.closest("[data-approve]");
+    const inReq = (r || ap) && (r || ap).closest(".req");
+    if (r) {
+      const card = r.closest("[data-card]");
+      card.classList.add("is-dismissed");
+      const acts = card.querySelector(".acts"); if (acts) acts.innerHTML = '<span class="pill bad">Rejected</span>';
+      DFAtoast(r.dataset.reject, "bad");
+    }
+    if (inReq) {
+      pending = Math.max(0, pending - 1);
+      document.getElementById("pend-pill").textContent = pending;
+      document.getElementById("k-pend").textContent = pending;
+    }
+  }, true);
+})();
+</script>
+</body>
+</html>

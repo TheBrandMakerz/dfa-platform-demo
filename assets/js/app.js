@@ -59,8 +59,10 @@
     admin: [
       { grp: "Today", items: [
         ["dashboard", "Dashboard", "admin/dashboard.html", "home"],
+        ["tasks", "Tasks", "admin/tasks.html", "check", 9],
         ["reception", "Reception", "admin/reception.html", "desk"],
-        ["leads", "Follow-up", "admin/leads.html", "phone", 12],
+        ["leads", "Leads & follow-up", "admin/leads.html", "phone", 12],
+        ["messages", "Messages", "admin/messages.html", "bell"],
       ]},
       { grp: "Teaching", items: [
         ["students", "Students", "admin/students.html", "users"],
@@ -79,6 +81,18 @@
         ["overdue", "Overdue", "admin/overdue.html", "clock", 54],
         ["requests", "Requests", "admin/requests.html", "inbox", 7],
         ["reports", "Reports", "admin/reports.html", "chart"],
+        ["performance", "Team performance", "admin/performance.html", "grade"],
+        ["corporate", "Corporate", "admin/corporate.html", "desk"],
+      ]},
+      { grp: "People", items: [
+        ["employees", "Employees", "admin/hr-employees.html", "users"],
+        ["leave", "Leave", "admin/hr-leave.html", "cal"],
+        ["payroll", "Payroll", "admin/hr-payroll.html", "card"],
+        ["reviews", "Reviews & training", "admin/hr-reviews.html", "teacher"],
+      ]},
+      { grp: "System", items: [
+        ["accounts", "Accounts", "admin/accounts.html", "users"],
+        ["audit", "Audit log", "admin/audit.html", "clock"],
         ["settings", "Settings", "admin/settings.html", "gear"],
       ]},
     ],
@@ -87,6 +101,7 @@
       ["students", "My students", "teacher/students.html"],
       ["grading", "Exams & grading", "teacher/grading.html"],
       ["schedule", "My schedule", "teacher/schedule.html"],
+      ["library", "Library & training", "teacher/library.html"],
     ],
     student: [
       ["home", "Home", "student/home.html"],

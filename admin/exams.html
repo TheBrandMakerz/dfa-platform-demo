@@ -12,6 +12,7 @@
 <style>
   .ex-tbl td small { display: block; color: var(--muted); font-size: 12px; line-height: 1.35; }
   .ex-tbl th, .ex-tbl td { padding: 10px 11px; }
+  .ex-tbl td:nth-child(5) { white-space: normal; min-width: 140px; }
   .ex-tbl tr.blocked td { background: #fdf3f2; }
   .ex-tbl tr.blocked-note td { background: #fdf3f2; padding-top: 0; white-space: normal; }
   .ex-tbl tr.blocked-note .alert { align-items: center; }
@@ -43,11 +44,12 @@
       <div class="card-h">
         <h3>All exams and quizzes</h3>
         <div class="row" style="gap:6px" id="type-chips">
-          <button class="chip on" data-type="all">All · 13</button>
+          <button class="chip on" data-type="all">All · 15</button>
           <button class="chip" data-type="placement">Placement test</button>
           <button class="chip" data-type="quiz">Quiz</button>
           <button class="chip" data-type="end">End-of-level exam</button>
           <button class="chip" data-type="goethe">Goethe mock</button>
+          <button class="chip" data-type="retake">Retake · paid</button>
         </div>
         <label class="search sp" style="min-width:200px"><input data-filter="ex-tbl" placeholder="Search exam or group" aria-label="Search exams"></label>
       </div>
@@ -57,22 +59,24 @@
           <tbody>
             <tr data-type="end"><td><b>End of A2.1 exam</b><small>25 questions · 100 points · Hamburg</small></td><td>End-of-level</td><td>A2.1</td><td>G-112</td><td>Today 17:00<small>closes 18:30</small></td><td class="r num">90 min</td><td class="r num">60%</td><td><span class="pill gold">Scheduled · today</span></td><td><button class="btn ghost sm" data-toast="Exam monitor opens at 16:45: 11 students, Ahmed Nabil supervising">Monitor</button></td></tr>
             <tr data-type="placement"><td><b>Placement test · online</b><small>Adaptive · A1.1 to C1.1 · 5 skills</small></td><td>Placement test</td><td>All</td><td>New students</td><td>Always open<small>6 started today</small></td><td class="r num">75 min</td><td class="r muted">—</td><td><span class="pill ok">Open now</span></td><td><button class="btn ghost sm" data-toast="6 tests in progress · 2 finished today, results sent to reception">Monitor</button></td></tr>
-            <tr data-type="quiz"><td><b>Quiz · Lektion 12: Relativsätze</b><small>10 questions · auto-graded</small></td><td>Quiz</td><td>B1.1</td><td>G-109</td><td>16 Dec 20:00<small>closes 18 Dec 23:59</small></td><td class="r num">15 min</td><td class="r num">50%</td><td><span class="pill ok">Open now</span></td><td><button class="btn ghost sm" data-toast="9 of 13 students finished · average 7.8 / 10">Monitor</button></td></tr>
-            <tr data-type="quiz"><td><b>Quiz · Lektion 9: Das Perfekt</b><small>12 questions · auto-graded</small></td><td>Quiz</td><td>A2.1</td><td>G-131, G-121</td><td>Today 22:00<small>closes 20 Dec 23:59</small></td><td class="r num">20 min</td><td class="r num">50%</td><td><span class="pill plain">Scheduled</span></td><td><a class="btn ghost sm" href="exam-builder.html">Edit</a></td></tr>
+            <tr data-type="quiz"><td><b>Quiz · Lektion 12: Relativsätze</b><small>10 questions · auto-graded</small></td><td>Quiz</td><td>B1.1</td><td>G-109</td><td>16 Dec 20:00<small>deadline 18 Dec 23:59 · auto-lock</small></td><td class="r num">15 min</td><td class="r num">50%</td><td><span class="pill ok">Open now</span></td><td><button class="btn ghost sm" data-toast="9 of 13 students finished · average 7.8 / 10">Monitor</button></td></tr>
+            <tr data-type="quiz"><td><b>Quiz · Lektion 9: Das Perfekt</b><small>12 questions · auto-graded</small></td><td>Quiz</td><td>A2.1</td><td>G-131, G-121</td><td>Today 22:00<small>deadline 20 Dec 23:59 · auto-lock</small></td><td class="r num">20 min</td><td class="r num">50%</td><td><span class="pill plain">Scheduled</span></td><td><a class="btn ghost sm" href="exam-builder.html">Edit</a></td></tr>
             <tr class="blocked" id="row-g125" data-type="end"><td><b>End of A1.1 exam</b><small>25 questions · 100 points</small></td><td>End-of-level</td><td>A1.1</td><td>G-125</td><td class="muted" id="g125-window">Cannot compute<small>group has no dates</small></td><td class="r num">75 min</td><td class="r num">60%</td><td id="g125-status"><span class="pill bad">Blocked</span></td><td><a class="btn ghost sm" href="exam-builder.html">Edit</a></td></tr>
             <tr class="blocked-note" id="note-g125" data-type="end"><td colspan="9"><div class="alert bad"><span>⚠</span><div><b>Blocked: group G-125 has no start date — set it to open this exam.</b> In the old system this exam would have stayed closed on the day without any warning.</div><button class="btn red sm" data-open="fix-g125">Fix</button></div></td></tr>
             <tr data-type="end"><td><b>End of A1.2 exam</b><small>25 questions · 100 points · online</small></td><td>End-of-level</td><td>A1.2</td><td>G-110</td><td>18 Dec 10:00<small>closes 11:30</small></td><td class="r num">75 min</td><td class="r num">60%</td><td><span class="pill plain">Scheduled</span></td><td><a class="btn ghost sm" href="exam-builder.html">Edit</a></td></tr>
             <tr data-type="goethe"><td><b>Goethe-Zertifikat B1 · mock</b><small>Lesen · Hören · Schreiben · Sprechen</small></td><td>Goethe mock</td><td>B1.2</td><td>PV-04</td><td>20 Dec 10:00<small>closes 13:30 · Hamburg</small></td><td class="r num">190 min</td><td class="r num">60%</td><td><span class="pill plain">Scheduled</span></td><td><a class="btn ghost sm" href="exam-builder.html">Edit</a></td></tr>
             <tr data-type="end"><td><b>End of A2.2 exam</b><small>25 questions · 100 points</small></td><td>End-of-level</td><td>A2.2</td><td>G-114, G-116</td><td>15 Dec 13:30<small>closed · G-116 on 13 Dec</small></td><td class="r num">90 min</td><td class="r num">60%</td><td><span class="pill warn">Grading · 14 / 17</span></td><td><a class="btn ghost sm" href="results.html">Results</a></td></tr>
-            <tr data-type="quiz"><td><b>Quiz · Lektion 4: Modalverben</b><small>8 questions + 1 short writing</small></td><td>Quiz</td><td>A1.2</td><td>G-117</td><td>14 Dec 18:00<small>closed 16 Dec</small></td><td class="r num">25 min</td><td class="r num">50%</td><td><span class="pill warn">Grading · 6 papers</span></td><td><a class="btn ghost sm" href="results.html">Results</a></td></tr>
+            <tr data-type="quiz"><td><b>Quiz · Lektion 4: Modalverben</b><small>8 questions + 1 short writing</small></td><td>Quiz</td><td>A1.2</td><td>G-117</td><td>14 Dec 18:00<small>auto-locked 16 Dec 23:59 · 1 late answer saved</small></td><td class="r num">25 min</td><td class="r num">50%</td><td><span class="pill warn">Grading · 6 papers</span></td><td><a class="btn ghost sm" href="results.html">Results</a></td></tr>
             <tr data-type="end"><td><b>End of A1.2 exam</b><small>Draft by Sara Mostafa</small></td><td>End-of-level</td><td>A1.2</td><td>G-117</td><td>3 Jan 2027 17:00<small>from group dates</small></td><td class="r num">75 min</td><td class="r num">60%</td><td><span class="pill plain" style="background:#fff;border:1px solid var(--line)">Draft</span></td><td><a class="btn ghost sm" href="exam-builder.html">Edit</a></td></tr>
             <tr data-type="end"><td><b>End of B2.1 exam</b><small>25 questions · 100 points</small></td><td>End-of-level</td><td>B2.1</td><td>G-102</td><td>10 Dec 17:00<small>closed</small></td><td class="r num">120 min</td><td class="r num">60%</td><td><span class="pill ok">Results sent</span></td><td><a class="btn ghost sm" href="results.html">Results</a></td></tr>
             <tr data-type="goethe"><td><b>Goethe-Zertifikat A2 · mock</b><small>Lesen · Hören · Schreiben · Sprechen</small></td><td>Goethe mock</td><td>A2.2</td><td>G-114, G-116</td><td>6 Dec 10:00<small>closed</small></td><td class="r num">130 min</td><td class="r num">60%</td><td><span class="pill ok">Results sent</span></td><td><a class="btn ghost sm" href="results.html">Results</a></td></tr>
+            <tr data-type="retake"><td><b>Retake · End of A2.2 exam</b><small>Paid booking · EGP 500 · Hamburg</small></td><td>Retake</td><td>A2.2</td><td>2 booked</td><td>Sat 3 Jan 10:00<small>bookings close 1 Jan 23:59</small></td><td class="r num">90 min</td><td class="r num">60%</td><td><span class="pill warn">1 paid · 1 pending</span></td><td><button class="btn ghost sm" data-toast="Bookings: Seif Amr (paid 15 Dec) · Ahmed Samy (payment link sent, valid 48 h) · 18 seats free">Bookings</button></td></tr>
+            <tr data-type="retake"><td><b>Retake · End of B1.2 exam</b><small>Paid booking · EGP 500 · Hamburg</small></td><td>Retake</td><td>B1.2</td><td>1 booked</td><td>Sat 3 Jan 10:00<small>bookings close 1 Jan 23:59</small></td><td class="r num">90 min</td><td class="r num">60%</td><td><span class="pill ok">1 paid</span></td><td><a class="btn ghost sm" href="results.html#failed">Offer</a></td></tr>
             <tr data-type="placement"><td><b>Placement test · in branch</b><small>Tablet in Hamburg test room</small></td><td>Placement test</td><td>All</td><td>Walk-ins</td><td>Daily 10:00 – 20:00<small>6 booked today</small></td><td class="r num">75 min</td><td class="r muted">—</td><td><span class="pill ok">Open now</span></td><td><a class="btn ghost sm" href="reception.html">Bookings</a></td></tr>
           </tbody>
         </table>
       </div>
-      <div class="card-f"><span class="small muted">13 exams · Giza and Online · December 2026</span><button class="sp btn ghost sm" data-toast="Exported exams-december-2026.xlsx">Export</button></div>
+      <div class="card-f"><span class="small muted">15 exams · Giza and Online · December 2026 · answers are saved as students type and every exam locks automatically at its deadline</span><button class="sp btn ghost sm" data-toast="Exported exams-december-2026.xlsx">Export</button></div>
     </div>
 
   <section class="grid g3" style="align-items:start">

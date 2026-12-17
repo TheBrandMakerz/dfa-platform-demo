@@ -19,8 +19,8 @@ Then open http://localhost:8765/. Start from `index.html` (cover page with a gui
 | `index.html` | Cover page: the four products, guided tour, today vs new platform |
 | `login.html` | Sign-in screen (Student / Teacher / Staff) |
 | `site/` | Public website with placement test booking |
-| `admin/` | Staff system: dashboard, reception, follow-up, students, groups, scheduling, attendance, teachers, question bank, exams, results, invoices, overdue, requests, reports, settings |
-| `teacher/` | Teacher portal: classes, live online class, grades sheet, grading, students, schedule |
+| `admin/` | Staff system: dashboard, tasks & workflows, reception, leads, messages, students, groups, scheduling, attendance, teachers, question bank, exams, results, invoices, overdue, requests, reports, team performance, corporate, HR (employees, leave, payroll, reviews), accounts, audit log, settings |
+| `teacher/` | Teacher portal: classes, live online class, grades sheet, grading, students, schedule, library & training |
 | `student/` | Student account: home, recordings & materials, exams & results, payments, requests, exam player |
 | `assets/` | `css/dfa.css` design system, `js/app.js` shared shell and interactions, logo |
 | `docs/` | Brand design kit and page conventions |

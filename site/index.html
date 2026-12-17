@@ -94,6 +94,49 @@
   .s-foot a:hover { color: var(--gold); }
   .s-foot .base { border-top: 1px solid #2a2925; font-size: 12.5px; color: #8f897d; }
   .s-foot .base .wrap { display: flex; padding-top: 16px; padding-bottom: 18px; gap: 20px; }
+  /* placement slots (written + oral) */
+  .slots { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .slots label { border: 1.5px solid var(--line); border-radius: 8px; padding: 5px 2px; text-align: center; font-size: 11.5px; line-height: 1.35; cursor: pointer; position: relative; }
+  .slots label b { display: block; font-size: 13px; font-weight: 600; }
+  .slots label:has(input:checked) { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .slots label.full { opacity: .45; cursor: not-allowed; }
+  .slots label.full b { text-decoration: line-through; }
+  .slots input { position: absolute; opacity: 0; }
+  .book .lbl small { font-weight: 400; }
+  /* new student journey */
+  .jr { padding: 0; overflow: hidden; }
+  .jr-top { padding: 20px 26px; border-bottom: 1px solid var(--line); display: flex; gap: 24px; align-items: center; flex-wrap: wrap; }
+  .jr-top .steps { flex: 1; min-width: 560px; }
+  .jr-b { padding: 22px 26px 26px; }
+  .jb { text-align: start; background: #fff; border: 1.5px solid var(--line); border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 4px; min-height: 196px; }
+  .jb:hover { border-color: var(--ink); }
+  .jb h3 { font-size: 18px; }
+  .jb .lvls { display: flex; gap: 4px; flex-wrap: wrap; margin: 10px 0 12px; }
+  .jb .foot { margin-top: auto; display: flex; align-items: center; gap: 8px; font-size: 13px; }
+  .jb.dark { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .jb.dark .muted { color: #b8b2a5; }
+  .lv-blk + .lv-blk { margin-top: 18px; }
+  .lv-blk > .row { margin-bottom: 8px; }
+  .gopt { display: grid; grid-template-columns: 70px minmax(0, 1.3fr) minmax(0, 1fr) 150px 96px; gap: 14px; align-items: center; border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; background: #fff; }
+  .gopt + .gopt { margin-top: 8px; }
+  .gopt:hover { border-color: var(--ink); }
+  .gopt.low { border-color: var(--gold); background: #fffdf3; }
+  .plan label { display: flex; gap: 10px; align-items: center; border: 1.5px solid var(--line); border-radius: 10px; padding: 10px 12px; cursor: pointer; }
+  .plan label + label { margin-top: 8px; }
+  .plan label:has(input:checked) { border-color: var(--ink); background: #fcfbf8; }
+  .plan input { accent-color: var(--ink); }
+  .pm4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  .pm4 label { border: 1.5px solid var(--line); border-radius: 10px; padding: 12px; cursor: pointer; display: flex; flex-direction: column; gap: 2px; position: relative; }
+  .pm4 label:has(input:checked) { border-color: var(--ink); background: #fcfbf8; box-shadow: inset 0 0 0 1px var(--ink); }
+  .pm4 input { position: absolute; opacity: 0; }
+  .pm4 .tag { width: 34px; height: 24px; border-radius: 5px; display: grid; place-items: center; font-size: 10px; font-weight: 700; margin-bottom: 6px; }
+  .plink { display: flex; align-items: center; gap: 12px; background: var(--soft); border-radius: 10px; padding: 10px 14px; font-size: 13px; margin-bottom: 18px; flex-wrap: wrap; }
+  .plink .kbd { font-size: 13px; background: #fff; }
+  .ok-big { width: 56px; height: 56px; border-radius: 50%; background: var(--ok-bg); color: var(--ok); display: grid; place-items: center; font-size: 26px; font-weight: 700; flex: none; }
+  .next-list { list-style: none; margin: 0; padding: 0; counter-reset: nx; }
+  .next-list li { counter-increment: nx; display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 13.5px; }
+  .next-list li:last-child { border-bottom: 0; }
+  .next-list li::before { content: counter(nx); width: 24px; height: 24px; border-radius: 50%; background: var(--ink); color: var(--gold); display: grid; place-items: center; font-size: 12px; font-weight: 600; flex: none; }
   @media (max-width: 1100px) {
     .hero .wrap { grid-template-columns: 1fr; }
     .lv { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -115,6 +158,7 @@
         <a href="#branches">Branches</a>
         <a href="#online">Online</a>
         <a href="#placement">Placement test</a>
+        <a href="#enrol">Enrol online</a>
       </nav>
       <div class="acts">
         <a class="lang" href="#" lang="ar" data-toast="Arabic website: available in the full version">العربية</a>
@@ -148,7 +192,7 @@
       <div class="book" id="book">
         <form id="book-form">
           <div class="row" style="gap:8px"><h2>Book your placement test</h2></div>
-          <p class="small muted" style="margin:4px 0 16px">45 – 60 minutes · Reading, Listening, Grammar, Writing and a short talk with a teacher. <b style="color:var(--ink)">EGP 300</b>, free if you enrol within 7 days.</p>
+          <p class="small muted" style="margin:4px 0 14px">A written test and a short oral interview with a teacher. <b style="color:var(--ink)">EGP 300</b>, free if you enrol within 7 days.</p>
           <label class="field"><span>Full name</span><input class="input" name="name" required autocomplete="name" placeholder="e.g. Salma Hany"></label>
           <label class="field"><span>Mobile number</span><input class="input" name="mobile" required inputmode="tel" autocomplete="tel" placeholder="01x xxxx xxxx" pattern="[0-9 +]{10,16}"></label>
           <div class="field"><span class="lbl">Where</span>
@@ -159,13 +203,11 @@
               <label><input type="radio" name="where" value="Online">Online</label>
             </div>
           </div>
-          <div class="grid g2" style="gap:10px">
-            <label class="field"><span>Preferred date</span>
-              <select class="input" name="date">
-                <option>Sat 20 Dec 2026</option><option>Sun 21 Dec 2026</option><option>Mon 22 Dec 2026</option><option>Tue 23 Dec 2026</option><option>Sat 27 Dec 2026</option>
-              </select></label>
-            <label class="field"><span>Time</span>
-              <select class="input" name="time"><option>10:00</option><option>13:00</option><option selected>17:00</option><option>19:00</option></select></label>
+          <div class="field"><span class="lbl">1 · Written test <small>· 45 min · Reading, Listening, Grammar, Writing</small></span>
+            <div class="slots" id="slots-w" role="radiogroup" aria-label="Written test slot"></div>
+          </div>
+          <div class="field"><span class="lbl">2 · Oral interview <small>· 10 min with a teacher</small></span>
+            <div class="slots" id="slots-o" role="radiogroup" aria-label="Oral interview slot"></div>
           </div>
           <label class="field"><span>German so far</span>
             <select class="input" name="lvl"><option>None, I am a beginner</option><option>A little (some lessons or an app)</option><option>About A1</option><option>About A2</option><option>B1 or higher</option></select></label>
@@ -266,10 +308,10 @@
           <table class="tbl" id="grp-tbl">
             <thead><tr><th>Level</th><th>Group</th><th>Where</th><th>Days & time</th><th>Teacher</th><th>Starts</th><th>Seats left</th><th class="r"></th></tr></thead>
             <tbody>
-              <tr data-b="Giza"><td><span class="pill ink">A1.1</span></td><td class="num">G-125</td><td>Giza · Leipzig</td><td>Sat / Tue · 17:00 – 20:00</td><td>Sara Mostafa</td><td>Sat 20 Dec</td><td><div class="seats"><div class="bar"><i style="width:67%"></i></div><span class="small"><b>4</b> of 12</span></div></td><td class="r"><a class="btn sm" href="#placement" data-toast="A1.1 needs no test · reception will call you to confirm your seat">Reserve</a></td></tr>
+              <tr data-b="Giza"><td><span class="pill ink">A1.1</span></td><td class="num">G-125</td><td>Giza · Leipzig</td><td>Sat / Tue · 17:00 – 20:00</td><td>Sara Mostafa</td><td>Sat 20 Dec</td><td><div class="seats"><div class="bar"><i style="width:67%"></i></div><span class="small"><b>4</b> of 12</span></div></td><td class="r"><a class="btn sm" href="#enrol" data-pick="Giza|G-125">Reserve</a></td></tr>
               <tr data-b="Online"><td><span class="pill" style="background:var(--red);color:#fff">B1.1</span></td><td class="num">G-126</td><td><span class="pill online">Online</span></td><td>Sun / Wed · 10:00 – 13:00</td><td>Karim Fawzy</td><td>Sun 21 Dec</td><td><div class="seats"><div class="bar red"><i style="width:79%"></i></div><span class="small"><b>3</b> of 14</span></div></td><td class="r"><a class="btn ghost sm" href="#placement">Test first</a></td></tr>
-              <tr data-b="Online"><td><span class="pill ink">A1.1</span></td><td class="num">G-134</td><td><span class="pill online">Online</span></td><td>Sun / Wed · 19:00 – 22:00</td><td>Sara Mostafa</td><td>Sun 4 Jan</td><td><div class="seats"><div class="bar"><i style="width:57%"></i></div><span class="small"><b>6</b> of 14</span></div></td><td class="r"><a class="btn sm" href="#placement" data-toast="A1.1 needs no test · reception will call you to confirm your seat">Reserve</a></td></tr>
-              <tr data-b="Nasr City"><td><span class="pill ink">A1.1</span></td><td class="num">G-133</td><td>Nasr City · München</td><td>Mon / Thu · 18:00 – 21:00</td><td>Omar Tarek</td><td>Mon 5 Jan</td><td><div class="seats"><div class="bar"><i style="width:25%"></i></div><span class="small"><b>9</b> of 12</span></div></td><td class="r"><a class="btn sm" href="#placement" data-toast="A1.1 needs no test · reception will call you to confirm your seat">Reserve</a></td></tr>
+              <tr data-b="Online"><td><span class="pill ink">A1.1</span></td><td class="num">G-134</td><td><span class="pill online">Online</span></td><td>Sun / Wed · 19:00 – 22:00</td><td>Sara Mostafa</td><td>Sun 4 Jan</td><td><div class="seats"><div class="bar"><i style="width:57%"></i></div><span class="small"><b>6</b> of 14</span></div></td><td class="r"><a class="btn sm" href="#enrol" data-pick="Online|G-134">Reserve</a></td></tr>
+              <tr data-b="Nasr City"><td><span class="pill ink">A1.1</span></td><td class="num">G-133</td><td>Nasr City · München</td><td>Mon / Thu · 18:00 – 21:00</td><td>Omar Tarek</td><td>Mon 5 Jan</td><td><div class="seats"><div class="bar"><i style="width:25%"></i></div><span class="small"><b>9</b> of 12</span></div></td><td class="r"><a class="btn sm" href="#enrol" data-pick="Nasr City|G-133">Reserve</a></td></tr>
               <tr data-b="Online"><td><span class="pill gold">Konv.</span></td><td class="num">G-138</td><td><span class="pill online">Online</span></td><td>Tue · 20:00 – 22:00</td><td>Laila Samir</td><td>Tue 6 Jan</td><td><div class="seats"><div class="bar red"><i style="width:60%"></i></div><span class="small"><b>4</b> of 10</span></div></td><td class="r"><a class="btn ghost sm" href="#placement">Test first</a></td></tr>
               <tr data-b="Heliopolis"><td><span class="pill ink">A2.1</span></td><td class="num">G-135</td><td>Heliopolis · Berlin</td><td>Sat / Tue · 10:00 – 13:00</td><td>Ahmed Nabil</td><td>Sat 10 Jan</td><td><div class="seats"><div class="bar"><i style="width:58%"></i></div><span class="small"><b>5</b> of 12</span></div></td><td class="r"><a class="btn ghost sm" href="#placement">Test first</a></td></tr>
               <tr data-b="Giza"><td><span class="pill gold">Prüf. B1</span></td><td class="num">G-137</td><td>Giza · Kassel</td><td>Sat · 13:30 – 16:30</td><td>Karim Fawzy</td><td>Sat 10 Jan</td><td><div class="seats"><div class="bar"><i style="width:57%"></i></div><span class="small"><b>6</b> of 14</span></div></td><td class="r"><a class="btn ghost sm" href="#placement">Test first</a></td></tr>
@@ -277,7 +319,131 @@
             </tbody>
           </table>
         </div>
-        <div class="card-f small muted">Seats update live from the academy's system. Not sure about your level? The placement test tells you, and reception holds a seat for 48 hours after it.</div>
+        <div class="card-f small muted">Seats update live from the academy's system. Reserve takes you to online enrolment with the group already picked. Not sure about your level? The placement test tells you, and reception holds a seat for 48 hours after it.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- New student journey: branch → level & group → summary → payment link -->
+  <section class="sec" id="enrol" style="padding-top:0" aria-label="Enrol online">
+    <div class="wrap">
+      <div class="sec-h"><div><div class="k">Enrol online</div><h2>Enrol in four steps</h2></div><p class="sp">No queue at reception. Your seat is yours the moment you pay; on day one reception only checks your ID and signed contract.</p></div>
+      <div class="card jr" id="jr">
+        <div class="jr-top">
+          <ol class="steps" id="jr-steps">
+            <li class="now" data-js="1">Branch</li>
+            <li data-js="2">Level &amp; group</li>
+            <li data-js="3">Your details</li>
+            <li data-js="4">Pay online</li>
+          </ol>
+          <span class="small muted" id="jr-crumb">4 branches · 14 groups open now</span>
+        </div>
+
+        <!-- 1 · branch -->
+        <div class="jr-b" data-jp="1">
+          <div class="grid g4" id="jr-branches"></div>
+          <p class="small muted" style="margin-top:14px">Same levels, books and exams in every branch. You can switch between branch and online at the next level step.</p>
+        </div>
+
+        <!-- 2 · level & group -->
+        <div class="jr-b hidden" data-jp="2">
+          <div class="grid" style="grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:start">
+            <div>
+              <div class="row" style="margin-bottom:14px">
+                <h3 style="font-size:18px" id="jr-br-title">Levels open at Giza</h3>
+                <div class="sp seg" id="jr-lvf" role="group" aria-label="Filter by level"></div>
+              </div>
+              <div id="jr-levels"></div>
+            </div>
+            <aside class="stack">
+              <div class="card" style="background:var(--paper)">
+                <div class="card-h"><h3>Which level is mine?</h3></div>
+                <p class="small">Complete beginners start at <b>A1.1</b>, no test needed.</p>
+                <p class="small" style="margin-top:8px">From A1.2 up, you enrol now and we confirm your level with a placement test (written test + oral interview) before your first class. The test is free when you enrol, and if it shows another level we move you at no cost.</p>
+                <a class="btn ghost sm" style="margin-top:12px" href="#placement">Book only a placement test</a>
+              </div>
+              <button class="btn ghost block" type="button" data-jgo="1">← Change branch</button>
+            </aside>
+          </div>
+        </div>
+
+        <!-- 3 · details + order summary -->
+        <div class="jr-b hidden" data-jp="3">
+          <form id="jr-form" class="grid" style="grid-template-columns:minmax(0,1fr) 380px;gap:28px;align-items:start" novalidate>
+            <div>
+              <h3 style="font-size:18px;margin-bottom:14px">Your details</h3>
+              <div class="grid g2" style="gap:12px">
+                <label class="field"><span>Full name</span><input class="input" name="name" required autocomplete="name" placeholder="e.g. Farah Essam"></label>
+                <label class="field"><span>Mobile (WhatsApp)</span><input class="input" name="mobile" required inputmode="tel" autocomplete="tel" placeholder="01x xxxx xxxx" pattern="[0-9 +]{10,16}"></label>
+                <label class="field"><span>Email (optional)</span><input class="input" name="email" type="email" autocomplete="email" placeholder="name@example.com"></label>
+                <label class="field"><span>Heard about us from</span><select class="input" name="src"><option>Facebook / Instagram</option><option>A friend</option><option>Google</option><option>Company / university</option></select></label>
+              </div>
+              <span class="lbl">Payment plan</span>
+              <div class="plan" id="jr-plans"></div>
+              <div class="alert info" style="margin-top:14px"><div>Your student account is created as soon as you pay. Upload your signed contract and national ID (or passport) there: your profile is approved once both are in.</div></div>
+            </div>
+            <div class="card" style="background:var(--paper)">
+              <div class="card-h"><h3>Order summary</h3><span class="sp pill plain" id="jr-sum-tag">In branch</span></div>
+              <dl class="dl" id="jr-sum"></dl>
+              <div class="divider"></div>
+              <dl class="dl">
+                <dt>Course fee</dt><dd class="num" id="jr-fee">EGP 4,800</dd>
+                <dt>Placement test</dt><dd id="jr-pt">Not needed for A1.1</dd>
+                <dt>Due now</dt><dd class="num" id="jr-due" style="color:var(--red);font-size:18px">EGP 4,800</dd>
+                <dt>Later</dt><dd class="num" id="jr-later">Nothing</dd>
+              </dl>
+              <div class="divider"></div>
+              <div class="row"><button class="btn ghost sm" type="button" data-jgo="2">Back</button><button class="btn red sp" type="submit">Continue to payment</button></div>
+            </div>
+          </form>
+        </div>
+
+        <!-- 4 · payment link -->
+        <div class="jr-b hidden" data-jp="4">
+          <div class="grid" style="grid-template-columns:minmax(0,1fr) 340px;gap:28px;align-items:start">
+            <div>
+              <div class="plink"><span class="pill ok">Secure</span><span class="kbd" id="jr-link">pay.dfa.academy/l/PL-26-3341</span><span class="muted">Payment link · valid 48 hours, until Fri 19 Dec 2026, 20:15</span></div>
+              <span class="lbl">Pay with</span>
+              <div class="pm4" id="jr-pm">
+                <label><input type="radio" name="jpm" value="Card" checked><span class="tag" style="background:var(--ink);color:var(--gold)">CARD</span><b>Card</b><span class="small muted">Visa, Mastercard, Meeza</span></label>
+                <label><input type="radio" name="jpm" value="Vodafone Cash"><span class="tag" style="background:var(--bad-bg);color:var(--bad)">VF</span><b>Vodafone Cash</b><span class="small muted">Mobile wallet</span></label>
+                <label><input type="radio" name="jpm" value="InstaPay"><span class="tag" style="background:#e6eefc;color:#1f4fa8">IPN</span><b>InstaPay</b><span class="small muted">Instant bank transfer</span></label>
+                <label><input type="radio" name="jpm" value="Fawry"><span class="tag" style="background:var(--gold-bg);color:#6b5600">FWY</span><b>Fawry</b><span class="small muted">Any outlet or myFawry</span></label>
+              </div>
+              <p class="small muted" style="margin-top:12px" id="jr-pm-note">You continue on the bank's secure page. DFA never sees or stores your card number.</p>
+              <div class="row" style="margin-top:18px">
+                <button class="btn ghost" type="button" data-jgo="3">Back</button>
+                <button class="btn ghost" type="button" id="jr-send">Send this link to my WhatsApp</button>
+                <button class="btn red lg sp" type="button" id="jr-pay">Pay EGP 4,800</button>
+              </div>
+            </div>
+            <div class="card" style="background:var(--paper)">
+              <div class="card-h"><h3>You are paying for</h3></div>
+              <dl class="dl" id="jr-sum2"></dl>
+              <div class="divider"></div>
+              <p class="small muted">Demo payment: no real money moves. Your seat is held while the link is valid.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5 · success -->
+        <div class="jr-b hidden" data-jp="5" aria-live="polite">
+          <div class="grid" style="grid-template-columns:minmax(0,1fr) 380px;gap:28px;align-items:start">
+            <div>
+              <div class="row" style="gap:16px;flex-wrap:nowrap"><span class="ok-big" aria-hidden="true">✓</span><div><h3 style="font-size:22px" id="jr-ok-h">Payment received. Welcome to DFA!</h3><p class="muted" id="jr-ok-p">Receipt and login details sent by WhatsApp.</p></div></div>
+              <dl class="dl" style="margin-top:18px" id="jr-receipt"></dl>
+              <div class="row" style="margin-top:18px">
+                <a class="btn" href="../student/home.html">Open my student account</a>
+                <button class="btn ghost" type="button" data-toast="Downloading receipt RC-26-10482.pdf">Download receipt</button>
+                <button class="btn ghost" type="button" id="jr-again">Enrol someone else</button>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-h"><h3>What happens next</h3></div>
+              <ol class="next-list" id="jr-next"></ol>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -374,29 +540,192 @@
 <script src="../assets/js/app.js"></script>
 <script>
 (function () {
+  var fmt = function (n) { return "EGP " + n.toLocaleString("en-US"); };
+  var esc = function (t) { var d = document.createElement("div"); d.textContent = t; return d.innerHTML; };
+
+  /* ---------- Placement test: written + oral slots per branch ---------- */
+  var SLOTS = {
+    Giza: { w: ["Sat 20 Dec|10:00", "Sat 20 Dec|17:00|x", "Sun 21 Dec|13:00", "Tue 23 Dec|17:00"], o: ["Sat 20 Dec|11:00", "Sat 20 Dec|18:10", "Sun 21 Dec|14:00|x", "Tue 23 Dec|18:10"], room: "Giza · Hamburg test room", oral: "Ahmed Nabil · room Leipzig" },
+    "Nasr City": { w: ["Sat 20 Dec|13:00", "Mon 22 Dec|18:00", "Tue 23 Dec|10:00|x", "Sat 27 Dec|13:00"], o: ["Sat 20 Dec|14:00", "Mon 22 Dec|19:00", "Tue 23 Dec|11:00", "Sat 27 Dec|14:00"], room: "Nasr City · room Dresden", oral: "Omar Tarek · room Köln" },
+    Heliopolis: { w: ["Sun 21 Dec|10:00", "Sun 21 Dec|17:00", "Wed 24 Dec|17:00", "Sat 27 Dec|10:00|x"], o: ["Sun 21 Dec|11:00", "Sun 21 Dec|18:00|x", "Wed 24 Dec|18:00", "Sat 27 Dec|11:00"], room: "Heliopolis · room Frankfurt", oral: "Dina Ashraf · room Berlin" },
+    Online: { w: ["Thu 18 Dec|19:00", "Sat 20 Dec|12:00", "Mon 22 Dec|19:00", "Wed 24 Dec|12:00"], o: ["Fri 19 Dec|18:00|x", "Sat 20 Dec|13:00", "Mon 22 Dec|20:00", "Wed 24 Dec|13:00"], room: "Online · link by SMS", oral: "Ahmed Nabil · Zoom DFA-Online-1" }
+  };
   var form = document.getElementById("book-form"), ok = document.getElementById("book-ok");
+  function drawSlots() {
+    var s = SLOTS[form.querySelector('input[name="where"]:checked').value];
+    [["slots-w", "ws", s.w], ["slots-o", "os", s.o]].forEach(function (x) {
+      var first = true;
+      document.getElementById(x[0]).innerHTML = x[2].map(function (v) {
+        var p = v.split("|"), full = p[2] === "x", chk = !full && first;
+        if (chk) first = false;
+        return '<label class="' + (full ? "full" : "") + '" title="' + (full ? "Fully booked" : p[0] + " · " + p[1]) + '"><input type="radio" name="' + x[1] + '" value="' + p[0] + " · " + p[1] + '"' + (full ? " disabled" : "") + (chk ? " checked" : "") + ">" + p[0] + "<b>" + (full ? "Full" : p[1]) + "</b></label>";
+      }).join("");
+    });
+  }
+  form.addEventListener("change", function (e) { if (e.target.name === "where") drawSlots(); });
+  drawSlots();
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     if (!form.reportValidity()) return;
-    var where = form.querySelector('input[name="where"]:checked').value;
-    var place = { Giza: "Giza branch · Hamburg test room", "Nasr City": "Nasr City branch", Heliopolis: "Heliopolis branch", Online: "Online · Zoom link by SMS" }[where];
+    var where = form.querySelector('input[name="where"]:checked').value, s = SLOTS[where];
     var first = form.elements["name"].value.trim().split(/\s+/)[0];
     document.getElementById("ok-h").textContent = "You are booked, " + first + "!";
-    document.getElementById("ok-p").textContent = "We sent the details by SMS to " + form.mobile.value.trim() + ". Reception will call you if anything changes.";
+    document.getElementById("ok-p").textContent = "We sent both appointments by SMS to " + form.mobile.value.trim() + ". Reception will call you if anything changes.";
     var dl = document.getElementById("ok-dl"); dl.innerHTML = "";
-    [["Booking", "PT-26-1207"], ["When", form.date.value + " · " + form.time.value], ["Where", place], ["Fee", "EGP 300 · free if you enrol within 7 days"]].forEach(function (r) {
+    [["Booking", "PT-26-1207"], ["Written test", form.ws.value + " · " + s.room], ["Oral interview", form.os.value + " · " + s.oral], ["Fee", "EGP 300 · free if you enrol within 7 days"]].forEach(function (r) {
       var dt = document.createElement("dt"), dd = document.createElement("dd");
       dt.textContent = r[0]; dd.textContent = r[1]; dl.append(dt, dd);
     });
     form.classList.add("hidden"); ok.classList.remove("hidden");
-    DFAtoast("Placement test booked · it appears in reception's list right away", "ok");
+    DFAtoast("Written test and oral interview booked · they appear in reception's list right away", "ok");
   });
-  document.getElementById("book-again").addEventListener("click", function () { form.reset(); ok.classList.add("hidden"); form.classList.remove("hidden"); });
+  document.getElementById("book-again").addEventListener("click", function () { form.reset(); drawSlots(); ok.classList.add("hidden"); form.classList.remove("hidden"); });
 
   document.getElementById("grp-filter").addEventListener("click", function (e) {
     var b = e.target.closest("[data-b]"); if (!b) return;
     this.querySelectorAll("button").forEach(function (x) { x.classList.toggle("on", x === b); });
     document.querySelectorAll("#grp-tbl tbody tr").forEach(function (r) { r.hidden = b.dataset.b !== "all" && r.dataset.b !== b.dataset.b; });
+  });
+
+  /* ---------- New student journey ---------- */
+  // [level, group, days & time, room, teacher, starts, seats left, size]
+  var BR = {
+    Giza: { sub: "14 Murad St. · near Giza Square", groups: [
+      ["A1.1", "G-125", "Sat / Tue · 17:00 – 20:00", "Leipzig", "Sara Mostafa", "Sat 20 Dec", 4, 12],
+      ["A1.1", "G-151", "Sun / Wed · 10:00 – 13:00", "Kassel", "Sara Mostafa", "Sun 11 Jan", 11, 14],
+      ["A2.1", "G-130", "Sat / Tue · 13:30 – 16:30", "Leipzig", "Ahmed Nabil", "Sat 3 Jan", 4, 10],
+      ["B1.1", "G-152", "Mon / Thu · 18:00 – 21:00", "Bremen", "Karim Fawzy", "Mon 12 Jan", 8, 12]] },
+    "Nasr City": { sub: "27 Abbas El Akkad St.", groups: [
+      ["A1.1", "G-133", "Mon / Thu · 18:00 – 21:00", "München", "Omar Tarek", "Mon 5 Jan", 9, 12],
+      ["A1.2", "G-153", "Sat / Tue · 18:00 – 21:00", "Köln", "Omar Tarek", "Sat 10 Jan", 6, 12],
+      ["A2.1", "G-154", "Sun / Wed · 17:00 – 20:00", "Dresden", "Ahmed Nabil", "Sun 11 Jan", 7, 12]] },
+    Heliopolis: { sub: "8 El Merghany St. · near Korba", groups: [
+      ["A2.1", "G-135", "Sat / Tue · 10:00 – 13:00", "Berlin", "Ahmed Nabil", "Sat 10 Jan", 5, 12],
+      ["B1.1", "G-136", "Mon / Thu · 17:00 – 20:00", "Frankfurt", "Dina Ashraf", "Mon 12 Jan", 7, 12],
+      ["B1.2", "G-155", "Sun / Wed · 18:00 – 21:00", "Berlin", "Dina Ashraf", "Sun 18 Jan", 10, 12]] },
+    Online: { sub: "Live on Zoom · all of Egypt", groups: [
+      ["A1.1", "G-134", "Sun / Wed · 19:00 – 22:00", "Zoom", "Sara Mostafa", "Sun 4 Jan", 6, 14],
+      ["A2.2", "G-140", "Sun / Wed · 19:00 – 22:00", "Zoom", "Mona Hassan", "Sun 18 Jan", 5, 14],
+      ["A2.2", "G-144", "Mon / Thu · 10:00 – 13:00", "Zoom", "Ahmed Nabil", "Mon 19 Jan", 9, 14],
+      ["B1.1", "G-126", "Sun / Wed · 10:00 – 13:00", "Zoom", "Karim Fawzy", "Sun 21 Dec", 3, 14]] }
+  };
+  var LVNOTE = { "A1.1": "Start here · no test needed", "A1.2": "After A1.1 or with a placement test", "A2.1": "Placement test before class 1", "A2.2": "Placement test before class 1", "B1.1": "Placement test before class 1", "B1.2": "Goethe B1 level" };
+  var J = { br: "Giza", g: null, lv: "all" };
+  var steps = document.querySelectorAll("#jr-steps li");
+  function jstep(n) {
+    document.querySelectorAll("#jr [data-jp]").forEach(function (p) { p.classList.toggle("hidden", +p.dataset.jp !== n); });
+    steps.forEach(function (li) { var i = +li.dataset.js; li.className = i < n ? "done" : i === n ? "now" : ""; });
+    var c = [];
+    if (n > 1) c.push(J.br);
+    if (n > 2 && J.g) c.push(J.g[0] + " · " + J.g[1]);
+    document.getElementById("jr-crumb").textContent = c.length ? c.join(" → ") : "4 branches · 14 groups open now";
+    if (n > 1) document.getElementById("enrol").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  function online() { return J.br === "Online"; }
+  // branch cards
+  document.getElementById("jr-branches").innerHTML = Object.keys(BR).map(function (k) {
+    var b = BR[k], lv = [], seats = 0;
+    b.groups.forEach(function (g) { if (lv.indexOf(g[0]) < 0) lv.push(g[0]); seats += g[6]; });
+    return '<button type="button" class="jb' + (k === "Online" ? " dark" : "") + '" data-jbr="' + k + '"><h3>' + k + '</h3><span class="small muted">' + b.sub + '</span>' +
+      '<div class="lvls">' + lv.map(function (l) { return '<span class="pill ' + (k === "Online" ? "gold" : "ink") + ' plain">' + l + "</span>"; }).join("") + "</div>" +
+      '<div class="foot"><span>' + b.groups.length + " groups · " + seats + ' seats</span><span class="sp"><b>' + fmt(k === "Online" ? 4200 : 4800) + "</b></span></div></button>";
+  }).join("");
+  function drawLevels() {
+    var b = BR[J.br], lv = [];
+    b.groups.forEach(function (g) { if (lv.indexOf(g[0]) < 0) lv.push(g[0]); });
+    if (J.lv !== "all" && lv.indexOf(J.lv) < 0) J.lv = "all";
+    document.getElementById("jr-br-title").textContent = "Levels open at " + (online() ? "Online" : J.br + " branch");
+    document.getElementById("jr-lvf").innerHTML = ["all"].concat(lv).map(function (l) { return '<button type="button" class="' + (l === J.lv ? "on" : "") + '" data-jlv="' + l + '">' + (l === "all" ? "All levels" : l) + "</button>"; }).join("");
+    document.getElementById("jr-levels").innerHTML = lv.filter(function (l) { return J.lv === "all" || l === J.lv; }).map(function (l) {
+      var rows = b.groups.filter(function (g) { return g[0] === l; }).map(function (g) {
+        var pct = Math.round((g[7] - g[6]) / g[7] * 100), low = g[6] <= 4;
+        return '<div class="gopt' + (low ? " low" : "") + '"><b class="num">' + g[1] + '</b><div><b style="font-weight:500">' + g[2] + '</b><div class="small muted">' + (online() ? "Zoom" : "Room " + g[3]) + " · " + g[4] + '</div></div><div class="small">Starts <b>' + g[5] + "</b>" + (low ? '<div><span class="pill warn">Only ' + g[6] + " left</span></div>" : "") + '</div>' +
+          '<div><div class="small num"><b>' + g[6] + "</b> of " + g[7] + ' seats left</div><div class="bar thin' + (low ? " red" : "") + '"><i style="width:' + pct + '%"></i></div></div>' +
+          '<button type="button" class="btn sm" data-jg="' + g[1] + '">Choose</button></div>';
+      }).join("");
+      return '<div class="lv-blk"><div class="row" style="gap:10px"><span class="pill ink">' + l + '</span><span class="small muted">' + (LVNOTE[l] || "") + "</span></div>" + rows + "</div>";
+    }).join("");
+  }
+  var PLANS = {
+    Online: [["full", "Pay in full", 4200, 0, "One payment · EGP 4,200"], ["3x", "3 instalments", 1800, 2400, "EGP 1,800 now · EGP 1,200 in week 3 · EGP 1,200 in week 6"]],
+    branch: [["full", "Pay in full", 4800, 0, "One payment · EGP 4,800"], ["2x", "2 instalments", 2400, 2400, "EGP 2,400 now · EGP 2,400 in week 5"]]
+  };
+  function plan() { var k = (document.querySelector('input[name="jplan"]:checked') || {}).value || "full"; return PLANS[online() ? "Online" : "branch"].filter(function (p) { return p[0] === k; })[0]; }
+  function sumRows() {
+    var g = J.g;
+    return [["Level", g[0] + " · 16 lessons · 48 hours"], ["Group", g[1]], ["Where", online() ? "Online · Zoom" : J.br + " · room " + g[3]], ["Days", g[2]], ["Teacher", g[4]], ["First class", g[5]]]
+      .map(function (r) { return "<dt>" + r[0] + "</dt><dd>" + r[1] + "</dd>"; }).join("");
+  }
+  function drawSummary() {
+    var list = PLANS[online() ? "Online" : "branch"];
+    document.getElementById("jr-plans").innerHTML = list.map(function (p, i) { return '<label><input type="radio" name="jplan" value="' + p[0] + '"' + (i === 0 ? " checked" : "") + '><div><b>' + p[1] + '</b><div class="small muted">' + p[4] + "</div></div></label>"; }).join("");
+    document.getElementById("jr-sum").innerHTML = sumRows();
+    document.getElementById("jr-sum-tag").textContent = online() ? "Online price" : "In branch";
+    document.getElementById("jr-fee").textContent = fmt(online() ? 4200 : 4800);
+    document.getElementById("jr-pt").textContent = J.g[0] === "A1.1" ? "Not needed for A1.1" : "Included · EGP 300 waived";
+    calcDue();
+  }
+  function calcDue() {
+    var p = plan();
+    document.getElementById("jr-due").textContent = fmt(p[2]);
+    document.getElementById("jr-later").textContent = p[3] ? fmt(p[3]) + (p[0] === "3x" ? " in 2 instalments" : " in week 5") : "Nothing";
+    document.getElementById("jr-pay").textContent = "Pay " + fmt(p[2]);
+  }
+  var jf = document.getElementById("jr-form");
+  jf.addEventListener("change", function (e) { if (e.target.name === "jplan") calcDue(); });
+  jf.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (!jf.reportValidity()) return;
+    var p = plan();
+    document.getElementById("jr-sum2").innerHTML = "<dt>Student</dt><dd>" + esc(jf.elements["name"].value.trim()) + "</dd>" + sumRows() + "<dt>Plan</dt><dd>" + p[1] + '</dd><dt>Amount</dt><dd class="num" style="color:var(--red);font-size:17px">' + fmt(p[2]) + "</dd>";
+    jstep(4);
+  });
+  var PMNOTE = { "Card": "You continue on the bank's secure page. DFA never sees or stores your card number.", "Vodafone Cash": "You get a payment request on your wallet number. Confirm it with your wallet PIN.", "InstaPay": "Send the amount to dfa.academy@instapay with the reference shown after you press Pay. Confirmed within minutes.", "Fawry": "You get a Fawry reference code. Pay at any outlet or in the myFawry app while the link is valid (48 hours)." };
+  document.getElementById("jr-pm").addEventListener("change", function (e) { document.getElementById("jr-pm-note").textContent = PMNOTE[e.target.value]; });
+  document.getElementById("jr-send").addEventListener("click", function () { DFAtoast("Payment link sent to WhatsApp " + jf.mobile.value.trim() + " · valid 48 hours", "ok"); });
+  var pay = document.getElementById("jr-pay");
+  pay.addEventListener("click", function () {
+    var p = plan(), g = J.g, m = document.querySelector('input[name="jpm"]:checked').value, name = jf.elements["name"].value.trim();
+    pay.disabled = true; pay.textContent = "Processing …";
+    setTimeout(function () {
+      pay.disabled = false;
+      document.getElementById("jr-ok-h").textContent = "Payment received. Willkommen bei DFA, " + name.split(/\s+/)[0] + "!";
+      document.getElementById("jr-ok-p").textContent = "Receipt and your login were sent by WhatsApp to " + jf.mobile.value.trim() + ".";
+      document.getElementById("jr-receipt").innerHTML = [["Receipt", "RC-26-10482"], ["Student no.", "DFA-26-4489"], ["Paid", fmt(p[2]) + " · " + m + " · 17 Dec 2026"], ["Seat", g[0] + " · " + g[1] + " · " + (online() ? "Online" : J.br + ", room " + g[3])], ["First class", g[5] + " · " + g[2].split(" · ")[1]], ["Still to pay", p[3] ? fmt(p[3]) + " · reminders by WhatsApp" : "Nothing, fully paid"]]
+        .map(function (r) { return "<dt>" + r[0] + "</dt><dd>" + r[1] + "</dd>"; }).join("");
+      var nx = ["<div><b>Upload your documents</b><div class=\"small muted\">Signed contract and national ID or passport, in your student account. Your profile is approved once both are in.</div></div>",
+        "<div><b>Aya Hamdy calls you within 24 hours</b><div class=\"small muted\">Your learning consultant confirms the details and answers questions.</div></div>"];
+      if (g[0] !== "A1.1") nx.push("<div><b>Book your placement test</b><div class=\"small muted\">Written test + oral interview before " + g[5] + ". Free for you.</div></div>");
+      nx.push("<div><b>Meet your group leader</b><div class=\"small muted\">" + ({ Giza: "Rana Fawzy", "Nasr City": "Heba Nour", Heliopolis: "Yasmin Ezzat", Online: "Mahmoud Saeed" })[J.br] + " adds you to the group and sends the " + (online() ? "Zoom link" : "room and timetable") + ".</div></div>");
+      document.getElementById("jr-next").innerHTML = nx.map(function (h) { return "<li>" + h + "</li>"; }).join("");
+      jstep(5);
+      steps.forEach(function (li) { li.className = "done"; });
+      document.getElementById("jr-crumb").textContent = "Paid · receipt RC-26-10482";
+      DFAtoast("Payment received · " + fmt(p[2]) + " by " + m + " · seat confirmed in " + g[1], "ok");
+    }, 1100);
+  });
+  function pickBranch(k) { J.br = k; J.lv = "all"; drawLevels(); jstep(2); }
+  function pickGroup(id) {
+    J.g = BR[J.br].groups.filter(function (g) { return g[1] === id; })[0];
+    drawSummary(); jstep(3);
+    setTimeout(function () { jf.elements["name"].focus({ preventScroll: true }); }, 400);
+  }
+  document.getElementById("jr").addEventListener("click", function (e) {
+    var t;
+    if ((t = e.target.closest("[data-jbr]"))) return pickBranch(t.dataset.jbr);
+    if ((t = e.target.closest("[data-jlv]"))) { J.lv = t.dataset.jlv; return drawLevels(); }
+    if ((t = e.target.closest("[data-jg]"))) return pickGroup(t.dataset.jg);
+    if ((t = e.target.closest("[data-jgo]"))) return jstep(+t.dataset.jgo);
+    if ((t = e.target.closest("#jr-steps li"))) { var n = +t.dataset.js; if (t.classList.contains("done") && n < 4 && !document.querySelector('[data-jp="5"]:not(.hidden)')) jstep(n); }
+  });
+  document.getElementById("jr-again").addEventListener("click", function () { jf.reset(); J.g = null; jstep(1); });
+  // "Reserve" in the upcoming groups table jumps into the journey with the group picked
+  document.querySelectorAll("[data-pick]").forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      e.preventDefault();
+      var p = a.dataset.pick.split("|");
+      J.br = p[0]; J.lv = "all"; drawLevels(); pickGroup(p[1]);
+    });
   });
 })();
 </script>

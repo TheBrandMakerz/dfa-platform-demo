@@ -31,6 +31,15 @@
   .opt-g:has(input:checked) { border-color: var(--ink); background: #fcfbf8; }
   .opt-g input { margin-top: 4px; accent-color: var(--ink); width: 16px; height: 16px; }
   .opt-g .grow { flex: 1; }
+  .rule { display: grid; grid-template-columns: minmax(0, 1fr) 130px 130px 34px; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+  .rule:last-of-type { border-bottom: 0; }
+  .rule .tick { width: 24px; height: 24px; border-radius: 50%; background: var(--ok-bg); color: var(--ok); display: grid; place-items: center; font-weight: 700; font-size: 13px; }
+  .rule small { display: block; color: var(--muted); font-size: 12px; }
+  .pm4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .pm4 label { border: 1.5px solid var(--line); border-radius: 10px; padding: 10px; cursor: pointer; text-align: center; font-size: 13px; font-weight: 500; position: relative; }
+  .pm4 label:has(input:checked) { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); background: #fcfbf8; }
+  .pm4 input { position: absolute; opacity: 0; }
+  .plink { display: flex; align-items: center; gap: 10px; background: var(--soft); border-radius: 10px; padding: 10px 14px; font-size: 13px; flex-wrap: wrap; }
 </style>
 </head>
 <body data-app="student" data-page="results" data-root="../">
@@ -73,6 +82,17 @@
           <a class="btn ghost sm" href="requests.html">Question about my grade</a>
           <span class="sp small muted">Certificate number DFA-A21-2027-0418</span>
         </div>
+      </div>
+
+      <div class="card" id="elig">
+        <div class="card-h"><h3>Next-level eligibility · A2.2</h3><span class="sp pill ok">Eligible · 5 of 5 rules met</span></div>
+        <div class="rule small muted" style="padding-top:0;font-size:12.5px"><span>Rule</span><span>Needed</span><span>You</span><span></span></div>
+        <div class="rule"><span>Quiz average<small>Quizzes 1 – 4 and listening checks</small></span><span class="num">≥ 60%</span><b class="num">78%</b><span class="tick" aria-label="met">✓</span></div>
+        <div class="rule"><span>End-of-level exam<small>Written + oral total</small></span><span class="num">≥ 60 / 100</span><b class="num">82 / 100</b><span class="tick" aria-label="met">✓</span></div>
+        <div class="rule"><span>Oral assessment<small>Interview with Mona Hassan</small></span><span class="num">≥ 12 / 20</span><b class="num">18 / 20</b><span class="tick" aria-label="met">✓</span></div>
+        <div class="rule"><span>Attendance<small>Late counts as attended</small></span><span class="num">≥ 75%</span><b class="num">89%</b><span class="tick" aria-label="met">✓</span></div>
+        <div class="rule"><span>Participation<small>Teacher's class notes</small></span><span class="num">≥ 50%</span><b class="num">85%</b><span class="tick" aria-label="met">✓</span></div>
+        <p class="small muted" style="margin-top:10px">Rules set by the DFA academic team. Calculated automatically from your record; your group leader sees the same view.</p>
       </div>
 
       <div class="card pathc">
@@ -127,8 +147,8 @@
 <!-- Enrol modal -->
 <div class="overlay" id="enrol-modal" role="dialog" aria-modal="true" aria-labelledby="enrol-title">
   <div class="modal wide">
-    <div class="modal-h"><h3 id="enrol-title">Enrol in A2.2</h3><span class="pill plain">Step 1 of 1 · no paperwork</span><button class="x" data-close aria-label="Close">×</button></div>
-    <div class="modal-b">
+    <div class="modal-h"><h3 id="enrol-title">Enrol in A2.2</h3><span class="pill plain" id="en-step">Step 1 of 2 · no paperwork</span><button class="x" data-close aria-label="Close">×</button></div>
+    <div class="modal-b" data-en="1">
       <div class="grid" style="gap:22px;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)">
         <div>
           <span class="lbl">Choose a group</span>
@@ -146,12 +166,28 @@
             <dt>Book</dt><dd>You keep the Menschen A2 Kursbuch</dd>
             <dt>Due now</dt><dd id="due-now" class="num">EGP 1,800</dd>
           </dl>
-          <div class="alert info" style="margin-top:12px"><div>Your seat is held for 48 hours. Pay now or at any branch.</div></div>
+          <div class="alert info" style="margin-top:12px"><div>Your seat is held for 48 hours with a payment link. Pay online now or at any branch.</div></div>
         </div>
       </div>
     </div>
+    <div class="modal-b hidden" data-en="2">
+      <div class="alert ok" style="margin-bottom:14px"><span>✓</span><div><b>Seat held in <span id="en-g">G-140</span> for 48 hours.</b> Your payment link is ready and was also sent to WhatsApp 010 2345 6781.</div></div>
+      <div class="plink" style="margin-bottom:16px"><span class="pill ok">Secure</span><span class="kbd" style="background:#fff">pay.dfa.academy/l/PL-27-0214</span><span class="muted">Next level · <b id="en-amt" style="color:var(--ink)">EGP 1,800</b> · valid until Sun 18 Jan 2027, 14:00</span></div>
+      <span class="lbl">Pay with</span>
+      <div class="pm4">
+        <label><input type="radio" name="enpm" value="Card" checked>Card</label>
+        <label><input type="radio" name="enpm" value="Vodafone Cash">Vodafone Cash</label>
+        <label><input type="radio" name="enpm" value="InstaPay">InstaPay</label>
+        <label><input type="radio" name="enpm" value="Fawry">Fawry</label>
+      </div>
+      <p class="small muted" style="margin-top:10px">Demo payment · no real money moves. If you close this window, the link in WhatsApp and in Payments still works until it expires.</p>
+    </div>
+    <div class="modal-b hidden" data-en="3">
+      <div class="alert ok"><span>✓</span><div><b>You are enrolled in A2.2.</b> Receipt RC-27-00318 · <span id="en-paid">EGP 1,800 · Card</span>. Your group leader adds you to the group and the A2.2 recordings and quizzes appear in your account on the first day.</div></div>
+    </div>
     <div class="modal-f">
       <button class="btn ghost" data-close>Cancel</button>
+      <button class="btn ghost hidden" id="enrol-later">Pay later with the link</button>
       <button class="btn red" id="enrol-confirm">Reserve my seat</button>
     </div>
   </div>
@@ -195,14 +231,44 @@
     if (e.target.name === "plan") due.textContent = e.target.dataset.due;
   });
   draw();
-  document.getElementById("enrol-confirm").addEventListener("click", function () {
-    var g = document.querySelector('input[name="grp"]:checked').value;
-    DFAclose();
-    DFAtoast("Seat reserved in " + g + " · invoice added to Payments", "ok");
-    var card = document.getElementById("enrol-card");
-    card.innerHTML = '<div class="row" style="gap:8px"><h3 style="font-size:16px">A2.2 · ' + g + '</h3><span class="sp pill ok">Seat reserved</span></div>' +
-      '<p class="small muted" style="margin:6px 0 14px">Held for 48 hours. Your first payment is waiting in Payments.</p>' +
+  // enrol: step 1 group + plan → step 2 payment link → step 3 paid
+  var step = 1, btn = document.getElementById("enrol-confirm"), later = document.getElementById("enrol-later");
+  function en(n) {
+    step = n;
+    document.querySelectorAll("[data-en]").forEach(function (p) { p.classList.toggle("hidden", +p.dataset.en !== n); });
+    document.getElementById("en-step").textContent = n === 3 ? "Done" : "Step " + n + " of 2 · no paperwork";
+    btn.textContent = n === 1 ? "Reserve my seat" : n === 2 ? "Pay " + due.textContent : "Close";
+    later.classList.toggle("hidden", n !== 2);
+  }
+  function card(g, paid) {
+    document.getElementById("enrol-card").innerHTML = '<div class="row" style="gap:8px"><h3 style="font-size:16px">A2.2 · ' + g + '</h3><span class="sp pill ' + (paid ? "ok" : "warn") + '">' + (paid ? "Enrolled · paid" : "Seat held · link sent") + "</span></div>" +
+      '<p class="small muted" style="margin:6px 0 14px">' + (paid ? "Receipt RC-27-00318 is in Payments. See you on the first day." : "Held for 48 hours. Pay with the link in WhatsApp or in Payments.") + "</p>" +
       '<a class="btn gold block" href="payments.html">Go to payments</a>';
+  }
+  document.getElementById("enrol-btn").addEventListener("click", function () { en(1); });
+  btn.addEventListener("click", function () {
+    var g = document.querySelector('input[name="grp"]:checked').value;
+    if (step === 1) {
+      document.getElementById("en-g").textContent = g;
+      document.getElementById("en-amt").textContent = due.textContent;
+      en(2); DFAtoast("Seat held in " + g + " · payment link sent to WhatsApp, valid 48 h", "ok"); return;
+    }
+    if (step === 2) {
+      var pm = document.querySelector('input[name="enpm"]:checked').value;
+      btn.disabled = true; btn.textContent = "Processing …";
+      setTimeout(function () {
+        btn.disabled = false;
+        document.getElementById("en-paid").textContent = due.textContent + " · " + pm;
+        en(3); card(g, true);
+        DFAtoast("Payment received · you are enrolled in A2.2 · " + g, "ok");
+      }, 900);
+      return;
+    }
+    DFAclose();
+  });
+  later.addEventListener("click", function () {
+    card(document.querySelector('input[name="grp"]:checked').value, false);
+    DFAclose(); DFAtoast("Seat held for 48 hours · the link is also in Payments");
   });
 })();
 </script>

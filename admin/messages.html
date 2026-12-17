@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Messages · DFA demo</title>
+<link rel="icon" href="../assets/img/dfa-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/dfa.css">
+<style>
+  .aud { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 12px; }
+  .aud .field { margin: 0; }
+  .aud-sum { display: flex; gap: 18px; align-items: center; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; margin-top: 12px; flex-wrap: wrap; }
+  .aud-sum b { font-size: 22px; font-variant-numeric: tabular-nums; }
+  .aud-sum span { font-size: 12.5px; color: var(--muted); }
+  .wa { background: #e9e4d8; border-radius: 12px; padding: 14px; }
+  .wa .bub { background: #fff; border-radius: 10px 10px 10px 2px; padding: 10px 12px; font-size: 13.5px; max-width: 92%; box-shadow: 0 1px 1px rgba(0,0,0,.06); white-space: pre-line; }
+  .wa .bub small { display: block; text-align: end; color: var(--muted); font-size: 11px; margin-top: 4px; }
+  .wa .from { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+  .em { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: 13px; }
+  .em b { display: block; }
+  .var { font-family: ui-monospace, Menlo, monospace; font-size: 12px; background: var(--gold-bg); border-radius: 4px; padding: 1px 5px; cursor: pointer; border: 0; }
+  .ch { display: inline-flex; gap: 4px; }
+  .ch i { font-style: normal; font-size: 11px; font-weight: 600; border-radius: 4px; padding: 1px 6px; background: var(--soft); }
+  .ch i.wa-c { background: #dff1e7; color: var(--ok); }
+  .ch i.em-c { background: #e6eefc; color: #1f4fa8; }
+  .ch i.po-c { background: var(--ink); color: var(--gold); }
+  .rate { display: flex; align-items: center; gap: 8px; }
+  .rate .bar { width: 64px; }
+  #t-sent tbody tr { cursor: pointer; }
+  #t-sched td:nth-child(1), #t-sched td:nth-child(6) { white-space: normal; min-width: 140px; }
+</style>
+</head>
+<body data-app="admin" data-page="messages" data-root="../" data-title="Messages" data-crumbs="Today · Operations communication">
+
+<template id="top-actions">
+  <button class="btn ghost sm" data-toast="Exported communication history (2,914 rows) to Excel">Export history</button>
+</template>
+
+<main id="content">
+
+  <section class="grid g4" aria-label="Message figures">
+    <div class="kpi"><small>Messages sent in December</small><b>14,860</b><span class="delta">WhatsApp 8,210 · email 4,120 · portal 2,530</span></div>
+    <div class="kpi"><small>Delivered</small><b>97.8%</b><span class="delta">326 failed · mostly wrong numbers</span></div>
+    <div class="kpi"><small>Read rate</small><b>81%</b><span class="delta up">WhatsApp 91% · portal 74% · email 48%</span></div>
+    <div class="kpi"><small>Scheduled campaigns</small><b>4</b><span class="delta">next: Thu 18 Dec 09:00</span></div>
+  </section>
+
+  <section class="grid g-side">
+    <!-- Composer -->
+    <div class="card" id="compose">
+      <div class="card-h"><h3>New message</h3><span class="sp small muted">Sent from the Operations line · replies come back to this inbox</span></div>
+
+      <span class="lbl">Template</span>
+      <div class="seg" id="tpl" style="margin-bottom:14px">
+        <button class="on" data-tpl="schedule">Schedule change</button>
+        <button data-tpl="event">Event</button>
+        <button data-tpl="announce">Announcement</button>
+        <button data-tpl="invite">Invitation</button>
+        <button data-tpl="blank">Blank</button>
+      </div>
+
+      <span class="lbl">Audience</span>
+      <div class="aud" id="aud">
+        <label class="field"><span>Branch</span><select class="input sm" data-k="branch"><option>All branches</option><option>Giza</option><option>Nasr City</option><option>Heliopolis</option><option selected>Online</option></select></label>
+        <label class="field"><span>Level</span><select class="input sm" data-k="level"><option>All levels</option><option>A1</option><option selected>A2</option><option>B1</option><option>B2</option><option>C1</option><option>Konversation</option></select></label>
+        <label class="field"><span>Group</span><select class="input sm" data-k="group"><option>All groups</option><option selected>G-131 · A2.1 Online</option><option>G-121 · A2.1 Giza</option><option>G-112 · A2.1 Giza</option><option>G-109 · B1.1 Giza</option><option>G-110 · A1.2 Online</option><option>G-125 · A1.1 Giza</option><option>G-126 · B1.1 Online</option></select></label>
+        <label class="field"><span>Group leader</span><select class="input sm" data-k="leader"><option>Any group leader</option><option>Rana Fawzy</option><option selected>Mahmoud Saeed</option><option>Heba Nour</option><option>Yasmin Ezzat</option></select></label>
+        <label class="field"><span>Instructor</span><select class="input sm" data-k="ins"><option>Any instructor</option><option>Mona Hassan</option><option>Karim Fawzy</option><option>Sara Mostafa</option><option>Ahmed Nabil</option><option>Hany Gamal</option><option>Laila Samir</option><option>Omar Tarek</option><option>Dina Ashraf</option></select></label>
+        <label class="field"><span>Student status</span><select class="input sm" data-k="status"><option>Active</option><option>3+ absences this level</option><option>Instalment due this week</option><option>Finished level, not re-enrolled</option><option>Waiting list</option><option>Placement test booked</option></select></label>
+      </div>
+      <div class="aud-sum" aria-live="polite">
+        <div><b id="a-n">11</b> <span>students</span></div>
+        <div><span>WhatsApp</span> <b class="small num" id="a-wa" style="font-size:15px">11</b></div>
+        <div><span>Email</span> <b class="small num" id="a-em" style="font-size:15px">10</b></div>
+        <div><span>Portal</span> <b class="small num" id="a-po" style="font-size:15px">11</b></div>
+        <label class="check small sp"><input type="checkbox" id="a-ins" checked> Copy instructors and group leader</label>
+      </div>
+
+      <div class="grid g2" style="margin-top:14px">
+        <div><span class="lbl">Channels</span>
+          <div class="row" style="gap:6px" id="chs"><button class="chip on" data-chip data-ch="WhatsApp">WhatsApp</button><button class="chip on" data-chip data-ch="Portal">Portal</button><button class="chip" data-chip data-ch="Email">Email</button></div>
+        </div>
+        <label class="field" style="margin:0"><span>Link to (saved in their history)</span><select class="input sm" id="link"><option>Group G-131</option><option>Case C-318 · Zoom link</option><option>No link · general</option></select></label>
+      </div>
+
+      <label class="field" style="margin-top:14px"><span>Subject (email and portal)</span><input class="input" id="subj"></label>
+      <label class="field"><span>Message</span><textarea class="input" id="body" style="min-height:120px"></textarea></label>
+      <div class="row small muted" style="gap:6px;margin:-6px 0 14px">Insert: <button class="var" data-var="{first_name}">{first_name}</button><button class="var" data-var="{group}">{group}</button><button class="var" data-var="{room}">{room}</button><button class="var" data-var="{instructor}">{instructor}</button><button class="var" data-var="{portal_link}">{portal_link}</button></div>
+
+      <div class="row" style="border-top:1px solid var(--line);padding-top:14px">
+        <label class="check"><input type="radio" name="when" value="now" checked> Send now</label>
+        <label class="check"><input type="radio" name="when" value="later"> Schedule</label>
+        <input class="input sm" type="datetime-local" id="when-at" value="2026-12-18T09:00" style="width:auto" aria-label="Send at">
+        <div class="sp row" style="gap:8px">
+          <button class="btn ghost sm" data-toast="Test sent to your WhatsApp and email">Send test to me</button>
+          <button class="btn ghost sm" data-toast="Draft saved">Save draft</button>
+          <button class="btn red" id="send-btn">Review &amp; send</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Preview + templates -->
+    <aside class="stack">
+      <div class="card">
+        <div class="card-h"><h3>Preview</h3><span class="sp small muted">as Youssef Ibrahim</span></div>
+        <div class="wa"><div class="from">DFA Operations · WhatsApp</div><div class="bub" id="pv-wa"></div></div>
+        <div class="em" style="margin-top:10px"><span class="small muted">Email and portal subject</span><b id="pv-subj"></b></div>
+      </div>
+      <div class="card">
+        <div class="card-h"><h3>Templates</h3><span class="sp pill plain">12 saved</span></div>
+        <ul class="list-plain small">
+          <li><div><b>Schedule change</b><div class="muted">Used 64 times · 93% read</div></div><button class="btn ghost sm sp" data-tpl-use="schedule">Use</button></li>
+          <li><div><b>Stammtisch event</b><div class="muted">Used 12 times · 88% read</div></div><button class="btn ghost sm sp" data-tpl-use="event">Use</button></li>
+          <li><div><b>Results published</b><div class="muted">Used 41 times · 95% read</div></div><button class="btn ghost sm sp" data-tpl-use="announce">Use</button></li>
+          <li><div><b>Goethe info session invitation</b><div class="muted">Used 9 times · 81% read</div></div><button class="btn ghost sm sp" data-tpl-use="invite">Use</button></li>
+        </ul>
+        <div class="alert info small" style="margin-top:10px"><span>ⓘ</span><div>WhatsApp templates are pre-approved by Meta. Free-text WhatsApp is only possible within 24 h of the student's last message.</div></div>
+      </div>
+    </aside>
+  </section>
+
+  <!-- Campaigns and history -->
+  <section class="card">
+    <div class="tabs" data-tabs role="tablist" style="margin-top:-6px">
+      <button class="on" data-tab="p-sent">Sent campaigns</button>
+      <button data-tab="p-sched">Scheduled <span class="pill plain" style="padding:0 7px">4</span></button>
+      <button data-tab="p-hist">Communication history</button>
+    </div>
+
+    <div data-pane="p-sent">
+      <div class="tbl-wrap">
+        <table class="tbl compact" id="t-sent">
+          <thead><tr><th>Campaign</th><th>Channels</th><th class="r">Recipients</th><th>Delivered</th><th>Read</th><th class="r">Replies</th><th>Linked to</th><th>Sent</th></tr></thead>
+          <tbody>
+            <tr data-c="G-131 · Sun 21 Dec class moved to Mon 22 Dec"><td><b>G-131 · Sun 21 Dec class moved to Mon 22 Dec</b><div class="small muted">Schedule change · Mahmoud Saeed</div></td><td><span class="ch"><i class="wa-c">WA</i><i class="po-c">Portal</i></span></td><td class="r num">11</td><td><div class="rate"><div class="bar ok"><i style="width:100%"></i></div><span class="num small">100%</span></div></td><td><div class="rate"><div class="bar"><i style="width:91%"></i></div><span class="num small">91%</span></div></td><td class="r num">9</td><td>G-131</td><td class="small">Today 10:15</td></tr>
+            <tr data-c="End of A2.1 exam: room and time"><td><b>End of A2.1 exam: room and time</b><div class="small muted">Announcement · Rana Fawzy</div></td><td><span class="ch"><i class="wa-c">WA</i><i class="em-c">Email</i><i class="po-c">Portal</i></span></td><td class="r num">11</td><td><div class="rate"><div class="bar ok"><i style="width:100%"></i></div><span class="num small">100%</span></div></td><td><div class="rate"><div class="bar"><i style="width:100%"></i></div><span class="num small">100%</span></div></td><td class="r num">4</td><td>G-112</td><td class="small">16 Dec 18:00</td></tr>
+            <tr data-c="Stammtisch · German evening, Thu 25 Dec"><td><b>Stammtisch · German evening, Thu 25 Dec</b><div class="small muted">Event · Salma Fouad</div></td><td><span class="ch"><i class="wa-c">WA</i><i class="em-c">Email</i></span></td><td class="r num">1,248</td><td><div class="rate"><div class="bar ok"><i style="width:97%"></i></div><span class="num small">97%</span></div></td><td><div class="rate"><div class="bar"><i style="width:72%"></i></div><span class="num small">72%</span></div></td><td class="r num">186</td><td class="muted">Giza · all active</td><td class="small">15 Dec 12:00</td></tr>
+            <tr data-c="Zoom link for G-110 reissued"><td><b>Zoom link for G-110 reissued</b><div class="small muted">Schedule change · Mahmoud Saeed</div></td><td><span class="ch"><i class="wa-c">WA</i><i class="po-c">Portal</i></span></td><td class="r num">10</td><td><div class="rate"><div class="bar ok"><i style="width:100%"></i></div><span class="num small">100%</span></div></td><td><div class="rate"><div class="bar"><i style="width:90%"></i></div><span class="num small">90%</span></div></td><td class="r num">6</td><td>Case C-318</td><td class="small">16 Dec 13:55</td></tr>
+            <tr data-c="Instalment reminder · due this week"><td><b>Instalment reminder · due this week</b><div class="small muted">Payment link · automatic, 3 days before due</div></td><td><span class="ch"><i class="wa-c">WA</i><i class="em-c">Email</i></span></td><td class="r num">212</td><td><div class="rate"><div class="bar ok"><i style="width:98%"></i></div><span class="num small">98%</span></div></td><td><div class="rate"><div class="bar"><i style="width:84%"></i></div><span class="num small">84%</span></div></td><td class="r num">37</td><td class="muted">Invoices</td><td class="small">14 Dec 09:00</td></tr>
+            <tr data-c="Invitation · Goethe B1 information session"><td><b>Invitation · Goethe B1 information session</b><div class="small muted">Invitation · Dr. Amira Soliman</div></td><td><span class="ch"><i class="em-c">Email</i><i class="po-c">Portal</i></span></td><td class="r num">318</td><td><div class="rate"><div class="bar ok"><i style="width:96%"></i></div><span class="num small">96%</span></div></td><td><div class="rate"><div class="bar red"><i style="width:46%"></i></div><span class="num small">46%</span></div></td><td class="r num">71</td><td class="muted">B1.2 + B2 students</td><td class="small">12 Dec 17:30</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div data-pane="p-sched" class="hidden">
+      <div class="tbl-wrap">
+        <table class="tbl compact" id="t-sched">
+          <thead><tr><th>Campaign</th><th>Channels</th><th class="r">Recipients</th><th>Send at</th><th>Created by</th><th>Linked to</th><th></th></tr></thead>
+          <tbody>
+            <tr><td><b>A2.2 groups for January · reserve your seat</b><div class="small muted">Invitation · re-enrolment offer with payment link</div></td><td><span class="ch"><i class="wa-c">WA</i><i class="em-c">Email</i><i class="po-c">Portal</i></span></td><td class="r num">146</td><td>Thu 18 Dec 09:00</td><td>Rana Fawzy</td><td>Re-enrolment · A2.1 eligible</td><td><div class="row" style="gap:6px;flex-wrap:nowrap"><button class="btn ghost sm" data-toast="Opened in the editor">Edit</button><button class="btn ghost sm" data-toast="Campaign cancelled · nothing was sent">Cancel</button></div></td></tr>
+            <tr><td><b>Winter break: no classes 1 – 2 Jan</b><div class="small muted">Announcement</div></td><td><span class="ch"><i class="wa-c">WA</i><i class="po-c">Portal</i></span></td><td class="r num">3,416</td><td>Sun 28 Dec 10:00</td><td>Nourhan Adel</td><td class="muted">All branches</td><td><div class="row" style="gap:6px;flex-wrap:nowrap"><button class="btn ghost sm" data-toast="Opened in the editor">Edit</button><button class="btn ghost sm" data-toast="Campaign cancelled · nothing was sent">Cancel</button></div></td></tr>
+            <tr><td><b>G-125 first class reminder</b><div class="small muted">Schedule change · Leipzig room, 17:00</div></td><td><span class="ch"><i class="wa-c">WA</i><i class="po-c">Portal</i></span></td><td class="r num">8</td><td>Fri 19 Dec 18:00</td><td>Rana Fawzy</td><td>G-125</td><td><div class="row" style="gap:6px;flex-wrap:nowrap"><button class="btn ghost sm" data-toast="Opened in the editor">Edit</button><button class="btn ghost sm" data-toast="Campaign cancelled · nothing was sent">Cancel</button></div></td></tr>
+            <tr><td><b>Course feedback survey · G-112</b><div class="small muted">Survey · instructor, course, LC, operations + NPS</div></td><td><span class="ch"><i class="em-c">Email</i><i class="po-c">Portal</i></span></td><td class="r num">11</td><td>Sat 20 Dec 12:00</td><td>Automatic</td><td>G-112 · course completion</td><td><div class="row" style="gap:6px;flex-wrap:nowrap"><button class="btn ghost sm" data-toast="Opened in the editor">Edit</button><button class="btn ghost sm" data-toast="Campaign cancelled · nothing was sent">Cancel</button></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div data-pane="p-hist" class="hidden">
+      <div class="toolbar">
+        <div class="search"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input placeholder="Student, group or case, e.g. Youssef, G-131, C-318" data-filter="t-hist" aria-label="Search history"></div>
+        <div class="seg" id="h-kind"><button class="on" data-k="">All</button><button data-k="Student">Student</button><button data-k="Group">Group</button><button data-k="Case">Case</button></div>
+        <span class="sp small muted">Every message, call note and reply is kept on the record it belongs to</span>
+      </div>
+      <div class="tbl-wrap">
+        <table class="tbl compact" id="t-hist">
+          <thead><tr><th>When</th><th>Linked to</th><th>Channel</th><th>Message</th><th>Status</th><th>By</th></tr></thead>
+          <tbody>
+            <tr data-k="Student"><td class="small">Today 10:15</td><td><a href="students.html"><b>Youssef Ibrahim</b></a><div class="small muted">Student · G-131</div></td><td><span class="ch"><i class="wa-c">WA</i></span></td><td class="wrap small">Sun 21 Dec class moved to Mon 22 Dec, 19:00 – 22:00, same Zoom room DFA-Online-3.</td><td><span class="pill ok">Read 10:31 · replied “1”</span></td><td>Mahmoud Saeed</td></tr>
+            <tr data-k="Group"><td class="small">Today 10:15</td><td><a href="group.html"><b>G-131</b></a><div class="small muted">Group · 11 students</div></td><td><span class="ch"><i class="wa-c">WA</i><i class="po-c">Portal</i></span></td><td class="wrap small">Schedule change campaign · 10 of 11 read, 9 confirmed.</td><td><span class="pill ok">Delivered 11 / 11</span></td><td>Mahmoud Saeed</td></tr>
+            <tr data-k="Case"><td class="small">Today 09:20</td><td><a href="requests.html"><b>Case C-318</b></a><div class="small muted">Case · Zoom link · G-110</div></td><td><span class="ch"><i class="em-c">Email</i></span></td><td class="wrap small">Dr. Amira Soliman to the group: make-up session for Lektion 6 on Sat 20 Dec, 10:00.</td><td><span class="pill ok">Read by 8</span></td><td>Dr. Amira Soliman</td></tr>
+            <tr data-k="Student"><td class="small">Today 09:02</td><td><a href="students.html"><b>Salma Hany</b></a><div class="small muted">Student · instalment</div></td><td><span class="ch"><i class="wa-c">WA</i></span></td><td class="wrap small">Payment link EGP 2,400, valid 48 h.</td><td><span class="pill plain">Delivered</span></td><td>Automatic</td></tr>
+            <tr data-k="Student"><td class="small">16 Dec 19:40</td><td><a href="students.html"><b>Ali Mahmoud</b></a><div class="small muted">Student · G-118</div></td><td><span class="ch"><i class="po-c">Portal</i></span></td><td class="wrap small">Absence alert: 3rd absence in A1.1. Operations will call you.</td><td><span class="pill ok">Read 21:05</span></td><td>Automatic</td></tr>
+            <tr data-k="Case"><td class="small">16 Dec 13:55</td><td><a href="requests.html"><b>Case C-318</b></a><div class="small muted">Case · Zoom link · G-110</div></td><td><span class="ch"><i class="wa-c">WA</i><i class="po-c">Portal</i></span></td><td class="wrap small">New Zoom link for DFA-Online-1. Sorry for the trouble today.</td><td><span class="pill ok">Read by 9 / 10</span></td><td>Mahmoud Saeed</td></tr>
+            <tr data-k="Group"><td class="small">16 Dec 18:00</td><td><a href="group.html"><b>G-112</b></a><div class="small muted">Group · 11 students</div></td><td><span class="ch"><i class="wa-c">WA</i><i class="em-c">Email</i><i class="po-c">Portal</i></span></td><td class="wrap small">End of A2.1 exam on Wed 17 Dec, 17:00, room Hamburg. Bring your ID.</td><td><span class="pill ok">Read 11 / 11</span></td><td>Rana Fawzy</td></tr>
+            <tr data-k="Student"><td class="small">15 Dec 12:40</td><td><a href="students.html"><b>Habiba Wael</b></a><div class="small muted">Student · REQ-2026-0414</div></td><td><span class="ch"><i class="po-c">Portal</i></span></td><td class="wrap small">We found the missing recording of 15 Dec. It is now in your account.</td><td><span class="pill ok">Read 13:02</span></td><td>Mona Hassan</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Confirm send -->
+<div class="overlay" id="m-send" role="dialog" aria-modal="true" aria-labelledby="m-send-t">
+  <div class="modal">
+    <div class="modal-h"><h3 id="m-send-t">Review before sending</h3><button class="x" data-close aria-label="Close">×</button></div>
+    <div class="modal-b">
+      <dl class="dl" id="ms-dl"></dl>
+      <div class="alert warn small" style="margin-top:14px"><span>⚠</span><div>1 student in this audience opted out of WhatsApp. They get the portal message only.</div></div>
+    </div>
+    <div class="modal-f"><button class="btn ghost" data-close>Back</button><button class="btn red" id="ms-go">Send</button></div>
+  </div>
+</div>
+
+<!-- Campaign drawer -->
+<aside class="drawer" id="d-camp" aria-label="Campaign details">
+  <div class="modal-h"><div><div class="small muted">Campaign</div><h3 id="dc-t">Campaign</h3></div><button class="x" data-close aria-label="Close">×</button></div>
+  <div class="modal-b">
+    <div class="grid g3" style="margin-bottom:16px">
+      <div class="kpi"><small>Delivered</small><b id="dc-d">100%</b></div>
+      <div class="kpi"><small>Read</small><b id="dc-r">91%</b></div>
+      <div class="kpi"><small>Replies</small><b id="dc-p">9</b></div>
+    </div>
+    <span class="lbl">By channel</span>
+    <div class="stack small" style="margin-bottom:18px">
+      <div><div class="row"><span>WhatsApp</span><b class="sp num">delivered 100% · read 91%</b></div><div class="bar"><i style="width:91%"></i></div></div>
+      <div><div class="row"><span>Portal</span><b class="sp num">delivered 100% · opened 73%</b></div><div class="bar"><i style="width:73%"></i></div></div>
+    </div>
+    <span class="lbl">Recipients</span>
+    <table class="tbl compact">
+      <thead><tr><th>Student</th><th>Status</th><th>Reply</th></tr></thead>
+      <tbody>
+        <tr><td>Youssef Ibrahim</td><td><span class="pill ok">Read 10:31</span></td><td>1 · confirmed</td></tr>
+        <tr><td>Mariam Adel</td><td><span class="pill ok">Read 10:18</span></td><td>1 · confirmed</td></tr>
+        <tr><td>Ziad Osama</td><td><span class="pill ok">Read 11:02</span></td><td>2 · time doesn't work</td></tr>
+        <tr><td>Jana Tamer</td><td><span class="pill ok">Read 10:40</span></td><td>1 · confirmed</td></tr>
+        <tr><td>Seif Amr</td><td><span class="pill plain">Delivered</span></td><td class="muted">No reply</td></tr>
+      </tbody>
+    </table>
+    <div class="alert info small" style="margin-top:12px"><span>ⓘ</span><div>Ziad Osama answered “2”. A follow-up task was created for Mahmoud Saeed.</div></div>
+  </div>
+  <div class="modal-f"><button class="btn ghost" data-toast="Reminder sent to 2 students who have not read it">Remind unread</button><button class="btn" data-close>Close</button></div>
+</aside>
+
+<script src="../assets/js/app.js"></script>
+<script>
+(function () {
+  var TPL = {
+    schedule: ["{group}: Sunday class moved to Monday 22 Dec", "Hallo {first_name},\nyour class {group} on Sun 21 Dec moves to Mon 22 Dec, 19:00 – 22:00, same Zoom room {room}.\nReply 1 to confirm, or 2 if this time does not work for you.\nDFA Operations"],
+    event: ["Stammtisch: German conversation evening, Thu 25 Dec", "Hallo {first_name},\njoin our Stammtisch on Thu 25 Dec, 18:00 – 20:00 at DFA Giza. Speak German with students from all levels and our instructors. Free for DFA students.\nReply JA to reserve your place."],
+    announce: ["Your end-of-level results are in the portal", "Hallo {first_name},\nyour results for {group} are now in your portal: {portal_link}\nIf you passed, you can reserve your seat in the next level there."],
+    invite: ["Invitation: Goethe B1 information session, Sat 27 Dec", "Hallo {first_name},\nyou are invited to a Goethe B1 information session with Dr. Amira Soliman on Sat 27 Dec, 12:00, room Hamburg or on Zoom.\nRegister here: {portal_link}"],
+    blank: ["", ""]
+  };
+  var subj = document.getElementById("subj"), body = document.getElementById("body");
+  function fill(s) { return s.replace(/{first_name}/g, "Youssef").replace(/{group}/g, "G-131").replace(/{room}/g, "DFA-Online-3").replace(/{instructor}/g, "Mona Hassan").replace(/{portal_link}/g, "dfa.academy/p/YI-2041"); }
+  function preview() {
+    document.getElementById("pv-wa").innerHTML = "";
+    document.getElementById("pv-wa").append(document.createTextNode(fill(body.value) || "Your message appears here."));
+    document.getElementById("pv-wa").insertAdjacentHTML("beforeend", "<small>10:42 ✓✓</small>");
+    document.getElementById("pv-subj").textContent = fill(subj.value) || "No subject";
+  }
+  function useTpl(k) {
+    subj.value = TPL[k][0]; body.value = TPL[k][1];
+    document.querySelectorAll("#tpl button").forEach(function (b) { b.classList.toggle("on", b.dataset.tpl === k); });
+    preview();
+  }
+  document.getElementById("tpl").addEventListener("click", function (e) { var b = e.target.closest("[data-tpl]"); if (b) useTpl(b.dataset.tpl); });
+  document.addEventListener("click", function (e) {
+    var u = e.target.closest("[data-tpl-use]"); if (u) { useTpl(u.dataset.tplUse); document.getElementById("compose").scrollIntoView({ behavior: "smooth" }); window.DFAtoast("Template loaded"); }
+    var v = e.target.closest("[data-var]");
+    if (v) { var p = body.selectionStart || body.value.length; body.value = body.value.slice(0, p) + v.dataset.var + body.value.slice(p); body.focus(); preview(); }
+    var r = e.target.closest("#t-sent tbody tr");
+    if (r) {
+      document.getElementById("dc-t").textContent = r.dataset.c;
+      document.getElementById("dc-d").textContent = r.children[3].textContent.trim();
+      document.getElementById("dc-r").textContent = r.children[4].textContent.trim();
+      document.getElementById("dc-p").textContent = r.children[5].textContent.trim();
+      window.DFAopen("d-camp");
+    }
+  });
+  subj.addEventListener("input", preview); body.addEventListener("input", preview);
+
+  /* Audience estimate */
+  var BR = { "All branches": 3416, Giza: 1248, "Nasr City": 884, Heliopolis: 612, Online: 672 };
+  var LV = { "All levels": 1, A1: .34, A2: .27, B1: .21, B2: .12, C1: .03, Konversation: .03 };
+  var GL = { "Rana Fawzy": "Giza", "Mahmoud Saeed": "Online", "Heba Nour": "Nasr City", "Yasmin Ezzat": "Heliopolis" };
+  var GR = { "G-131": 11, "G-121": 9, "G-112": 11, "G-109": 13, "G-110": 10, "G-125": 8, "G-126": 11 };
+  var IN = { "Mona Hassan": 46, "Karim Fawzy": 38, "Sara Mostafa": 61, "Ahmed Nabil": 34, "Hany Gamal": 24, "Laila Samir": 28, "Omar Tarek": 41, "Dina Ashraf": 36 };
+  var SF = { Active: 1, "3+ absences this level": .09, "Instalment due this week": .06, "Finished level, not re-enrolled": .07, "Waiting list": .02, "Placement test booked": .015 };
+  function val(k) { return document.querySelector('#aud [data-k="' + k + '"]').value; }
+  function audience() {
+    var g = val("group").split(" ")[0], n;
+    if (GR[g]) n = GR[g];
+    else if (IN[val("ins")]) n = IN[val("ins")] * LV[val("level")] * 2.4;
+    else n = BR[GL[val("leader")] && val("branch") === "All branches" ? GL[val("leader")] : val("branch")] * LV[val("level")];
+    n = Math.max(1, Math.round(n * SF[val("status")]));
+    document.getElementById("a-n").textContent = n.toLocaleString("en-US");
+    document.getElementById("a-wa").textContent = Math.round(n * .97).toLocaleString("en-US");
+    document.getElementById("a-em").textContent = Math.round(n * .88).toLocaleString("en-US");
+    document.getElementById("a-po").textContent = n.toLocaleString("en-US");
+    return n;
+  }
+  document.getElementById("aud").addEventListener("change", audience);
+
+  document.getElementById("send-btn").addEventListener("click", function () {
+    var chs = [].map.call(document.querySelectorAll("#chs .chip.on"), function (c) { return c.dataset.ch; });
+    if (!chs.length) { window.DFAtoast("Choose at least one channel", "bad"); return; }
+    var later = document.querySelector('input[name="when"]:checked').value === "later";
+    var n = audience();
+    document.getElementById("ms-dl").innerHTML =
+      "<dt>Audience</dt><dd>" + n.toLocaleString("en-US") + " students" + (document.getElementById("a-ins").checked ? " + instructors and group leader" : "") + "</dd>" +
+      "<dt>Channels</dt><dd>" + chs.join(", ") + "</dd>" +
+      "<dt>Subject</dt><dd>" + (subj.value || "No subject").replace(/</g, "&lt;") + "</dd>" +
+      "<dt>Linked to</dt><dd>" + document.getElementById("link").value + "</dd>" +
+      "<dt>When</dt><dd>" + (later ? document.getElementById("when-at").value.replace("T", " · ") : "Now") + "</dd>";
+    document.getElementById("ms-go").textContent = later ? "Schedule" : "Send now";
+    window.DFAopen("m-send");
+  });
+  document.getElementById("ms-go").addEventListener("click", function () {
+    window.DFAclose();
+    window.DFAtoast(this.textContent === "Schedule" ? "Campaign scheduled · it appears under Scheduled" : "Sending to " + document.getElementById("a-n").textContent + " students · saved to their history", "ok");
+  });
+
+  /* History kind filter */
+  document.getElementById("h-kind").addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    this.querySelectorAll("button").forEach(function (x) { x.classList.toggle("on", x === b); });
+    document.querySelectorAll("#t-hist tbody tr").forEach(function (r) { r.hidden = b.dataset.k && r.dataset.k !== b.dataset.k; });
+  });
+
+  useTpl("schedule"); audience();
+})();
+</script>
+</body>
+</html>

@@ -23,6 +23,9 @@
   .rs td.sc.lo { color: var(--bad); font-weight: 600; }
   .rs td.tot { text-align: end; font-weight: 600; font-variant-numeric: tabular-nums; }
   .rs td small { display: block; color: var(--muted); font-size: 11.5px; }
+  #t-queue td, #t-fail td { white-space: normal; }
+  #t-queue td:last-child, #t-fail td:last-child { white-space: nowrap; }
+  .flag { display: inline-flex; gap: 4px; align-items: center; font-size: 11.5px; color: var(--warn); font-weight: 500; }
   .audit { border-inline-start: 3px solid var(--gold); padding: 8px 12px; background: var(--gold-bg); border-radius: 0 8px 8px 0; font-size: 13px; }
 </style>
 </head>
@@ -104,6 +107,34 @@
     </div>
   </section>
 
+  <section class="grid g-main">
+    <div class="card flush">
+      <div class="card-h"><h3>Instructor review queue</h3><span class="pill ai">AI suggests · you approve</span><span class="sp small muted">Disputed, low-confidence or flagged work goes to the group's instructor</span></div>
+      <div class="tbl-wrap">
+        <table class="tbl compact" id="t-queue">
+          <thead><tr><th>Student · task</th><th>AI score</th><th>Why it needs review</th><th>Instructor</th><th></th></tr></thead>
+          <tbody>
+            <tr><td><b>Salma Hany</b> · Writing task 2<div class="small muted">End of A2.2 · G-114</div></td><td class="num">8 / 12</td><td><span class="pill warn">Low confidence · 58%</span><div class="small muted">Handwritten scan partly unreadable</div></td><td>Ahmed Nabil</td><td><button class="btn sm" data-open="paper-salma">Review</button></td></tr>
+            <tr><td><b>Kareem Ashraf</b> · Writing task 2<div class="small muted">End of A2.2 · G-114</div></td><td class="num">7 / 12</td><td><span class="flag">⚑ Flag for review</span> <span class="small muted">AI-writing indicator 71%</span><div class="small muted">Indicator only: the instructor decides. Never a reason to fail on its own.</div></td><td>Ahmed Nabil</td><td><button class="btn sm" data-open="m-flag">Review</button></td></tr>
+            <tr><td><b>Omar Khaled</b> · Writing task 2<div class="small muted">End of A2.2 · G-114</div></td><td class="num">9 / 12</td><td><span class="pill bad">Disputed by student</span><div class="small muted">Asked in class on 16 Dec; teacher re-read the task</div></td><td>Ahmed Nabil</td><td><span class="pill ok">Resolved 9 → 11</span></td></tr>
+            <tr><td><b>Yara Hesham</b> · Oral (Sprechen Teil 2)<div class="small muted">End of A2.2 · G-116</div></td><td class="num">14 / 20</td><td><span class="pill warn">Low confidence · 62%</span><div class="small muted">Audio noise in the recording</div></td><td>Mona Hassan</td><td><button class="btn ghost sm js-done">Mark reviewed</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card-f"><span class="small muted">Objective questions (Reading, Listening, Grammar) are scored automatically. Writing and speaking use the DFA rubric; an instructor always approves.</span></div>
+    </div>
+    <div class="card">
+      <div class="card-h"><h3>Missing results &amp; reports</h3><span class="sp pill bad">1 overdue</span></div>
+      <ul class="list-plain small" id="missing">
+        <li><span class="avatar">AN</span><div><b>Ahmed Nabil</b> · G-114<div class="muted">2 writing approvals · due 16 Dec · <b style="color:var(--bad)">1 day overdue</b></div></div><button class="btn red sm sp js-remind" data-who="Ahmed Nabil" data-what="approve 2 writing results for G-114">Remind instructor</button></li>
+        <li><span class="avatar">AN</span><div><b>Ahmed Nabil</b> · G-112<div class="muted">Course feedback report · due Fri 19 Dec</div></div><button class="btn ghost sm sp js-remind" data-who="Ahmed Nabil" data-what="complete the G-112 course report">Remind instructor</button></li>
+        <li><span class="avatar">HG</span><div><b>Hany Gamal</b> · G-102<div class="muted">End of B2.1 oral results · due Sat 20 Dec</div></div><button class="btn ghost sm sp js-remind" data-who="Hany Gamal" data-what="enter the G-102 oral results">Remind instructor</button></li>
+        <li><span class="avatar red">MH</span><div><b>Mona Hassan</b> · G-121<div class="muted">Quiz 2 results · entered 15 Dec</div></div><span class="pill ok sp">Done</span></li>
+      </ul>
+      <p class="small muted" style="margin-top:10px">Automatic reminders go out the day before a deadline and on the deadline; group leaders see overdue items on their dashboard.</p>
+    </div>
+  </section>
+
   <section class="card flush">
     <div class="card-h">
       <h3>Students</h3>
@@ -119,13 +150,13 @@
           <tr data-g="G-114"><td><div class="person"><span class="avatar">MA</span>Mariam Adel</div></td><td>G-114</td><td class="sc">17</td><td class="sc">15</td><td class="sc">16</td><td class="sc">15</td><td class="sc">16</td><td class="tot">79</td><td><span class="pill ok">Passed</span></td><td><span class="pill ink">Approved</span></td><td><button class="btn ghost sm" data-toast="Mariam Adel · paper opened">Open</button></td></tr>
           <tr data-g="G-114"><td><div class="person"><span class="avatar">OK</span>Omar Khaled</div></td><td>G-114</td><td class="sc">14</td><td class="sc">12</td><td class="sc">13</td><td class="sc">11<small>edited</small></td><td class="sc">12</td><td class="tot">62</td><td><span class="pill ok">Passed</span></td><td><span class="pill ink">Approved</span></td><td><button class="btn ghost sm" data-open="paper-omar">Open</button></td></tr>
           <tr data-g="G-114"><td><div class="person"><span class="avatar gold">NS</span>Nada Sherif</div></td><td>G-114</td><td class="sc">19</td><td class="sc">18</td><td class="sc">18</td><td class="sc">17</td><td class="sc">18</td><td class="tot">90</td><td><span class="pill ok">Passed</span></td><td><span class="pill ink">Approved</span></td><td><button class="btn ghost sm" data-toast="Nada Sherif · paper opened">Open</button></td></tr>
-          <tr data-g="G-114"><td><div class="person"><span class="avatar">AS</span>Ahmed Samy</div></td><td>G-114</td><td class="sc">12</td><td class="sc lo">10</td><td class="sc lo">11</td><td class="sc lo">9</td><td class="sc lo">10</td><td class="tot">52</td><td><span class="pill bad">Below 60</span></td><td><span class="pill ink">Approved</span></td><td><button class="btn ghost sm" data-toast="Retake offer prepared for Ahmed Samy · reception will call">Retake</button></td></tr>
+          <tr data-g="G-114"><td><div class="person"><span class="avatar">AS</span>Ahmed Samy</div></td><td>G-114</td><td class="sc">12</td><td class="sc lo">10</td><td class="sc lo">11</td><td class="sc lo">9</td><td class="sc lo">10</td><td class="tot">52</td><td><span class="pill bad">Below 60</span></td><td><span class="pill ink">Approved</span></td><td><button class="btn ghost sm" data-toast="Ahmed Samy is in the failed list below · offer the EGP 500 retake there">Retake</button></td></tr>
           <tr data-g="G-114"><td><div class="person"><span class="avatar">SH</span>Salma Hany</div></td><td>G-114</td><td class="sc">16</td><td class="sc">14</td><td class="sc">15</td><td class="sc muted">13<small>AI</small></td><td class="sc">14</td><td class="tot muted">72*</td><td><span class="pill plain">Pending</span></td><td><span class="pill warn">Waiting for teacher</span></td><td><button class="btn sm" data-open="paper-salma">Review</button></td></tr>
           <tr data-g="G-114"><td><div class="person"><span class="avatar">MR</span>Mostafa Reda</div></td><td>G-114</td><td class="sc">15</td><td class="sc">13</td><td class="sc">14</td><td class="sc">12</td><td class="sc">13</td><td class="tot">67</td><td><span class="pill ok">Passed</span></td><td><span class="pill ink">Approved</span></td><td><button class="btn ghost sm" data-toast="Mostafa Reda · paper opened">Open</button></td></tr>
           <tr data-g="G-114"><td><div class="person"><span class="avatar red">HW</span>Habiba Wael</div></td><td>G-114</td><td class="sc">18</td><td class="sc">16</td><td class="sc">17</td><td class="sc">16</td><td class="sc">17</td><td class="tot">84</td><td><span class="pill ok">Passed</span></td><td><span class="pill ink">Approved</span></td><td><button class="btn ghost sm" data-toast="Habiba Wael · paper opened">Open</button></td></tr>
           <tr data-g="G-114"><td><div class="person"><span class="avatar">AM</span>Ali Mahmoud</div></td><td>G-114</td><td class="sc">13</td><td class="sc">11</td><td class="sc">12</td><td class="sc muted">—</td><td class="sc muted">—</td><td class="tot muted">36 / 60</td><td><span class="pill plain">Pending</span></td><td><span class="pill plain">Auto-graded</span></td><td><button class="btn ghost sm" data-toast="Ali Mahmoud was ill on 15 Dec · writing and oral booked for 18 Dec 11:00">Details</button></td></tr>
           <tr data-g="G-114"><td><div class="person"><span class="avatar">FE</span>Farah Essam</div></td><td>G-114</td><td class="sc">16</td><td class="sc">15</td><td class="sc">13</td><td class="sc">14</td><td class="sc">15</td><td class="tot">73</td><td><span class="pill ok">Passed</span></td><td><span class="pill ink">Approved</span></td><td><button class="btn ghost sm" data-toast="Farah Essam · paper opened">Open</button></td></tr>
-          <tr data-g="G-114"><td><div class="person"><span class="avatar">KA</span>Kareem Ashraf</div></td><td>G-114</td><td class="sc">14</td><td class="sc">13</td><td class="sc">12</td><td class="sc muted">12<small>AI</small></td><td class="sc">13</td><td class="tot muted">64*</td><td><span class="pill plain">Pending</span></td><td><span class="pill warn">Waiting for teacher</span></td><td><button class="btn sm" data-toast="Reminder sent to Ahmed Nabil: approve Kareem Ashraf's writing">Remind</button></td></tr>
+          <tr data-g="G-114"><td><div class="person"><span class="avatar">KA</span>Kareem Ashraf</div></td><td>G-114</td><td class="sc">14</td><td class="sc">13</td><td class="sc">12</td><td class="sc muted">12<small>AI · ⚑ review</small></td><td class="sc">13</td><td class="tot muted">64*</td><td><span class="pill plain">Pending</span></td><td><span class="pill warn">Waiting for teacher</span></td><td><button class="btn sm" data-toast="Reminder sent to Ahmed Nabil: approve Kareem Ashraf's writing">Remind</button></td></tr>
           <tr data-g="G-114"><td><div class="person"><span class="avatar gold">RM</span>Rana Magdy</div></td><td>G-114</td><td class="sc">17</td><td class="sc">16</td><td class="sc">15</td><td class="sc">15</td><td class="sc">14</td><td class="tot">77</td><td><span class="pill ok">Passed</span></td><td><span class="pill ink">Approved</span></td><td><button class="btn ghost sm" data-toast="Rana Magdy · paper opened">Open</button></td></tr>
           <tr data-g="G-116"><td><div class="person"><span class="avatar">JT</span>Jana Tamer</div></td><td>G-116</td><td class="sc">18</td><td class="sc">17</td><td class="sc">16</td><td class="sc">16</td><td class="sc">17</td><td class="tot">84</td><td><span class="pill ok">Passed</span></td><td><span class="pill ok">Sent to student</span></td><td><button class="btn ghost sm" data-toast="Jana Tamer · paper opened">Open</button></td></tr>
           <tr data-g="G-116"><td><div class="person"><span class="avatar">HF</span>Hassan Fathy</div></td><td>G-116</td><td class="sc">15</td><td class="sc">13</td><td class="sc">14</td><td class="sc">12</td><td class="sc">14</td><td class="tot">68</td><td><span class="pill ok">Passed</span></td><td><span class="pill ok">Sent to student</span></td><td><button class="btn ghost sm" data-toast="Hassan Fathy · paper opened">Open</button></td></tr>
@@ -136,7 +167,23 @@
         </tbody>
       </table>
     </div>
-    <div class="card-f"><span class="small muted">* includes an AI writing suggestion that is not approved yet — not counted in averages</span><a class="sp btn ghost sm" href="exams.html">All exams</a></div>
+    <div class="card-f"><span class="small muted">* includes an AI writing suggestion that is not approved yet — not counted in averages · ⚑ = AI-writing indicator, for review only</span><a class="sp btn ghost sm" href="exams.html">All exams</a></div>
+  </section>
+
+  <section class="card flush" id="failed">
+    <div class="card-h"><h3>Failed students</h3><span class="pill bad">4 this month</span><span class="small muted">Retake exam EGP 500 · booked and paid online · payment link valid 48 h</span><button class="btn ghost sm sp" data-toast="Failed students list exported to Excel (4 rows)">Export</button></div>
+    <div class="tbl-wrap">
+      <table class="tbl" id="t-fail">
+        <thead><tr><th>Student</th><th>Exam · group</th><th>Result</th><th>Below the passing rule</th><th>Retake</th><th></th></tr></thead>
+        <tbody>
+          <tr><td><div class="person"><span class="avatar">AS</span>Ahmed Samy</div></td><td>End of A2.2 · G-114</td><td class="num">52 / 100</td><td>Exam &lt; 60 · oral 10 / 20 (&lt; 12)</td><td class="st"><span class="pill plain">Not offered yet</span></td><td><button class="btn red sm js-retake" data-student="Ahmed Samy" data-mobile="012 7734 1180">Offer retake · EGP 500</button></td></tr>
+          <tr><td><div class="person"><span class="avatar">SA</span>Seif Amr</div></td><td>End of A2.2 · G-116</td><td class="num">53 / 100</td><td>Exam &lt; 60 · oral 11 / 20</td><td class="st"><span class="pill ok">Paid 15 Dec · retake Sat 3 Jan 10:00</span></td><td><button class="btn ghost sm" data-toast="Receipt RC-2026-3310 · EGP 500 · Fawry">Receipt</button></td></tr>
+          <tr><td><div class="person"><span class="avatar">NH</span>Noura Hamdy</div></td><td>End of B1.2 · G-097</td><td class="num">52 / 100</td><td>Exam &lt; 60</td><td class="st"><span class="pill ok">Paid 3 Dec · retake Sat 3 Jan 10:00</span></td><td><button class="btn ghost sm" data-toast="Receipt RC-2026-3187 · EGP 500 · card">Receipt</button></td></tr>
+          <tr><td><div class="person"><span class="avatar">OG</span>Omar Galal</div></td><td>End of A1.1 · G-106</td><td class="num">61 / 100</td><td>Oral 9 / 20 (&lt; 12) · attendance 71%</td><td class="st"><span class="pill warn">Link expired 12 Dec</span></td><td><button class="btn ghost sm js-retake" data-student="Omar Galal" data-mobile="010 9921 4402">Send new link</button></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card-f"><span class="small muted">Passing rule: quizzes ≥ 60%, exam ≥ 60 / 100, oral ≥ 12 / 20, attendance ≥ 75%, participation ≥ 50% · set in <a href="settings.html">Settings</a></span><a class="sp btn ghost sm" href="exams.html">Retake sessions</a></div>
   </section>
 
 </main>
@@ -160,6 +207,41 @@
       <button class="btn ghost" data-close>Cancel</button>
       <button class="btn red" id="rel-go">Release 8 results</button>
     </div>
+  </div>
+</div>
+
+<!-- Offer retake -->
+<div class="overlay" id="m-retake" role="dialog" aria-modal="true" aria-labelledby="m-retake-t">
+  <div class="modal">
+    <div class="modal-h"><h3 id="m-retake-t">Offer retake exam</h3><button class="x" data-close aria-label="Close">×</button></div>
+    <div class="modal-b">
+      <dl class="dl" style="margin-bottom:14px">
+        <dt>Student</dt><dd id="rt-who">Ahmed Samy</dd>
+        <dt>Mobile</dt><dd id="rt-mob" class="num">012 7734 1180</dd>
+        <dt>Fee</dt><dd>EGP 500 · retake exam</dd>
+      </dl>
+      <label class="field"><span>Retake session</span><select class="input"><option>Sat 3 Jan 2027 · 10:00 · Giza · Hamburg (6 of 20 booked)</option><option>Sat 10 Jan 2027 · 10:00 · Giza · Hamburg (2 of 20 booked)</option></select></label>
+      <label class="field"><span>Send payment link by</span><select class="input"><option>WhatsApp + SMS</option><option>SMS only</option></select></label>
+      <div class="wa small" style="background:#e7f6ec;border-radius:12px 12px 12px 2px;padding:10px 12px">Hallo Ahmed, you can book your A2.2 retake on Sat 3 Jan at 10:00 in Giza. Fee EGP 500. Pay here within 48 h to keep your seat: pay.dfa-academy.com/r/7Q4K · DFA Giza</div>
+    </div>
+    <div class="modal-f"><button class="btn ghost" data-close>Cancel</button><button class="btn red" id="rt-send">Send payment link</button></div>
+  </div>
+</div>
+
+<!-- AI-writing flag -->
+<div class="overlay" id="m-flag" role="dialog" aria-modal="true" aria-labelledby="m-flag-t">
+  <div class="modal">
+    <div class="modal-h"><h3 id="m-flag-t">Kareem Ashraf · writing flagged for review</h3><button class="x" data-close aria-label="Close">×</button></div>
+    <div class="modal-b">
+      <div class="alert warn" style="margin-bottom:12px"><span>⚑</span><div><b>This is an indicator, not proof.</b> AI-writing detection is only a flag for the instructor to look again. It is never proof and never the only reason to fail a student. Policy shown to students in their account: <a href="settings.html">Settings · AI policy</a>.</div></div>
+      <dl class="dl" style="margin-bottom:12px">
+        <dt>Indicator</dt><dd>71% · phrases unusually advanced for A2 (e.g. <i class="de">„infolgedessen“</i>)</dd>
+        <dt>Compare with</dt><dd>Quiz 3 writing (in class): 9 / 12, similar mistakes in word order</dd>
+        <dt>AI rubric score</dt><dd>7 / 12 · waiting for Ahmed Nabil</dd>
+      </dl>
+      <label class="field"><span>Instructor decision</span><select class="input"><option>Grade normally with the rubric (no further action)</option><option>Ask the student to explain the text orally</option><option>Refer to the education supervisor (Dr. Amira Soliman)</option></select></label>
+    </div>
+    <div class="modal-f"><button class="btn ghost" data-close>Cancel</button><button class="btn" data-toast="Decision saved · Kareem Ashraf's writing graded with the rubric" data-toast-type="ok" data-close-after>Save decision</button></div>
   </div>
 </div>
 
@@ -225,6 +307,24 @@
     seg.forEach((x) => x.classList.toggle("on", x === b));
     document.querySelectorAll("#rs-tbl tbody tr").forEach((r) => { r.hidden = b.dataset.g !== "all" && r.dataset.g !== b.dataset.g; });
   }));
+  let rtBtn = null;
+  document.addEventListener("click", (e) => {
+    const r = e.target.closest(".js-retake");
+    if (r) { rtBtn = r; document.getElementById("rt-who").textContent = r.dataset.student; document.getElementById("rt-mob").textContent = r.dataset.mobile; DFAopen("m-retake"); }
+    const m = e.target.closest(".js-remind");
+    if (m) { m.outerHTML = '<span class="pill ok sp">Reminded now</span>'; DFAtoast(m.dataset.who + " reminded to " + m.dataset.what + " · teacher portal + WhatsApp", "ok"); }
+    const d = e.target.closest(".js-done");
+    if (d) { d.outerHTML = '<span class="pill ok">Reviewed</span>'; DFAtoast("Marked as reviewed by Mona Hassan", "ok"); }
+  });
+  document.getElementById("rt-send").addEventListener("click", () => {
+    if (rtBtn) {
+      const tr = rtBtn.closest("tr");
+      tr.querySelector(".st").innerHTML = '<span class="pill warn">Link sent · valid 48 h</span>';
+      rtBtn.outerHTML = '<button class="btn ghost sm" data-toast="Link resent to ' + rtBtn.dataset.student + '">Resend</button>';
+      DFAtoast("Payment link EGP 500 sent to " + rtBtn.dataset.student + " by WhatsApp + SMS · valid 48 h", "ok");
+    }
+    DFAclose();
+  });
   document.getElementById("rel-go").addEventListener("click", () => {
     document.querySelectorAll("#rs-tbl .pill.ink").forEach((p) => { p.className = "pill ok"; p.textContent = "Sent to student"; });
     DFAclose();

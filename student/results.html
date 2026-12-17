@@ -18,6 +18,22 @@
   .sq .seg button { min-width: 34px; padding: 6px 8px; }
   .skill { display: grid; grid-template-columns: 76px minmax(0, 1fr) 66px; gap: 10px; align-items: center; font-size: 13px; }
   .skill + .skill { margin-top: 8px; }
+  .sq-h { font-size: 11.5px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); margin-top: 16px; padding-bottom: 2px; display: flex; gap: 8px; align-items: center; }
+  .sq-h::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  .nps { margin-top: 10px; justify-self: start; }
+  .nps .seg button { min-width: 38px; padding: 6px 0; }
+  .nps .ends { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--muted); margin-top: 4px; }
+  .slot { display: flex; gap: 12px; align-items: center; border: 1.5px solid var(--line); border-radius: 10px; padding: 10px 12px; cursor: pointer; }
+  .slot + .slot { margin-top: 8px; }
+  .slot:has(input:checked) { border-color: var(--ink); background: #fcfbf8; }
+  .slot input { accent-color: var(--ink); }
+  .pm4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .pm4 label { border: 1.5px solid var(--line); border-radius: 10px; padding: 10px; cursor: pointer; text-align: center; font-size: 13px; font-weight: 500; position: relative; }
+  .pm4 label:has(input:checked) { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); background: #fcfbf8; }
+  .pm4 input { position: absolute; opacity: 0; }
+  .ai-pol li { display: flex; gap: 10px; padding: 7px 0; font-size: 13px; border-bottom: 1px solid var(--line); }
+  .ai-pol li:last-child { border-bottom: 0; }
+  .ai-pol li b { flex: none; width: 18px; color: var(--ok); }
 </style>
 </head>
 <body data-app="student" data-page="results" data-root="../">
@@ -81,6 +97,13 @@
                 <td><span class="pill ok">Result ready</span></td>
                 <td class="r"><button class="btn ghost sm" data-toast="Quiz 1: Grammar 11/15 · Vocabulary 8/10 · Writing 4/5 (approved by Mona Hassan)">Details</button></td>
               </tr>
+              <tr id="retake-row">
+                <td class="wrap"><b class="de" lang="de">Hörtest 2 · Hörverstehen</b><div class="small muted">Listening check · Lektion 4 – 5 · pass mark 60%</div></td>
+                <td>Wed 3 Dec</td>
+                <td class="num">54%<div class="small muted">11 / 20</div></td>
+                <td class="st"><span class="pill bad">Below 60%</span></td>
+                <td class="r act"><button class="btn sm" data-open="retake-modal">Book retake</button></td>
+              </tr>
               <tr data-pane="lvl-all" class="hidden">
                 <td class="wrap"><b>Placement test</b><div class="small muted">Giza · Hamburg test room · oral with Mona Hassan</div></td>
                 <td>Mon 10 Nov</td>
@@ -100,31 +123,50 @@
           <h3>Rate your course <span class="muted" style="font-weight:400">· <span lang="de">Kursbewertung</span> · <span lang="ar" dir="rtl">تقييم الكورس</span></span></h3>
           <span class="sp pill plain">Optional · about 2 minutes</span>
         </div>
-        <div class="alert ok" style="margin-bottom:6px"><div><b>Your results are never locked behind this survey.</b> Answer it if you want, any time before the end of the level. Mona Hassan sees only the group average, never your name.</div></div>
+        <div class="alert ok" style="margin-bottom:6px"><div><b>Your results are never locked behind this survey.</b> Answer it if you want, any time before the end of the level. Your teacher, consultant and group leader see only averages, never your name.</div></div>
         <div id="survey-body">
+          <div class="sq-h">Instructor · Mona Hassan</div>
           <div class="sq"><span class="n">1</span><span lang="de">Wie zufrieden sind Sie mit dem Unterricht?</span>
             <div class="seg" role="group" aria-label="Rating 1 to 5"><button>1</button><button>2</button><button>3</button><button>4</button><button>5</button></div>
             <span class="ar" lang="ar" dir="rtl">ما مدى رضاك عن الشرح في الحصص؟</span></div>
           <div class="sq"><span class="n">2</span><span lang="de">Erklärt die Lehrkraft die Grammatik verständlich?</span>
             <div class="seg" role="group" aria-label="Rating 1 to 5"><button>1</button><button>2</button><button>3</button><button>4</button><button>5</button></div>
             <span class="ar" lang="ar" dir="rtl">هل تشرح المدرّسة القواعد بشكل واضح؟</span></div>
-          <div class="sq"><span class="n">3</span><span lang="de">Sprechen Sie im Unterricht genug Deutsch?</span>
+          <div class="sq-h">Course fit</div>
+          <div class="sq"><span class="n">3</span><span lang="de">Passt das Niveau des Kurses zu Ihnen?</span>
             <div class="seg" role="group" aria-label="Rating 1 to 5"><button>1</button><button>2</button><button>3</button><button>4</button><button>5</button></div>
-            <span class="ar" lang="ar" dir="rtl">هل تتكلم الألمانية بما يكفي أثناء الحصة؟</span></div>
-          <div class="sq"><span class="n">4</span><span lang="de">Sind die Materialien und Aufnahmen hilfreich?</span>
-            <div class="seg" role="group" aria-label="Rating 1 to 5"><button>1</button><button>2</button><button>3</button><button>4</button><button>5</button></div>
-            <span class="ar" lang="ar" dir="rtl">هل المواد والتسجيلات مفيدة لك؟</span></div>
-          <div class="sq"><span class="n">5</span><span lang="de">Funktioniert der Online-Unterricht technisch gut?</span>
-            <div class="seg" role="group" aria-label="Rating 1 to 5"><button>1</button><button>2</button><button>3</button><button>4</button><button>5</button></div>
-            <span class="ar" lang="ar" dir="rtl">هل تعمل الحصص الأونلاين بشكل جيد تقنيًا؟</span></div>
-          <div class="sq"><span class="n">6</span><span lang="de">Ist das Tempo des Kurses passend für Sie?</span>
+            <span class="ar" lang="ar" dir="rtl">هل يناسب مستوى الكورس مستواك؟</span></div>
+          <div class="sq"><span class="n">4</span><span lang="de">Ist das Tempo des Kurses passend für Sie?</span>
             <div class="seg" role="group" aria-label="Rating 1 to 5"><button>1</button><button>2</button><button>3</button><button>4</button><button>5</button></div>
             <span class="ar" lang="ar" dir="rtl">هل سرعة الكورس مناسبة لك؟</span></div>
-          <div class="sq"><span class="n">7</span><span lang="de">Würden Sie DFA Ihren Freunden empfehlen?</span>
+          <div class="sq"><span class="n">5</span><span lang="de">Sprechen Sie im Unterricht genug Deutsch?</span>
             <div class="seg" role="group" aria-label="Rating 1 to 5"><button>1</button><button>2</button><button>3</button><button>4</button><button>5</button></div>
-            <span class="ar" lang="ar" dir="rtl">هل تنصح أصدقاءك بالدراسة في DFA؟</span></div>
+            <span class="ar" lang="ar" dir="rtl">هل تتكلم الألمانية بما يكفي أثناء الحصة؟</span></div>
+          <div class="sq-h">Materials &amp; online classes</div>
+          <div class="sq"><span class="n">6</span><span lang="de">Sind die Materialien und Aufnahmen hilfreich?</span>
+            <div class="seg" role="group" aria-label="Rating 1 to 5"><button>1</button><button>2</button><button>3</button><button>4</button><button>5</button></div>
+            <span class="ar" lang="ar" dir="rtl">هل المواد والتسجيلات مفيدة لك؟</span></div>
+          <div class="sq"><span class="n">7</span><span lang="de">Funktioniert der Online-Unterricht technisch gut?</span>
+            <div class="seg" role="group" aria-label="Rating 1 to 5"><button>1</button><button>2</button><button>3</button><button>4</button><button>5</button></div>
+            <span class="ar" lang="ar" dir="rtl">هل تعمل الحصص الأونلاين بشكل جيد تقنيًا؟</span></div>
+          <div class="sq-h">Education consultant service</div>
+          <div class="sq"><span class="n">8</span><span lang="de">Hat Ihnen die Beratung vor der Anmeldung geholfen, den richtigen Kurs zu wählen?</span>
+            <div class="seg" role="group" aria-label="Rating 1 to 5"><button>1</button><button>2</button><button>3</button><button>4</button><button>5</button></div>
+            <span class="ar" lang="ar" dir="rtl">هل ساعدك الاستشاري التعليمي في اختيار الكورس المناسب قبل التسجيل؟</span></div>
+          <div class="sq-h">Operations support</div>
+          <div class="sq"><span class="n">9</span><span lang="de">Wie zufrieden sind Sie mit der Hilfe Ihres Gruppenleiters (Mahmoud Saeed)?</span>
+            <div class="seg" role="group" aria-label="Rating 1 to 5"><button>1</button><button>2</button><button>3</button><button>4</button><button>5</button></div>
+            <span class="ar" lang="ar" dir="rtl">ما مدى رضاك عن دعم قائد المجموعة (محمود سعيد)؟</span></div>
+          <div class="sq"><span class="n">10</span><span lang="de">Werden Ihre Anfragen und Probleme schnell gelöst?</span>
+            <div class="seg" role="group" aria-label="Rating 1 to 5"><button>1</button><button>2</button><button>3</button><button>4</button><button>5</button></div>
+            <span class="ar" lang="ar" dir="rtl">هل يتم حل طلباتك ومشكلاتك بسرعة؟</span></div>
+          <div class="sq-h">Recommendation · NPS</div>
+          <div class="sq nps-q" style="grid-template-columns:28px minmax(0,1fr)"><span class="n">11</span><span lang="de">Wie wahrscheinlich ist es, dass Sie DFA einer Freundin oder einem Freund empfehlen?</span>
+            <span class="ar" lang="ar" dir="rtl" style="grid-column:2">ما مدى احتمال أن ترشّح DFA لصديق أو صديقة؟</span>
+            <div class="nps" style="grid-column:2"><div class="seg" role="group" aria-label="Recommendation 0 to 10"><button>0</button><button>1</button><button>2</button><button>3</button><button>4</button><button>5</button><button>6</button><button>7</button><button>8</button><button>9</button><button>10</button></div>
+              <div class="ends"><span lang="de">0 · gar nicht wahrscheinlich</span><span lang="de">10 · sehr wahrscheinlich</span></div></div></div>
           <label class="field" style="margin-top:14px"><span>Anything else? (German, Arabic or English)</span><textarea class="input" placeholder="Was gefällt Ihnen? Was können wir besser machen? · ما الذي يمكننا تحسينه؟"></textarea></label>
-          <div class="row"><span class="small muted" id="survey-count">0 of 7 answered</span><button class="sp btn ghost" data-toast="Saved. You can finish the survey later.">Save for later</button><button class="btn" id="survey-send">Send rating</button></div>
+          <div class="row"><span class="small muted" id="survey-count">0 of 11 answered</span><button class="sp btn ghost" data-toast="Saved. You can finish the survey later.">Save for later</button><button class="btn" id="survey-send">Send rating</button></div>
         </div>
       </div>
     </div>
@@ -157,10 +199,55 @@
         <div class="skill"><span>Oral</span><div class="bar gold"><i style="width:75%"></i></div><span class="num r">13 → 15</span></div>
         <p class="small muted" style="margin-top:10px">Out of 20. "Now" is the average of your quizzes and Mona Hassan's class notes. Writing is your focus before the exam.</p>
       </div>
+
+      <div class="card" id="ai-policy">
+        <div class="card-h"><h3>How AI is used in grading</h3><span class="sp pill ai">AI suggests · teacher approves</span></div>
+        <ul class="list-plain ai-pol">
+          <li><b>✓</b><span>Multiple choice, gap fill and listening are scored automatically.</span></li>
+          <li><b>✓</b><span>For writing and speaking, AI suggests a score using the same rubric as your teacher. Your teacher reads your work and decides the score.</span></li>
+          <li><b>✓</b><span>Unclear or low-confidence results always go to a teacher for review.</span></li>
+          <li><b>✓</b><span>AI-writing detection is only a flag for a teacher to look at. It is never proof and never the reason for failing.</span></li>
+        </ul>
+        <a class="btn ghost sm" href="requests.html" style="margin-top:10px">Ask for a human review of a grade</a>
+      </div>
     </aside>
   </section>
 
 </main>
+
+<!-- Retake booking + payment -->
+<div class="overlay" id="retake-modal" role="dialog" aria-modal="true" aria-labelledby="retake-title">
+  <div class="modal">
+    <div class="modal-h"><h3 id="retake-title">Book a retake · <span lang="de">Hörtest 2</span></h3><span class="pill plain" id="rt-step">Step 1 of 2</span><button class="x" data-close aria-label="Close">×</button></div>
+    <div class="modal-b" data-rt="1">
+      <p class="small muted" style="margin-bottom:12px">Your score was 54% (pass mark 60%). A retake is a new version of the same listening check, 25 minutes. Your better score counts.</p>
+      <span class="lbl">Choose a slot</span>
+      <label class="slot"><input type="radio" name="rts" value="Sat 20 Dec · 12:00 · online" checked><div><b>Sat 20 Dec · 12:00</b><div class="small muted">Online · in your student account · supervised on Zoom</div></div><span class="sp small muted">6 places</span></label>
+      <label class="slot"><input type="radio" name="rts" value="Mon 22 Dec · 18:00 · online"><div><b>Mon 22 Dec · 18:00</b><div class="small muted">Online · in your student account · supervised on Zoom</div></div><span class="sp small muted">9 places</span></label>
+      <label class="slot"><input type="radio" name="rts" value="Sat 27 Dec · 11:00 · Giza, Hamburg test room"><div><b>Sat 27 Dec · 11:00</b><div class="small muted">Giza branch · Hamburg test room</div></div><span class="sp small muted">14 places</span></label>
+      <dl class="dl" style="margin-top:14px"><dt>Retake fee</dt><dd class="num">EGP 500</dd><dt>Payment</dt><dd>Online now, or by payment link (valid 48 h)</dd></dl>
+    </div>
+    <div class="modal-b hidden" data-rt="2">
+      <dl class="dl" style="margin-bottom:14px"><dt>Retake</dt><dd lang="de">Hörtest 2 · Hörverstehen</dd><dt>Slot</dt><dd id="rt-slot">Sat 20 Dec · 12:00 · online</dd><dt>Amount</dt><dd class="num" style="color:var(--red);font-size:17px">EGP 500</dd></dl>
+      <span class="lbl">Pay with</span>
+      <div class="pm4">
+        <label><input type="radio" name="rtpm" value="Card" checked>Card</label>
+        <label><input type="radio" name="rtpm" value="Vodafone Cash">Vodafone Cash</label>
+        <label><input type="radio" name="rtpm" value="InstaPay">InstaPay</label>
+        <label><input type="radio" name="rtpm" value="Fawry">Fawry</label>
+      </div>
+      <p class="small muted" style="margin-top:10px">Demo payment · no real money moves. The seat is held for 48 hours if you pay later by link.</p>
+    </div>
+    <div class="modal-b hidden" data-rt="3">
+      <div class="alert ok"><span>✓</span><div><b>Retake booked and paid.</b> Receipt RC-26-10517 · EGP 500 · <span id="rt-pm">Card</span>. <span id="rt-when">Sat 20 Dec · 12:00 · online</span>. It is in your calendar and your Payments page.</div></div>
+    </div>
+    <div class="modal-f">
+      <button class="btn ghost" id="rt-link">Send me a payment link instead</button>
+      <button class="btn ghost" id="rt-back" data-close>Cancel</button>
+      <button class="btn red" id="rt-next">Continue to payment</button>
+    </div>
+  </div>
+</div>
 
 <!-- Quiz 3 details -->
 <div class="overlay" id="q3-modal" role="dialog" aria-modal="true" aria-labelledby="q3-title">
@@ -211,11 +298,48 @@
     var b = e.target.closest(".seg button");
     if (!b) return;
     b.parentNode.querySelectorAll("button").forEach(function (x) { x.classList.toggle("on", x === b); });
-    count.textContent = body.querySelectorAll(".seg button.on").length + " of 7 answered";
+    count.textContent = body.querySelectorAll(".seg button.on").length + " of 11 answered";
   });
+  // retake: choose a slot, then pay EGP 500
+  var rtStep = 1, rtNext = document.getElementById("rt-next"), rtBack = document.getElementById("rt-back"), rtLink = document.getElementById("rt-link");
+  function rt(n) {
+    rtStep = n;
+    document.querySelectorAll("[data-rt]").forEach(function (p) { p.classList.toggle("hidden", +p.dataset.rt !== n); });
+    document.getElementById("rt-step").textContent = n === 3 ? "Done" : "Step " + n + " of 2";
+    rtNext.textContent = n === 1 ? "Continue to payment" : n === 2 ? "Pay EGP 500" : "Close";
+    rtBack.textContent = n === 3 ? "Back" : "Cancel";
+    rtBack.classList.toggle("hidden", n === 3);
+    rtLink.classList.toggle("hidden", n !== 2);
+  }
+  function booked(paidHow) {
+    var slot = document.querySelector('input[name="rts"]:checked').value, row = document.getElementById("retake-row");
+    row.querySelector(".st").innerHTML = paidHow ? '<span class="pill ok">Retake booked</span>' : '<span class="pill warn">Retake held · link sent</span>';
+    row.querySelector(".act").innerHTML = '<span class="small muted">' + slot.split(" · ").slice(0, 2).join(" · ") + "</span>";
+  }
+  rtNext.addEventListener("click", function () {
+    if (rtStep === 1) { document.getElementById("rt-slot").textContent = document.querySelector('input[name="rts"]:checked').value; rt(2); return; }
+    if (rtStep === 2) {
+      var pm = document.querySelector('input[name="rtpm"]:checked').value;
+      rtNext.disabled = true; rtNext.textContent = "Processing …";
+      setTimeout(function () {
+        rtNext.disabled = false;
+        document.getElementById("rt-pm").textContent = pm;
+        document.getElementById("rt-when").textContent = document.querySelector('input[name="rts"]:checked').value;
+        booked(true); rt(3);
+        DFAtoast("Retake paid · EGP 500 by " + pm + " · receipt RC-26-10517", "ok");
+      }, 900);
+      return;
+    }
+    DFAclose();
+  });
+  rtLink.addEventListener("click", function () {
+    booked(false); DFAclose();
+    DFAtoast("Payment link for EGP 500 sent to WhatsApp 010 2345 6781 · valid 48 hours", "ok");
+  });
+  document.addEventListener("click", function (e) { if (e.target.closest('[data-open="retake-modal"]')) rt(1); }, true);
   document.getElementById("survey-send").addEventListener("click", function () {
     var n = body.querySelectorAll(".seg button.on").length;
-    body.innerHTML = '<div class="alert ok" style="margin-top:12px"><div><b>Danke, Youssef! · شكرًا</b> Your rating (' + n + ' of 7 questions) was sent anonymously. Your results stay open either way.</div></div>';
+    body.innerHTML = '<div class="alert ok" style="margin-top:12px"><div><b>Danke, Youssef! · شكرًا</b> Your rating (' + n + ' of 11 questions) was sent anonymously. Your results stay open either way.</div></div>';
     DFAtoast("Thank you for rating your course", "ok");
   });
 })();

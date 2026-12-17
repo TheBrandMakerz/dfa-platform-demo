@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Follow-up · DFA demo</title>
+<title>Leads &amp; follow-up · DFA demo</title>
 <link rel="icon" href="../assets/img/dfa-logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,26 +20,41 @@
   .tl li.r::before { border-color: var(--red); }
   .tl li.o::before { border-color: var(--ok); }
   .tl small { display: block; color: var(--muted); font-size: 12px; }
+  .q { display: inline-flex; align-items: center; gap: 6px; font-variant-numeric: tabular-nums; font-weight: 600; }
   .heat { display: inline-flex; gap: 2px; }
-  .heat i { width: 8px; height: 14px; border-radius: 2px; background: var(--soft); }
+  .heat i { width: 7px; height: 14px; border-radius: 2px; background: var(--soft); }
   .heat.h1 i:nth-child(-n+1), .heat.h2 i:nth-child(-n+2), .heat.h3 i:nth-child(-n+3) { background: var(--red); }
+  .heat.h3 i { background: var(--ok) !important; }
+  .heat.h2 i:nth-child(-n+2) { background: var(--gold); }
+  .k5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .typ { font-size: 11.5px; font-weight: 600; border-radius: 4px; padding: 1px 6px; background: var(--soft); }
+  .typ.c { background: var(--ink); color: var(--gold); }
   #t-leads tbody tr { cursor: pointer; }
-  #t-leads td:nth-child(4), #t-leads td:nth-child(8), #t-leads td:nth-child(9) { white-space: normal; min-width: 120px; }
+  #t-leads td:nth-child(5), #t-leads td:nth-child(9), #t-leads td:nth-child(10) { white-space: normal; min-width: 112px; }
+  #t-leads td:nth-child(2) { white-space: normal; min-width: 150px; }
+  .sm-tbl th, .sm-tbl td { padding: 8px 10px; }
+  .wa-line { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; display: flex; gap: 10px; align-items: center; }
+  .wa-line + .wa-line { margin-top: 8px; }
+  .wa-line .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--ok); flex: none; }
+  .wa-line small { display: block; color: var(--muted); font-size: 12px; line-height: 1.4; }
+  .rr li { font-size: 13px; }
+  .rr .bar { width: 90px; }
 </style>
 </head>
-<body data-app="admin" data-page="leads" data-root="../" data-title="Follow-up" data-crumbs="Today · Leads pipeline · Giza branch">
+<body data-app="admin" data-page="leads" data-root="../" data-title="Leads &amp; follow-up" data-crumbs="Today · Leads pipeline · Giza + Online">
 
 <template id="top-actions">
-  <button class="btn ghost sm" data-toast="Leads exported to Excel (148 rows)">Export</button>
+  <button class="btn ghost sm" data-toast="Leads exported to Excel (148 rows)">Export to Excel</button>
   <button class="btn red sm" data-open="m-new">+ New lead</button>
 </template>
 
 <main id="content">
 
-  <section class="grid g4" aria-label="Pipeline figures">
+  <section class="grid k5" aria-label="Pipeline figures">
     <div class="kpi danger"><small>To call back today</small><b>12</b><span class="delta down">4 overdue since yesterday</span></div>
     <div class="kpi"><small>New leads this week</small><b>63</b><span class="delta up">▲ 18% · Facebook campaign</span></div>
-    <div class="kpi"><small>Lead → enrolled (30 days)</small><b>34%</b><span class="delta up">▲ 5 pts</span></div>
+    <div class="kpi"><small>Lead → paid (30 days)</small><b>34%</b><span class="delta up">▲ 5 pts</span></div>
+    <div class="kpi"><small>Contracts sent (December)</small><b>41</b><span class="delta">29 signed · 9 waiting · 3 expired</span></div>
     <div class="kpi"><small>Avg. first response</small><b>2 h 10 m</b><span class="delta">Target under 4 h</span></div>
   </section>
 
@@ -48,19 +63,27 @@
       <div class="tabs" id="lead-tabs" role="tablist" style="margin-bottom:0">
         <button class="on" data-st="all">All <span class="cnt">148</span></button>
         <button data-st="new">New <span class="cnt">21</span></button>
-        <button data-st="contacted">Contacted <span class="cnt">38</span></button>
+        <button data-st="contacted">Contacted <span class="cnt">29</span></button>
         <button data-st="test">Test booked <span class="cnt">17</span></button>
+        <button data-st="contract">Contract sent <span class="cnt">9</span></button>
         <button data-st="enrolled">Enrolled <span class="cnt">50</span></button>
         <button data-st="lost">Lost <span class="cnt">22</span></button>
       </div>
     </div>
     <div class="toolbar" style="padding:14px 18px 0">
-      <div class="search"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input placeholder="Search name, mobile, staff" data-filter="t-leads" aria-label="Search leads"></div>
+      <div class="search" style="min-width:210px"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input placeholder="Search name, company, staff" data-filter="t-leads" aria-label="Search leads"></div>
+      <div class="seg" id="type-seg"><button class="on" data-ty="">All</button><button data-ty="ind">Individual</button><button data-ty="corp">Corporate</button></div>
       <span class="small muted">Source</span>
-      <button class="chip on" data-chip>Facebook</button>
-      <button class="chip on" data-chip>WhatsApp</button>
-      <button class="chip on" data-chip>Walk-in</button>
-      <button class="chip on" data-chip>Website</button>
+      <div class="row" style="gap:4px" id="src-chips">
+        <button class="chip on" data-chip data-src="Facebook">Facebook</button>
+        <button class="chip on" data-chip data-src="Instagram">Instagram</button>
+        <button class="chip on" data-chip data-src="TikTok">TikTok</button>
+        <button class="chip on" data-chip data-src="Google">Google</button>
+        <button class="chip on" data-chip data-src="WhatsApp">WhatsApp</button>
+        <button class="chip on" data-chip data-src="Walk-in">Walk-in</button>
+        <button class="chip on" data-chip data-src="Website">Website</button>
+        <button class="chip on" data-chip data-src="Referral">Referral</button>
+      </div>
       <div class="sp row" style="gap:8px">
         <span class="small muted" id="sel-count">0 selected</span>
         <button class="btn sm" data-open="m-assign">Assign</button>
@@ -68,46 +91,89 @@
       </div>
     </div>
     <div class="tbl-wrap">
-      <table class="tbl" id="t-leads">
-        <thead><tr><th><input type="checkbox" class="check" aria-label="Select all" id="sel-all"></th><th>Lead</th><th>Source</th><th>Interested in</th><th>Interest</th><th>Stage</th><th>Assigned to</th><th>Last activity</th><th>Next follow-up</th></tr></thead>
+      <table class="tbl compact" id="t-leads">
+        <thead><tr><th><input type="checkbox" class="check" aria-label="Select all" id="sel-all"></th><th>Lead</th><th>Type</th><th>Source</th><th>Interested in</th><th>Quality</th><th>Stage</th><th>Assigned to</th><th>Last activity</th><th>Next follow-up</th></tr></thead>
         <tbody>
-          <tr data-st="contacted" data-lead="Jana Tamer"><td><input type="checkbox" aria-label="Select"></td><td><div class="person"><span class="avatar">JT</span><b>Jana Tamer</b></div></td><td>Facebook</td><td>A1.1 · evenings</td><td><span class="heat h3"><i></i><i></i><i></i></span></td><td><span class="pill warn">Contacted</span></td><td>Mai Khaled</td><td class="small">Call · today 11:10</td><td><span class="pill bad">Today 16:00</span></td></tr>
-          <tr data-st="new" data-lead="Ahmed Samy"><td><input type="checkbox" aria-label="Select"></td><td><div class="person"><span class="avatar">AS</span><b>Ahmed Samy</b></div></td><td>WhatsApp</td><td>B1 · Goethe B1 in April</td><td><span class="heat h3"><i></i><i></i><i></i></span></td><td><span class="pill plain">New</span></td><td class="muted">Unassigned</td><td class="small">WhatsApp · today 08:52</td><td><span class="pill bad">Today</span></td></tr>
-          <tr data-st="test" data-lead="Rana Magdy"><td><input type="checkbox" aria-label="Select"></td><td><div class="person"><span class="avatar">RM</span><b>Rana Magdy</b></div></td><td>Website</td><td>A1.1 · evenings</td><td><span class="heat h2"><i></i><i></i><i></i></span></td><td><span class="pill gold">Test booked</span></td><td>Mai Khaled</td><td class="small">Test booked · 15 Dec</td><td>Today 12:00 · test</td></tr>
-          <tr data-st="new" data-lead="Nada Sherif"><td><input type="checkbox" aria-label="Select"></td><td><div class="person"><span class="avatar">NS</span><b>Nada Sherif</b></div></td><td>Facebook</td><td>Online · A1</td><td><span class="heat h1"><i></i><i></i><i></i></span></td><td><span class="pill plain">New</span></td><td class="muted">Unassigned</td><td class="small">Form · yesterday 22:41</td><td><span class="pill bad">Overdue</span></td></tr>
-          <tr data-st="contacted" data-lead="Ziad Osama"><td><input type="checkbox" aria-label="Select"></td><td><div class="person"><span class="avatar">ZO</span><b>Ziad Osama</b></div></td><td>Walk-in</td><td>Online · A2</td><td><span class="heat h2"><i></i><i></i><i></i></span></td><td><span class="pill warn">Contacted</span></td><td>Nourhan Adel</td><td class="small">Visit · today 10:55</td><td>Thu 18 Dec</td></tr>
-          <tr data-st="test" data-lead="Farah Essam"><td><input type="checkbox" aria-label="Select"></td><td><div class="person"><span class="avatar">FE</span><b>Farah Essam</b></div></td><td>Facebook</td><td>A1.2 · Saturdays</td><td><span class="heat h3"><i></i><i></i><i></i></span></td><td><span class="pill gold">Test booked</span></td><td>Mai Khaled</td><td class="small">Call · 16 Dec</td><td>Today 15:00 · test</td></tr>
-          <tr data-st="contacted" data-lead="Salma Hany"><td><input type="checkbox" aria-label="Select"></td><td><div class="person"><span class="avatar">SH</span><b>Salma Hany</b></div></td><td>Website</td><td>Prüfungsvorbereitung B2</td><td><span class="heat h2"><i></i><i></i><i></i></span></td><td><span class="pill warn">Contacted</span></td><td>Mai Khaled</td><td class="small">No answer · 16 Dec</td><td><span class="pill bad">Today</span></td></tr>
-          <tr data-st="new" data-lead="Ali Mahmoud"><td><input type="checkbox" aria-label="Select"></td><td><div class="person"><span class="avatar">AM</span><b>Ali Mahmoud</b></div></td><td>WhatsApp</td><td>Konversation</td><td><span class="heat h1"><i></i><i></i><i></i></span></td><td><span class="pill plain">New</span></td><td class="muted">Unassigned</td><td class="small">WhatsApp · today 09:30</td><td><span class="pill bad">Today</span></td></tr>
-          <tr data-st="enrolled" data-lead="Omar Khaled"><td><input type="checkbox" aria-label="Select"></td><td><div class="person"><span class="avatar">OK</span><b>Omar Khaled</b></div></td><td>WhatsApp</td><td>B1.1 · G-109</td><td><span class="heat h3"><i></i><i></i><i></i></span></td><td><span class="pill ok">Enrolled</span></td><td>Mai Khaled</td><td class="small">Paid · today 09:30</td><td class="muted">None</td></tr>
-          <tr data-st="enrolled" data-lead="Youssef Ibrahim"><td><input type="checkbox" aria-label="Select"></td><td><div class="person"><span class="avatar gold">YI</span><b>Youssef Ibrahim</b></div></td><td>Facebook</td><td>A2.1 · G-131 online</td><td><span class="heat h3"><i></i><i></i><i></i></span></td><td><span class="pill ok">Enrolled</span></td><td>Mai Khaled</td><td class="small">Enrolled · 9 Nov</td><td class="muted">None</td></tr>
-          <tr data-st="test" data-lead="Hassan Fathy"><td><input type="checkbox" aria-label="Select"></td><td><div class="person"><span class="avatar">HF</span><b>Hassan Fathy</b></div></td><td>Walk-in</td><td>Prüfungsvorbereitung B2</td><td><span class="heat h3"><i></i><i></i><i></i></span></td><td><span class="pill gold">Test booked</span></td><td>Mai Khaled</td><td class="small">Visit · today 11:35</td><td>Today 13:00 · test</td></tr>
-          <tr data-st="lost" data-lead="Seif Amr"><td><input type="checkbox" aria-label="Select"></td><td><div class="person"><span class="avatar">SA</span><b>Seif Amr</b></div></td><td>WhatsApp</td><td>A1.2 transfer</td><td><span class="heat h1"><i></i><i></i><i></i></span></td><td><span class="pill bad">Lost · price</span></td><td>Mai Khaled</td><td class="small">Call · today 12:30</td><td>Mon 5 Jan · offer</td></tr>
-          <tr data-st="test" data-lead="Kareem Ashraf"><td><input type="checkbox" aria-label="Select"></td><td><div class="person"><span class="avatar">KA</span><b>Kareem Ashraf</b></div></td><td>Website</td><td>Online · B1</td><td><span class="heat h2"><i></i><i></i><i></i></span></td><td><span class="pill gold">Test booked</span></td><td>Nourhan Adel</td><td class="small">Link sent · 16 Dec</td><td>Today 15:00 · online test</td></tr>
-          <tr data-st="lost" data-lead="Mohamed Lotfy"><td><input type="checkbox" aria-label="Select"></td><td><div class="person"><span class="avatar">ML</span><b>Mohamed Lotfy</b></div></td><td>Facebook</td><td>A1 · Heliopolis</td><td><span class="heat h1"><i></i><i></i><i></i></span></td><td><span class="pill bad">Lost · moved away</span></td><td>Mai Khaled</td><td class="small">Call · 10 Dec</td><td class="muted">None</td></tr>
+          <tr data-st="contacted" data-ty="ind" data-q="78"><td><input type="checkbox" aria-label="Select"></td><td><div class="person"><span class="avatar">JT</span><b>Jana Tamer</b></div></td><td><span class="typ">Individual</span></td><td>Facebook</td><td>A1.1 · evenings</td><td><span class="q">78 <span class="heat h3"><i></i><i></i><i></i></span></span></td><td><span class="pill warn">Contacted</span></td><td>Aya Hamdy</td><td class="small">Call · today 11:10</td><td><span class="pill bad">Today 16:00</span></td></tr>
+          <tr data-st="new" data-ty="ind" data-q="81"><td><input type="checkbox" aria-label="Select"></td><td><div class="person"><span class="avatar">AS</span><b>Ahmed Samy</b></div></td><td><span class="typ">Individual</span></td><td>WhatsApp</td><td>B1 · Goethe B1 in April</td><td><span class="q">81 <span class="heat h3"><i></i><i></i><i></i></span></span></td><td><span class="pill plain">New</span></td><td class="muted">Unassigned</td><td class="small">WhatsApp · today 08:52</td><td><span class="pill bad">Today</span></td></tr>
+          <tr data-st="contract" data-ty="corp" data-q="92"><td><input type="checkbox" aria-label="Select"></td><td><div class="person"><span class="avatar ink">NH</span><div><b>Nilecare Hospitals</b><div class="small muted">Dina Farouk · HR</div></div></div></td><td><span class="typ c">Corporate</span></td><td>Referral</td><td>B1.1 in-house · 12 nurses</td><td><span class="q">92 <span class="heat h3"><i></i><i></i><i></i></span></span></td><td><span class="pill gold">Contract sent</span></td><td>Aya Hamdy</td><td class="small">Contract · today 09:20</td><td><span class="pill bad">Today 16:00</span></td></tr>
+          <tr data-st="test" data-ty="ind" data-q="64"><td><input type="checkbox" aria-label="Select"></td><td><div class="person"><span class="avatar">RM</span><b>Rana Magdy</b></div></td><td><span class="typ">Individual</span></td><td>Website</td><td>A1.1 · evenings</td><td><span class="q">64 <span class="heat h2"><i></i><i></i><i></i></span></span></td><td><span class="pill gold">Test booked</span></td><td>Kareem Lotfy</td><td class="small">Test booked · 15 Dec</td><td>Today 12:00 · test</td></tr>
+          <tr data-st="new" data-ty="ind" data-q="35"><td><input type="checkbox" aria-label="Select"></td><td><div class="person"><span class="avatar">NS</span><b>Nada Sherif</b></div></td><td><span class="typ">Individual</span></td><td>Instagram</td><td>Online · A1</td><td><span class="q">35 <span class="heat h1"><i></i><i></i><i></i></span></span></td><td><span class="pill plain">New</span></td><td class="muted">Unassigned</td><td class="small">Form · yesterday 22:41</td><td><span class="pill bad">Overdue</span></td></tr>
+          <tr data-st="contacted" data-ty="ind" data-q="58"><td><input type="checkbox" aria-label="Select"></td><td><div class="person"><span class="avatar">ZO</span><b>Ziad Osama</b></div></td><td><span class="typ">Individual</span></td><td>Walk-in</td><td>Online · A2</td><td><span class="q">58 <span class="heat h2"><i></i><i></i><i></i></span></span></td><td><span class="pill warn">Contacted</span></td><td>Nesma Ali</td><td class="small">Visit · today 10:55</td><td>Thu 18 Dec</td></tr>
+          <tr data-st="test" data-ty="ind" data-q="74"><td><input type="checkbox" aria-label="Select"></td><td><div class="person"><span class="avatar">FE</span><b>Farah Essam</b></div></td><td><span class="typ">Individual</span></td><td>TikTok</td><td>A1.2 · Saturdays</td><td><span class="q">74 <span class="heat h3"><i></i><i></i><i></i></span></span></td><td><span class="pill gold">Test booked</span></td><td>Kareem Lotfy</td><td class="small">Call · 16 Dec</td><td>Today 15:00 · test</td></tr>
+          <tr data-st="contract" data-ty="ind" data-q="85"><td><input type="checkbox" aria-label="Select"></td><td><div class="person"><span class="avatar">MS</span><b>Mohab Sameh</b></div></td><td><span class="typ">Individual</span></td><td>Google</td><td>B1.1 · Giza evenings</td><td><span class="q">85 <span class="heat h3"><i></i><i></i><i></i></span></span></td><td><span class="pill gold">Contract sent</span></td><td>Kareem Lotfy</td><td class="small">Contract · 16 Dec</td><td>Thu 18 Dec · signature</td></tr>
+          <tr data-st="contacted" data-ty="corp" data-q="70"><td><input type="checkbox" aria-label="Select"></td><td><div class="person"><span class="avatar ink">KS</span><div><b>Kemet Software</b><div class="small muted">Mona Fikry · People ops</div></div></div></td><td><span class="typ c">Corporate</span></td><td>Website</td><td>Online A1.2 · 6 staff</td><td><span class="q">70 <span class="heat h3"><i></i><i></i><i></i></span></span></td><td><span class="pill warn">Contacted</span></td><td>Aya Hamdy</td><td class="small">Call · 15 Dec</td><td>Sat 20 Dec · proposal</td></tr>
+          <tr data-st="contacted" data-ty="ind" data-q="55"><td><input type="checkbox" aria-label="Select"></td><td><div class="person"><span class="avatar">SH</span><b>Salma Hany</b></div></td><td><span class="typ">Individual</span></td><td>Website</td><td>Prüfungsvorbereitung B2</td><td><span class="q">55 <span class="heat h2"><i></i><i></i><i></i></span></span></td><td><span class="pill warn">Contacted</span></td><td>Nesma Ali</td><td class="small">No answer · 16 Dec</td><td><span class="pill bad">Today</span></td></tr>
+          <tr data-st="new" data-ty="ind" data-q="38"><td><input type="checkbox" aria-label="Select"></td><td><div class="person"><span class="avatar">AM</span><b>Ali Mahmoud</b></div></td><td><span class="typ">Individual</span></td><td>WhatsApp</td><td>Konversation</td><td><span class="q">38 <span class="heat h1"><i></i><i></i><i></i></span></span></td><td><span class="pill plain">New</span></td><td>Nesma Ali <span class="small muted">· auto</span></td><td class="small">WhatsApp · today 09:30</td><td><span class="pill bad">Today</span></td></tr>
+          <tr data-st="contacted" data-ty="corp" data-q="88"><td><input type="checkbox" aria-label="Select"></td><td><div class="person"><span class="avatar ink">MC</span><div><b>Misr Contact Center</b><div class="small muted">Sherine Kamal · Recruiting</div></div></div></td><td><span class="typ c">Corporate</span></td><td>Referral</td><td>4 × B1 groups · 48 staff</td><td><span class="q">88 <span class="heat h3"><i></i><i></i><i></i></span></span></td><td><span class="pill warn">Proposal sent</span></td><td>Aya Hamdy</td><td class="small">Proposal · 2 Dec</td><td><span class="pill bad">Overdue</span></td></tr>
+          <tr data-st="contract" data-ty="ind" data-q="66"><td><input type="checkbox" aria-label="Select"></td><td><div class="person"><span class="avatar">KA</span><b>Kareem Ashraf</b></div></td><td><span class="typ">Individual</span></td><td>Google</td><td>Online · B1</td><td><span class="q">66 <span class="heat h2"><i></i><i></i><i></i></span></span></td><td><span class="pill gold">Contract sent</span></td><td>Nesma Ali</td><td class="small">Link sent · 16 Dec</td><td>Thu 18 Dec 09:00 · link expires</td></tr>
+          <tr data-st="test" data-ty="ind" data-q="80"><td><input type="checkbox" aria-label="Select"></td><td><div class="person"><span class="avatar">HF</span><b>Hassan Fathy</b></div></td><td><span class="typ">Individual</span></td><td>Walk-in</td><td>Prüfungsvorbereitung B2</td><td><span class="q">80 <span class="heat h3"><i></i><i></i><i></i></span></span></td><td><span class="pill gold">Test booked</span></td><td>Mai Khaled</td><td class="small">Visit · today 11:35</td><td>Today 13:00 · test</td></tr>
+          <tr data-st="enrolled" data-ty="ind" data-q="90"><td><input type="checkbox" aria-label="Select"></td><td><div class="person"><span class="avatar">OK</span><b>Omar Khaled</b></div></td><td><span class="typ">Individual</span></td><td>WhatsApp</td><td>B1.1 · G-109</td><td><span class="q">90 <span class="heat h3"><i></i><i></i><i></i></span></span></td><td><span class="pill ok">Enrolled</span></td><td>Kareem Lotfy</td><td class="small">Paid · today 09:30</td><td class="muted">None</td></tr>
+          <tr data-st="enrolled" data-ty="ind" data-q="88"><td><input type="checkbox" aria-label="Select"></td><td><div class="person"><span class="avatar gold">YI</span><b>Youssef Ibrahim</b></div></td><td><span class="typ">Individual</span></td><td>Facebook</td><td>A2.1 · G-131 online</td><td><span class="q">88 <span class="heat h3"><i></i><i></i><i></i></span></span></td><td><span class="pill ok">Enrolled</span></td><td>Nesma Ali</td><td class="small">Enrolled · 9 Nov</td><td class="muted">None</td></tr>
+          <tr data-st="lost" data-ty="ind" data-q="30"><td><input type="checkbox" aria-label="Select"></td><td><div class="person"><span class="avatar">SA</span><b>Seif Amr</b></div></td><td><span class="typ">Individual</span></td><td>WhatsApp</td><td>A1.2 transfer</td><td><span class="q">30 <span class="heat h1"><i></i><i></i><i></i></span></span></td><td><span class="pill bad">Lost · price</span></td><td>Kareem Lotfy</td><td class="small">Call · today 12:30</td><td>Mon 5 Jan · offer</td></tr>
+          <tr data-st="lost" data-ty="corp" data-q="41"><td><input type="checkbox" aria-label="Select"></td><td><div class="person"><span class="avatar ink">SP</span><div><b>Saqqara Pharma</b><div class="small muted">HR department</div></div></div></td><td><span class="typ c">Corporate</span></td><td>Google</td><td>A1 group · 10 staff</td><td><span class="q">41 <span class="heat h1"><i></i><i></i><i></i></span></span></td><td><span class="pill bad">On hold · budget</span></td><td>Kareem Lotfy</td><td class="small">Call · 3 Dec</td><td>Thu 15 Jan</td></tr>
         </tbody>
       </table>
     </div>
-    <div class="card-f"><span class="small muted" id="lead-shown">Showing 14 of 148 · sorted by next follow-up</span><div class="sp row" style="gap:6px"><button class="btn ghost sm" data-toast="Page 1 of 11">‹</button><button class="btn ghost sm" data-toast="Page 2 of 11">›</button></div></div>
+    <div class="card-f"><span class="small muted" id="lead-shown">Showing 18 of 148 · sorted by next follow-up · quality score = fit + interest + response (0 – 100)</span><div class="sp row" style="gap:6px"><button class="btn ghost sm" data-toast="Page 1 of 9">‹</button><button class="btn ghost sm" data-toast="Page 2 of 9">›</button></div></div>
+  </section>
+
+  <section class="grid g-main">
+    <!-- Social media performance -->
+    <div class="card">
+      <div class="card-h"><h3>Leads by channel · last 30 days</h3><span class="pill plain">Ad spend from Meta, TikTok and Google</span><button class="sp btn ghost sm" data-toast="Exported channel-performance-Dec-2026.xlsx">Export to Excel</button></div>
+      <div class="tbl-wrap">
+        <table class="tbl sm-tbl">
+          <thead><tr><th>Channel</th><th class="r">Spend (EGP)</th><th class="r">Leads</th><th class="r">Per lead</th><th class="r">Paid</th><th>Lead → paid</th><th class="r">Per student</th></tr></thead>
+          <tbody>
+            <tr><td><b>Facebook</b></td><td class="r num">14,300</td><td class="r num">52</td><td class="r num">275</td><td class="r num">15</td><td><div class="row" style="gap:8px;flex-wrap:nowrap"><div class="bar" style="width:50px"><i style="width:29%"></i></div><span class="num small">29%</span></div></td><td class="r num">953</td></tr>
+            <tr><td><b>Instagram</b></td><td class="r num">7,400</td><td class="r num">21</td><td class="r num">352</td><td class="r num">5</td><td><div class="row" style="gap:8px;flex-wrap:nowrap"><div class="bar" style="width:50px"><i style="width:24%"></i></div><span class="num small">24%</span></div></td><td class="r num">1,480</td></tr>
+            <tr><td><b>TikTok</b></td><td class="r num">4,100</td><td class="r num">9</td><td class="r num">456</td><td class="r num">1</td><td><div class="row" style="gap:8px;flex-wrap:nowrap"><div class="bar red" style="width:50px"><i style="width:11%"></i></div><span class="num small">11%</span></div></td><td class="r num" style="color:var(--bad)">4,100</td></tr>
+            <tr><td><b>Google</b></td><td class="r num">6,000</td><td class="r num">12</td><td class="r num">500</td><td class="r num">4</td><td><div class="row" style="gap:8px;flex-wrap:nowrap"><div class="bar" style="width:50px"><i style="width:33%"></i></div><span class="num small">33%</span></div></td><td class="r num">1,500</td></tr>
+            <tr><td><b>WhatsApp</b><div class="small muted">click-to-chat ads</div></td><td class="r num">3,600</td><td class="r num">24</td><td class="r num">150</td><td class="r num">10</td><td><div class="row" style="gap:8px;flex-wrap:nowrap"><div class="bar ok" style="width:50px"><i style="width:42%"></i></div><span class="num small">42%</span></div></td><td class="r num" style="color:var(--ok)">360</td></tr>
+            <tr class="muted"><td>Walk-in · Website · Referral</td><td class="r num">0</td><td class="r num">30</td><td class="r num">0</td><td class="r num">15</td><td><div class="row" style="gap:8px;flex-wrap:nowrap"><div class="bar ok" style="width:50px"><i style="width:50%"></i></div><span class="num small">50%</span></div></td><td class="r num">0</td></tr>
+          </tbody>
+          <tfoot><tr><td><b>Total</b></td><td class="r num"><b>35,400</b></td><td class="r num"><b>148</b></td><td class="r num"><b>239</b></td><td class="r num"><b>50</b></td><td><b class="num small">34%</b></td><td class="r num"><b>708</b></td></tr></tfoot>
+        </table>
+      </div>
+      <div class="alert info small" style="margin-top:12px"><span>ⓘ</span><div>WhatsApp ads bring the cheapest students (EGP 360 each). Average lead quality: Google 68, WhatsApp 66, Facebook 61, TikTok 43 (1 paid out of 9).</div></div>
+    </div>
+
+    <!-- Distribution -->
+    <div class="card">
+      <div class="card-h"><h3>Lead distribution · LC team</h3></div>
+      <div class="seg" id="dist-mode" style="margin-bottom:12px"><button class="on" data-m="rr">Round-robin</button><button data-m="man">Manual</button></div>
+      <p class="small muted" id="dist-note" style="margin-bottom:10px">New leads go to the next consultant in turn. Next in line: <b style="color:var(--ink)">Kareem Lotfy</b>.</p>
+      <ul class="list-plain rr">
+        <li><span class="avatar gold">AH</span><div><b>Aya Hamdy</b><div class="small muted">Corporate desk · 31 open</div></div><div class="sp bar"><i style="width:89%"></i></div><label class="check small"><input type="checkbox" checked> In rotation</label></li>
+        <li><span class="avatar">KL</span><div><b>Kareem Lotfy</b><div class="small muted">Giza · 27 open</div></div><div class="sp bar"><i style="width:77%"></i></div><label class="check small"><input type="checkbox" checked> In rotation</label></li>
+        <li><span class="avatar">NA</span><div><b>Nesma Ali</b><div class="small muted">Online · 24 open</div></div><div class="sp bar"><i style="width:69%"></i></div><label class="check small"><input type="checkbox" checked> In rotation</label></li>
+      </ul>
+      <div class="divider"></div>
+      <span class="lbl">Rules</span>
+      <label class="check small" style="display:flex;margin-bottom:6px"><input type="checkbox" checked> Corporate leads always go to Aya Hamdy</label>
+      <label class="check small" style="display:flex;margin-bottom:6px"><input type="checkbox" checked> Online leads prefer Nesma Ali</label>
+      <label class="check small" style="display:flex;margin-bottom:6px"><input type="checkbox" checked> Skip consultants on leave (from HR)</label>
+      <label class="check small" style="display:flex;margin-bottom:12px"><input type="checkbox" checked> Max 35 open leads per consultant</label>
+      <button class="btn sm" data-toast="Distribution rules saved" data-toast-type="ok">Save rules</button>
+    </div>
   </section>
 
   <section class="grid g3">
     <div class="card">
-      <div class="card-h"><h3>Leads by source</h3><span class="sp small muted">Last 30 days</span></div>
-      <div class="stack">
-        <div><div class="row small"><span>Facebook</span><b class="sp num">71 · 29% enrolled</b></div><div class="bar"><i style="width:48%"></i></div></div>
-        <div><div class="row small"><span>WhatsApp</span><b class="sp num">38 · 42% enrolled</b></div><div class="bar"><i style="width:26%"></i></div></div>
-        <div><div class="row small"><span>Walk-in</span><b class="sp num">24 · 58% enrolled</b></div><div class="bar gold"><i style="width:16%"></i></div></div>
-        <div><div class="row small"><span>Website</span><b class="sp num">15 · 33% enrolled</b></div><div class="bar"><i style="width:10%"></i></div></div>
-      </div>
+      <div class="card-h"><h3>WhatsApp lines</h3><span class="sp pill ok">2 connected</span></div>
+      <div class="wa-line"><span class="dot"></span><div><b>LC line · 011 2777 3400</b><small>Unknown numbers → new lead, given out by round-robin. 6 unread · reply median 9 min.</small></div><button class="btn ghost sm sp" data-toast="LC inbox opened">Open</button></div>
+      <div class="wa-line"><span class="dot"></span><div><b>Operations line · 010 0555 1100</b><small>Known students → saved on their profile and sent to their group leader. 11 unread.</small></div><button class="btn ghost sm sp" data-toast="Operations inbox opened">Open</button></div>
+      <p class="small muted" style="margin-top:10px">Both lines are WhatsApp Business API numbers. Chats stay with DFA when a staff member leaves.</p>
     </div>
     <div class="card">
-      <div class="card-h"><h3>Staff follow-up</h3><span class="sp small muted">This week</span></div>
+      <div class="card-h"><h3>LC team follow-up</h3><span class="sp small muted">This week</span></div>
       <ul class="list-plain">
-        <li><span class="avatar">MK</span><div><b>Mai Khaled</b><div class="small muted">84 calls · 19 tests booked</div></div><span class="sp pill ok">On track</span></li>
-        <li><span class="avatar ink">NA</span><div><b>Nourhan Adel</b><div class="small muted">22 calls · 6 tests booked</div></div><span class="sp pill ok">On track</span></li>
-        <li><span class="avatar">HR</span><div><b>Heba Ramadan</b><div class="small muted">Nasr City · 41 calls</div></div><span class="sp pill warn">7 overdue</span></li>
+        <li><span class="avatar gold">AH</span><div><b>Aya Hamdy</b><div class="small muted">71 calls · 14 tests · 11 contracts</div></div><span class="sp pill ok">On track</span></li>
+        <li><span class="avatar">KL</span><div><b>Kareem Lotfy</b><div class="small muted">58 calls · 9 tests · 6 contracts</div></div><span class="sp pill warn">11 overdue</span></li>
+        <li><span class="avatar">NA</span><div><b>Nesma Ali</b><div class="small muted">64 calls · 12 tests · 7 contracts</div></div><span class="sp pill ok">On track</span></li>
       </ul>
+      <a class="btn ghost sm" href="performance.html" style="margin-top:8px">Team performance</a>
     </div>
     <div class="card">
       <div class="card-h"><h3>Why leads were lost</h3><span class="sp small muted">22 this month</span></div>
@@ -130,19 +196,26 @@
     <button class="x" data-close aria-label="Close">×</button>
   </div>
   <div class="modal-b">
-    <div class="row" style="margin-bottom:14px">
-      <span class="pill warn">Contacted</span><span class="pill plain">Interest: high</span><span class="pill plain">Assigned: Mai Khaled</span>
+    <div class="row" style="margin-bottom:14px" id="dl-pills">
+      <span class="pill warn">Contacted</span><span class="pill plain">Individual</span><span class="pill plain">Assigned: Aya Hamdy</span>
+    </div>
+    <div class="card" style="background:var(--paper);margin-bottom:16px;padding:12px 14px">
+      <div class="row" style="margin-bottom:6px"><b>Quality score</b><b class="sp num" id="dl-q" style="font-size:20px">78</b><span class="small muted">/ 100</span></div>
+      <div class="bar gold" style="margin-bottom:8px"><i id="dl-qbar" style="width:78%"></i></div>
+      <div class="small muted">Fit (level and time available) 30 / 35 · interest 28 / 35 · response speed 20 / 30</div>
     </div>
     <dl class="dl" style="margin-bottom:16px">
       <dt>Mobile</dt><dd class="num">010 6643 1189</dd>
-      <dt>Interested in</dt><dd>A1.1 · evenings · Giza</dd>
+      <dt>Interested in</dt><dd id="dl-int">A1.1 · evenings · Giza</dd>
       <dt>Next follow-up</dt><dd>Today 16:00 · call back</dd>
+      <dt>Contract</dt><dd id="dl-ct">Not sent yet</dd>
       <dt>Campaign</dt><dd>“Deutsch ab Januar” · Facebook, Dec</dd>
     </dl>
     <div class="row" style="margin-bottom:18px">
       <button class="btn sm" data-toast="Calling 010 6643 1189 from desk phone…">Call</button>
-      <button class="btn ghost sm" data-toast="WhatsApp chat opened">WhatsApp</button>
+      <button class="btn ghost sm" data-toast="WhatsApp chat opened on the LC line">WhatsApp</button>
       <a class="btn ghost sm" href="reception.html">Book placement test</a>
+      <button class="btn ghost sm" data-toast="Contract and payment link sent by WhatsApp · valid 48 h" data-toast-type="ok">Send contract</button>
       <button class="btn ghost sm" data-toast="Lead marked as lost · reason: price">Mark lost</button>
     </div>
 
@@ -158,10 +231,10 @@
 
     <div class="lbl">Timeline</div>
     <ul class="tl">
-      <li class="g"><b>Call · answered</b> — asked about evening A1.1, wants to start in January.<small>Today 11:10 · Mai Khaled</small></li>
-      <li><b>WhatsApp sent</b> — price list and January groups.<small>13 Dec 18:20 · Mai Khaled</small></li>
-      <li class="r"><b>Call · no answer</b><small>12 Dec 14:05 · Mai Khaled</small></li>
-      <li><b>Assigned to Mai Khaled</b> by Nourhan Adel<small>11 Dec 21:10</small></li>
+      <li class="g"><b>Call · answered</b> — asked about evening A1.1, wants to start in January.<small>Today 11:10 · Aya Hamdy</small></li>
+      <li><b>WhatsApp sent</b> — price list and January groups.<small>13 Dec 18:20 · Aya Hamdy · LC line</small></li>
+      <li class="r"><b>Call · no answer</b><small>12 Dec 14:05 · Aya Hamdy</small></li>
+      <li><b>Assigned to Aya Hamdy</b> by round-robin<small>11 Dec 20:47 · automatic</small></li>
       <li class="o"><b>Lead created</b> from Facebook form “Deutsch ab Januar”<small>11 Dec 20:47 · automatic</small></li>
     </ul>
   </div>
@@ -172,12 +245,12 @@
   <div class="modal">
     <div class="modal-h"><h3 id="m-assign-t">Assign leads</h3><button class="x" data-close aria-label="Close">×</button></div>
     <div class="modal-b">
-      <p class="small muted" style="margin-bottom:12px">Select leads in the table with the checkboxes, or assign all 3 unassigned new leads.</p>
-      <label class="field"><span>Assign to</span><select class="input"><option>Mai Khaled · Reception, Giza (31 open)</option><option>Nourhan Adel · Branch manager, Giza (9 open)</option><option>Heba Ramadan · Reception, Nasr City (44 open)</option></select></label>
+      <p class="small muted" style="margin-bottom:12px">Select leads in the table with the checkboxes, or assign the 2 unassigned new leads.</p>
+      <label class="field"><span>Assign to</span><select class="input"><option>Round-robin · next: Kareem Lotfy</option><option>Aya Hamdy · LC, corporate desk (31 open)</option><option>Kareem Lotfy · LC, Giza (27 open)</option><option>Nesma Ali · LC, Online (24 open)</option><option>Mai Khaled · Reception, Giza (walk-ins)</option></select></label>
       <label class="field"><span>First follow-up</span><select class="input"><option>Within 2 hours</option><option>Today before 18:00</option><option>Tomorrow morning</option></select></label>
       <label class="check"><input type="checkbox" checked> Notify by WhatsApp</label>
     </div>
-    <div class="modal-f"><button class="btn ghost" data-close>Cancel</button><button class="btn" data-toast="Leads assigned to Mai Khaled" data-toast-type="ok" data-close-after>Assign</button></div>
+    <div class="modal-f"><button class="btn ghost" data-close>Cancel</button><button class="btn" data-toast="Leads assigned · consultants notified" data-toast-type="ok" data-close-after>Assign</button></div>
   </div>
 </div>
 
@@ -186,28 +259,51 @@
   <div class="modal">
     <div class="modal-h"><h3 id="m-new-t">New lead</h3><button class="x" data-close aria-label="Close">×</button></div>
     <div class="modal-b">
+      <div class="seg" style="margin-bottom:14px" data-tabs><button class="on" data-tab="nl-ind">Individual</button><button data-tab="nl-corp">Corporate</button></div>
       <div class="grid g2">
-        <label class="field"><span>Full name</span><input class="input" placeholder="e.g. Habiba Wael"></label>
+        <label class="field"><span data-pane="nl-ind">Full name</span><span data-pane="nl-corp" class="hidden">Company and contact person</span><input class="input" placeholder="e.g. Habiba Wael"></label>
         <label class="field"><span>Mobile</span><input class="input" placeholder="01X XXXX XXXX"></label>
-        <label class="field"><span>Source</span><select class="input"><option>Facebook</option><option>WhatsApp</option><option>Walk-in</option><option>Website</option><option>Phone call</option></select></label>
-        <label class="field"><span>Interested in</span><select class="input"><option>A1.1 · beginners</option><option>Next level</option><option>Konversation</option><option>Prüfungsvorbereitung</option></select></label>
+        <label class="field"><span>Source</span><select class="input"><option>Facebook</option><option>Instagram</option><option>TikTok</option><option>Google</option><option>WhatsApp</option><option>Walk-in</option><option>Website</option><option>Referral</option></select></label>
+        <label class="field"><span>Interested in</span><select class="input"><option>A1.1 · beginners</option><option>Next level</option><option>Konversation</option><option>Prüfungsvorbereitung</option><option>Corporate group</option></select></label>
       </div>
       <label class="field"><span>Note</span><textarea class="input" placeholder="What did they ask about?"></textarea></label>
+      <p class="small muted">Assigned automatically by round-robin unless you pick someone.</p>
     </div>
-    <div class="modal-f"><button class="btn ghost" data-close>Cancel</button><button class="btn" data-toast="Lead created and assigned to you" data-toast-type="ok" data-close-after>Save lead</button></div>
+    <div class="modal-f"><button class="btn ghost" data-close>Cancel</button><button class="btn" data-toast="Lead created and assigned to Kareem Lotfy (round-robin)" data-toast-type="ok" data-close-after>Save lead</button></div>
   </div>
 </div>
 
 <script src="../assets/js/app.js"></script>
 <script>
 (function () {
-  var tbl = document.getElementById("t-leads");
+  var tbl = document.getElementById("t-leads"), st = "all", ty = "";
+  function srcOn() { return [].map.call(document.querySelectorAll("#src-chips .chip.on"), function (c) { return c.dataset.src; }); }
+  function apply() {
+    var src = srcOn(), n = 0;
+    tbl.querySelectorAll("tbody tr").forEach(function (r) {
+      var show = (st === "all" || r.dataset.st === st) && (!ty || r.dataset.ty === ty) && src.indexOf(r.children[3].textContent.trim()) > -1;
+      r.hidden = !show; if (show) n++;
+    });
+    document.getElementById("lead-shown").textContent = "Showing " + n + " · sorted by next follow-up · quality score = fit + interest + response (0 – 100)";
+  }
   document.getElementById("lead-tabs").addEventListener("click", function (e) {
     var b = e.target.closest("button[data-st]"); if (!b) return;
     this.querySelectorAll("button").forEach(function (x) { x.classList.toggle("on", x === b); });
-    tbl.querySelectorAll("tbody tr").forEach(function (r) { r.hidden = b.dataset.st !== "all" && r.dataset.st !== b.dataset.st; });
-    var n = tbl.querySelectorAll("tbody tr:not([hidden])").length;
-    document.getElementById("lead-shown").textContent = "Showing " + n + " of " + b.querySelector(".cnt").textContent + " · sorted by next follow-up";
+    st = b.dataset.st; apply();
+  });
+  document.getElementById("type-seg").addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    this.querySelectorAll("button").forEach(function (x) { x.classList.toggle("on", x === b); });
+    ty = b.dataset.ty; apply();
+  });
+  document.getElementById("src-chips").addEventListener("click", function () { setTimeout(apply, 0); });
+  document.getElementById("dist-mode").addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    this.querySelectorAll("button").forEach(function (x) { x.classList.toggle("on", x === b); });
+    document.getElementById("dist-note").innerHTML = b.dataset.m === "rr"
+      ? 'New leads go to the next consultant in turn. Next in line: <b style="color:var(--ink)">Kareem Lotfy</b>.'
+      : "New leads wait as Unassigned until a team lead assigns them. Use the Assign button above the table.";
+    window.DFAtoast(b.dataset.m === "rr" ? "Round-robin distribution on" : "Manual distribution on");
   });
   function count() {
     var n = tbl.querySelectorAll("tbody input:checked").length;
@@ -220,10 +316,15 @@
   tbl.addEventListener("click", function (e) {
     if (e.target.closest("input")) { count(); return; }
     var r = e.target.closest("tbody tr"); if (!r) return;
-    var name = r.querySelector("b").textContent;
+    var name = r.querySelector("b").textContent, q = r.dataset.q, corp = r.dataset.ty === "corp";
     document.getElementById("dl-name").textContent = name;
-    document.getElementById("dl-ini").textContent = name.split(" ").map(function (w) { return w[0]; }).join("");
-    document.getElementById("dl-sub").textContent = "Lead · " + r.children[2].textContent + " · " + r.children[3].textContent;
+    document.getElementById("dl-ini").textContent = name.split(" ").map(function (w) { return w[0]; }).join("").slice(0, 2);
+    document.getElementById("dl-sub").textContent = (corp ? "Corporate lead · " : "Lead · ") + r.children[3].textContent + " · " + r.children[4].textContent;
+    document.getElementById("dl-pills").innerHTML = r.children[6].innerHTML + '<span class="pill plain">' + (corp ? "Corporate" : "Individual") + '</span><span class="pill plain">Assigned: ' + r.children[7].textContent.replace(" · auto", "") + "</span>";
+    document.getElementById("dl-q").textContent = q;
+    document.getElementById("dl-qbar").style.width = q + "%";
+    document.getElementById("dl-int").textContent = r.children[4].textContent;
+    document.getElementById("dl-ct").textContent = r.dataset.st === "contract" ? "Sent · waiting for signature" : r.dataset.st === "enrolled" ? "Signed" : "Not sent yet";
     window.DFAopen("d-lead");
   });
 })();

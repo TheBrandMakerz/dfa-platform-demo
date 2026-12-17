@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corporate · DFA demo</title>
+<link rel="icon" href="../assets/img/dfa-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/dfa.css">
+<style>
+  .co { width: 32px; height: 32px; border-radius: 8px; display: inline-grid; place-items: center; font-size: 11.5px; font-weight: 600; background: var(--soft); flex: none; }
+  .co.p { background: var(--ink); color: var(--gold); }
+  #t-co tbody tr { cursor: pointer; }
+  #t-co td.wrap { min-width: 150px; }
+  .hb { display: grid; grid-template-columns: 130px minmax(0, 1fr) 90px; gap: 10px; align-items: center; font-size: 13px; padding: 5px 0; }
+  .hb .bar { height: 12px; }
+  .sug .basis { display: block; font-size: 11.5px; color: var(--muted); margin-bottom: 8px; }
+  .tl { list-style: none; margin: 0; padding: 0; position: relative; }
+  .tl::before { content: ""; position: absolute; top: 6px; bottom: 6px; inset-inline-start: 11px; width: 2px; background: var(--line); }
+  .tl li { position: relative; padding-inline-start: 34px; padding-bottom: 14px; font-size: 13.5px; }
+  .tl li::before { content: ""; position: absolute; inset-inline-start: 5px; top: 4px; width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 3px solid var(--ink); }
+  .tl li.g::before { border-color: var(--gold); }
+  .tl li.o::before { border-color: var(--ok); }
+  .tl small { display: block; color: var(--muted); font-size: 12px; }
+</style>
+</head>
+<body data-app="admin" data-page="corporate" data-root="../" data-title="Corporate relations" data-crumbs="Management · companies, partners and corporate groups">
+
+<template id="top-actions">
+  <button class="btn ghost sm" data-toast="Exported corporate-accounts-2026.xlsx (38 companies)">Export to Excel</button>
+  <button class="btn red sm" data-open="m-add">+ Add company</button>
+</template>
+
+<main id="content">
+
+  <section class="grid g4" aria-label="Corporate figures">
+    <div class="kpi"><small>Corporate accounts</small><b>38</b><span class="delta">14 partners · 24 leads</span></div>
+    <div class="kpi"><small>Corporate groups sold in 2026</small><b>17</b><span class="delta up">EGP 1,062,400 · ▲ 31% vs 2025</span></div>
+    <div class="kpi"><small>Open pipeline</small><b>EGP 640,000</b><span class="delta">9 proposals · 3 contracts sent</span></div>
+    <div class="kpi"><small>Students with a known workplace</small><b>214</b><span class="delta">from the Job / Workplace field in profiles</span></div>
+  </section>
+
+  <section class="card">
+    <div class="tabs" data-tabs role="tablist" style="margin-top:-6px">
+      <button class="on" data-tab="p-co">Companies</button>
+      <button data-tab="p-ct">Contacts</button>
+      <button data-tab="p-pt">Partnerships</button>
+      <button data-tab="p-sh">Sales history</button>
+    </div>
+
+    <div data-pane="p-co">
+      <div class="toolbar">
+        <div class="search"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input placeholder="Company, industry, owner" data-filter="t-co" aria-label="Search companies"></div>
+        <div class="seg" id="co-type"><button class="on" data-t="">All</button><button data-t="Partner">Partners</button><button data-t="Lead">Leads</button></div>
+      </div>
+      <div class="tbl-wrap">
+        <table class="tbl compact" id="t-co">
+          <thead><tr><th>Company</th><th>Type</th><th>Stage</th><th class="r">Students at DFA</th><th class="r">Groups</th><th class="r">2026 sales (EGP)</th><th>Owner</th><th>Next step</th></tr></thead>
+          <tbody>
+            <tr data-co="nile" data-t="Partner"><td><div class="person"><span class="co p">NH</span><div><b>Nilecare Hospitals</b><div class="small muted">Healthcare · Giza</div></div></div></td><td><span class="pill ink">Partner</span></td><td><span class="pill warn">Contract sent</span></td><td class="r num">23</td><td class="r num">3</td><td class="r num">172,800</td><td>Aya Hamdy</td><td class="wrap small">Approve 10% discount · today</td></tr>
+            <tr data-co="rhein" data-t="Partner"><td><div class="person"><span class="co p">RA</span><div><b>Rheinwerk Automotive Egypt</b><div class="small muted">Automotive · 6th of October</div></div></div></td><td><span class="pill ink">Partner</span></td><td><span class="pill ok">Group running</span></td><td class="r num">14</td><td class="r num">4</td><td class="r num">201,600</td><td>Aya Hamdy</td><td class="wrap small">Plan B1.1 for 10 Jan</td></tr>
+            <tr data-co="nvu" data-t="Partner"><td><div class="person"><span class="co p">NV</span><div><b>Nile Valley University</b><div class="small muted">University · Giza</div></div></div></td><td><span class="pill ink">Partner</span></td><td><span class="pill ok">Group running</span></td><td class="r num">41</td><td class="r num">1</td><td class="r num">58,800</td><td>Nesma Ali</td><td class="wrap small">Summer intensive proposal</td></tr>
+            <tr data-co="horus" data-t="Partner"><td><div class="person"><span class="co p">HT</span><div><b>Horus Travel</b><div class="small muted">Tourism · Heliopolis</div></div></div></td><td><span class="pill ink">Partner</span></td><td><span class="pill ok">Group running</span></td><td class="r num">5</td><td class="r num">1</td><td class="r num">28,800</td><td>Nesma Ali</td><td class="wrap small">Renew Konversation · Jan</td></tr>
+            <tr data-co="mcc" data-t="Lead"><td><div class="person"><span class="co">MC</span><div><b>Misr Contact Center</b><div class="small muted">German hotline · Nasr City</div></div></div></td><td><span class="pill plain">Lead</span></td><td><span class="pill gold">Proposal sent</span></td><td class="r num">8</td><td class="r num">0</td><td class="r num muted">0</td><td>Aya Hamdy</td><td class="wrap small">Follow up · proposal 2 Dec</td></tr>
+            <tr data-co="kemet" data-t="Lead"><td><div class="person"><span class="co">KS</span><div><b>Kemet Software</b><div class="small muted">IT · Smart Village</div></div></div></td><td><span class="pill plain">Lead</span></td><td><span class="pill plain">Qualified</span></td><td class="r num">6</td><td class="r num">0</td><td class="r num muted">0</td><td>Aya Hamdy</td><td class="wrap small">Send proposal · Sat 20 Dec</td></tr>
+            <tr data-co="delta" data-t="Lead"><td><div class="person"><span class="co">DE</span><div><b>Delta Engineering Consultants</b><div class="small muted">Engineering · Dokki</div></div></div></td><td><span class="pill plain">Lead</span></td><td><span class="pill plain">Meeting held</span></td><td class="r num">9</td><td class="r num">0</td><td class="r num muted">0</td><td>Kareem Lotfy</td><td class="wrap small">Price for evening A2 group</td></tr>
+            <tr data-co="saq" data-t="Lead"><td><div class="person"><span class="co">SP</span><div><b>Saqqara Pharma</b><div class="small muted">Pharma · 10th of Ramadan</div></div></div></td><td><span class="pill plain">Lead</span></td><td><span class="pill bad">On hold</span></td><td class="r num">4</td><td class="r num">0</td><td class="r num muted">0</td><td>Kareem Lotfy</td><td class="wrap small">Budget in Q1 · call 15 Jan</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="small muted" style="margin-top:10px">Showing 8 of 38 · sorted by 2026 sales</div>
+    </div>
+
+    <div data-pane="p-ct" class="hidden">
+      <div class="tbl-wrap">
+        <table class="tbl compact">
+          <thead><tr><th>Contact</th><th>Company</th><th>Role</th><th>Prefers</th><th>Last contact</th><th>Owner</th><th></th></tr></thead>
+          <tbody>
+            <tr><td><div class="person"><span class="avatar">DF</span><b>Dina Farouk</b></div></td><td>Nilecare Hospitals</td><td>HR manager</td><td>WhatsApp</td><td class="small">Today 09:20 · contract</td><td>Aya Hamdy</td><td><button class="btn ghost sm" data-toast="Call logged for Dina Farouk">Log call</button></td></tr>
+            <tr><td><div class="person"><span class="avatar">TS</span><b>Eng. Tarek Shawky</b></div></td><td>Rheinwerk Automotive Egypt</td><td>Training lead</td><td>Email</td><td class="small">11 Dec · B1 plan</td><td>Aya Hamdy</td><td><button class="btn ghost sm" data-toast="Call logged for Tarek Shawky">Log call</button></td></tr>
+            <tr><td><div class="person"><span class="avatar">WH</span><b>Dr. Walid Hassan</b></div></td><td>Nile Valley University</td><td>Vice dean, student affairs</td><td>Phone</td><td class="small">4 Dec · visit</td><td>Nesma Ali</td><td><button class="btn ghost sm" data-toast="Call logged for Dr. Walid Hassan">Log call</button></td></tr>
+            <tr><td><div class="person"><span class="avatar">SK</span><b>Sherine Kamal</b></div></td><td>Misr Contact Center</td><td>Recruiting lead</td><td>Email</td><td class="small">2 Dec · proposal sent</td><td>Aya Hamdy</td><td><button class="btn ghost sm" data-toast="Call logged for Sherine Kamal">Log call</button></td></tr>
+            <tr><td><div class="person"><span class="avatar">MF</span><b>Mona Fikry</b></div></td><td>Kemet Software</td><td>People operations</td><td>WhatsApp</td><td class="small">15 Dec · call</td><td>Aya Hamdy</td><td><button class="btn ghost sm" data-toast="Call logged for Mona Fikry">Log call</button></td></tr>
+            <tr><td><div class="person"><span class="avatar">HA</span><b>Eng. Hossam Adel</b></div></td><td>Delta Engineering Consultants</td><td>Managing partner</td><td>Phone</td><td class="small">9 Dec · meeting</td><td>Kareem Lotfy</td><td><button class="btn ghost sm" data-toast="Call logged for Hossam Adel">Log call</button></td></tr>
+            <tr><td><div class="person"><span class="avatar">RS</span><b>Reham Saad</b></div></td><td>Horus Travel</td><td>HR specialist</td><td>WhatsApp</td><td class="small">1 Dec · renewal</td><td>Nesma Ali</td><td><button class="btn ghost sm" data-toast="Call logged for Reham Saad">Log call</button></td></tr>
+            <tr><td><div class="person"><span class="avatar">JB</span><b>Julia Becker</b></div></td><td>Pflegebrücke GmbH</td><td>Partner manager (Germany)</td><td>Email</td><td class="small">28 Nov · monthly report</td><td>Nourhan Adel</td><td><button class="btn ghost sm" data-toast="Call logged for Julia Becker">Log call</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div data-pane="p-pt" class="hidden">
+      <div class="tbl-wrap">
+        <table class="tbl compact">
+          <thead><tr><th>Partner</th><th>Type</th><th>Terms</th><th class="r">Students 2026</th><th class="r">Revenue (EGP)</th><th>Renews</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td><b>Pflegebrücke GmbH</b><div class="small muted">since Mar 2025</div></td><td>Nurse recruitment (Germany)</td><td class="wrap small">Referred nurses get 10% off B1 / B2; monthly progress report to the partner</td><td class="r num">31</td><td class="r num">148,800</td><td>Mar 2027</td><td><span class="pill ok">Active</span></td></tr>
+            <tr><td><b>Nile Valley University</b><div class="small muted">since Sep 2025</div></td><td>University</td><td class="wrap small">15% student discount; one semester group per term, online or on campus</td><td class="r num">41</td><td class="r num">196,800</td><td>Sep 2027</td><td><span class="pill ok">Active</span></td></tr>
+            <tr><td><b>Studienbrücke Advisory</b><div class="small muted">since Jun 2026</div></td><td>Study-in-Germany advisory</td><td class="wrap small">Referrals both ways; their clients take Prüfungsvorbereitung at DFA</td><td class="r num">12</td><td class="r num">57,600</td><td>Jun 2027</td><td><span class="pill warn">Review due Jan</span></td></tr>
+            <tr><td><b>Horus Travel</b><div class="small muted">since Feb 2026</div></td><td>Corporate + event sponsor</td><td class="wrap small">Konversation group for guides; sponsors the monthly Stammtisch</td><td class="r num">5</td><td class="r num">28,800</td><td>Feb 2027</td><td><span class="pill ok">Active</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div data-pane="p-sh" class="hidden">
+      <div class="toolbar"><span class="small muted">Corporate groups sold · 2026</span><button class="sp btn ghost sm" data-toast="Exported corporate-sales-2026.xlsx">Export to Excel</button></div>
+      <div class="tbl-wrap">
+        <table class="tbl compact">
+          <thead><tr><th>Contract</th><th>Company</th><th>Group</th><th class="r">Seats</th><th class="r">Value (EGP)</th><th>Period</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td class="num">CG-2026-017</td><td>Nilecare Hospitals</td><td>B1.1 in-house · Pflege focus</td><td class="r num">12</td><td class="r num">51,840</td><td>Jan – Mar 2027</td><td><span class="pill warn">Contract sent</span></td></tr>
+            <tr><td class="num">CG-2026-016</td><td>Rheinwerk Automotive Egypt</td><td>A2.2 · at client site</td><td class="r num">10</td><td class="r num">48,000</td><td>Nov 2026 – Jan 2027</td><td><span class="pill ok">Running</span></td></tr>
+            <tr><td class="num">CG-2026-015</td><td>Horus Travel</td><td>Konversation · Heliopolis</td><td class="r num">8</td><td class="r num">28,800</td><td>Oct – Dec 2026</td><td><span class="pill ok">Running</span></td></tr>
+            <tr><td class="num">CG-2026-014</td><td>Nilecare Hospitals</td><td>A2.2 in-house</td><td class="r num">12</td><td class="r num">57,600</td><td>Sep – Nov 2026</td><td><span class="pill plain">Completed · invoiced</span></td></tr>
+            <tr><td class="num">CG-2026-013</td><td>Rheinwerk Automotive Egypt</td><td>A2.1 · at client site</td><td class="r num">10</td><td class="r num">48,000</td><td>Sep – Oct 2026</td><td><span class="pill plain">Completed · invoiced</span></td></tr>
+            <tr><td class="num">CG-2026-011</td><td>Nile Valley University</td><td>A1.1 semester group · Online</td><td class="r num">14</td><td class="r num">58,800</td><td>Oct – Dec 2026</td><td><span class="pill ok">Running</span></td></tr>
+            <tr><td class="num">CG-2026-009</td><td>Nilecare Hospitals</td><td>A2.1 in-house</td><td class="r num">12</td><td class="r num">57,600</td><td>Jul – Sep 2026</td><td><span class="pill plain">Completed · invoiced</span></td></tr>
+            <tr><td class="num">CG-2026-006</td><td>Rheinwerk Automotive Egypt</td><td>A1.2 · at client site</td><td class="r num">12</td><td class="r num">57,600</td><td>May – Jul 2026</td><td><span class="pill plain">Completed · invoiced</span></td></tr>
+          </tbody>
+          <tfoot><tr><td colspan="3"><b>2026 · 17 groups</b> <span class="small muted">(8 shown)</span></td><td class="r num"><b>196</b></td><td class="r num"><b>1,062,400</b></td><td colspan="2"></td></tr></tfoot>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid g-main" style="align-items:start" aria-label="Corporate opportunities">
+      <div class="card">
+        <div class="card-h"><h3>Opportunities from student data</h3></div>
+        <span class="pill ai" style="margin-bottom:12px">AI suggests · you approve</span>
+        <p class="small muted" style="margin:10px 0 12px">Based on the Workplace, Job and Specialty / Major fields in student profiles. Students are never contacted about this; only the company is.</p>
+        <div class="grid g2">
+        <div class="sug" style="margin-top:0">
+          <p>Offer Delta Engineering an evening A2 group at their office</p>
+          <span class="basis">9 students work at Delta Engineering Consultants · 7 are at A1.2 / A2.1</span>
+          <small>Est. EGP 43,200 (9 × 4,800). Eng. Hossam Adel already met Kareem Lotfy on 9 Dec.</small>
+          <div class="acts row" style="gap:6px"><button class="btn sm" data-approve="Proposal draft created for Delta Engineering · owner Kareem Lotfy">Create proposal</button><button class="btn ghost sm" data-dismiss>Dismiss</button></div>
+        </div>
+        <div class="sug" style="margin-top:0">
+          <p>Offer Kemet Software an online A1.2 corporate group</p>
+          <span class="basis">6 students work at Kemet Software · all Online A1.1, evenings</span>
+          <small>Sun / Wed 20:00 fits all six. Est. EGP 25,200 (6 × 4,200 online).</small>
+          <div class="acts row" style="gap:6px"><button class="btn sm" data-approve="Proposal draft created for Kemet Software · owner Aya Hamdy">Create proposal</button><button class="btn ghost sm" data-dismiss>Dismiss</button></div>
+        </div>
+        <div class="sug" style="margin-top:0">
+          <p>Pitch a B2 Fachsprache Medizin group to hospitals</p>
+          <span class="basis">17 students list Medicine / Physician as their specialty · 4 hospitals</span>
+          <small>Start with Nilecare Hospitals (Dina Farouk): 5 of the 17 are their doctors.</small>
+          <div class="acts row" style="gap:6px"><button class="btn sm" data-approve="Task created for Aya Hamdy: hospital B2 proposal">Create proposal</button><button class="btn ghost sm" data-dismiss>Dismiss</button></div>
+        </div>
+        <div class="sug" style="margin-top:0">
+          <p>Propose a summer A1 intensive to Nile Valley University</p>
+          <span class="basis">11 students study Mechanical Engineering there · 4 asked about summer</span>
+          <small>Fits the partnership terms (15% student discount). Decision by March.</small>
+          <div class="acts row" style="gap:6px"><button class="btn sm" data-approve="Proposal draft created for Nile Valley University · owner Nesma Ali">Create proposal</button><button class="btn ghost sm" data-dismiss>Dismiss</button></div>
+        </div>
+        </div>
+        <div class="divider"></div>
+        <div class="row small"><b>Workplace data</b><span class="pill warn">61% filled</span><div class="bar gold" style="flex:1;min-width:120px"><i style="width:61%"></i></div></div>
+        <p class="small muted" style="margin-top:6px">214 of 351 students registered since October gave a workplace or major. Reception asks for it at registration; it is optional for the student.</p>
+      </div>
+      <div class="stack">
+        <div class="card">
+          <div class="card-h"><h3>Pipeline by stage</h3><span class="sp small muted">EGP · open</span></div>
+          <div class="hb"><span>Qualified</span><div class="bar"><i style="width:26%"></i></div><b class="num r">96,000</b></div>
+          <div class="hb"><span>Meeting held</span><div class="bar"><i style="width:36%"></i></div><b class="num r">129,600</b></div>
+          <div class="hb"><span>Proposal sent</span><div class="bar gold"><i style="width:100%"></i></div><b class="num r">362,560</b></div>
+          <div class="hb"><span>Contract sent</span><div class="bar ok"><i style="width:14%"></i></div><b class="num r">51,840</b></div>
+          <div class="small muted" style="margin-top:6px">Total EGP 640,000 · win rate 2026: 42%</div>
+        </div>
+        <div class="card">
+          <div class="card-h"><h3>Students by workplace sector</h3><span class="sp small muted">214 profiles</span></div>
+          <div class="hb"><span>Healthcare</span><div class="bar"><i style="width:100%"></i></div><b class="num r">71</b></div>
+          <div class="hb"><span>Engineering</span><div class="bar"><i style="width:63%"></i></div><b class="num r">45</b></div>
+          <div class="hb"><span>IT / software</span><div class="bar"><i style="width:44%"></i></div><b class="num r">31</b></div>
+          <div class="hb"><span>University students</span><div class="bar"><i style="width:58%"></i></div><b class="num r">41</b></div>
+          <div class="hb"><span>Tourism + other</span><div class="bar"><i style="width:37%"></i></div><b class="num r">26</b></div>
+        </div>
+        <div class="card">
+          <div class="card-h"><h3>Renewals due</h3><span class="sp pill warn">3 in 30 days</span></div>
+          <ul class="list-plain small">
+            <li><div><b>Horus Travel</b><div class="muted">Konversation group ends 30 Dec</div></div><span class="sp pill gold">Offer sent</span></li>
+            <li><div><b>Rheinwerk Automotive</b><div class="muted">A2.2 ends 8 Jan · B1.1 planned 10 Jan</div></div><button class="sp btn ghost sm" data-toast="Renewal task created for Aya Hamdy">Plan</button></li>
+            <li><div><b>Studienbrücke Advisory</b><div class="muted">Partnership review in January</div></div><button class="sp btn ghost sm" data-toast="Review meeting proposed to Studienbrücke Advisory">Book review</button></li>
+          </ul>
+        </div>
+      </div>
+  </section>
+
+</main>
+
+<!-- Company drawer -->
+<aside class="drawer" id="d-co" aria-label="Company details">
+  <div class="modal-h"><span class="co p" id="dco-ini">NH</span><div><h3 id="dco-name">Company</h3><div class="small muted" id="dco-sub"></div></div><button class="x" data-close aria-label="Close">×</button></div>
+  <div class="modal-b">
+    <dl class="dl" id="dco-dl" style="margin-bottom:16px"></dl>
+    <span class="lbl">Students who work here</span>
+    <div class="row" id="dco-st" style="gap:6px;margin-bottom:16px"></div>
+    <span class="lbl">Timeline</span>
+    <ul class="tl" id="dco-tl"></ul>
+  </div>
+  <div class="modal-f"><button class="btn ghost" data-toast="Meeting logged on the company record">Log meeting</button><button class="btn ghost" data-toast="Contract template opened with company details">Send contract</button><button class="btn" data-toast="Proposal draft created" data-toast-type="ok">New proposal</button></div>
+</aside>
+
+<!-- Add company -->
+<div class="overlay" id="m-add" role="dialog" aria-modal="true" aria-labelledby="m-add-t">
+  <div class="modal">
+    <div class="modal-h"><h3 id="m-add-t">Add company</h3><button class="x" data-close aria-label="Close">×</button></div>
+    <div class="modal-b">
+      <div class="grid g2">
+        <label class="field"><span>Company name</span><input class="input" placeholder="e.g. Delta Engineering Consultants"></label>
+        <label class="field"><span>Industry</span><select class="input"><option>Healthcare</option><option>Engineering</option><option>IT / software</option><option>Tourism</option><option>University</option><option>Recruitment</option></select></label>
+        <label class="field"><span>Type</span><select class="input"><option>Lead</option><option>Partner</option></select></label>
+        <label class="field"><span>Owner</span><select class="input"><option>Aya Hamdy · corporate desk</option><option>Kareem Lotfy</option><option>Nesma Ali</option></select></label>
+        <label class="field"><span>Main contact</span><input class="input" placeholder="Name and role"></label>
+        <label class="field"><span>Mobile</span><input class="input" placeholder="01X XXXX XXXX"></label>
+      </div>
+      <label class="check"><input type="checkbox" checked> Link students whose workplace matches this company</label>
+    </div>
+    <div class="modal-f"><button class="btn ghost" data-close>Cancel</button><button class="btn" data-toast="Company added · 0 students matched yet" data-toast-type="ok" data-close-after>Save company</button></div>
+  </div>
+</div>
+
+<script src="../assets/js/app.js"></script>
+<script>
+(function () {
+  var C = {
+    nile: ["Nilecare Hospitals", "NH", "Healthcare · Partner since 2025", "Dina Farouk, HR manager", "Aya Hamdy", "3 groups · EGP 172,800", "B1.1 in-house, 12 nurses, Jan 2027 · contract sent", ["Habiba Wael", "Rana Magdy", "Malak Ayman", "Nada Sherif", "+19"], [["g", "Contract CG-2026-017 sent", "Today 09:20 · Aya Hamdy"], ["", "Asked for 10% discount for 12 seats", "16 Dec · Dina Farouk"], ["o", "A2.2 group completed, 11 of 12 passed", "28 Nov"]]],
+    rhein: ["Rheinwerk Automotive Egypt", "RA", "Automotive · Partner since 2025", "Eng. Tarek Shawky, training lead", "Aya Hamdy", "4 groups · EGP 201,600", "A2.2 running at client site · B1.1 planned 10 Jan", ["Ahmed Samy", "Mostafa Reda", "Hassan Fathy", "+11"], [["g", "B1.1 plan sent for 10 Jan", "11 Dec · Aya Hamdy"], ["o", "A2.2 group started (CG-2026-016)", "8 Nov"]]],
+    nvu: ["Nile Valley University", "NV", "University · Partner since Sep 2025", "Dr. Walid Hassan, vice dean", "Nesma Ali", "1 group · EGP 58,800", "Semester group A1.1 online running", ["Farah Essam", "Ziad Osama", "Jana Tamer", "+38"], [["", "Campus visit, info stand", "4 Dec · Nesma Ali"], ["o", "Semester group started", "12 Oct"]]],
+    horus: ["Horus Travel", "HT", "Tourism · Partner since Feb 2026", "Reham Saad, HR specialist", "Nesma Ali", "1 group · EGP 28,800", "Konversation for tour guides, ends 30 Dec", ["Seif Amr", "Salma Hany", "+3"], [["g", "Renewal offer sent for January", "1 Dec · Nesma Ali"]]],
+    mcc: ["Misr Contact Center", "MC", "German hotline · Lead", "Sherine Kamal, recruiting lead", "Aya Hamdy", "None yet", "Proposal: 4 B1 groups, EGP 230,400", ["Omar Khaled", "Kareem Ashraf", "+6"], [["g", "Proposal sent: 4 × B1 groups of 12", "2 Dec · Aya Hamdy"], ["", "First meeting", "24 Nov · Aya Hamdy"]]],
+    kemet: ["Kemet Software", "KS", "IT · Lead", "Mona Fikry, people operations", "Aya Hamdy", "None yet", "Online A1.2 group for 6 employees", ["Ali Mahmoud", "Seif Amr", "+4"], [["", "Call: interested in online evenings", "15 Dec · Aya Hamdy"]]],
+    delta: ["Delta Engineering Consultants", "DE", "Engineering · Lead", "Eng. Hossam Adel, managing partner", "Kareem Lotfy", "None yet", "Evening A2 group at their office", ["Mariam Adel", "Ziad Osama", "+7"], [["", "Meeting at their office", "9 Dec · Kareem Lotfy"]]],
+    saq: ["Saqqara Pharma", "SP", "Pharma · Lead", "HR department", "Kareem Lotfy", "None yet", "On hold until Q1 budget", ["Malak Ayman", "+3"], [["", "On hold: budget in Q1", "3 Dec · Kareem Lotfy"]]]
+  };
+  document.getElementById("t-co").addEventListener("click", function (e) {
+    var r = e.target.closest("tr[data-co]"); if (!r) return;
+    var c = C[r.dataset.co];
+    document.getElementById("dco-name").textContent = c[0];
+    document.getElementById("dco-ini").textContent = c[1];
+    document.getElementById("dco-sub").textContent = c[2];
+    document.getElementById("dco-dl").innerHTML = "<dt>Main contact</dt><dd>" + c[3] + "</dd><dt>Owner</dt><dd>" + c[4] + "</dd><dt>Sales 2026</dt><dd>" + c[5] + "</dd><dt>Current deal</dt><dd>" + c[6] + "</dd>";
+    document.getElementById("dco-st").innerHTML = c[7].map(function (s) { return s.charAt(0) === "+" ? '<span class="chip">' + s + " more</span>" : '<a class="chip" href="students.html">' + s + "</a>"; }).join("");
+    document.getElementById("dco-tl").innerHTML = c[8].map(function (x) { return '<li class="' + x[0] + '"><b>' + x[1] + "</b><small>" + x[2] + "</small></li>"; }).join("");
+    window.DFAopen("d-co");
+  });
+  document.getElementById("co-type").addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    this.querySelectorAll("button").forEach(function (x) { x.classList.toggle("on", x === b); });
+    document.querySelectorAll("#t-co tbody tr").forEach(function (r) { r.hidden = b.dataset.t && r.dataset.t !== b.dataset.t; });
+  });
+})();
+</script>
+</body>
+</html>

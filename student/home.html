@@ -24,6 +24,11 @@
   .dots i { width: 14px; height: 14px; border-radius: 4px; background: var(--ink); }
   .dots i.miss { background: var(--bad-bg); outline: 1.5px solid var(--bad); outline-offset: -1.5px; }
   .dots i.next { background: var(--soft); outline: 1.5px dashed var(--line); outline-offset: -1.5px; }
+  .dots i.late { background: var(--gold); }
+  .att-leg { display: flex; gap: 12px; font-size: 12px; color: var(--muted); margin-top: 6px; }
+  .att-leg i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; background: var(--ink); margin-inline-end: 4px; vertical-align: -1px; }
+  .att-leg i.late { background: var(--gold); }
+  .att-leg i.miss { background: var(--bad-bg); outline: 1.5px solid var(--bad); outline-offset: -1.5px; }
   .todo-ic { width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; flex: none; background: var(--soft); }
   .todo-ic.red { background: var(--bad-bg); color: var(--red); }
   .todo-ic.gold { background: var(--gold-bg); color: #6b5600; }
@@ -89,8 +94,8 @@
     <div class="card">
       <div class="row" style="gap:8px"><h3 style="font-size:15px">Attendance</h3><span class="sp pill ok">Good</span></div>
       <div class="big num" style="font-size:26px;font-weight:600;margin-top:4px">89% <span class="small muted" style="font-weight:400">8 of 9 classes</span></div>
-      <div class="dots" aria-label="Attendance by class"><i></i><i></i><i></i><i></i><i class="miss" title="Missed · Sun 30 Nov"></i><i></i><i></i><i></i><i></i><i class="next" title="Today"></i></div>
-      <div class="small muted" style="margin-top:6px">Missed Sun 30 Nov · recording watched</div>
+      <div class="dots" aria-label="Attendance by class"><i title="Present · Sun 16 Nov"></i><i title="Present · Wed 19 Nov"></i><i title="Present · Sun 23 Nov"></i><i title="Present · Wed 26 Nov"></i><i class="miss" title="Absent · Sun 30 Nov"></i><i title="Present · Wed 3 Dec"></i><i class="late" title="Late 12 min · Sun 7 Dec"></i><i title="Present · Wed 10 Dec"></i><i title="Present · Sun 14 Dec"></i><i class="next" title="Today"></i></div>
+      <div class="att-leg"><span><i></i>Present 7</span><span><i class="late"></i>Late 1</span><span><i class="miss"></i>Absent 1</span><button class="btn link small" style="margin-inline-start:auto" data-open="att-modal">Details</button></div>
     </div>
     <div class="card">
       <div class="row" style="gap:8px"><h3 style="font-size:15px">Next instalment</h3><span class="sp pill warn">Due in 4 days</span></div>
@@ -232,6 +237,34 @@
   </section>
 
 </main>
+
+<!-- Attendance details -->
+<div class="overlay" id="att-modal" role="dialog" aria-modal="true" aria-labelledby="att-title">
+  <div class="modal wide">
+    <div class="modal-h"><h3 id="att-title">My attendance · A2.1 · G-131</h3><span class="pill ok">89% · 8 of 9</span><button class="x" data-close aria-label="Close">×</button></div>
+    <div class="modal-b">
+      <div class="tbl-wrap">
+        <table class="tbl compact">
+          <thead><tr><th>Class</th><th>Date</th><th>Joined</th><th>Mark</th><th>Note</th></tr></thead>
+          <tbody>
+            <tr><td>Kick-off</td><td>Sun 16 Nov</td><td class="num">18:57</td><td><span class="pill ok">Present</span></td><td class="muted">None</td></tr>
+            <tr><td class="de" lang="de">Lektion 1</td><td>Wed 19 Nov</td><td class="num">18:59</td><td><span class="pill ok">Present</span></td><td class="muted">None</td></tr>
+            <tr><td class="de" lang="de">Lektion 2</td><td>Sun 23 Nov</td><td class="num">19:02</td><td><span class="pill ok">Present</span></td><td class="muted">None</td></tr>
+            <tr><td class="de" lang="de">Lektion 3</td><td>Wed 26 Nov</td><td class="num">18:58</td><td><span class="pill ok">Present</span></td><td class="muted">None</td></tr>
+            <tr><td class="de" lang="de">Lektion 4</td><td>Sun 30 Nov</td><td class="muted">Did not join</td><td><span class="pill bad">Absent</span></td><td>Excused · work shift · recording watched 1 Dec</td></tr>
+            <tr><td class="de" lang="de">Lektion 5</td><td>Wed 3 Dec</td><td class="num">18:58</td><td><span class="pill ok">Present</span></td><td class="muted">None</td></tr>
+            <tr><td class="de" lang="de">Lektion 6</td><td>Sun 7 Dec</td><td class="num">19:12</td><td><span class="pill gold">Late · 12 min</span></td><td>Counts as attended</td></tr>
+            <tr><td class="de" lang="de">Lektion 7</td><td>Wed 10 Dec</td><td class="num">18:56</td><td><span class="pill ok">Present</span></td><td class="muted">None</td></tr>
+            <tr><td class="de" lang="de">Lektion 8</td><td>Sun 14 Dec</td><td class="num">19:01</td><td><span class="pill ok">Present</span></td><td class="muted">None</td></tr>
+            <tr><td class="de" lang="de">Lektion 9</td><td>Today</td><td class="muted">Room opens 18:50</td><td><span class="pill plain">Today</span></td><td class="muted">Taken when you join</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="alert info" style="margin-top:14px"><div><b>How attendance works.</b> Joining 10 minutes or more after the start is marked late. Late still counts as attended. After 3 absences in a level your group leader, Mahmoud Saeed, calls you to help you catch up.</div></div>
+    </div>
+    <div class="modal-f"><a class="btn ghost" href="requests.html" style="margin-inline-end:auto">Something wrong? Ask for a correction</a><button class="btn" data-close>Close</button></div>
+  </div>
+</div>
 
 <!-- Homework modal -->
 <div class="overlay" id="hw-modal" role="dialog" aria-modal="true" aria-labelledby="hw-title">

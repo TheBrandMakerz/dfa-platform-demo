@@ -28,6 +28,12 @@
   .ses td:nth-child(4) { white-space: normal; min-width: 200px; }
   .exm-t td:nth-child(5), .exm-t td:nth-child(2) { white-space: normal; min-width: 110px; }
   .val { border: 1px dashed var(--line); border-radius: 10px; padding: 14px; }
+  #t-gstu th, #t-gstu td { padding-inline: 10px; }
+  #nlog li { align-items: flex-start; font-size: 13px; }
+  #nlog li time { color: var(--muted); font-size: 12px; min-width: 92px; flex: none; }
+  #nlog li.new { background: var(--gold-bg); border-radius: 8px; padding-inline: 8px; }
+  .team li { font-size: 13.5px; }
+  .team .role { color: var(--muted); font-size: 12px; display: block; line-height: 1.3; }
 </style>
 </head>
 <body data-app="admin" data-page="groups" data-root="../" data-title="A2.1 · G-121" data-crumbs="Teaching · Groups">
@@ -48,10 +54,14 @@
         <div class="facts">
           <div><span>Branch · room</span>Giza · Bremen (12 seats)</div>
           <div><span>Days · time</span>Sat / Tue · 10:00 – 13:00</div>
-          <div><span>Teacher</span>Mona Hassan</div>
           <div><span>Dates</span>15 Nov 2026 – 10 Jan 2027</div>
+          <div><span>Group leader (Operations)</span>Rana Fawzy</div>
+          <div><span>Primary instructor</span>Mona Hassan</div>
+          <div><span>Secondary instructor</span>Ahmed Nabil</div>
+          <div><span>1st start date</span><s class="muted">Sat 8 Nov 2026</s> <span class="small muted">· moved</span></div>
+          <div><span>2nd start date</span>Sat 15 Nov 2026</div>
           <div><span>Level exam</span>Tue 13 Jan 2027 · 10:00</div>
-          <div><span>Book</span><i class="de">Netzwerk neu A2</i> · Kap. 1–6</div>
+          <div><span>Book</span><i class="de">Menschen A2.1</i>, 2nd ed.</div>
         </div>
       </div>
       <div style="width:260px">
@@ -62,6 +72,33 @@
         <div class="row small"><span class="muted">Attendance</span><b class="sp num">86%</b></div>
         <div class="bar ok" style="margin-top:4px"><i style="width:86%"></i></div>
       </div>
+    </div>
+  </section>
+
+  <section class="grid" style="grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)">
+    <div class="card">
+      <div class="card-h"><h3>Group team</h3><span class="sp small muted">Every group: 1 group leader + 2 instructors</span></div>
+      <ul class="list-plain team">
+        <li><span class="avatar ink">RF</span><div><b>Rana Fawzy</b><span class="role">Operations group leader · Giza · attendance follow-up, payments, complaints</span></div><button class="btn ghost sm sp" data-toast="WhatsApp chat with Rana Fawzy opened">Message</button></li>
+        <li><span class="avatar red">MH</span><div><b>Mona Hassan</b><span class="role">Primary instructor · teaches all 16 lessons · enters quiz and exam results</span></div><a class="btn ghost sm sp" href="teachers.html">Profile</a></li>
+        <li><span class="avatar">AN</span><div><b>Ahmed Nabil</b><span class="role">Secondary instructor · covers sessions, oral exam partner · backup for Sat / Tue 10:00</span></div><a class="btn ghost sm sp" href="teachers.html">Profile</a></li>
+      </ul>
+      <div class="divider"></div>
+      <dl class="dl">
+        <dt>Backup instructor</dt><dd>Laila Samir · free Sat / Tue 10:00</dd>
+        <dt>Covers this level</dt><dd>1 of 16 sessions covered (Ahmed Nabil)</dd>
+        <dt>Next level group</dt><dd>A2.2 planned from Sat 17 Jan · <a href="scheduling.html">waiting for Logistics</a></dd>
+      </dl>
+      <div class="row" style="margin-top:14px"><button class="btn ghost sm" data-open="m-edit">Change team</button><span class="small muted">Changes notify everyone in the team</span></div>
+    </div>
+    <div class="card">
+      <div class="card-h"><h3>Instructor notifications</h3><span class="pill plain">Sent automatically</span><span class="sp small muted">Portal + email + WhatsApp</span></div>
+      <ul class="list-plain" id="nlog">
+        <li><time>Today 09:40</time><div><b>Habiba Wael joined G-121</b> (from lesson 10, catch-up pack sent)<div class="small muted">Notified Mona Hassan, Ahmed Nabil · read by Mona Hassan 09:52</div></div><span class="pill ok sp">Instructors notified</span></li>
+        <li><time>Sat 6 Dec 11:15</time><div><b>Salma Hany moved to G-127</b> (A2.1, Mon / Thu 13:30, schedule change for work)<div class="small muted">Notified Mona Hassan, Ahmed Nabil (G-121) and Ahmed Nabil, Mona Hassan (G-127)</div></div><span class="pill ok sp">Instructors notified</span></li>
+        <li><time>Sat 29 Nov 08:05</time><div><b>Session cancelled, make-up added on Sat 10 Jan</b><div class="small muted">Ahmed Nabil asked to cover; declined (own group G-114). Make-up confirmed by Rana Fawzy</div></div><span class="pill ok sp">Instructors notified</span></li>
+        <li><time>Mon 3 Nov 14:20</time><div><b>Start date moved: Sat 8 Nov → Sat 15 Nov</b><div class="small muted">Only 6 of 8 minimum students on 3 Nov · 8 students and both instructors informed</div></div><span class="pill ok sp">Instructors notified</span></li>
+      </ul>
     </div>
   </section>
 
@@ -113,7 +150,8 @@
       <div class="toolbar">
         <div class="search"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input placeholder="Search student" data-filter="t-gstu" aria-label="Search students in group"></div>
         <span class="sp small muted">Balance = what is still owed for this level</span>
-        <a class="btn ghost sm" href="reception.html">+ Add student</a>
+        <button class="btn ghost sm" data-open="m-move">Move student</button>
+        <button class="btn sm" data-open="m-add">+ Add student</button>
       </div>
       <div class="tbl-wrap">
         <table class="tbl" id="t-gstu">
@@ -127,7 +165,7 @@
             <tr><td><div class="person"><span class="avatar">KW</span>Karim Wagdy</div></td><td class="num">010 2290 5574</td><td>15 Nov</td><td><div class="row" style="gap:8px"><div class="bar" style="width:70px"><i style="width:78%"></i></div><span class="num">7 / 9</span></div></td><td class="num">14/20</td><td class="num">12/20</td><td class="r num" style="color:var(--warn)">EGP 2,400</td><td><span class="pill warn">Due 3 Jan</span></td><td><a class="btn ghost sm" href="students.html">Profile</a></td></tr>
             <tr><td><div class="person"><span class="avatar">HE</span>Hana Ezzat</div></td><td class="num">012 3341 8890</td><td>18 Nov</td><td><div class="row" style="gap:8px"><div class="bar ok" style="width:70px"><i style="width:89%"></i></div><span class="num">8 / 9</span></div></td><td class="num">16/20</td><td class="num">15/20</td><td class="r num">EGP 0</td><td><span class="pill ok">Good</span></td><td><a class="btn ghost sm" href="students.html">Profile</a></td></tr>
             <tr><td><div class="person"><span class="avatar">NS</span>Nour Saeed</div></td><td class="num">011 9054 7712</td><td>15 Nov</td><td><div class="row" style="gap:8px"><div class="bar" style="width:70px"><i style="width:78%"></i></div><span class="num">7 / 9</span></div></td><td class="num">13/20</td><td class="num">13/20</td><td class="r num">EGP 0</td><td><span class="pill ok">Good</span></td><td><a class="btn ghost sm" href="students.html">Profile</a></td></tr>
-            <tr><td><div class="person"><span class="avatar red">NS</span>Nada Sherif</div></td><td class="num">011 2097 5543</td><td>15 Nov</td><td><div class="row" style="gap:8px"><div class="bar red" style="width:70px"><i style="width:56%"></i></div><span class="num">5 / 9</span></div></td><td class="num">12/20</td><td class="muted">Absent</td><td class="r num" style="color:var(--bad)">EGP 2,400</td><td><span class="pill bad">4 absences</span></td><td><button class="btn sm" data-toast="WhatsApp reminder sent to Nada Sherif" data-toast-type="ok">Remind</button></td></tr>
+            <tr><td><div class="person"><span class="avatar red">NS</span>Nada Sherif</div></td><td class="num">011 2097 5543</td><td>15 Nov</td><td><div class="row" style="gap:8px"><div class="bar red" style="width:70px"><i style="width:56%"></i></div><span class="num">5 / 9</span></div></td><td class="num">12/20</td><td class="muted">Absent</td><td class="r num" style="color:var(--bad)">EGP 2,400</td><td><span class="pill bad">4 absences</span></td><td><button class="btn sm" data-toast="WhatsApp reminder sent to Nada Sherif" data-toast-type="ok">Remind</button> <button class="btn ghost sm" data-open="m-move">Move</button></td></tr>
             <tr><td><div class="person"><span class="avatar gold">HW</span>Habiba Wael</div></td><td class="num">011 4589 2210</td><td>Today</td><td class="muted small">Starts Sat 20 Dec · catch-up pack sent</td><td class="muted">None</td><td class="muted">None</td><td class="r num">EGP 0</td><td><span class="pill gold">New</span></td><td><a class="btn ghost sm" href="students.html">Profile</a></td></tr>
           </tbody>
         </table>
@@ -236,6 +274,36 @@
 
 </main>
 
+<!-- Add student -->
+<div class="overlay" id="m-add" role="dialog" aria-modal="true" aria-labelledby="m-add-t">
+  <div class="modal">
+    <div class="modal-h"><h3 id="m-add-t">Add student to G-121</h3><button class="x" data-close aria-label="Close">×</button></div>
+    <div class="modal-b">
+      <label class="field"><span>Student</span><select class="input" id="add-who"><option>Rawan Saber · placement test A2 · paid EGP 4,800</option><option>Mina Adel · placement test A2 · 1st instalment paid</option><option>Nour Hossam · moving from Online · paid EGP 4,800</option></select></label>
+      <div class="grid g2">
+        <label class="field"><span>Joins from</span><select class="input"><option>Lesson 10 · Sat 20 Dec 2026</option><option>Lesson 11 · Tue 23 Dec 2026</option></select></label>
+        <label class="field"><span>Catch-up</span><select class="input"><option>Unlock recordings of lessons 1 – 9</option><option>No catch-up needed</option></select></label>
+      </div>
+      <div class="alert info"><span>ℹ</span><div>Seats after adding: <b>11 / 12</b>. Mona Hassan (primary), Ahmed Nabil (secondary) and group leader Rana Fawzy are notified automatically in the portal, by email and WhatsApp.</div></div>
+    </div>
+    <div class="modal-f"><button class="btn ghost" data-close>Cancel</button><button class="btn" id="add-ok">Add and notify instructors</button></div>
+  </div>
+</div>
+
+<!-- Move student -->
+<div class="overlay" id="m-move" role="dialog" aria-modal="true" aria-labelledby="m-move-t">
+  <div class="modal">
+    <div class="modal-h"><h3 id="m-move-t">Move student to another group</h3><button class="x" data-close aria-label="Close">×</button></div>
+    <div class="modal-b">
+      <label class="field"><span>Student</span><select class="input" id="mv-who"><option>Nada Sherif</option><option>Karim Wagdy</option><option>Nour Saeed</option><option>Yasmin Farouk</option></select></label>
+      <label class="field"><span>Move to</span><select class="input" id="mv-to"><option>G-131 · A2.1 · Online · Sun / Wed 19:00 · lesson 8 of 16 (3 seats free)</option><option>G-127 · A2.1 · Giza · Mon / Thu 13:30 · starts Mon 22 Dec (full, waiting list)</option><option>G-130 · A2.1 · Giza · Sat / Tue 13:30 · starts Sat 3 Jan (4 seats free)</option></select></label>
+      <label class="field"><span>Reason</span><select class="input"><option>Schedule clash with work or university</option><option>Moving to online classes</option><option>Restart the level after repeated absences</option><option>Branch change</option></select></label>
+      <div class="alert info"><span>ℹ</span><div>Payments, attendance and quiz results move with the student. Instructors of both groups and both group leaders are notified.</div></div>
+    </div>
+    <div class="modal-f"><button class="btn ghost" data-close>Cancel</button><button class="btn" id="mv-ok">Move and notify instructors</button></div>
+  </div>
+</div>
+
 <!-- Shift session -->
 <div class="overlay" id="m-shift" role="dialog" aria-modal="true" aria-labelledby="m-shift-t">
   <div class="modal">
@@ -283,7 +351,9 @@
     <div class="modal-h"><h3 id="m-edit-t">Edit G-121</h3><button class="x" data-close aria-label="Close">×</button></div>
     <div class="modal-b">
       <div class="grid g2">
-        <label class="field"><span>Teacher</span><select class="input"><option>Mona Hassan</option><option>Ahmed Nabil</option></select></label>
+        <label class="field"><span>Group leader (Operations)</span><select class="input"><option>Rana Fawzy</option><option>Mahmoud Saeed</option><option>Heba Nour</option><option>Yasmin Ezzat</option></select></label>
+        <label class="field"><span>Primary instructor</span><select class="input"><option>Mona Hassan</option><option>Ahmed Nabil</option></select></label>
+        <label class="field"><span>Secondary instructor</span><select class="input"><option>Ahmed Nabil</option><option>Mona Hassan</option><option>Sara Mostafa</option></select></label>
         <label class="field"><span>Room</span><select class="input"><option>Bremen (12)</option><option>Kassel (14)</option><option>Leipzig (10)</option></select></label>
         <label class="field"><span>Start date</span><input class="input" value="15 Nov 2026"></label>
         <label class="field"><span>End date</span><input class="input" value="10 Jan 2027"></label>
@@ -295,5 +365,32 @@
 </div>
 
 <script src="../assets/js/app.js"></script>
+<script>
+(function () {
+  var log = document.getElementById("nlog");
+  function now() { var d = new Date(); return "Today " + String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0"); }
+  function addLog(title, who) {
+    var li = document.createElement("li");
+    li.className = "new";
+    li.innerHTML = "<time></time><div><b></b><div class=\"small muted\"></div></div><span class=\"pill ok sp\">Instructors notified</span>";
+    li.querySelector("time").textContent = now();
+    li.querySelector("b").textContent = title;
+    li.querySelector(".small").textContent = who;
+    log.prepend(li);
+  }
+  document.getElementById("add-ok").addEventListener("click", function () {
+    var name = document.getElementById("add-who").value.split(" · ")[0];
+    DFAclose();
+    addLog(name + " added to G-121 (from lesson 10)", "Notified Mona Hassan, Ahmed Nabil and group leader Rana Fawzy · portal, email, WhatsApp");
+    DFAtoast(name + " added · Instructors notified (Mona Hassan, Ahmed Nabil)", "ok");
+  });
+  document.getElementById("mv-ok").addEventListener("click", function () {
+    var name = document.getElementById("mv-who").value, to = document.getElementById("mv-to").value.split(" · ")[0];
+    DFAclose();
+    addLog(name + " moved to " + to, "Notified instructors of G-121 and " + to + " plus both group leaders · student informed by WhatsApp");
+    DFAtoast(name + " moved to " + to + " · Instructors notified", "ok");
+  });
+})();
+</script>
 </body>
 </html>

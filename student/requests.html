@@ -27,6 +27,15 @@
   .new-form { position: sticky; top: calc(var(--bar-h) + 16px); }
   @keyframes flash { from { background: var(--gold-bg); } }
   .rq.fresh { animation: flash 1.6s ease; }
+  .fee { display: flex; align-items: center; gap: 12px; border: 1px dashed var(--gold); background: #fffdf3; border-radius: 10px; padding: 10px 12px; margin-top: 12px; font-size: 13.5px; flex-wrap: wrap; }
+  .route { background: var(--soft); border-radius: 10px; padding: 10px 12px; font-size: 13px; margin-bottom: 14px; display: flex; gap: 10px; align-items: center; }
+  .route .avatar { width: 30px; height: 30px; font-size: 11px; }
+  .pm4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .pm4 label { border: 1.5px solid var(--line); border-radius: 10px; padding: 10px; cursor: pointer; text-align: center; font-size: 13px; font-weight: 500; position: relative; }
+  .pm4 label:has(input:checked) { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); background: #fcfbf8; }
+  .pm4 input { position: absolute; opacity: 0; }
+  .file { display: flex; align-items: center; gap: 10px; border: 1.5px dashed var(--line); border-radius: 10px; padding: 10px 12px; font-size: 13px; cursor: pointer; }
+  .file input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 </style>
 </head>
 <body data-app="student" data-page="requests" data-root="../">
@@ -34,16 +43,34 @@
 
   <div class="phead">
     <div>
-      <div class="muted small">Answered by reception and your branch manager · usually within 1 – 2 working days</div>
+      <div class="muted small">Answered by the right team: reception, Finance, the education supervisor or your group leader · usually within 1 – 2 working days</div>
       <h1>Requests</h1>
     </div>
-    <div class="sp row small muted" style="gap:16px"><span><b style="color:var(--ink)" id="n-open">1</b> open</span><span><b style="color:var(--ink)">2</b> closed</span><span><b style="color:var(--ink)">1.2 days</b> average answer time</span></div>
+    <div class="sp row small muted" style="gap:16px"><span><b style="color:var(--ink)" id="n-open">2</b> open</span><span><b style="color:var(--ink)">2</b> closed</span><span><b style="color:var(--ink)">1.2 days</b> average answer time</span></div>
   </div>
 
   <section class="grid g-side" style="align-items:start">
     <div class="stack">
       <h2 class="lbl" style="margin:0">Open</h2>
       <div class="stack" id="req-list">
+
+      <article class="rq" id="rq-3405">
+        <div class="rq-h">
+          <div>
+            <div class="id">REQ-26-3405 · submitted Tue 16 Dec, 20:12</div>
+            <h3>Attendance letter · Teilnahmebestätigung for my employer</h3>
+            <div class="small muted">English · A2.1, G-131 · attendance so far · PDF in my account</div>
+          </div>
+          <span class="sp pill warn" data-st>Payment needed</span>
+        </div>
+        <ol class="steps">
+          <li class="done"><div>Submitted<small>16 Dec · you</small></div></li>
+          <li class="now"><div>Fee paid<small>EGP 150</small></div></li>
+          <li><div>Issued<small>signed by Nourhan Adel</small></div></li>
+          <li><div>Ready<small>download here</small></div></li>
+        </ol>
+        <div class="fee" data-fee><span><b>Fee EGP 150.</b> The letter is prepared as soon as the fee is paid.</span><button class="sp btn sm" data-payreq="REQ-26-3405" data-what="Attendance letter">Pay EGP 150</button></div>
+      </article>
 
       <article class="rq">
         <div class="rq-h">
@@ -109,8 +136,8 @@
         <div class="grid g2 small">
           <div><b>Group change</b><div class="muted">Another time, branch or online. Free once per level.</div></div>
           <div><b>Freeze</b><div class="muted">Pause up to 2 months. Paid lessons are kept for you.</div></div>
-          <div><b>Certificate</b><div class="muted">Enrolment, attendance or level certificate, in German, English or Arabic.</div></div>
-          <div><b>Complaint</b><div class="muted">Goes straight to the branch manager. Answer within 2 working days.</div></div>
+          <div><b>Certificate or letter</b><div class="muted">Enrolment confirmation is free. Attendance letters and certificate copies cost EGP 150, paid online before issue.</div></div>
+          <div><b>Complaint</b><div class="muted">Goes to the right owner automatically: technical and academic to the education supervisor. Every complaint has a deadline.</div></div>
         </div>
       </div>
     </div>
@@ -123,7 +150,7 @@
           <label><input type="radio" name="type" value="group" checked><b>Group change</b><span>Time, branch, online</span></label>
           <label><input type="radio" name="type" value="freeze"><b>Freeze</b><span>Pause my course</span></label>
           <label><input type="radio" name="type" value="cert"><b>Certificate</b><span>Enrolment, level</span></label>
-          <label><input type="radio" name="type" value="complaint"><b>Complaint</b><span>To the manager</span></label>
+          <label><input type="radio" name="type" value="complaint"><b>Complaint</b><span>Routed to the owner</span></label>
         </div>
 
         <div data-f="group">
@@ -144,15 +171,21 @@
         </div>
 
         <div data-f="cert" class="hidden">
-          <label class="field"><span>Certificate</span><select class="input" name="cert"><option>Enrolment confirmation (Anmeldebestätigung)</option><option>Attendance confirmation (Teilnahmebestätigung)</option><option>Placement test result letter</option></select></label>
+          <label class="field"><span>Certificate</span><select class="input" name="cert"><option data-fee="0">Enrolment confirmation (Anmeldebestätigung)</option><option data-fee="150">Attendance letter (Teilnahmebestätigung)</option><option data-fee="150">Copy of level certificate</option><option data-fee="0">Placement test result letter</option></select></label>
           <div class="grid g2" style="gap:10px">
             <label class="field"><span>Language</span><select class="input"><option>German</option><option>English</option><option>Arabic</option></select></label>
             <label class="field"><span>Delivery</span><select class="input"><option>PDF in my account</option><option>Pick up · Giza</option><option>Courier · EGP 60</option></select></label>
           </div>
+          <div class="route" id="cert-fee"><span>No fee · ready within 1 working day</span></div>
         </div>
 
         <div data-f="complaint" class="hidden">
-          <label class="field"><span>About</span><select class="input" name="about"><option>Online class / technical</option><option>Teacher or lesson</option><option>Payments</option><option>Branch, room or staff</option><option>Something else</option></select></label>
+          <div class="grid g2" style="gap:10px">
+            <label class="field"><span>Category</span><select class="input" name="about"><option value="tech">Technical · online class, portal</option><option value="acad">Academic · teacher, lesson, grade</option><option value="pay">Payments</option><option value="branch">Branch, room or staff</option><option value="other">Something else</option></select></label>
+            <label class="field"><span>Priority</span><select class="input" name="prio"><option>Normal</option><option>High</option><option>Urgent</option></select></label>
+          </div>
+          <label class="file field"><input type="file" name="att" accept="image/*,.pdf"><span class="pill plain">Attach</span><span class="muted" id="att-name">Screenshot or photo (optional, max 10 MB)</span></label>
+          <div class="route" id="route"></div>
         </div>
 
         <label class="field"><span id="details-lbl">Reason (optional)</span><textarea class="input" name="details" placeholder="Morning classes fit my new work schedule better."></textarea></label>
@@ -163,6 +196,25 @@
   </section>
 
 </main>
+
+<!-- Fee payment -->
+<div class="overlay" id="fee-modal" role="dialog" aria-modal="true" aria-labelledby="fee-title">
+  <div class="modal">
+    <div class="modal-h"><h3 id="fee-title">Pay the request fee</h3><span class="pill plain">Demo · no real payment</span><button class="x" data-close aria-label="Close">×</button></div>
+    <div class="modal-b">
+      <dl class="dl" style="margin-bottom:14px"><dt>Request</dt><dd id="fee-what">Attendance letter · REQ-26-3405</dd><dt>Amount</dt><dd class="num" style="color:var(--red);font-size:17px">EGP 150</dd></dl>
+      <span class="lbl">Pay with</span>
+      <div class="pm4">
+        <label><input type="radio" name="fpm" value="Card" checked>Card</label>
+        <label><input type="radio" name="fpm" value="Vodafone Cash">Vodafone Cash</label>
+        <label><input type="radio" name="fpm" value="InstaPay">InstaPay</label>
+        <label><input type="radio" name="fpm" value="Fawry">Fawry</label>
+      </div>
+      <p class="small muted" style="margin-top:10px">The receipt appears in Payments. The letter is generated from your attendance record and signed digitally.</p>
+    </div>
+    <div class="modal-f"><button class="btn ghost" data-close>Cancel</button><button class="btn red" id="fee-go">Pay EGP 150</button></div>
+  </div>
+</div>
 
 <script src="../assets/js/app.js"></script>
 <script>
@@ -176,6 +228,57 @@
     complaint: ["What happened?", "Describe what happened, when, and in which class."]
   };
   var seq = 3410;
+  var OWNER = {
+    tech: ["Dr. Amira Soliman", "AS", "Education supervisor"], acad: ["Dr. Amira Soliman", "AS", "Education supervisor"],
+    pay: ["Tamer Wahba", "TW", "Accountant"], branch: ["Nourhan Adel", "NA", "Branch manager"], other: ["Mahmoud Saeed", "MS", "Your group leader"]
+  };
+  var SLA = { Normal: "3 working days · by Sun 21 Dec", High: "2 working days · by Sat 20 Dec", Urgent: "24 hours · by Thu 18 Dec, 17:00" };
+  var CAT = { tech: "Technical", acad: "Academic", pay: "Payments", branch: "Branch", other: "Other" };
+  function route() {
+    var o = OWNER[form.about.value];
+    document.getElementById("route").innerHTML = '<span class="avatar ink">' + o[1] + "</span><div>Goes to <b>" + o[0] + "</b> · " + o[2] + '<div class="small muted">Answer within ' + SLA[form.prio.value] + ". If it is late, the owner and branch manager are alerted.</div></div>";
+  }
+  function certFee() {
+    var f = +form.cert.selectedOptions[0].dataset.fee;
+    document.getElementById("cert-fee").innerHTML = f ? "<span><b>Fee EGP " + f + "</b> · you pay online after sending, then it is issued within 1 working day</span>" : "<span>No fee · ready within 1 working day</span>";
+  }
+  route(); certFee();
+  form.addEventListener("change", function (e) {
+    if (e.target.name === "about" || e.target.name === "prio") route();
+    if (e.target.name === "cert") certFee();
+    if (e.target.name === "att") document.getElementById("att-name").textContent = e.target.files[0] ? e.target.files[0].name : "Screenshot or photo (optional, max 10 MB)";
+  });
+  // request fees: pay, then the document is ready to download
+  var payFor = null;
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-payreq]");
+    if (!b) return;
+    payFor = b.closest(".rq");
+    document.getElementById("fee-what").textContent = b.dataset.what + " · " + b.dataset.payreq;
+    DFAopen("fee-modal");
+  });
+  document.getElementById("fee-go").addEventListener("click", function () {
+    var go = this, rq = payFor, pm = document.querySelector('input[name="fpm"]:checked').value;
+    if (!rq) return;
+    go.disabled = true; go.textContent = "Processing …";
+    setTimeout(function () {
+      go.disabled = false; go.textContent = "Pay EGP 150"; DFAclose();
+      var li = rq.querySelectorAll(".steps li");
+      li[1].className = "done"; li[1].querySelector("small").textContent = "today · " + pm;
+      li[2].className = "now";
+      rq.querySelector("[data-st]").className = "sp pill plain"; rq.querySelector("[data-st]").textContent = "Being issued";
+      rq.querySelector("[data-fee]").innerHTML = "<span><b>Paid EGP 150</b> · " + pm + " · receipt RC-26-10533</span>";
+      DFAtoast("Fee paid · your document is being issued", "ok");
+      setTimeout(function () {
+        li[2].className = "done"; li[2].querySelector("small").textContent = "today · Nourhan Adel";
+        li[3].className = "done"; li[3].querySelector("small").textContent = "now";
+        rq.querySelector("[data-st]").className = "sp pill ok"; rq.querySelector("[data-st]").textContent = "Ready to download";
+        rq.querySelector("[data-fee]").innerHTML = "<span><b>Ready.</b> Generated from your attendance record and signed digitally. Paid EGP 150 · " + pm + '.</span><button class="sp btn sm" data-toast="Downloading ' + rq.querySelector(".id").textContent.split(" · ")[0] + '.pdf">Download PDF</button>';
+        rq.classList.add("fresh");
+        DFAtoast("Your document is ready to download", "ok");
+      }, 1600);
+    }, 900);
+  });
   function type() { return form.querySelector('input[name="type"]:checked').value; }
   form.addEventListener("change", function (e) {
     if (e.target.name !== "type") return;
@@ -190,20 +293,26 @@
     if (t === "group") sub = "G-131 → " + form.to.value.split(" · ").slice(0, 3).join(" · ");
     if (t === "freeze") sub = "Pause for " + form.len.value;
     if (t === "cert") sub = form.cert.value;
-    if (t === "complaint") sub = form.about.value;
+    if (t === "complaint") sub = CAT[form.about.value] + " · " + form.prio.value + " priority";
+    var fee = t === "cert" ? +form.cert.selectedOptions[0].dataset.fee : 0, own = OWNER[form.about.value], id = "REQ-26-" + seq;
     var details = form.details.value.trim();
     var el = document.createElement("article");
     el.className = "rq fresh";
     el.innerHTML =
-      '<div class="rq-h"><div><div class="id">REQ-26-' + (seq++) + ' · submitted just now</div><h3>' + LABEL[t] + " · " + sub + "</h3>" +
-      (details ? '<div class="small muted"></div>' : "") + '</div><span class="sp pill plain">Submitted</span></div>' +
-      '<ol class="steps"><li class="done"><div>Submitted<small>today · you</small></div></li><li class="now"><div>Review<small>reception · Giza</small></div></li><li><div>Decision<small>branch manager</small></div></li><li><div>Done<small>you get WhatsApp</small></div></li></ol>';
+      '<div class="rq-h"><div><div class="id">' + id + ' · submitted just now</div><h3>' + LABEL[t] + " · " + sub + "</h3>" +
+      (details ? '<div class="small muted"></div>' : "") + '</div><span class="sp pill ' + (fee ? "warn" : "plain") + '" data-st>' + (fee ? "Payment needed" : "Submitted") + "</span></div>" +
+      (fee ? '<ol class="steps"><li class="done"><div>Submitted<small>today · you</small></div></li><li class="now"><div>Fee paid<small>EGP ' + fee + '</small></div></li><li><div>Issued<small>signed by Nourhan Adel</small></div></li><li><div>Ready<small>download here</small></div></li></ol>' +
+        '<div class="fee" data-fee><span><b>Fee EGP ' + fee + '.</b> Pay online to start.</span><button class="sp btn sm" data-payreq="' + id + '" data-what="' + form.cert.value.split(" (")[0] + '">Pay EGP ' + fee + "</button></div>"
+      : t === "complaint" ? '<ol class="steps"><li class="done"><div>Submitted<small>today · you</small></div></li><li class="now"><div>Assigned<small>' + own[0] + '</small></div></li><li><div>Answered<small>' + SLA[form.prio.value].split(" · ")[1] + '</small></div></li><li><div>Closed<small>you rate it</small></div></li></ol>' +
+        '<div class="route" style="margin:10px 0 0"><span class="avatar ink">' + own[1] + "</span><div>Routed to <b>" + own[0] + "</b> · " + own[2] + " · " + form.prio.value + " priority · deadline " + SLA[form.prio.value] + (form.att.files[0] ? " · 1 attachment" : "") + "</div></div>"
+      : '<ol class="steps"><li class="done"><div>Submitted<small>today · you</small></div></li><li class="now"><div>Review<small>reception · Giza</small></div></li><li><div>Decision<small>branch manager</small></div></li><li><div>Done<small>you get WhatsApp</small></div></li></ol>');
+    seq++;
     if (details) el.querySelector(".small.muted").textContent = details;
     document.getElementById("req-list").prepend(el);
     document.getElementById("n-open").textContent = document.querySelectorAll("#req-list .rq").length;
     el.scrollIntoView({ behavior: "smooth", block: "center" });
     form.details.value = "";
-    DFAtoast(LABEL[t] + " request sent · reception will reply within 1 – 2 working days", "ok");
+    DFAtoast(t === "complaint" ? "Complaint sent to " + own[0] + " · deadline " + SLA[form.prio.value] : fee ? "Request sent · pay EGP " + fee + " to start" : LABEL[t] + " request sent · reception will reply within 1 – 2 working days", "ok");
   });
 })();
 </script>

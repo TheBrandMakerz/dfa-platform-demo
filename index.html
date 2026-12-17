@@ -48,6 +48,13 @@
   .cmp td.old { color: var(--bad); }
   .cmp td.new { color: var(--ok); }
   .cmp td { white-space: normal; }
+  .reqs h3 { font-size: 15px; margin-bottom: 8px; }
+  .reqs ul { margin: 0; padding: 0; list-style: none; }
+  .reqs li { padding: 5px 0; border-top: 1px solid var(--line); font-size: 13.5px; }
+  .reqs li:first-child { border-top: 0; }
+  .reqs a { text-decoration: none; }
+  .reqs a:hover { color: var(--red); text-decoration: underline; text-underline-offset: 3px; }
+  .reqs a::after { content: " →"; color: var(--muted); }
   footer.f { border-top: 1px solid var(--line); margin-top: 48px; padding-top: 18px; color: var(--muted); font-size: 13px; display: flex; gap: 12px; flex-wrap: wrap; }
   @media (max-width: 960px) { .cover-head { grid-template-columns: 1fr; } .tour { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 560px) { .tour { grid-template-columns: 1fr; } .cover { padding: 28px 16px; } }
@@ -92,7 +99,7 @@
       <i class="k" style="background:var(--ink)"></i>
       <h3>Staff system</h3>
       <p>For management, reception and accounts, across all branches.</p>
-      <ul><li>Dashboard, reception, follow-up</li><li>Students, groups, scheduling</li><li>Question bank, exams, results</li><li>Invoices, overdue, reports</li></ul>
+      <ul><li>Tasks, reception, leads, messages</li><li>Students, groups, scheduling</li><li>Exams, results, finance, reports</li><li>HR, payroll, accounts, audit</li></ul>
       <span class="go">Open staff system →</span>
     </a>
     <a class="card prod" href="teacher/classes.html">
@@ -122,6 +129,58 @@
     <li><a href="student/result.html"><span class="pill plain who">Student</span><b>Sees his result</b><small>Skill by skill, then enrols in A2.2</small></a></li>
     <li><a href="admin/reports.html"><span class="pill plain who">Management</span><b>Sees the whole picture</b><small>Enrolment, retention, revenue, pass rates</small></a></li>
   </ol>
+
+  <div class="sec-t"><h2>Your requirements, screen by screen</h2><span class="muted">Each section of DFA's "System Upgrade Requirements" and where to see it in this demo.</span></div>
+  <section class="grid g4 reqs">
+    <div class="card"><h3>1 · Student services</h3><ul>
+      <li><a href="admin/students.html">Unified student profile</a></li>
+      <li><a href="site/index.html">Branches, levels, payment link</a></li>
+      <li><a href="admin/reception.html">Placement, documents, handoffs</a></li>
+      <li><a href="student/result.html">Next-level eligibility</a></li>
+      <li><a href="student/materials.html">Recordings, 3 replays</a></li>
+    </ul></div>
+    <div class="card"><h3>2 · Academic</h3><ul>
+      <li><a href="admin/groups.html">Group leader, 2 instructors</a></li>
+      <li><a href="admin/settings.html">Catalogue A1–C2, rules, AI policy</a></li>
+      <li><a href="admin/exams.html">Exams, deadlines, retakes</a></li>
+      <li><a href="teacher/grading.html">Rubric grading, AI suggests</a></li>
+      <li><a href="teacher/library.html">Teacher library & training</a></li>
+    </ul></div>
+    <div class="card"><h3>3 · Operations</h3><ul>
+      <li><a href="admin/attendance.html">Absence, lateness, dropout risk</a></li>
+      <li><a href="admin/requests.html">Complaints, SLA, escalation</a></li>
+      <li><a href="admin/messages.html">Email, WhatsApp, portal messages</a></li>
+      <li><a href="admin/dashboard.html">Next best actions</a></li>
+      <li><a href="student/results.html">Satisfaction and NPS</a></li>
+    </ul></div>
+    <div class="card"><h3>4 · Logistics</h3><ul>
+      <li><a href="admin/scheduling.html">Planning, Logistics confirmation</a></li>
+      <li><a href="admin/teachers.html">Availability, backups, workload</a></li>
+      <li><a href="admin/reports.html">Cover plans, planned vs started</a></li>
+    </ul></div>
+    <div class="card"><h3>5 · Management</h3><ul>
+      <li><a href="admin/reports.html">Dropout, retention, recognition</a></li>
+      <li><a href="admin/performance.html">Team KPIs, productivity</a></li>
+      <li><a href="admin/leads.html">Leads, sources, LC team</a></li>
+      <li><a href="admin/corporate.html">Corporate relations</a></li>
+    </ul></div>
+    <div class="card"><h3>6 · HR & payroll</h3><ul>
+      <li><a href="admin/hr-employees.html">Employees, org chart</a></li>
+      <li><a href="admin/hr-leave.html">Leave and holidays</a></li>
+      <li><a href="admin/hr-payroll.html">Payroll and payslips</a></li>
+      <li><a href="admin/hr-reviews.html">Reviews, training, contracts</a></li>
+    </ul></div>
+    <div class="card"><h3>7 · Finance</h3><ul>
+      <li><a href="admin/invoices.html">Fees, instalments, refunds</a></li>
+      <li><a href="admin/overdue.html">Outstanding balances</a></li>
+      <li><a href="student/payments.html">Payment links, receipts</a></li>
+    </ul></div>
+    <div class="card"><h3>8 · Access & workflows</h3><ul>
+      <li><a href="admin/accounts.html">Accounts and permissions</a></li>
+      <li><a href="admin/audit.html">Audit and login history</a></li>
+      <li><a href="admin/tasks.html">Tasks and workflows</a></li>
+    </ul></div>
+  </section>
 
   <div class="sec-t"><h2>What changes compared with today</h2><span class="muted">Based on our review of the current DFA Portal and Evaluation Portal, December 2026.</span></div>
   <div class="card flush">

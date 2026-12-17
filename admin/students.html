@@ -14,6 +14,16 @@
   #t-students tbody tr { cursor: pointer; }
   #t-students .row { flex-wrap: nowrap; }
   #t-students td:nth-child(10) { white-space: normal; min-width: 110px; }
+  #t-students td .small { line-height: 1.35; }
+  #t-students td:first-child, #t-students td:nth-child(5) { white-space: normal; }
+  #t-students td:first-child { min-width: 210px; }
+  .att.l { background: var(--gold-bg); color: #6b5600; }
+  .rule { display: grid; grid-template-columns: minmax(0,1fr) 110px 110px 28px; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 13.5px; }
+  .rule:last-of-type { border-bottom: 0; }
+  .rule .ok-t { color: var(--ok); font-weight: 700; text-align: center; }
+  .rule .wait-t { color: var(--muted); text-align: center; }
+  .ficon { width: 30px; height: 36px; border-radius: 6px; background: var(--ok-bg); color: var(--ok); font-size: 10px; font-weight: 700; display: grid; place-items: center; flex: none; }
+  .ficon.miss { background: var(--soft); color: var(--muted); }
   .journey { display: grid; grid-template-columns: repeat(7, 1fr); gap: 0; margin: 4px 0 2px; }
   .journey div { position: relative; text-align: center; font-size: 11.5px; color: var(--muted); padding-top: 22px; }
   .journey div::before { content: ""; position: absolute; top: 4px; left: 50%; transform: translateX(-50%); width: 12px; height: 12px; border-radius: 50%; background: var(--ok); z-index: 1; }
@@ -70,28 +80,40 @@
       <div class="sp row" style="gap:8px">
         <select class="input sm" id="f-branch" aria-label="Branch" style="width:150px"><option value="">All branches</option><option>Giza</option><option>Nasr City</option><option>Heliopolis</option><option>Online</option></select>
         <select class="input sm" id="f-level" aria-label="Level" style="width:130px"><option value="">All levels</option><option>A1</option><option>A2</option><option>B1</option><option>B2</option><option>C1</option></select>
+        <button class="btn ghost sm" id="more-btn" aria-expanded="false" aria-controls="more-f">More filters <span class="badge-num hidden" id="more-n">0</span></button>
       </div>
     </div>
+    <div id="more-f" class="hidden" style="padding:0 18px 14px">
+      <div class="grid" style="grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px">
+        <label><span class="lbl">Gender</span><select class="input sm" data-mf="gd" data-name="Gender"></select></label>
+        <label><span class="lbl">Nationality</span><select class="input sm" data-mf="nat" data-name="Nationality"></select></label>
+        <label><span class="lbl">Group leader</span><select class="input sm" data-mf="gl" data-name="Leader"></select></label>
+        <label><span class="lbl">Instructor</span><select class="input sm" data-mf="ins" data-name="Instructor"></select></label>
+        <label><span class="lbl">Specialty / major</span><select class="input sm" data-mf="maj" data-name="Major"></select></label>
+        <label><span class="lbl">Job</span><select class="input sm" data-mf="job" data-name="Job"></select></label>
+      </div>
+    </div>
+    <div class="row hidden" id="f-chips" style="padding:0 18px 12px;gap:6px"></div>
     <div class="tbl-wrap">
       <table class="tbl" id="t-students">
-        <thead><tr><th>Student</th><th>ID</th><th>Mobile</th><th>Level</th><th>Group</th><th>Branch</th><th>Status</th><th>Attendance</th><th class="r">Balance</th><th>Last activity</th></tr></thead>
+        <thead><tr><th>Student</th><th>ID · mobile</th><th>Level</th><th>Group</th><th>Instructor · leader</th><th>Branch</th><th>Status</th><th>Attendance</th><th class="r">Balance</th><th>Last activity</th></tr></thead>
         <tbody>
-          <tr data-s="Attending" data-b="Online" data-l="A2"><td><div class="person"><span class="avatar gold">YI</span><b>Youssef Ibrahim</b></div></td><td class="num">DFA-26-4102</td><td class="num">010 2345 6781</td><td>A2.1</td><td>G-131</td><td><span class="pill online">Online</span></td><td><span class="pill ok">Attending</span></td><td><div class="row" style="gap:8px"><div class="bar ok" style="width:60px"><i style="width:89%"></i></div><span class="num">89%</span></div></td><td class="r num" style="color:var(--warn)">EGP 1,200</td><td class="small">Quiz 2 · 14 Dec</td></tr>
-          <tr data-s="Attending" data-b="Giza" data-l="A2"><td><div class="person"><span class="avatar">MA</span><b>Mariam Adel</b></div></td><td class="num">DFA-26-3987</td><td class="num">012 5598 0021</td><td>A2.1</td><td>G-121</td><td>Giza</td><td><span class="pill ok">Attending</span></td><td><div class="row" style="gap:8px"><div class="bar ok" style="width:60px"><i style="width:100%"></i></div><span class="num">100%</span></div></td><td class="r num">EGP 0</td><td class="small">Class · 16 Dec</td></tr>
-          <tr data-s="Attending" data-b="Giza" data-l="B1"><td><div class="person"><span class="avatar">OK</span><b>Omar Khaled</b></div></td><td class="num">DFA-26-4470</td><td class="num">010 9932 4417</td><td>B1.1</td><td>G-109</td><td>Giza</td><td><span class="pill ok">Attending</span></td><td><div class="row" style="gap:8px"><div class="bar ok" style="width:60px"><i style="width:100%"></i></div><span class="num">New</span></div></td><td class="r num">EGP 0</td><td class="small">Paid · today</td></tr>
-          <tr data-s="Attending" data-b="Giza" data-l="A2"><td><div class="person"><span class="avatar">NS</span><b>Nada Sherif</b></div></td><td class="num">DFA-26-3991</td><td class="num">011 2097 5543</td><td>A2.1</td><td>G-121</td><td>Giza</td><td><span class="pill ok">Attending</span></td><td><div class="row" style="gap:8px"><div class="bar red" style="width:60px"><i style="width:56%"></i></div><span class="num">56%</span></div></td><td class="r num" style="color:var(--bad)">EGP 2,400</td><td class="small">Absent · 16 Dec</td></tr>
-          <tr data-s="Attending" data-b="Giza" data-l="A2"><td><div class="person"><span class="avatar">AS</span><b>Ahmed Samy</b></div></td><td class="num">DFA-26-3870</td><td class="num">012 4410 9087</td><td>A2.1</td><td>G-112</td><td>Giza</td><td><span class="pill ok">Attending</span></td><td><div class="row" style="gap:8px"><div class="bar ok" style="width:60px"><i style="width:94%"></i></div><span class="num">94%</span></div></td><td class="r num">EGP 0</td><td class="small">Exam today 17:00</td></tr>
-          <tr data-s="Attending" data-b="Giza" data-l="B2"><td><div class="person"><span class="avatar">SH</span><b>Salma Hany</b></div></td><td class="num">DFA-25-2214</td><td class="num">012 8834 1176</td><td>B2.1</td><td>G-102</td><td>Giza</td><td><span class="pill ok">Attending</span></td><td><div class="row" style="gap:8px"><div class="bar ok" style="width:60px"><i style="width:91%"></i></div><span class="num">91%</span></div></td><td class="r num">EGP 0</td><td class="small">Writing graded · 15 Dec</td></tr>
-          <tr data-s="Attending" data-b="Nasr City" data-l="A1"><td><div class="person"><span class="avatar">MR</span><b>Mostafa Reda</b></div></td><td class="num">DFA-26-4012</td><td class="num">010 8812 3307</td><td>A1.2</td><td>G-115</td><td>Nasr City</td><td><span class="pill ok">Attending</span></td><td><div class="row" style="gap:8px"><div class="bar ok" style="width:60px"><i style="width:82%"></i></div><span class="num">82%</span></div></td><td class="r num" style="color:var(--warn)">EGP 2,400</td><td class="small">Class · 15 Dec</td></tr>
-          <tr data-s="Registered" data-b="Giza" data-l="A2"><td><div class="person"><span class="avatar">HW</span><b>Habiba Wael</b></div></td><td class="num">DFA-26-4471</td><td class="num">011 4589 2210</td><td>A2.1</td><td>G-121</td><td>Giza</td><td><span class="pill gold">Registered</span></td><td><span class="muted small">Starts Sat 20 Dec</span></td><td class="r num">EGP 0</td><td class="small">Registered · today</td></tr>
-          <tr data-s="Attending" data-b="Giza" data-l="A1"><td><div class="person"><span class="avatar">AM</span><b>Ali Mahmoud</b></div></td><td class="num">DFA-26-4033</td><td class="num">010 7728 0045</td><td>A1.1</td><td>G-118</td><td>Giza</td><td><span class="pill ok">Attending</span></td><td><div class="row" style="gap:8px"><div class="bar red" style="width:60px"><i style="width:63%"></i></div><span class="num">63%</span></div></td><td class="r num">EGP 0</td><td class="small">Absent · today</td></tr>
-          <tr data-s="Waiting" data-b="Giza" data-l="B1"><td><div class="person"><span class="avatar">FE</span><b>Farah Essam</b></div></td><td class="num">DFA-26-3655</td><td class="num">010 3356 7720</td><td>B1.1</td><td class="muted">Waiting list</td><td>Giza</td><td><span class="pill warn">Waiting</span></td><td class="muted small">Finished A2.2 · 92%</td><td class="r num">EGP 0</td><td class="small">On B1.1 list · 3 Dec</td></tr>
-          <tr data-s="Registered" data-b="Online" data-l="B1"><td><div class="person"><span class="avatar">KA</span><b>Kareem Ashraf</b></div></td><td class="num">DFA-26-3702</td><td class="num">011 6021 3398</td><td>B1.1</td><td>G-126</td><td><span class="pill online">Online</span></td><td><span class="pill gold">Registered</span></td><td><span class="muted small">Starts Sun 21 Dec</span></td><td class="r num" style="color:var(--warn)">EGP 2,100</td><td class="small">Instalment 1 · 10 Dec</td></tr>
-          <tr data-s="Interested" data-b="Giza" data-l="A1"><td><div class="person"><span class="avatar">RM</span><b>Rana Magdy</b></div></td><td class="num muted">Lead L-3374</td><td class="num">012 2876 0193</td><td>A1.1</td><td class="muted">None</td><td>Giza</td><td><span class="pill plain">Interested</span></td><td class="muted small">Test today 12:00</td><td class="r num">EGP 0</td><td class="small">Test booked · 15 Dec</td></tr>
-          <tr data-s="Attending" data-b="Giza" data-l="A2"><td><div class="person"><span class="avatar">ZO</span><b>Ziad Osama</b></div></td><td class="num">DFA-26-3994</td><td class="num">015 5021 7764</td><td>A2.1</td><td>G-121</td><td>Giza</td><td><span class="pill ok">Attending</span></td><td><div class="row" style="gap:8px"><div class="bar ok" style="width:60px"><i style="width:89%"></i></div><span class="num">89%</span></div></td><td class="r num">EGP 0</td><td class="small">Quiz 2 · 9 Dec</td></tr>
-          <tr data-s="Finished" data-b="Heliopolis" data-l="B1"><td><div class="person"><span class="avatar">JT</span><b>Jana Tamer</b></div></td><td class="num">DFA-25-1840</td><td class="num">010 6643 1189</td><td>B1.2</td><td>G-097</td><td>Heliopolis</td><td><span class="pill plain">Finished</span></td><td class="muted small">Certificate B1 · 88/100</td><td class="r num">EGP 0</td><td class="small">Certificate · 28 Nov</td></tr>
-          <tr data-s="Attending" data-b="Giza" data-l="C1"><td><div class="person"><span class="avatar">HF</span><b>Hassan Fathy</b></div></td><td class="num">DFA-24-0912</td><td class="num">012 7781 3350</td><td>C1.1</td><td>G-099</td><td>Giza</td><td><span class="pill ok">Attending</span></td><td><div class="row" style="gap:8px"><div class="bar ok" style="width:60px"><i style="width:86%"></i></div><span class="num">86%</span></div></td><td class="r num">EGP 0</td><td class="small">Class · 16 Dec</td></tr>
-          <tr data-s="Registered" data-b="Nasr City" data-l="K"><td><div class="person"><span class="avatar">MA</span><b>Malak Ayman</b></div></td><td class="num">DFA-26-4468</td><td class="num">011 3309 8852</td><td>Konversation</td><td>G-120</td><td>Nasr City</td><td><span class="pill gold">Registered</span></td><td class="muted small">Starts Sat 20 Dec</td><td class="r num">EGP 0</td><td class="small">Registered · today</td></tr>
+          <tr data-s="Attending" data-b="Online" data-l="A2" data-gd="Male" data-nat="Egyptian" data-maj="Computer science" data-job="Software developer" data-ins="Mona Hassan" data-gl="Mahmoud Saeed"><td><div class="person"><span class="avatar gold">YI</span><div><b>Youssef Ibrahim</b><div class="small muted">Male · Egyptian · Software developer</div></div></div></td><td><span class="num">DFA-26-4102</span><div class="small muted num">010 2345 6781</div></td><td>A2.1</td><td>G-131</td><td>Mona Hassan<div class="small muted">Leader: Mahmoud Saeed</div></td><td><span class="pill online">Online</span></td><td><span class="pill ok">Attending</span></td><td><div class="row" style="gap:8px"><div class="bar ok" style="width:60px"><i style="width:89%"></i></div><span class="num">89%</span></div></td><td class="r num" style="color:var(--warn)">EGP 1,200</td><td class="small">Quiz 2 · 14 Dec</td></tr>
+          <tr data-s="Attending" data-b="Giza" data-l="A2" data-gd="Female" data-nat="Egyptian" data-maj="Medicine" data-job="Doctor" data-ins="Mona Hassan" data-gl="Rana Fawzy"><td><div class="person"><span class="avatar">MA</span><div><b>Mariam Adel</b><div class="small muted">Female · Egyptian · Doctor</div></div></div></td><td><span class="num">DFA-26-3987</span><div class="small muted num">012 5598 0021</div></td><td>A2.1</td><td>G-121</td><td>Mona Hassan<div class="small muted">Leader: Rana Fawzy</div></td><td>Giza</td><td><span class="pill ok">Attending</span></td><td><div class="row" style="gap:8px"><div class="bar ok" style="width:60px"><i style="width:100%"></i></div><span class="num">100%</span></div></td><td class="r num">EGP 0</td><td class="small">Class · 16 Dec</td></tr>
+          <tr data-s="Attending" data-b="Giza" data-l="B1" data-gd="Male" data-nat="Egyptian" data-maj="Engineering" data-job="Engineer" data-ins="Karim Fawzy" data-gl="Rana Fawzy"><td><div class="person"><span class="avatar">OK</span><div><b>Omar Khaled</b><div class="small muted">Male · Egyptian · Engineer</div></div></div></td><td><span class="num">DFA-26-4470</span><div class="small muted num">010 9932 4417</div></td><td>B1.1</td><td>G-109</td><td>Karim Fawzy<div class="small muted">Leader: Rana Fawzy</div></td><td>Giza</td><td><span class="pill ok">Attending</span></td><td><div class="row" style="gap:8px"><div class="bar ok" style="width:60px"><i style="width:100%"></i></div><span class="num">New</span></div></td><td class="r num">EGP 0</td><td class="small">Paid · today</td></tr>
+          <tr data-s="Attending" data-b="Giza" data-l="A2" data-gd="Female" data-nat="Egyptian" data-maj="Nursing" data-job="Nurse" data-ins="Mona Hassan" data-gl="Rana Fawzy"><td><div class="person"><span class="avatar">NS</span><div><b>Nada Sherif</b><div class="small muted">Female · Egyptian · Nurse</div></div></div></td><td><span class="num">DFA-26-3991</span><div class="small muted num">011 2097 5543</div></td><td>A2.1</td><td>G-121</td><td>Mona Hassan<div class="small muted">Leader: Rana Fawzy</div></td><td>Giza</td><td><span class="pill ok">Attending</span></td><td><div class="row" style="gap:8px"><div class="bar red" style="width:60px"><i style="width:56%"></i></div><span class="num">56%</span></div></td><td class="r num" style="color:var(--bad)">EGP 2,400</td><td class="small">Absent · 16 Dec</td></tr>
+          <tr data-s="Attending" data-b="Giza" data-l="A2" data-gd="Male" data-nat="Sudanese" data-maj="Engineering" data-job="Student" data-ins="Ahmed Nabil" data-gl="Rana Fawzy"><td><div class="person"><span class="avatar">AS</span><div><b>Ahmed Samy</b><div class="small muted">Male · Sudanese · Student</div></div></div></td><td><span class="num">DFA-26-3870</span><div class="small muted num">012 4410 9087</div></td><td>A2.1</td><td>G-112</td><td>Ahmed Nabil<div class="small muted">Leader: Rana Fawzy</div></td><td>Giza</td><td><span class="pill ok">Attending</span></td><td><div class="row" style="gap:8px"><div class="bar ok" style="width:60px"><i style="width:94%"></i></div><span class="num">94%</span></div></td><td class="r num">EGP 0</td><td class="small">Exam today 17:00</td></tr>
+          <tr data-s="Attending" data-b="Giza" data-l="B2" data-gd="Female" data-nat="Egyptian" data-maj="Pharmacy" data-job="Pharmacist" data-ins="Hany Gamal" data-gl="Rana Fawzy"><td><div class="person"><span class="avatar">SH</span><div><b>Salma Hany</b><div class="small muted">Female · Egyptian · Pharmacist</div></div></div></td><td><span class="num">DFA-25-2214</span><div class="small muted num">012 8834 1176</div></td><td>B2.1</td><td>G-102</td><td>Hany Gamal<div class="small muted">Leader: Rana Fawzy</div></td><td>Giza</td><td><span class="pill ok">Attending</span></td><td><div class="row" style="gap:8px"><div class="bar ok" style="width:60px"><i style="width:91%"></i></div><span class="num">91%</span></div></td><td class="r num">EGP 0</td><td class="small">Writing graded · 15 Dec</td></tr>
+          <tr data-s="Attending" data-b="Nasr City" data-l="A1" data-gd="Male" data-nat="Egyptian" data-maj="Business" data-job="Accountant" data-ins="Omar Tarek" data-gl="Heba Nour"><td><div class="person"><span class="avatar">MR</span><div><b>Mostafa Reda</b><div class="small muted">Male · Egyptian · Accountant</div></div></div></td><td><span class="num">DFA-26-4012</span><div class="small muted num">010 8812 3307</div></td><td>A1.2</td><td>G-115</td><td>Omar Tarek<div class="small muted">Leader: Heba Nour</div></td><td>Nasr City</td><td><span class="pill ok">Attending</span></td><td><div class="row" style="gap:8px"><div class="bar ok" style="width:60px"><i style="width:82%"></i></div><span class="num">82%</span></div></td><td class="r num" style="color:var(--warn)">EGP 2,400</td><td class="small">Class · 15 Dec</td></tr>
+          <tr data-s="Registered" data-b="Giza" data-l="A2" data-gd="Female" data-nat="Egyptian" data-maj="Tourism" data-job="Hotel staff" data-ins="Mona Hassan" data-gl="Rana Fawzy"><td><div class="person"><span class="avatar">HW</span><div><b>Habiba Wael</b><div class="small muted">Female · Egyptian · Hotel staff</div></div></div></td><td><span class="num">DFA-26-4471</span><div class="small muted num">011 4589 2210</div></td><td>A2.1</td><td>G-121</td><td>Mona Hassan<div class="small muted">Leader: Rana Fawzy</div></td><td>Giza</td><td><span class="pill gold">Registered</span></td><td><span class="muted small">Starts Sat 20 Dec</span></td><td class="r num">EGP 0</td><td class="small">Registered · today</td></tr>
+          <tr data-s="Attending" data-b="Giza" data-l="A1" data-gd="Male" data-nat="Sudanese" data-maj="Medicine" data-job="Student" data-ins="Mona Hassan" data-gl="Rana Fawzy"><td><div class="person"><span class="avatar">AM</span><div><b>Ali Mahmoud</b><div class="small muted">Male · Sudanese · Student</div></div></div></td><td><span class="num">DFA-26-4033</span><div class="small muted num">010 7728 0045</div></td><td>A1.1</td><td>G-118</td><td>Mona Hassan<div class="small muted">Leader: Rana Fawzy</div></td><td>Giza</td><td><span class="pill ok">Attending</span></td><td><div class="row" style="gap:8px"><div class="bar red" style="width:60px"><i style="width:63%"></i></div><span class="num">63%</span></div></td><td class="r num">EGP 0</td><td class="small">Absent · today</td></tr>
+          <tr data-s="Waiting" data-b="Giza" data-l="B1" data-gd="Female" data-nat="Egyptian" data-maj="Medicine" data-job="Doctor" data-ins="None" data-gl="None"><td><div class="person"><span class="avatar">FE</span><div><b>Farah Essam</b><div class="small muted">Female · Egyptian · Doctor</div></div></div></td><td><span class="num">DFA-26-3655</span><div class="small muted num">010 3356 7720</div></td><td>B1.1</td><td class="muted">Waiting list</td><td><span class="muted">None yet</span><div class="small muted">Assigned with the group</div></td><td>Giza</td><td><span class="pill warn">Waiting</span></td><td class="muted small">Finished A2.2 · 92%</td><td class="r num">EGP 0</td><td class="small">On B1.1 list · 3 Dec</td></tr>
+          <tr data-s="Registered" data-b="Online" data-l="B1" data-gd="Male" data-nat="Egyptian" data-maj="Computer science" data-job="Software developer" data-ins="Karim Fawzy" data-gl="Mahmoud Saeed"><td><div class="person"><span class="avatar">KA</span><div><b>Kareem Ashraf</b><div class="small muted">Male · Egyptian · Software developer</div></div></div></td><td><span class="num">DFA-26-3702</span><div class="small muted num">011 6021 3398</div></td><td>B1.1</td><td>G-126</td><td>Karim Fawzy<div class="small muted">Leader: Mahmoud Saeed</div></td><td><span class="pill online">Online</span></td><td><span class="pill gold">Registered</span></td><td><span class="muted small">Starts Sun 21 Dec</span></td><td class="r num" style="color:var(--warn)">EGP 2,100</td><td class="small">Instalment 1 · 10 Dec</td></tr>
+          <tr data-s="Interested" data-b="Giza" data-l="A1" data-gd="Female" data-nat="Syrian" data-maj="German studies" data-job="Student" data-ins="None" data-gl="None"><td><div class="person"><span class="avatar">RM</span><div><b>Rana Magdy</b><div class="small muted">Female · Syrian · Student</div></div></div></td><td><span class="num muted">Lead L-3374</span><div class="small muted num">012 2876 0193</div></td><td>A1.1</td><td class="muted">None</td><td><span class="muted">None yet</span><div class="small muted">Assigned with the group</div></td><td>Giza</td><td><span class="pill plain">Interested</span></td><td class="muted small">Test today 12:00</td><td class="r num">EGP 0</td><td class="small">Test booked · 15 Dec</td></tr>
+          <tr data-s="Attending" data-b="Giza" data-l="A2" data-gd="Male" data-nat="Syrian" data-maj="Engineering" data-job="Engineer" data-ins="Mona Hassan" data-gl="Rana Fawzy"><td><div class="person"><span class="avatar">ZO</span><div><b>Ziad Osama</b><div class="small muted">Male · Syrian · Engineer</div></div></div></td><td><span class="num">DFA-26-3994</span><div class="small muted num">015 5021 7764</div></td><td>A2.1</td><td>G-121</td><td>Mona Hassan<div class="small muted">Leader: Rana Fawzy</div></td><td>Giza</td><td><span class="pill ok">Attending</span></td><td><div class="row" style="gap:8px"><div class="bar ok" style="width:60px"><i style="width:89%"></i></div><span class="num">89%</span></div></td><td class="r num">EGP 0</td><td class="small">Quiz 2 · 9 Dec</td></tr>
+          <tr data-s="Finished" data-b="Heliopolis" data-l="B1" data-gd="Female" data-nat="Egyptian" data-maj="Nursing" data-job="Nurse" data-ins="Dina Ashraf" data-gl="Yasmin Ezzat"><td><div class="person"><span class="avatar">JT</span><div><b>Jana Tamer</b><div class="small muted">Female · Egyptian · Nurse</div></div></div></td><td><span class="num">DFA-25-1840</span><div class="small muted num">010 6643 1189</div></td><td>B1.2</td><td>G-097</td><td>Dina Ashraf<div class="small muted">Leader: Yasmin Ezzat</div></td><td>Heliopolis</td><td><span class="pill plain">Finished</span></td><td class="muted small">Certificate B1 · 88/100</td><td class="r num">EGP 0</td><td class="small">Certificate · 28 Nov</td></tr>
+          <tr data-s="Attending" data-b="Giza" data-l="C1" data-gd="Male" data-nat="Egyptian" data-maj="Medicine" data-job="Doctor" data-ins="Hany Gamal" data-gl="Rana Fawzy"><td><div class="person"><span class="avatar">HF</span><div><b>Hassan Fathy</b><div class="small muted">Male · Egyptian · Doctor</div></div></div></td><td><span class="num">DFA-24-0912</span><div class="small muted num">012 7781 3350</div></td><td>C1.1</td><td>G-099</td><td>Hany Gamal<div class="small muted">Leader: Rana Fawzy</div></td><td>Giza</td><td><span class="pill ok">Attending</span></td><td><div class="row" style="gap:8px"><div class="bar ok" style="width:60px"><i style="width:86%"></i></div><span class="num">86%</span></div></td><td class="r num">EGP 0</td><td class="small">Class · 16 Dec</td></tr>
+          <tr data-s="Registered" data-b="Nasr City" data-l="K" data-gd="Female" data-nat="Jordanian" data-maj="Business" data-job="Marketing" data-ins="Laila Samir" data-gl="Heba Nour"><td><div class="person"><span class="avatar">MA</span><div><b>Malak Ayman</b><div class="small muted">Female · Jordanian · Marketing</div></div></div></td><td><span class="num">DFA-26-4468</span><div class="small muted num">011 3309 8852</div></td><td>Konversation</td><td>G-120</td><td>Laila Samir<div class="small muted">Leader: Heba Nour</div></td><td>Nasr City</td><td><span class="pill gold">Registered</span></td><td class="muted small">Starts Sat 20 Dec</td><td class="r num">EGP 0</td><td class="small">Registered · today</td></tr>
         </tbody>
       </table>
     </div>
@@ -135,6 +157,8 @@
       <button data-tab="ex">Exams &amp; results</button>
       <button data-tab="pay">Payments</button>
       <button data-tab="req">Requests <span class="badge-num" style="margin-inline-start:4px">1</span></button>
+      <button data-tab="fu">Follow-up</button>
+      <button data-tab="docs">Documents</button>
       <button data-tab="tl">Timeline</button>
     </div>
   </div>
@@ -145,7 +169,7 @@
       <div class="grid g3" style="margin-bottom:16px">
         <div class="mini"><div class="lbl">Current group</div><b id="p-group">A2.1 · G-131</b><div class="small muted">Sun / Wed 19:00 – 22:00 · Mona Hassan · Zoom DFA-Online-3</div></div>
         <div class="mini"><div class="lbl">Progress</div><b>Lesson 9 of 16</b><div class="bar gold thin" style="margin:6px 0"><i style="width:56%"></i></div><div class="small muted de">Lektion 9: Das Perfekt · today</div></div>
-        <div class="mini"><div class="lbl">Attendance</div><b>8 of 9 · 89%</b><div class="small muted">Missed lesson 5 (3 Dec) · watched recording</div></div>
+        <div class="mini"><div class="lbl">Attendance</div><b>8 of 9 · 89%</b><div class="small muted">Absent lesson 4 (30 Nov) · late once (7 Dec)</div></div>
         <div class="mini"><div class="lbl">Placement test</div><b>A2 · 71 / 100</b><div class="small muted">2 Nov · R 17 · L 14 · G 15 · W 12 · O 13</div></div>
         <div class="mini"><div class="lbl">Last exam</div><b>Quiz 2 · 15 / 20</b><div class="small muted">14 Dec · graded by Mona Hassan · class avg 14.2</div></div>
         <div class="mini" style="border-color:var(--gold)"><div class="lbl">Balance</div><b style="color:var(--red)" id="p-bal">EGP 1,200</b><div class="small muted">Instalment 2 due Sun 21 Dec 2026</div></div>
@@ -168,11 +192,11 @@
             <li><span class="avatar red">MH</span><div><div class="small">Strong reader, shy when speaking. Pair with Mariam in breakout rooms.</div><div class="small muted">Mona Hassan · 10 Dec</div></div></li>
             <li><span class="avatar red">MH</span><div><div class="small">Writing: word order after <i class="de">weil</i>. Extra worksheet sent.</div><div class="small muted">Mona Hassan · 26 Nov</div></div></li>
           </ul>
-          <div class="sug" style="margin-top:10px">
-            <span class="pill ai">AI suggests · you approve</span>
-            <p style="margin-top:8px">Offer B1.1 early-bird seat in G-133 (Feb, online)</p>
-            <small>On track to pass A2.1; goal is B1 by summer. 5% early-bird discount if he enrols before 14 Jan.</small>
-            <div class="acts row" style="gap:6px"><button class="btn sm" data-approve="Offer scheduled for after the level exam">Approve</button><button class="btn ghost sm" data-dismiss>Dismiss</button></div>
+          <div class="sug" style="margin-top:10px;border-inline-start-color:var(--ink)">
+            <div class="row" style="gap:8px"><span class="pill ink">Next best action</span><span class="small muted">Suggestion for staff · you decide</span></div>
+            <p style="margin-top:8px">Encourage Youssef to reserve A2.2 now: G-140, same teacher and time</p>
+            <small>Why: engaged student (attendance 89%, quizzes 78%, participation 85%) with a goal of B1 by summer 2027. Suggested owner: Mahmoud Saeed, group leader, after class on Sun 21 Dec.</small>
+            <div class="acts row" style="gap:6px"><button class="btn sm" data-approve="Planned: Mahmoud Saeed calls Youssef on Sun 21 Dec">Plan the call</button><button class="btn ghost sm" data-dismiss="Not now · hidden for 7 days">Not now</button></div>
           </div>
         </div>
       </div>
@@ -184,7 +208,7 @@
         <thead><tr><th>Group</th><th>Level</th><th>Schedule</th><th>Teacher</th><th>Dates</th><th>Status</th></tr></thead>
         <tbody>
           <tr><td><a href="groups.html"><b>G-131</b></a></td><td>A2.1</td><td>Online · Sun / Wed 19:00 – 22:00</td><td>Mona Hassan</td><td>19 Nov 2026 – 11 Jan 2027</td><td><span class="pill ok">Current</span></td></tr>
-          <tr><td class="muted">G-133</td><td>B1.1</td><td>Online · Sun / Wed 19:00</td><td>Karim Fawzy</td><td>From 1 Feb 2027</td><td><span class="pill plain">Suggested next</span></td></tr>
+          <tr><td class="muted">G-140</td><td>A2.2</td><td>Online · Sun / Wed 19:00</td><td>Mona Hassan</td><td>From 18 Jan 2027</td><td><span class="pill plain">Suggested next</span></td></tr>
         </tbody>
       </table>
       <div class="lbl">Attendance · G-131</div>
@@ -195,9 +219,9 @@
           <tr><td>1</td><td>Wed 19 Nov</td><td class="de">Lektion 1: Familie und Freunde</td><td><span class="att y">✓</span></td><td class="num">18:59</td><td>Watched</td></tr>
           <tr><td>2</td><td>Sun 23 Nov</td><td class="de">Lektion 2: Meine Wohnung</td><td><span class="att y">✓</span></td><td class="num">19:02</td><td>Watched</td></tr>
           <tr><td>3</td><td>Wed 26 Nov</td><td class="de">Lektion 3: Essen und Trinken</td><td><span class="att y">✓</span></td><td class="num">18:58</td><td class="muted">Not watched</td></tr>
-          <tr><td>4</td><td>Sun 30 Nov</td><td class="de">Lektion 4: Arbeit und Beruf</td><td><span class="att y">✓</span></td><td class="num">19:00</td><td class="muted">Not watched</td></tr>
-          <tr><td>5</td><td>Wed 3 Dec</td><td class="de">Lektion 5: Freizeit und Hobbys</td><td><span class="att n">✕</span></td><td class="muted">Absent · excused (work)</td><td>Watched 4 Dec</td></tr>
-          <tr><td>6</td><td>Sun 7 Dec</td><td class="de">Lektion 6: Beim Arzt</td><td><span class="att y">✓</span></td><td class="num">19:05</td><td class="muted">Not watched</td></tr>
+          <tr><td>4</td><td>Sun 30 Nov</td><td class="de">Lektion 4: Arbeit und Beruf</td><td><span class="att n">✕</span></td><td class="muted">Absent · excused (work)</td><td>Watched 1 Dec</td></tr>
+          <tr><td>5</td><td>Wed 3 Dec</td><td class="de">Lektion 5: Freizeit und Hobbys</td><td><span class="att y">✓</span></td><td class="num">18:58</td><td class="muted">Not watched</td></tr>
+          <tr><td>6</td><td>Sun 7 Dec</td><td class="de">Lektion 6: Beim Arzt</td><td><span class="att l" title="Late: 10 minutes or more">L</span></td><td class="num">19:12 <span class="small muted">· late 12 min</span></td><td class="muted">Not watched</td></tr>
           <tr><td>7</td><td>Wed 10 Dec</td><td class="de">Lektion 7: Einkaufen und Kleidung</td><td><span class="att y">✓</span></td><td class="num">18:56</td><td>Watched</td></tr>
           <tr><td>8</td><td>Sun 14 Dec</td><td class="de">Lektion 8: Reisen und Verkehr</td><td><span class="att y">✓</span></td><td class="num">19:01</td><td class="muted">Not watched</td></tr>
           <tr><td>9</td><td>Wed 17 Dec</td><td class="de">Lektion 9: Das Perfekt</td><td><span class="att f">·</span></td><td class="muted">Today 19:00</td><td class="muted">After class</td></tr>
@@ -218,6 +242,27 @@
         </tbody>
       </table>
       <div class="alert ok"><span>✓</span><div>Teachers can correct a grade after publishing; every change is logged with who, when and why. Students see results only after the teacher approves them.</div></div>
+      <div class="grid g2" style="margin-top:16px;align-items:start">
+        <div class="card">
+          <div class="card-h"><h3>Next-level eligibility · A2.2</h3><span class="sp pill warn">On track · exam pending</span></div>
+          <div class="rule small muted" style="padding-top:0"><span>Rule (Settings)</span><span>Needed</span><span>Youssef</span><span></span></div>
+          <div class="rule"><span>Quiz average</span><span class="num">≥ 60%</span><b class="num">78%</b><span class="ok-t">✓</span></div>
+          <div class="rule"><span>End-of-level exam</span><span class="num">≥ 60 / 100</span><span class="muted">14 Jan</span><span class="wait-t">·</span></div>
+          <div class="rule"><span>Oral assessment</span><span class="num">≥ 12 / 20</span><b class="num">18 / 20</b><span class="ok-t">✓</span></div>
+          <div class="rule"><span>Attendance</span><span class="num">≥ 75%</span><b class="num">89%</b><span class="ok-t">✓</span></div>
+          <div class="rule"><span>Participation</span><span class="num">≥ 50%</span><b class="num">85%</b><span class="ok-t">✓</span></div>
+          <p class="small muted" style="margin-top:10px">4 of 5 rules met. Calculated from his record; the student sees the same view in his account.</p>
+        </div>
+        <div class="card">
+          <div class="card-h"><h3>Course feedback reports</h3><span class="sp small muted">Kept in the record</span></div>
+          <ul class="list-plain">
+            <li><span class="avatar red">MH</span><div style="flex:1"><b>Mid-level report · A2.1</b><div class="small muted">Mona Hassan · 10 Dec 2026 · reading strong, speaking needs confidence</div></div><button class="btn ghost sm" data-open="m-fb">Open</button></li>
+            <li><span class="avatar red">AN</span><div style="flex:1"><b>Placement assessment report</b><div class="small muted">Ahmed Nabil · 2 Nov 2026 · recommended A2.1 · 71 / 100</div></div><button class="btn ghost sm" data-toast="Placement report PT-26-1046 opened in a new tab">Open</button></li>
+            <li><span class="avatar">SV</span><div style="flex:1"><b>Course survey · A2.1</b><div class="small muted">Opens after lesson 14 · last level: none (new student)</div></div><span class="pill plain">Not due</span></li>
+            <li><span class="avatar">EX</span><div style="flex:1"><b>End-of-level report · A2.1</b><div class="small muted">Written by the teacher after the exam on 14 Jan</div></div><span class="pill plain">Scheduled</span></li>
+          </ul>
+        </div>
+      </div>
     </div>
 
     <!-- Payments -->
@@ -241,9 +286,48 @@
     <div data-pane="req" class="hidden">
       <ul class="list-plain">
         <li><span class="pill warn">Open</span><div><b>Move to a Giza group from January</b><div class="small muted">Sent from student app · 15 Dec · “My work hours change, I can come to Giza on Sat / Tue.”</div></div><a class="sp btn sm" href="requests.html">Handle</a></li>
-        <li><span class="pill ok">Done</span><div><b>Recording of lesson 5 (absent)</b><div class="small muted">3 Dec · unlocked automatically · watched 4 Dec</div></div></li>
+        <li><span class="pill ok">Done</span><div><b>Recording of lesson 4 (absent)</b><div class="small muted">30 Nov · unlocked automatically · watched 1 Dec</div></div></li>
         <li><span class="pill ok">Done</span><div><b>Invoice on company letterhead</b><div class="small muted">10 Nov · sent by Mai Khaled</div></div></li>
       </ul>
+    </div>
+
+    <!-- Absence, withdrawal & follow-up -->
+    <div data-pane="fu" class="hidden">
+      <div class="alert info" style="margin-bottom:14px"><span>ℹ</span><div><b>Rules for staff:</b> 10+ minutes late counts as late · 3 absences in a level = follow-up call · 5 = dropout risk. These flags guide a conversation; they never decide anything about the student.</div></div>
+      <div class="grid g3" style="margin-bottom:16px">
+        <div class="mini"><div class="lbl">Absences this level</div><b>1</b><div class="small muted">Follow-up call at 3</div></div>
+        <div class="mini"><div class="lbl">Late marks</div><b>1</b><div class="small muted">Lesson 6 · 12 min</div></div>
+        <div class="mini"><div class="lbl">Withdrawal / freeze</div><b>None</b><div class="small muted">No reason on record</div></div>
+      </div>
+      <div class="lbl">Absences and reasons</div>
+      <table class="tbl" style="margin-bottom:16px">
+        <thead><tr><th>Lesson</th><th>Date</th><th>Mark</th><th>Reason</th><th>Follow-up</th><th>Outcome</th></tr></thead>
+        <tbody>
+          <tr><td>4</td><td>Sun 30 Nov</td><td><span class="pill bad">Absent</span></td><td>Work shift · told the group leader before class</td><td>WhatsApp · Mahmoud Saeed · 21:40</td><td><span class="pill ok">Watched recording 1 Dec</span></td></tr>
+          <tr><td>6</td><td>Sun 7 Dec</td><td><span class="pill gold">Late 12 min</span></td><td>Internet outage at home</td><td class="muted">Not needed</td><td class="muted">None</td></tr>
+        </tbody>
+      </table>
+      <div class="row" style="margin-bottom:8px"><span class="lbl" style="margin:0">Follow-up log</span><button class="sp btn sm" data-open="m-fu">+ Log follow-up</button></div>
+      <ul class="tl" id="fu-log">
+        <li class="g"><b>Re-enrolment intent</b> · wants Giza Sat / Tue from January; request REQ-26-3398 open<small>15 Dec 2026 · from the student app · owner Mai Khaled</small></li>
+        <li class="o"><b>Absence call · lesson 4</b> · reason: work shift · outcome: will watch the recording (done 1 Dec)<small>30 Nov 2026 · WhatsApp · Mahmoud Saeed</small></li>
+        <li class="o"><b>Day-7 welcome call</b> · happy with group and teacher, asked about Goethe A2<small>23 Nov 2026 · phone · Mahmoud Saeed</small></li>
+      </ul>
+    </div>
+
+    <!-- Documents -->
+    <div data-pane="docs" class="hidden">
+      <div class="alert ok" style="margin-bottom:14px"><span>✓</span><div><b>Profile approved 9 Nov 2026 by Mai Khaled.</b> Both required documents are in: signed contract and national ID.</div></div>
+      <table class="tbl">
+        <thead><tr><th>Document</th><th>File</th><th>Uploaded</th><th>Checked by</th><th>Status</th><th></th></tr></thead>
+        <tbody>
+          <tr><td><div class="person"><span class="ficon">PDF</span><b>Signed contract</b></div></td><td class="small">Contract_DFA-C-26-4102_signed.pdf</td><td>9 Nov 2026</td><td>Mai Khaled</td><td><span class="pill ok">Required · verified</span></td><td><button class="btn ghost sm" data-toast="Contract opened (staff view, watermarked)">View</button></td></tr>
+          <tr><td><div class="person"><span class="ficon">ID</span><b>National ID</b></div></td><td class="small">National_ID_front_back.jpg</td><td>9 Nov 2026</td><td>Mai Khaled</td><td><span class="pill ok">Required · verified</span></td><td><button class="btn ghost sm" data-toast="ID opened · access logged in the audit log">View</button></td></tr>
+          <tr><td><div class="person"><span class="ficon">PDF</span><b>Placement test papers</b></div></td><td class="small">PT-26-1046 · written + oral report</td><td>2 Nov 2026</td><td>Ahmed Nabil</td><td><span class="pill plain">Added automatically</span></td><td><button class="btn ghost sm" data-toast="Placement papers opened">View</button></td></tr>
+          <tr><td><div class="person"><span class="ficon miss">IMG</span><b>Photo for certificate</b></div></td><td class="muted small">Not uploaded</td><td class="muted">None</td><td class="muted">None</td><td><span class="pill warn">Optional · needed by 14 Jan</span></td><td><button class="btn ghost sm" data-toast="Upload request sent to Youssef by WhatsApp" data-toast-type="ok">Ask student</button></td></tr>
+        </tbody>
+      </table>
+      <p class="small muted" style="margin-top:12px">ID documents are visible to reception, the branch manager and Finance only. Every view is written to the audit log.</p>
     </div>
 
     <!-- Timeline -->
@@ -252,7 +336,9 @@
         <li class="g"><b>Request: group change from January</b><small>15 Dec 2026 · student app</small></li>
         <li class="o"><b>Quiz 2 graded · 15 / 20</b><small>14 Dec 2026 · Mona Hassan</small></li>
         <li><b>Payment reminder sent</b> · instalment 2, EGP 1,200<small>14 Dec 2026 · automatic SMS</small></li>
-        <li class="r"><b>Absent · lesson 5</b> · excused, recording unlocked<small>3 Dec 2026 · attendance by Mona Hassan</small></li>
+        <li class="g"><b>Late · lesson 6</b> · joined 19:12 (12 min)<small>7 Dec 2026 · Zoom attendance</small></li>
+        <li class="o"><b>Follow-up · absence</b> · work shift, will watch the recording<small>30 Nov 2026 · WhatsApp by Mahmoud Saeed</small></li>
+        <li class="r"><b>Absent · lesson 4</b> · excused, recording unlocked<small>30 Nov 2026 · attendance by Mona Hassan</small></li>
         <li class="o"><b>Quiz 1 graded · 17 / 20</b><small>30 Nov 2026</small></li>
         <li><b>Joined G-131 · first class</b><small>16 Nov 2026 · kick-off session</small></li>
         <li class="o"><b>Enrolled · paid EGP 3,000</b> · account created, login sent by SMS<small>9 Nov 2026 · Mai Khaled</small></li>
@@ -277,34 +363,114 @@
   </div>
 </div>
 
+<!-- Log follow-up -->
+<div class="overlay" id="m-fu" role="dialog" aria-modal="true" aria-labelledby="m-fu-t">
+  <div class="modal">
+    <div class="modal-h"><h3 id="m-fu-t">Log follow-up · Youssef Ibrahim</h3><button class="x" data-close aria-label="Close">×</button></div>
+    <div class="modal-b">
+      <div class="grid g2">
+        <label class="field"><span>Type</span><select class="input" id="fu-type"><option>Absence call</option><option>Withdrawal / freeze</option><option>Re-enrolment</option><option>Complaint follow-up</option></select></label>
+        <label class="field"><span>Channel</span><select class="input" id="fu-ch"><option>Phone</option><option>WhatsApp</option><option>In branch</option></select></label>
+        <label class="field"><span>Reason given</span><select class="input" id="fu-reason"><option>Work shift</option><option>Travel</option><option>Health</option><option>Financial</option><option>Family reunion (moving to Germany)</option><option>Level too hard</option><option>Schedule no longer fits</option></select></label>
+        <label class="field"><span>Outcome</span><select class="input" id="fu-out"><option>Will continue · no action</option><option>Moved to another group</option><option>Freeze requested</option><option>Will re-enrol next level</option><option>Withdrawn</option><option>No answer · try again in 2 days</option></select></label>
+      </div>
+      <label class="field"><span>Note</span><textarea class="input" id="fu-note" placeholder="What did the student say?"></textarea></label>
+    </div>
+    <div class="modal-f"><button class="btn ghost" data-close>Cancel</button><button class="btn" id="fu-save">Save to record</button></div>
+  </div>
+</div>
+
+<!-- Course feedback report -->
+<div class="overlay" id="m-fb" role="dialog" aria-modal="true" aria-labelledby="m-fb-t">
+  <div class="modal">
+    <div class="modal-h"><h3 id="m-fb-t">Mid-level report · A2.1 · G-131</h3><span class="pill ok">Shared with student</span><button class="x" data-close aria-label="Close">×</button></div>
+    <div class="modal-b">
+      <dl class="dl" style="margin-bottom:14px">
+        <dt>Teacher</dt><dd>Mona Hassan · 10 Dec 2026 · after lesson 7</dd>
+        <dt>Reading</dt><dd>Very good · understands short texts without help</dd>
+        <dt>Listening</dt><dd>Good · needs numbers and times practice</dd>
+        <dt>Writing</dt><dd>Satisfactory · word order after <span lang="de">weil</span></dd>
+        <dt>Speaking</dt><dd>Satisfactory · correct but shy; participation 85%</dd>
+        <dt>Homework</dt><dd>7 of 8 handed in</dd>
+      </dl>
+      <div class="alert info"><span>ℹ</span><div>Goal for the second half: speak first in breakout rooms twice per class; Perfekt with <span lang="de">sein</span>.</div></div>
+    </div>
+    <div class="modal-f"><button class="btn ghost" data-toast="Downloading Mid-level_A2.1_Youssef_Ibrahim.pdf">Download PDF</button><button class="btn" data-close>Close</button></div>
+  </div>
+</div>
+
 <script src="../assets/js/app.js"></script>
 <script>
 (function () {
   var tbl = document.getElementById("t-students");
   var SUB = document.getElementById("p-sub").textContent;
   var fb = document.getElementById("f-branch"), fl = document.getElementById("f-level");
+  var mf = [].slice.call(document.querySelectorAll("[data-mf]"));
+  var rows = [].slice.call(tbl.querySelectorAll("tbody tr"));
+  // fill the "More filters" selects from the data on the rows
+  mf.forEach(function (sel) {
+    var k = sel.dataset.mf, vals = [];
+    rows.forEach(function (r) { var v = r.dataset[k]; if (v && vals.indexOf(v) < 0) vals.push(v); });
+    vals.sort(function (a, b) { return a === "None" ? 1 : b === "None" ? -1 : a.localeCompare(b); });
+    sel.innerHTML = '<option value="">Any</option>' + vals.map(function (v) { return "<option>" + v + "</option>"; }).join("");
+  });
+  function chips() {
+    var on = mf.filter(function (s) { return s.value; });
+    var box = document.getElementById("f-chips");
+    box.innerHTML = on.map(function (s) { return '<button class="chip on" data-clear="' + s.dataset.mf + '">' + s.dataset.name + ": " + s.value + " ×</button>"; }).join("") +
+      (on.length ? '<button class="btn link small" data-clear="all">Clear all</button>' : "");
+    box.classList.toggle("hidden", !on.length);
+    var n = document.getElementById("more-n");
+    n.textContent = on.length; n.classList.toggle("hidden", !on.length);
+  }
   function apply() {
     var on = Array.prototype.map.call(document.querySelectorAll("#status-chips .chip.on"), function (c) { return c.dataset.s; });
     var n = 0;
-    tbl.querySelectorAll("tbody tr").forEach(function (r) {
-      var ok = (!on.length || on.indexOf(r.dataset.s) > -1) && (!fb.value || r.dataset.b === fb.value) && (!fl.value || r.dataset.l === fl.value);
+    rows.forEach(function (r) {
+      var ok = (!on.length || on.indexOf(r.dataset.s) > -1) && (!fb.value || r.dataset.b === fb.value) && (!fl.value || r.dataset.l === fl.value) &&
+        mf.every(function (s) { return !s.value || r.dataset[s.dataset.mf] === s.value; });
       r.hidden = !ok; if (ok) n++;
     });
     document.getElementById("shown").textContent = "Showing " + n + " students";
+    chips();
   }
   document.getElementById("status-chips").addEventListener("click", function () { setTimeout(apply, 0); });
   fb.addEventListener("change", apply); fl.addEventListener("change", apply);
+  mf.forEach(function (s) { s.addEventListener("change", apply); });
+  document.getElementById("more-btn").addEventListener("click", function () {
+    var p = document.getElementById("more-f"), open = p.classList.toggle("hidden") === false;
+    this.setAttribute("aria-expanded", open); this.classList.toggle("outline", open);
+  });
+  document.getElementById("f-chips").addEventListener("click", function (e) {
+    var c = e.target.closest("[data-clear]"); if (!c) return;
+    mf.forEach(function (s) { if (c.dataset.clear === "all" || s.dataset.mf === c.dataset.clear) s.value = ""; });
+    apply();
+  });
   tbl.addEventListener("click", function (e) {
     var r = e.target.closest("tbody tr"); if (!r) return;
     var c = r.children, name = r.querySelector("b").textContent;
     document.getElementById("p-name").textContent = name;
     document.getElementById("p-ini").textContent = name.split(" ").map(function (w) { return w[0]; }).join("");
     var br = c[5].textContent.trim();
-    document.getElementById("p-sub").textContent = name === "Youssef Ibrahim" ? SUB : c[1].textContent + " · " + c[2].textContent + " · " + (br === "Online" ? "studies online" : br + " branch");
+    document.getElementById("p-sub").textContent = name === "Youssef Ibrahim" ? SUB : c[1].querySelector("span").textContent + " · " + c[1].querySelector("div").textContent + " · " + (br === "Online" ? "studies online" : br + " branch") + " · " + r.dataset.gd + " · " + r.dataset.nat + " · " + r.dataset.job + " (" + r.dataset.maj + ")";
     document.getElementById("p-status").outerHTML = c[6].innerHTML.replace('class="pill', 'id="p-status" class="pill');
     document.getElementById("p-branch").textContent = c[5].textContent;
-    document.getElementById("p-group").textContent = c[3].textContent + " · " + c[4].textContent;
+    document.getElementById("p-group").textContent = c[2].textContent + " · " + c[3].textContent;
     document.getElementById("p-bal").textContent = c[8].textContent;
+    window.DFAopen("d-student");
+  });
+  document.getElementById("fu-save").addEventListener("click", function () {
+    var v = function (id) { return document.getElementById(id).value; };
+    var li = document.createElement("li");
+    li.className = "g";
+    li.innerHTML = "<b></b> · <span></span><small></small>";
+    li.querySelector("b").textContent = v("fu-type");
+    li.querySelector("span").textContent = "reason: " + v("fu-reason").toLowerCase() + " · outcome: " + v("fu-out").toLowerCase() + (v("fu-note").trim() ? " · “" + v("fu-note").trim() + "”" : "");
+    li.querySelector("small").textContent = "17 Dec 2026 · " + v("fu-ch") + " · Nourhan Adel";
+    document.getElementById("fu-log").prepend(li);
+    document.getElementById("fu-note").value = "";
+    window.DFAclose();
+    window.DFAtoast("Follow-up saved to the student record and the Operations log", "ok");
     window.DFAopen("d-student");
   });
   apply();
