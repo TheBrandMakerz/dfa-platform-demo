@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in · DFA demo</title>
+<link rel="icon" href="assets/img/dfa-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/dfa.css">
+<style>
+  .login { display: grid; grid-template-columns: 1fr 1fr; min-height: calc(100vh - var(--bar-h)); }
+  .login-l { background: var(--ink); color: #fff; position: relative; overflow: hidden; padding: 56px 64px; display: flex; flex-direction: column; }
+  .login-l .logo-plate { padding: 14px 20px; border-radius: 12px; align-self: flex-start; position: relative; z-index: 1; }
+  .login-l .logo-plate img { height: 64px; }
+  .login-l .copy { margin-top: auto; position: relative; z-index: 1; max-width: 440px; }
+  .login-l .copy .tag { font-size: 34px; font-weight: 600; line-height: 1.2; }
+  .login-l .copy .tag em { font-style: normal; color: var(--gold); }
+  .login-l .copy p { color: #b8b2a5; margin-top: 14px; font-size: 15px; }
+  .login-l .facts { display: flex; gap: 28px; margin-top: 28px; font-size: 13px; color: #b8b2a5; }
+  .login-l .facts b { display: block; color: #fff; font-size: 22px; font-weight: 600; }
+  .shape { position: absolute; pointer-events: none; }
+  .shape.s1 { width: 340px; height: 340px; border: 2px solid var(--gold); border-radius: 50%; top: -90px; right: -110px; opacity: .55; }
+  .shape.s2 { width: 160px; height: 160px; background: var(--red); top: 170px; right: 90px; transform: rotate(18deg); opacity: .5; border-radius: 6px; }
+  .shape.s3 { width: 0; height: 0; border-left: 90px solid transparent; border-right: 90px solid transparent; border-bottom: 150px solid var(--gold); top: 300px; right: 230px; transform: rotate(-12deg); opacity: .45; }
+  .shape.s4 { width: 220px; height: 22px; background: var(--gold); bottom: 210px; right: -40px; transform: rotate(-35deg); opacity: .4; }
+  .shape.s5 { width: 70px; height: 70px; border: 2px solid var(--red); top: 110px; right: 300px; transform: rotate(45deg); opacity: .8; }
+  .shape.s6 { width: 12px; height: 12px; background: var(--gold); border-radius: 50%; top: 250px; right: 330px; }
+  .login-l .stripe { position: absolute; left: 0; right: 0; bottom: 0; height: 6px; }
+  .login-r { display: grid; place-items: center; padding: 48px 32px; position: relative; }
+  .login-r .langsw { position: absolute; top: 20px; right: 28px; font-size: 13px; display: flex; gap: 6px; align-items: center; }
+  .login-r .langsw a { text-decoration: none; color: var(--muted); padding: 3px 8px; border-radius: 6px; }
+  .login-r .langsw a.on { color: var(--ink); font-weight: 600; background: var(--soft); }
+  .signin { width: min(440px, 100%); padding: 32px 34px; box-shadow: var(--shadow); }
+  .signin h1 { font-size: 26px; }
+  .signin .seg { display: flex; width: 100%; margin: 20px 0 22px; }
+  .signin .seg button { flex: 1; padding: 9px 0; font-size: 14px; }
+  .pw-wrap { position: relative; }
+  .pw-wrap .btn { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); }
+  .demo-hint { border: 1px dashed var(--gold); background: var(--gold-bg); border-radius: 8px; padding: 8px 12px; font-size: 12.5px; color: #6b5600; margin-top: 16px; }
+  .or { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 12px; margin: 18px 0 14px; }
+  .or::before, .or::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  @media (max-width: 900px) { .login { grid-template-columns: 1fr; } .login-l { min-height: 340px; } }
+</style>
+</head>
+<body data-app="bare" data-page="login" data-root="" data-title="Sign in">
+
+<main id="content">
+  <div class="login">
+    <section class="login-l" aria-label="DFA">
+      <span class="shape s1"></span><span class="shape s2"></span><span class="shape s3"></span>
+      <span class="shape s4"></span><span class="shape s5"></span><span class="shape s6"></span>
+      <a class="logo-plate" href="site/index.html"><img src="assets/img/dfa-logo.png" alt="DFA · Deutschland hautnah kennenlernen"></a>
+      <div class="copy">
+        <div class="tag">Deutschland <em>hautnah</em> kennenlernen</div>
+        <p>One account for everything at DFA: your classes, recordings, exams, results and payments. Students, teachers and staff sign in here.</p>
+        <div class="facts">
+          <div><b>4</b>branches</div>
+          <div><b>A1 – C1</b>Goethe levels</div>
+          <div><b>1,248</b>active students</div>
+        </div>
+      </div>
+      <div class="stripe"></div>
+    </section>
+
+    <section class="login-r" aria-label="Sign in">
+      <div class="langsw" aria-label="Language"><a class="on" href="#" data-toast="English is selected">EN</a><span class="muted">|</span><a href="#" lang="ar" data-toast="Arabic interface: available in the full version">العربية</a></div>
+
+      <form class="card signin" id="signin" novalidate>
+        <h1>Sign in</h1>
+        <p class="muted small" style="margin-top:4px">Welcome back. Choose who you are and sign in.</p>
+
+        <div class="seg" role="tablist" aria-label="Role">
+          <button type="button" class="on" data-role="student" role="tab" aria-selected="true">Student</button>
+          <button type="button" data-role="teacher" role="tab" aria-selected="false">Teacher</button>
+          <button type="button" data-role="staff" role="tab" aria-selected="false">Staff</button>
+        </div>
+
+        <label class="field"><span id="id-lbl">Mobile number or email</span>
+          <input class="input" id="uid" name="uid" autocomplete="username" value="010 2345 6781">
+        </label>
+        <label class="field"><span>Password</span>
+          <div class="pw-wrap">
+            <input class="input" id="pw" type="password" name="pw" autocomplete="current-password" value="demo-dfa-2026">
+            <button type="button" class="btn link sm" id="pw-toggle" style="font-size:12.5px">Show</button>
+          </div>
+        </label>
+
+        <div class="row" style="justify-content:space-between;margin:-2px 0 20px">
+          <label class="check small"><input type="checkbox" checked> Remember me</label>
+          <a href="#" class="small" data-toast="A reset code was sent by SMS to the mobile number on file">Forgot password?</a>
+        </div>
+
+        <button class="btn lg block" type="submit" id="go">Sign in</button>
+        <p class="small muted" id="role-note" style="margin-top:10px;text-align:center">You will open the student account of Youssef Ibrahim (A2.1).</p>
+
+        <div class="or">or</div>
+        <a class="btn ghost block" href="site/index.html#placement">New student? Take the placement test</a>
+
+        <div class="demo-hint"><b>Demo:</b> any password works. Pick a role and click Sign in.</div>
+      </form>
+    </section>
+  </div>
+</main>
+
+<script src="assets/js/app.js"></script>
+<script>
+  (function () {
+    var ROLES = {
+      student: { href: "student/home.html", id: "010 2345 6781", note: "You will open the student account of Youssef Ibrahim (A2.1)." },
+      teacher: { href: "teacher/classes.html", id: "mona.hassan@dfa-eg.com", note: "You will open the teacher portal of Mona Hassan." },
+      staff: { href: "admin/dashboard.html", id: "nourhan.adel@dfa-eg.com", note: "You will open the staff system as Nourhan Adel, branch manager, Giza." }
+    };
+    var role = "student";
+    var form = document.getElementById("signin");
+    form.querySelectorAll("[data-role]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        role = b.dataset.role;
+        form.querySelectorAll("[data-role]").forEach(function (x) {
+          x.classList.toggle("on", x === b);
+          x.setAttribute("aria-selected", x === b);
+        });
+        document.getElementById("uid").value = ROLES[role].id;
+        document.getElementById("role-note").textContent = ROLES[role].note;
+      });
+    });
+    document.getElementById("pw-toggle").addEventListener("click", function () {
+      var pw = document.getElementById("pw");
+      pw.type = pw.type === "password" ? "text" : "password";
+      this.textContent = pw.type === "password" ? "Show" : "Hide";
+    });
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var btn = document.getElementById("go");
+      btn.textContent = "Signing in…";
+      btn.disabled = true;
+      setTimeout(function () { location.href = ROLES[role].href; }, 450);
+    });
+  })();
+</script>
+</body>
+</html>

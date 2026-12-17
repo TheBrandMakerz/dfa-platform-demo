@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exams & results · DFA demo</title>
+<link rel="icon" href="../assets/img/dfa-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/dfa.css">
+<style>
+  .sq { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 4px 14px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .sq:last-of-type { border-bottom: 0; }
+  .sq .n { width: 28px; height: 28px; border-radius: 50%; background: var(--soft); display: grid; place-items: center; font-size: 12.5px; font-weight: 600; grid-row: span 2; }
+  .sq .ar { font-size: 13.5px; color: var(--muted); text-align: start; }
+  .sq .seg { grid-row: span 2; }
+  .sq .seg button { min-width: 34px; padding: 6px 8px; }
+  .skill { display: grid; grid-template-columns: 76px minmax(0, 1fr) 66px; gap: 10px; align-items: center; font-size: 13px; }
+  .skill + .skill { margin-top: 8px; }
+</style>
+</head>
+<body data-app="student" data-page="results" data-root="../">
+<main id="content">
+
+  <div class="phead">
+    <div>
+      <div class="muted small">A2.1 · Group G-131 · Mona Hassan</div>
+      <h1>Exams & results</h1>
+    </div>
+    <span class="sp small muted">Auto-graded parts appear instantly · writing and oral after your teacher approves</span>
+  </div>
+
+  <section class="grid g4" aria-label="Summary">
+    <div class="kpi"><small>Average this level</small><b>82%</b><span class="delta up">▲ 3 pts since Quiz 1</span></div>
+    <div class="kpi"><small>Quizzes done</small><b>3 of 4</b><span class="delta">Quiz 4 open until Thu 23:59</span></div>
+    <div class="kpi"><small>Waiting for teacher</small><b>1</b><span class="delta">Quiz 3 writing · expected Sat 20 Dec</span></div>
+    <div class="kpi"><small>End-of-level exam</small><b style="font-size:22px;padding:4px 0 3px">Wed 14 Jan</b><span class="delta">Written online · oral on Zoom</span></div>
+  </section>
+
+  <section class="grid g-main">
+    <div class="stack">
+
+      <div class="card flush">
+        <div class="card-h">
+          <h3>My exams and quizzes</h3>
+          <div class="sp seg" data-tabs>
+            <button class="on" data-tab="lvl-a21">A2.1 (this level)</button>
+            <button data-tab="lvl-all">All</button>
+          </div>
+        </div>
+        <div class="tbl-wrap" style="margin-top:12px">
+          <table class="tbl">
+            <thead><tr><th>Exam</th><th>Date</th><th>Score</th><th>Status</th><th class="r"></th></tr></thead>
+            <tbody>
+              <tr>
+                <td class="wrap"><b class="de" lang="de">Quiz 4 · Perfekt mit haben/sein</b><div class="small muted">8 questions · 25 min · Lektion 7 – 9</div></td>
+                <td>Until 18 Dec</td>
+                <td class="muted">–</td>
+                <td><span class="pill bad">Open now</span></td>
+                <td class="r"><a class="btn red sm" href="exam.html">Start</a></td>
+              </tr>
+              <tr>
+                <td class="wrap"><b class="de" lang="de">Quiz 3 · Präteritum sein/haben</b><div class="small muted">Auto-graded 16 / 20 · writing 0 – 10</div></td>
+                <td>Sun 14 Dec</td>
+                <td class="num">16 / 20<div class="small muted">+ writing</div></td>
+                <td><span class="pill warn">Waiting for teacher</span></td>
+                <td class="r"><button class="btn ghost sm" data-open="q3-modal">Details</button></td>
+              </tr>
+              <tr>
+                <td class="wrap"><b class="de" lang="de">Quiz 2 · Reflexive Verben und Adjektive</b><div class="small muted">Lektion 5 – 6</div></td>
+                <td>Sun 7 Dec</td>
+                <td class="num">27 / 30</td>
+                <td><span class="pill ok">Result ready</span></td>
+                <td class="r"><button class="btn ghost sm" data-toast="Quiz 2: Grammar 14/15 · Vocabulary 8/10 · Writing 5/5 (approved by Mona Hassan)">Details</button></td>
+              </tr>
+              <tr>
+                <td class="wrap"><b class="de" lang="de">Quiz 1 · Wechselpräpositionen</b><div class="small muted">Lektion 1 – 3</div></td>
+                <td>Wed 26 Nov</td>
+                <td class="num">23 / 30</td>
+                <td><span class="pill ok">Result ready</span></td>
+                <td class="r"><button class="btn ghost sm" data-toast="Quiz 1: Grammar 11/15 · Vocabulary 8/10 · Writing 4/5 (approved by Mona Hassan)">Details</button></td>
+              </tr>
+              <tr data-pane="lvl-all" class="hidden">
+                <td class="wrap"><b>Placement test</b><div class="small muted">Giza · Hamburg test room · oral with Mona Hassan</div></td>
+                <td>Mon 10 Nov</td>
+                <td class="num">71 / 100 · A2</td>
+                <td><span class="pill ok">Result ready</span></td>
+                <td class="r"><button class="btn ghost sm" data-open="pt-modal">Details</button></td>
+              </tr>
+              <tr data-pane="lvl-a21"><td colspan="5" class="small muted">Placement test (10 Nov, A2 · 71 / 100) is under "All".</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Course rating survey -->
+      <div class="card" id="survey">
+        <div class="card-h">
+          <h3>Rate your course <span class="muted" style="font-weight:400">· <span lang="de">Kursbewertung</span> · <span lang="ar" dir="rtl">تقييم الكورس</span></span></h3>
+          <span class="sp pill plain">Optional · about 2 minutes</span>
+        </div>
+        <div class="alert ok" style="margin-bottom:6px"><div><b>Your results are never locked behind this survey.</b> Answer it if you want, any time before the end of the level. Mona Hassan sees only the group average, never your name.</div></div>
+        <div id="survey-body">
+          <div class="sq"><span class="n">1</span><span lang="de">Wie zufrieden sind Sie mit dem Unterricht?</span>
+            <div class="seg" role="group" aria-label="Rating 1 to 5"><button>1</button><button>2</button><button>3</button><button>4</button><button>5</button></div>
+            <span class="ar" lang="ar" dir="rtl">ما مدى رضاك عن الشرح في الحصص؟</span></div>
+          <div class="sq"><span class="n">2</span><span lang="de">Erklärt die Lehrkraft die Grammatik verständlich?</span>
+            <div class="seg" role="group" aria-label="Rating 1 to 5"><button>1</button><button>2</button><button>3</button><button>4</button><button>5</button></div>
+            <span class="ar" lang="ar" dir="rtl">هل تشرح المدرّسة القواعد بشكل واضح؟</span></div>
+          <div class="sq"><span class="n">3</span><span lang="de">Sprechen Sie im Unterricht genug Deutsch?</span>
+            <div class="seg" role="group" aria-label="Rating 1 to 5"><button>1</button><button>2</button><button>3</button><button>4</button><button>5</button></div>
+            <span class="ar" lang="ar" dir="rtl">هل تتكلم الألمانية بما يكفي أثناء الحصة؟</span></div>
+          <div class="sq"><span class="n">4</span><span lang="de">Sind die Materialien und Aufnahmen hilfreich?</span>
+            <div class="seg" role="group" aria-label="Rating 1 to 5"><button>1</button><button>2</button><button>3</button><button>4</button><button>5</button></div>
+            <span class="ar" lang="ar" dir="rtl">هل المواد والتسجيلات مفيدة لك؟</span></div>
+          <div class="sq"><span class="n">5</span><span lang="de">Funktioniert der Online-Unterricht technisch gut?</span>
+            <div class="seg" role="group" aria-label="Rating 1 to 5"><button>1</button><button>2</button><button>3</button><button>4</button><button>5</button></div>
+            <span class="ar" lang="ar" dir="rtl">هل تعمل الحصص الأونلاين بشكل جيد تقنيًا؟</span></div>
+          <div class="sq"><span class="n">6</span><span lang="de">Ist das Tempo des Kurses passend für Sie?</span>
+            <div class="seg" role="group" aria-label="Rating 1 to 5"><button>1</button><button>2</button><button>3</button><button>4</button><button>5</button></div>
+            <span class="ar" lang="ar" dir="rtl">هل سرعة الكورس مناسبة لك؟</span></div>
+          <div class="sq"><span class="n">7</span><span lang="de">Würden Sie DFA Ihren Freunden empfehlen?</span>
+            <div class="seg" role="group" aria-label="Rating 1 to 5"><button>1</button><button>2</button><button>3</button><button>4</button><button>5</button></div>
+            <span class="ar" lang="ar" dir="rtl">هل تنصح أصدقاءك بالدراسة في DFA؟</span></div>
+          <label class="field" style="margin-top:14px"><span>Anything else? (German, Arabic or English)</span><textarea class="input" placeholder="Was gefällt Ihnen? Was können wir besser machen? · ما الذي يمكننا تحسينه؟"></textarea></label>
+          <div class="row"><span class="small muted" id="survey-count">0 of 7 answered</span><button class="sp btn ghost" data-toast="Saved. You can finish the survey later.">Save for later</button><button class="btn" id="survey-send">Send rating</button></div>
+        </div>
+      </div>
+    </div>
+
+    <aside class="stack" aria-label="Upcoming exams">
+      <div class="card hl">
+        <div class="card-h"><h3>Open now</h3><span class="sp pill bad">Until Thu 23:59</span></div>
+        <b class="de" lang="de">Quiz 4 · Perfekt mit haben/sein</b>
+        <div class="small muted" style="margin:4px 0 12px">8 questions · 25 minutes · one attempt · answers save automatically</div>
+        <a class="btn block" href="exam.html">Open the quiz</a>
+      </div>
+
+      <div class="card">
+        <div class="card-h"><h3>Upcoming exams</h3></div>
+        <ul class="list-plain">
+          <li><div><b>End of A2.1 exam · written</b><div class="small muted">Wed 14 Jan 2027 · 17:00 · online · 90 min · Reading, Listening, Grammar, Writing</div></div></li>
+          <li><div><b>End of A2.1 exam · oral</b><div class="small muted">Thu 15 Jan 2027 · your slot 19:20 · Zoom with Mona Hassan · 10 min</div></div></li>
+          <li><div><b>Goethe-Zertifikat A2</b><div class="small muted">Optional · March 2027 · registration opens 5 Jan</div></div><span class="sp pill plain">External</span></li>
+        </ul>
+        <div class="divider"></div>
+        <a class="btn ghost sm" href="result.html">Preview: how your end-of-level result will look</a>
+      </div>
+
+      <div class="card">
+        <div class="card-h"><h3>Since your placement test</h3><span class="sp small muted">10 Nov → now</span></div>
+        <div class="skill"><span>Reading</span><div class="bar"><i style="width:85%"></i></div><span class="num r">17 → 18</span></div>
+        <div class="skill"><span>Listening</span><div class="bar"><i style="width:70%"></i></div><span class="num r">14 → 15</span></div>
+        <div class="skill"><span>Grammar</span><div class="bar"><i style="width:80%"></i></div><span class="num r">15 → 17</span></div>
+        <div class="skill"><span>Writing</span><div class="bar red"><i style="width:65%"></i></div><span class="num r">12 → 13</span></div>
+        <div class="skill"><span>Oral</span><div class="bar gold"><i style="width:75%"></i></div><span class="num r">13 → 15</span></div>
+        <p class="small muted" style="margin-top:10px">Out of 20. "Now" is the average of your quizzes and Mona Hassan's class notes. Writing is your focus before the exam.</p>
+      </div>
+    </aside>
+  </section>
+
+</main>
+
+<!-- Quiz 3 details -->
+<div class="overlay" id="q3-modal" role="dialog" aria-modal="true" aria-labelledby="q3-title">
+  <div class="modal">
+    <div class="modal-h"><h3 id="q3-title" class="de" lang="de">Quiz 3 · Präteritum sein/haben</h3><span class="pill warn">Waiting for teacher</span><button class="x" data-close aria-label="Close">×</button></div>
+    <div class="modal-b">
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <thead><tr><th>Part</th><th>Graded by</th><th class="r">Score</th></tr></thead>
+          <tbody>
+            <tr><td>Multiple choice (6)</td><td>Auto</td><td class="r num">6 / 6</td></tr>
+            <tr><td>Fill in the blanks (5)</td><td>Auto</td><td class="r num">4 / 5</td></tr>
+            <tr><td>Richtig / Falsch (4)</td><td>Auto</td><td class="r num">3 / 4</td></tr>
+            <tr><td>Listening (5)</td><td>Auto</td><td class="r num">3 / 5</td></tr>
+            <tr><td>Writing: <span lang="de">Mein letzter Urlaub</span></td><td><span class="pill ai">AI suggests · teacher approves</span></td><td class="r"><span class="pill warn">With Mona Hassan</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small muted" style="margin-top:12px">Submitted Sun 14 Dec, 21:47. Writing usually comes back within 3 days; you will get a notification.</p>
+    </div>
+    <div class="modal-f"><button class="btn" data-close>Close</button></div>
+  </div>
+</div>
+
+<!-- Placement test details -->
+<div class="overlay" id="pt-modal" role="dialog" aria-modal="true" aria-labelledby="pt-title">
+  <div class="modal">
+    <div class="modal-h"><h3 id="pt-title">Placement test · result A2</h3><span class="pill ok">Result ready</span><button class="x" data-close aria-label="Close">×</button></div>
+    <div class="modal-b">
+      <div class="skill"><span>Reading</span><div class="bar"><i style="width:85%"></i></div><span class="num r">17 / 20</span></div>
+      <div class="skill"><span>Listening</span><div class="bar"><i style="width:70%"></i></div><span class="num r">14 / 20</span></div>
+      <div class="skill"><span>Grammar</span><div class="bar"><i style="width:75%"></i></div><span class="num r">15 / 20</span></div>
+      <div class="skill"><span>Writing</span><div class="bar red"><i style="width:60%"></i></div><span class="num r">12 / 20</span></div>
+      <div class="skill"><span>Oral</span><div class="bar gold"><i style="width:65%"></i></div><span class="num r">13 / 20</span></div>
+      <div class="divider"></div>
+      <dl class="dl"><dt>Total</dt><dd>71 / 100 · start at A2.1</dd><dt>Date</dt><dd>Mon 10 Nov 2026 · Giza, Hamburg test room</dd><dt>Oral</dt><dd>Mona Hassan</dd><dt>Fee</dt><dd>EGP 300 · credited to your A2.1 fee (enrolled within 7 days)</dd></dl>
+    </div>
+    <div class="modal-f"><button class="btn" data-close>Close</button></div>
+  </div>
+</div>
+
+<script src="../assets/js/app.js"></script>
+<script>
+(function () {
+  var body = document.getElementById("survey-body");
+  var count = document.getElementById("survey-count");
+  body.addEventListener("click", function (e) {
+    var b = e.target.closest(".seg button");
+    if (!b) return;
+    b.parentNode.querySelectorAll("button").forEach(function (x) { x.classList.toggle("on", x === b); });
+    count.textContent = body.querySelectorAll(".seg button.on").length + " of 7 answered";
+  });
+  document.getElementById("survey-send").addEventListener("click", function () {
+    var n = body.querySelectorAll(".seg button.on").length;
+    body.innerHTML = '<div class="alert ok" style="margin-top:12px"><div><b>Danke, Youssef! · شكرًا</b> Your rating (' + n + ' of 7 questions) was sent anonymously. Your results stay open either way.</div></div>';
+    DFAtoast("Thank you for rating your course", "ok");
+  });
+})();
+</script>
+</body>
+</html>

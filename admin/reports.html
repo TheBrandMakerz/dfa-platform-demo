@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reports · DFA demo</title>
+<link rel="icon" href="../assets/img/dfa-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/dfa.css">
+<style>
+  .rc { display: flex; flex-direction: column; gap: 6px; }
+  .rc h4 { font-size: 14.5px; font-weight: 500; }
+  .rc b { font-size: 24px; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1.2; }
+  .rc .foot { display: flex; align-items: center; gap: 8px; margin-top: auto; padding-top: 8px; }
+  .spark { display: flex; align-items: flex-end; gap: 3px; height: 34px; margin: 4px 0; }
+  .spark i { flex: 1; background: #d9d3c5; border-radius: 2px; }
+  .spark i:last-child { background: var(--ink); }
+  .rc.on { border: 2px solid var(--gold); }
+  .cols { display: flex; align-items: flex-end; gap: 14px; height: 190px; border-bottom: 1px solid var(--line); padding-top: 18px; }
+  .cols > div { flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 4px; }
+  .cols .stk { width: 100%; max-width: 58px; display: flex; flex-direction: column-reverse; border-radius: 6px 6px 0 0; overflow: hidden; }
+  .cols .stk i { display: block; }
+  .cols small { font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .cols-l { display: flex; gap: 14px; }
+  .cols-l span { flex: 1; text-align: center; font-size: 12px; color: var(--muted); padding-top: 6px; }
+  .c-g { background: var(--ink); } .c-n { background: var(--red); } .c-h { background: var(--gold); } .c-o { background: #8a857a; }
+  .sw { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-inline-end: 6px; }
+  .hb { display: grid; grid-template-columns: 112px minmax(0, 1fr) 48px; gap: 10px; align-items: center; font-size: 13px; padding: 5px 0; }
+  .hb .bar { height: 12px; }
+  .rp th, .rp td { padding: 9px 12px; }
+</style>
+</head>
+<body data-app="admin" data-page="reports" data-root="../" data-title="Reports" data-crumbs="Management">
+
+<template id="top-actions">
+  <button class="btn ghost sm" data-toast="Weekly report scheduled: every Sunday 08:00 to Nourhan Adel">Schedule by email</button>
+  <button class="btn red sm" data-toast="Exported DFA-reports-Q4-2026.pdf · 7 reports">Export all</button>
+</template>
+
+<main id="content">
+
+  <section class="card">
+    <div class="row">
+      <div><span class="lbl">Period</span>
+        <div class="seg"><button data-toast="Showing this month">This month</button><button class="on">Quarter to date</button><button data-toast="Showing 2026">This year</button><button data-toast="Pick any two dates">Custom</button></div>
+      </div>
+      <label class="field" style="margin:0"><span>From</span><input class="input sm" type="date" value="2026-10-01"></label>
+      <label class="field" style="margin:0"><span>To</span><input class="input sm" type="date" value="2026-12-17"></label>
+      <label class="field" style="margin:0;min-width:170px"><span>Branch</span><select class="input sm"><option selected>All branches</option><option>Giza</option><option>Nasr City</option><option>Heliopolis</option><option>Online</option></select></label>
+      <label class="field" style="margin:0;min-width:190px"><span>Compare with</span><select class="input sm"><option selected>Same period 2025</option><option>Previous quarter</option><option>No comparison</option></select></label>
+      <span class="sp small muted">Data updated 17 Dec 2026, 09:30 · one database, no exports to merge</span>
+    </div>
+  </section>
+
+  <section class="grid g4" aria-label="Report list">
+    <div class="card rc"><h4>Enrolment</h4><b>373</b><span class="small muted">new students · ▲ 14% vs Q4 2025</span><div class="spark"><i style="height:40%"></i><i style="height:52%"></i><i style="height:48%"></i><i style="height:70%"></i><i style="height:76%"></i><i style="height:88%"></i></div><div class="foot"><span class="small muted">3,416 active</span><button class="btn ghost sm sp" data-toast="Enrolment report: by level, branch and week">Open</button></div></div>
+    <div class="card rc on"><h4>Retention</h4><b>71%</b><span class="small muted">re-enrol in the next level · ▲ 6 pts</span><div class="spark"><i style="height:58%"></i><i style="height:60%"></i><i style="height:63%"></i><i style="height:61%"></i><i style="height:67%"></i><i style="height:71%"></i></div><div class="foot"><span class="pill gold">Expanded below</span><a class="btn ghost sm sp" href="#retention">View</a></div></div>
+    <div class="card rc on"><h4>Revenue by branch</h4><b>EGP 4.93M</b><span class="small muted">collected · ▲ 11% vs Q4 2025</span><div class="spark"><i style="height:58%"></i><i style="height:62%"></i><i style="height:77%"></i><i style="height:80%"></i><i style="height:71%"></i><i style="height:50%"></i></div><div class="foot"><span class="pill gold">Expanded below</span><a class="btn ghost sm sp" href="#revenue">View</a></div></div>
+    <div class="card rc"><h4>Attendance</h4><b>84%</b><span class="small muted">all classes · Giza 86% · Online 79%</span><div class="spark"><i style="height:80%"></i><i style="height:82%"></i><i style="height:79%"></i><i style="height:83%"></i><i style="height:85%"></i><i style="height:84%"></i></div><div class="foot"><span class="small muted">62 students below 70%</span><button class="btn ghost sm sp" data-toast="Attendance report: by group, teacher and student">Open</button></div></div>
+    <div class="card rc"><h4>Teacher performance</h4><b>4.6 / 5</b><span class="small muted">student rating · 24 teachers</span><div class="spark"><i style="height:84%"></i><i style="height:86%"></i><i style="height:88%"></i><i style="height:87%"></i><i style="height:90%"></i><i style="height:92%"></i></div><div class="foot"><span class="small muted">20 papers to grade</span><a class="btn ghost sm sp" href="teachers.html">Open</a></div></div>
+    <div class="card rc"><h4>Exam pass rates</h4><b>84%</b><span class="small muted">end-of-level exams · 41 groups</span><div class="spark"><i style="height:78%"></i><i style="height:80%"></i><i style="height:77%"></i><i style="height:82%"></i><i style="height:83%"></i><i style="height:84%"></i></div><div class="foot"><span class="small muted">Writing weakest</span><a class="btn ghost sm sp" href="results.html">Open</a></div></div>
+    <div class="card rc on"><h4>Lead conversion by source</h4><b>28.0%</b><span class="small muted">lead → enrolled · 1,331 leads</span><div class="spark"><i style="height:50%"></i><i style="height:55%"></i><i style="height:53%"></i><i style="height:60%"></i><i style="height:62%"></i><i style="height:66%"></i></div><div class="foot"><span class="pill gold">Expanded below</span><a class="btn ghost sm sp" href="#leads">View</a></div></div>
+    <div class="card rc" style="border-style:dashed;background:transparent"><h4>Build your own</h4><span class="small muted">Pick any fields from students, groups, payments, attendance and exams — they all live in one place now.</span><div class="foot"><button class="btn sm" data-toast="Report builder: choose rows, columns and filters">New report</button></div></div>
+  </section>
+
+  <!-- Revenue by branch -->
+  <section class="card" id="revenue">
+    <div class="card-h"><h3>Revenue by branch</h3><span class="pill plain">Collected · EGP</span><div class="sp row" style="gap:8px"><button class="btn ghost sm" data-toast="Exported revenue-by-branch-Q4-2026.xlsx">Excel</button><button class="btn ghost sm" data-toast="Exported revenue-by-branch-Q4-2026.pdf">PDF</button></div></div>
+    <div class="grid g-main">
+      <div>
+        <div class="row small muted" style="gap:14px"><span><span class="sw c-g"></span>Giza</span><span><span class="sw c-n"></span>Nasr City</span><span><span class="sw c-h"></span>Heliopolis</span><span><span class="sw c-o"></span>Online</span><span class="sp">Last 6 months · December to date</span></div>
+        <div class="cols" aria-label="Revenue per month by branch">
+          <div><small>1.42M</small><div class="stk" style="height:72%"><i class="c-g" style="height:34%"></i><i class="c-n" style="height:26%"></i><i class="c-h" style="height:22%"></i><i class="c-o" style="height:18%"></i></div></div>
+          <div><small>1.51M</small><div class="stk" style="height:77%"><i class="c-g" style="height:34%"></i><i class="c-n" style="height:26%"></i><i class="c-h" style="height:21%"></i><i class="c-o" style="height:19%"></i></div></div>
+          <div><small>1.88M</small><div class="stk" style="height:96%"><i class="c-g" style="height:35%"></i><i class="c-n" style="height:25%"></i><i class="c-h" style="height:21%"></i><i class="c-o" style="height:19%"></i></div></div>
+          <div><small>1.96M</small><div class="stk" style="height:100%"><i class="c-g" style="height:34%"></i><i class="c-n" style="height:26%"></i><i class="c-h" style="height:21%"></i><i class="c-o" style="height:19%"></i></div></div>
+          <div><small>1.74M</small><div class="stk" style="height:89%"><i class="c-g" style="height:33%"></i><i class="c-n" style="height:26%"></i><i class="c-h" style="height:22%"></i><i class="c-o" style="height:19%"></i></div></div>
+          <div><small>1.23M</small><div class="stk" style="height:63%;opacity:.85"><i class="c-g" style="height:34%"></i><i class="c-n" style="height:26%"></i><i class="c-h" style="height:21%"></i><i class="c-o" style="height:19%"></i></div></div>
+        </div>
+        <div class="cols-l"><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec · to date</span></div>
+      </div>
+      <div class="tbl-wrap">
+        <table class="tbl rp">
+          <thead><tr><th>Branch</th><th class="r">Dec to date</th><th class="r">Q4</th><th class="r">vs 2025</th></tr></thead>
+          <tbody>
+            <tr><td><span class="sw c-g"></span>Giza</td><td class="r num">412,800</td><td class="r num">1,664,300</td><td class="r num" style="color:var(--ok)">▲ 9%</td></tr>
+            <tr><td><span class="sw c-n"></span>Nasr City</td><td class="r num">318,600</td><td class="r num">1,276,900</td><td class="r num" style="color:var(--ok)">▲ 7%</td></tr>
+            <tr><td><span class="sw c-h"></span>Heliopolis</td><td class="r num">264,200</td><td class="r num">1,052,400</td><td class="r num" style="color:var(--bad)">▼ 2%</td></tr>
+            <tr><td><span class="sw c-o"></span>Online</td><td class="r num">236,400</td><td class="r num">938,400</td><td class="r num" style="color:var(--ok)">▲ 38%</td></tr>
+          </tbody>
+          <tfoot><tr><td><b>Total</b></td><td class="r num"><b>1,232,000</b></td><td class="r num"><b>4,932,000</b></td><td class="r num"><b>▲ 11%</b></td></tr></tfoot>
+        </table>
+        <div class="alert info small" style="margin-top:12px"><span>ⓘ</span><div>Online is the fastest-growing branch. Heliopolis is down after Berlin room was closed for repairs in October.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid g2" style="align-items:start">
+    <!-- Retention -->
+    <div class="card" id="retention">
+      <div class="card-h"><h3>Retention · re-enrolment to the next level</h3><button class="sp btn ghost sm" data-toast="Exported retention-Q4-2026.xlsx">Export</button></div>
+      <p class="small muted" style="margin-bottom:8px">Students who enrolled in the next level within 30 days of finishing the previous one.</p>
+      <div class="hb"><span>A1.1 → A1.2</span><div class="bar"><i style="width:84%"></i></div><b class="num r">84%</b></div>
+      <div class="hb"><span>A1.2 → A2.1</span><div class="bar"><i style="width:78%"></i></div><b class="num r">78%</b></div>
+      <div class="hb"><span>A2.1 → A2.2</span><div class="bar"><i style="width:74%"></i></div><b class="num r">74%</b></div>
+      <div class="hb"><span>A2.2 → B1.1</span><div class="bar"><i style="width:69%"></i></div><b class="num r">69%</b></div>
+      <div class="hb"><span>B1.1 → B1.2</span><div class="bar"><i style="width:72%"></i></div><b class="num r">72%</b></div>
+      <div class="hb"><span>B1.2 → B2.1</span><div class="bar red"><i style="width:58%"></i></div><b class="num r">58%</b></div>
+      <div class="hb"><span>B2.1 → B2.2</span><div class="bar"><i style="width:61%"></i></div><b class="num r">61%</b></div>
+      <div class="hb"><span>B2.2 → C1.1</span><div class="bar red"><i style="width:44%"></i></div><b class="num r">44%</b></div>
+      <div class="divider"></div>
+      <span class="lbl">Why students stop (exit survey, 212 answers)</span>
+      <table class="tbl rp">
+        <tbody>
+          <tr><td>Travelling to Germany</td><td class="r num">31%</td></tr>
+          <tr><td>Price</td><td class="r num">22%</td></tr>
+          <tr><td>Schedule doesn't fit</td><td class="r num">19%</td></tr>
+          <tr><td>Finished what they needed</td><td class="r num">16%</td></tr>
+          <tr><td>Other</td><td class="r num">12%</td></tr>
+        </tbody>
+      </table>
+      <div class="sug" style="margin-top:12px">
+        <span class="pill ai">AI suggests · you approve</span>
+        <p style="margin-top:8px">Offer the B1.2 → B2.1 step with Goethe B1 prep in the same group</p>
+        <small>58% re-enrol after B1.2 — the lowest drop before C1. Most who leave name the Goethe B1 exam as their goal.</small>
+        <div class="acts row" style="gap:6px"><button class="btn sm" data-approve="Sent to Nourhan Adel and the academic lead as a proposal">Approve</button><button class="btn ghost sm" data-dismiss>Dismiss</button></div>
+      </div>
+    </div>
+
+    <!-- Lead conversion -->
+    <div class="card" id="leads">
+      <div class="card-h"><h3>Lead conversion by source</h3><button class="sp btn ghost sm" data-toast="Exported lead-conversion-Q4-2026.xlsx">Export</button></div>
+      <div class="tbl-wrap">
+        <table class="tbl rp">
+          <thead><tr><th>Source</th><th class="r">Leads</th><th class="r">Placement tests</th><th class="r">Enrolled</th><th>Conversion</th></tr></thead>
+          <tbody>
+            <tr><td>Walk-in</td><td class="r num">94</td><td class="r num">81</td><td class="r num">66</td><td><div class="row" style="gap:8px;flex-wrap:nowrap"><div class="bar ok" style="width:90px"><i style="width:70%"></i></div><span class="num">70.2%</span></div></td></tr>
+            <tr><td>Referral</td><td class="r num">118</td><td class="r num">77</td><td class="r num">61</td><td><div class="row" style="gap:8px;flex-wrap:nowrap"><div class="bar ok" style="width:90px"><i style="width:52%"></i></div><span class="num">51.7%</span></div></td></tr>
+            <tr><td>WhatsApp</td><td class="r num">203</td><td class="r num">96</td><td class="r num">54</td><td><div class="row" style="gap:8px;flex-wrap:nowrap"><div class="bar" style="width:90px"><i style="width:27%"></i></div><span class="num">26.6%</span></div></td></tr>
+            <tr><td>Facebook</td><td class="r num">412</td><td class="r num">168</td><td class="r num">97</td><td><div class="row" style="gap:8px;flex-wrap:nowrap"><div class="bar" style="width:90px"><i style="width:24%"></i></div><span class="num">23.5%</span></div></td></tr>
+            <tr><td>Google</td><td class="r num">141</td><td class="r num">52</td><td class="r num">29</td><td><div class="row" style="gap:8px;flex-wrap:nowrap"><div class="bar" style="width:90px"><i style="width:21%"></i></div><span class="num">20.6%</span></div></td></tr>
+            <tr><td>Instagram</td><td class="r num">286</td><td class="r num">104</td><td class="r num">58</td><td><div class="row" style="gap:8px;flex-wrap:nowrap"><div class="bar" style="width:90px"><i style="width:20%"></i></div><span class="num">20.3%</span></div></td></tr>
+            <tr><td>TikTok</td><td class="r num">77</td><td class="r num">19</td><td class="r num">8</td><td><div class="row" style="gap:8px;flex-wrap:nowrap"><div class="bar red" style="width:90px"><i style="width:10%"></i></div><span class="num">10.4%</span></div></td></tr>
+          </tbody>
+          <tfoot><tr><td><b>Total</b></td><td class="r num"><b>1,331</b></td><td class="r num"><b>597</b></td><td class="r num"><b>373</b></td><td><b class="num">28.0%</b></td></tr></tfoot>
+        </table>
+      </div>
+      <div class="divider"></div>
+      <span class="lbl">Where leads drop off</span>
+      <div class="hb"><span>Lead</span><div class="bar"><i style="width:100%"></i></div><b class="num r">1,331</b></div>
+      <div class="hb"><span>Called back</span><div class="bar"><i style="width:81%"></i></div><b class="num r">1,078</b></div>
+      <div class="hb"><span>Placement test</span><div class="bar gold"><i style="width:45%"></i></div><b class="num r">597</b></div>
+      <div class="hb"><span>Enrolled</span><div class="bar red"><i style="width:28%"></i></div><b class="num r">373</b></div>
+      <p class="small muted" style="margin-top:8px">Biggest drop: called back → placement test. 253 leads were never called back within 24 hours — now tracked on the <a href="leads.html">Follow-up</a> page.</p>
+    </div>
+  </section>
+
+</main>
+
+<script src="../assets/js/app.js"></script>
+</body>
+</html>

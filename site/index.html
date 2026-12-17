@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DFA · German courses in Cairo · DFA demo</title>
+<link rel="icon" href="../assets/img/dfa-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/dfa.css">
+<style>
+  html { scroll-behavior: smooth; }
+  [id] { scroll-margin-top: calc(var(--bar-h) + 84px); }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
+  /* header */
+  .s-head { position: sticky; top: var(--bar-h); z-index: 40; background: #fff; border-bottom: 1px solid var(--line); }
+  .s-head .wrap { display: flex; align-items: center; gap: 28px; min-height: 76px; }
+  .s-head .logo img { height: 46px; width: auto; display: block; }
+  .s-head nav { display: flex; gap: 2px; }
+  .s-head nav a { text-decoration: none; color: var(--ink); font-weight: 500; padding: 8px 12px; border-radius: 8px; white-space: nowrap; }
+  .s-head nav a:hover { background: var(--soft); }
+  .s-head .acts { margin-inline-start: auto; display: flex; gap: 10px; align-items: center; }
+  .s-head .lang { font-size: 13px; color: var(--muted); text-decoration: none; padding: 4px 8px; }
+  /* hero */
+  .hero { background: var(--ink); color: #fff; position: relative; overflow: hidden; }
+  .hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) 440px; gap: 56px; align-items: center; padding-top: 64px; padding-bottom: 72px; position: relative; z-index: 1; min-height: 660px; }
+  .hero .eyebrow { color: var(--gold); font-weight: 600; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; }
+  .hero h1 { font-size: 54px; line-height: 1.08; font-weight: 600; margin: 14px 0 18px; letter-spacing: -.01em; }
+  .hero h1 em { font-style: normal; color: var(--gold); }
+  .hero .lead { font-size: 17.5px; color: #d9d4c8; max-width: 560px; }
+  .hero .facts { display: flex; gap: 36px; margin-top: 34px; flex-wrap: wrap; }
+  .hero .facts div { font-size: 13px; color: #b8b2a5; }
+  .hero .facts b { display: block; font-size: 24px; color: #fff; font-weight: 600; }
+  .hero .cta { display: flex; gap: 12px; margin-top: 30px; }
+  .hero .cta .btn.ghost { color: #fff; border-color: #4a4740; }
+  .hero .cta .btn.ghost:hover { background: #26262a; }
+  .shape { position: absolute; pointer-events: none; }
+  .shape.s1 { width: 520px; height: 520px; border: 2px solid var(--gold); border-radius: 50%; top: -180px; right: -140px; opacity: .45; }
+  .shape.s2 { width: 180px; height: 180px; background: var(--red); bottom: -60px; left: 38%; transform: rotate(18deg); opacity: .55; border-radius: 8px; }
+  .shape.s3 { width: 64px; height: 64px; border: 2px solid var(--red); top: 34px; left: 51%; transform: rotate(45deg); opacity: .8; }
+  .shape.s4 { width: 14px; height: 14px; background: var(--gold); border-radius: 50%; top: 140px; left: 55%; }
+  .shape.s5 { width: 260px; height: 20px; background: var(--gold); bottom: 16px; left: -90px; transform: rotate(-22deg); opacity: .35; }
+  .book { background: #fff; color: var(--ink); border-radius: 14px; padding: 26px 26px 22px; box-shadow: 0 20px 60px rgba(0,0,0,.35); }
+  .book h2 { font-size: 21px; }
+  .book .where { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .book .where label { border: 1.5px solid var(--line); border-radius: 8px; padding: 8px 4px; text-align: center; font-size: 13px; font-weight: 500; cursor: pointer; position: relative; }
+  .book .where label:has(input:checked) { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .book .where input { position: absolute; opacity: 0; }
+  .book .ok-ic { width: 56px; height: 56px; border-radius: 50%; background: var(--ok-bg); color: var(--ok); display: grid; place-items: center; font-size: 26px; font-weight: 700; margin-bottom: 12px; }
+  /* sections */
+  .sec { padding: 72px 0; }
+  .sec.alt { background: #fff; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .sec-h { display: flex; align-items: flex-end; gap: 16px; margin-bottom: 28px; flex-wrap: wrap; }
+  .sec-h .k { color: var(--red); font-weight: 600; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; }
+  .sec-h h2 { font-size: 34px; margin-top: 4px; }
+  .sec-h p { color: var(--muted); max-width: 520px; }
+  .fmt { padding: 26px; display: flex; flex-direction: column; }
+  .fmt .ic { width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; background: var(--ink); color: var(--gold); margin-bottom: 16px; }
+  .fmt h3 { font-size: 20px; }
+  .fmt ul { margin: 14px 0 20px; padding: 0; list-style: none; }
+  .fmt li { padding: 6px 0; border-bottom: 1px dashed var(--line); font-size: 14px; display: flex; gap: 8px; }
+  .fmt li::before { content: "✓"; color: var(--ok); font-weight: 700; }
+  .fmt .price { margin-top: auto; display: flex; flex-direction: column; }
+  .fmt .price b { font-size: 26px; font-weight: 600; }
+  .lv { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 6px; }
+  .lv div { border-radius: 10px; padding: 14px 12px 12px; color: #fff; background: var(--ink); min-height: 112px; display: flex; flex-direction: column; }
+  .lv b { font-size: 22px; font-weight: 600; }
+  .lv span { font-size: 12px; opacity: .8; margin-top: auto; }
+  .lv .b { background: var(--red); }
+  .lv .c { background: var(--gold); color: var(--ink); }
+  .lv-scale { display: grid; grid-template-columns: 2fr 2fr 2fr 2fr 1fr; gap: 6px; margin-top: 8px; font-size: 12.5px; color: var(--muted); }
+  .lv-scale span { border-top: 2px solid var(--line); padding-top: 6px; }
+  .seats { display: flex; align-items: center; gap: 10px; }
+  .seats .bar { width: 90px; }
+  .br { padding: 22px; }
+  .br h3 { font-size: 18px; }
+  .br .rooms { display: flex; gap: 6px; flex-wrap: wrap; margin: 12px 0 14px; }
+  .quote { padding: 26px; display: flex; flex-direction: column; }
+  .quote blockquote { margin: 0 0 18px; font-size: 16px; line-height: 1.7; }
+  .quote blockquote::before { content: "„"; display: block; font-size: 54px; line-height: .6; color: var(--red); font-weight: 700; margin-bottom: 8px; }
+  .quote .who { margin-top: auto; display: flex; gap: 12px; align-items: center; }
+  .quote .who small { display: block; color: var(--muted); font-size: 12.5px; }
+  .faq details { border-bottom: 1px solid var(--line); padding: 4px 0; }
+  .faq summary { cursor: pointer; list-style: none; padding: 16px 0; font-weight: 500; font-size: 16px; display: flex; gap: 12px; align-items: center; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; margin-inline-start: auto; font-size: 22px; color: var(--muted); line-height: 1; }
+  .faq details[open] summary::after { content: "−"; color: var(--red); }
+  .faq details p { padding: 0 0 18px; color: var(--muted); max-width: 760px; }
+  .s-foot { background: var(--ink); color: #d9d4c8; }
+  .s-foot .wrap { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 40px; padding-top: 52px; padding-bottom: 40px; }
+  .s-foot h4 { color: #fff; font-size: 14px; margin-bottom: 12px; }
+  .s-foot a { color: #d9d4c8; text-decoration: none; display: block; padding: 3px 0; font-size: 14px; }
+  .s-foot a:hover { color: var(--gold); }
+  .s-foot .base { border-top: 1px solid #2a2925; font-size: 12.5px; color: #8f897d; }
+  .s-foot .base .wrap { display: flex; padding-top: 16px; padding-bottom: 18px; gap: 20px; }
+  @media (max-width: 1100px) {
+    .hero .wrap { grid-template-columns: 1fr; }
+    .lv { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .lv-scale { display: none; }
+    .s-head nav { display: none; }
+    .s-foot .wrap { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body data-app="site" data-page="home" data-root="../">
+<main id="content">
+
+  <header class="s-head">
+    <div class="wrap">
+      <a class="logo" href="index.html"><img src="../assets/img/dfa-logo.png" alt="DFA · Deutschland hautnah kennenlernen"></a>
+      <nav aria-label="Website">
+        <a href="#courses">Courses</a>
+        <a href="#levels">Levels</a>
+        <a href="#branches">Branches</a>
+        <a href="#online">Online</a>
+        <a href="#placement">Placement test</a>
+      </nav>
+      <div class="acts">
+        <a class="lang" href="#" lang="ar" data-toast="Arabic website: available in the full version">العربية</a>
+        <a class="btn ghost" href="../login.html">Sign in</a>
+        <a class="btn" href="#placement">Book placement test</a>
+      </div>
+    </div>
+  </header>
+  <div class="stripe"></div>
+
+  <!-- Hero + booking -->
+  <section class="hero" id="placement" aria-label="Book a placement test">
+    <span class="shape s1"></span><span class="shape s2"></span><span class="shape s3"></span><span class="shape s4"></span><span class="shape s5"></span>
+    <div class="wrap">
+      <div>
+        <div class="eyebrow">German courses in Cairo · Giza · Nasr City · Heliopolis · Online</div>
+        <h1 lang="de">Deutschland <em>hautnah</em> kennenlernen</h1>
+        <p class="lead">Learn German from your first word to the Goethe certificate. Small groups in three Cairo branches or live online, and a placement test that puts you in the right level from day one.</p>
+        <div class="cta">
+          <a class="btn gold lg" href="#groups">See groups starting soon</a>
+          <a class="btn ghost lg" href="#courses">Compare courses</a>
+        </div>
+        <div class="facts">
+          <div><b>A1 → C1</b>9 level steps</div>
+          <div><b>3 + Online</b>branches</div>
+          <div><b>≤ 14</b>students per group</div>
+          <div><b>Goethe</b>exam preparation</div>
+        </div>
+      </div>
+
+      <div class="book" id="book">
+        <form id="book-form">
+          <div class="row" style="gap:8px"><h2>Book your placement test</h2></div>
+          <p class="small muted" style="margin:4px 0 16px">45 – 60 minutes · Reading, Listening, Grammar, Writing and a short talk with a teacher. <b style="color:var(--ink)">EGP 300</b>, free if you enrol within 7 days.</p>
+          <label class="field"><span>Full name</span><input class="input" name="name" required autocomplete="name" placeholder="e.g. Salma Hany"></label>
+          <label class="field"><span>Mobile number</span><input class="input" name="mobile" required inputmode="tel" autocomplete="tel" placeholder="01x xxxx xxxx" pattern="[0-9 +]{10,16}"></label>
+          <div class="field"><span class="lbl">Where</span>
+            <div class="where" role="radiogroup" aria-label="Branch or online">
+              <label><input type="radio" name="where" value="Giza" checked>Giza</label>
+              <label><input type="radio" name="where" value="Nasr City">Nasr City</label>
+              <label><input type="radio" name="where" value="Heliopolis">Heliopolis</label>
+              <label><input type="radio" name="where" value="Online">Online</label>
+            </div>
+          </div>
+          <div class="grid g2" style="gap:10px">
+            <label class="field"><span>Preferred date</span>
+              <select class="input" name="date">
+                <option>Sat 20 Dec 2026</option><option>Sun 21 Dec 2026</option><option>Mon 22 Dec 2026</option><option>Tue 23 Dec 2026</option><option>Sat 27 Dec 2026</option>
+              </select></label>
+            <label class="field"><span>Time</span>
+              <select class="input" name="time"><option>10:00</option><option>13:00</option><option selected>17:00</option><option>19:00</option></select></label>
+          </div>
+          <label class="field"><span>German so far</span>
+            <select class="input" name="lvl"><option>None, I am a beginner</option><option>A little (some lessons or an app)</option><option>About A1</option><option>About A2</option><option>B1 or higher</option></select></label>
+          <button class="btn red block lg" type="submit">Book my test</button>
+          <p class="small muted" style="margin-top:10px;text-align:center">Beginners can skip the test and join an A1.1 group directly.</p>
+        </form>
+        <div id="book-ok" class="hidden" aria-live="polite">
+          <div class="ok-ic" aria-hidden="true">✓</div>
+          <h2 id="ok-h">You are booked</h2>
+          <p class="muted" style="margin:6px 0 16px" id="ok-p"></p>
+          <dl class="dl" id="ok-dl"></dl>
+          <div class="alert info" style="margin:16px 0"><div>Bring your national ID. For online tests you get a Zoom link by SMS one hour before.</div></div>
+          <div class="row"><button class="btn" data-toast="Added to your calendar">Add to calendar</button><button class="btn ghost" id="book-again" type="button">Book another</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Formats -->
+  <section class="sec" id="courses">
+    <div class="wrap">
+      <div class="sec-h"><div><div class="k">Courses</div><h2>Three ways to learn</h2></div><p class="sp">Same levels, same books (Menschen), same exams. Change between branch and online at any level step.</p></div>
+      <div class="grid g3">
+        <div class="card fmt">
+          <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg></span>
+          <h3>In branch</h3>
+          <p class="muted small">Giza, Nasr City or Heliopolis</p>
+          <ul>
+            <li>Groups of 10 – 14 students</li>
+            <li>2 classes a week, 3 hours each</li>
+            <li>Morning, afternoon and evening groups</li>
+            <li>Every class recorded for you</li>
+          </ul>
+          <div class="price"><b>EGP 4,800</b><span class="muted small">per level step · or 2 × EGP 2,400</span></div>
+        </div>
+        <div class="card fmt hl" id="online">
+          <span class="ic" style="background:var(--red);color:#fff"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span>
+          <div class="row" style="gap:8px"><h3>Online live</h3><span class="sp pill gold">Most popular</span></div>
+          <p class="muted small">From anywhere in Egypt</p>
+          <ul>
+            <li>Live classes on Zoom with a DFA teacher</li>
+            <li>Same levels and exams as the branches</li>
+            <li>Protected recordings after every class</li>
+            <li>Quizzes and exams in your student account</li>
+          </ul>
+          <div class="price"><b>EGP 4,200</b><span class="muted small">per level step · instalments possible</span></div>
+        </div>
+        <div class="card fmt">
+          <span class="ic" style="background:var(--gold);color:var(--ink)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21a8 8 0 0116 0"/></svg></span>
+          <h3>Private</h3>
+          <p class="muted small">1 – 2 students, in branch or online</p>
+          <ul>
+            <li>Your own times and pace</li>
+            <li>Ideal for visas, work or exam deadlines</li>
+            <li>Goethe and ÖSD exam training</li>
+            <li>Packages of 10 or 20 hours</li>
+          </ul>
+          <div class="price"><b>On request</b><span class="muted small">ask reception for a quote</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Levels -->
+  <section class="sec alt" id="levels">
+    <div class="wrap">
+      <div class="sec-h"><div><div class="k">Levels</div><h2>From A1 to C1, step by step</h2></div><p class="sp">Every step is 16 lessons of 3 hours (about 8 weeks) and ends with an exam. Pass it and you move up with one click.</p></div>
+      <div class="lv">
+        <div><b>A1.1</b><span>Start here</span></div>
+        <div><b>A1.2</b><span>16 lessons</span></div>
+        <div><b>A2.1</b><span>16 lessons</span></div>
+        <div><b>A2.2</b><span>Goethe A2</span></div>
+        <div class="b"><b>B1.1</b><span>16 lessons</span></div>
+        <div class="b"><b>B1.2</b><span>Goethe B1</span></div>
+        <div class="b"><b>B2.1</b><span>16 lessons</span></div>
+        <div class="b"><b>B2.2</b><span>Goethe B2</span></div>
+        <div class="c"><b>C1.1</b><span>Study &amp; work</span></div>
+      </div>
+      <div class="lv-scale"><span>A1 · Beginner</span><span>A2 · Elementary</span><span>B1 · Intermediate</span><span>B2 · Upper intermediate</span><span>C1 · Advanced</span></div>
+      <div class="grid g2" style="margin-top:22px">
+        <div class="card row"><span class="avatar ink">K</span><div><b lang="de">Konversation</b><div class="small muted">Speaking practice from A2 · Laila Samir · one evening a week</div></div></div>
+        <div class="card row"><span class="avatar red">P</span><div><b lang="de">Prüfungsvorbereitung</b><div class="small muted">Goethe A2, B1 and B2 exam preparation · model exams with feedback</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Upcoming groups -->
+  <section class="sec" id="groups">
+    <div class="wrap">
+      <div class="sec-h">
+        <div><div class="k">Starting soon</div><h2>Upcoming groups</h2></div>
+        <div class="sp seg" id="grp-filter" role="group" aria-label="Filter groups">
+          <button class="on" data-b="all">All</button><button data-b="Giza">Giza</button><button data-b="Nasr City">Nasr City</button><button data-b="Heliopolis">Heliopolis</button><button data-b="Online">Online</button>
+        </div>
+      </div>
+      <div class="card flush">
+        <div class="tbl-wrap">
+          <table class="tbl" id="grp-tbl">
+            <thead><tr><th>Level</th><th>Group</th><th>Where</th><th>Days & time</th><th>Teacher</th><th>Starts</th><th>Seats left</th><th class="r"></th></tr></thead>
+            <tbody>
+              <tr data-b="Giza"><td><span class="pill ink">A1.1</span></td><td class="num">G-125</td><td>Giza · Leipzig</td><td>Sat / Tue · 17:00 – 20:00</td><td>Sara Mostafa</td><td>Sat 20 Dec</td><td><div class="seats"><div class="bar"><i style="width:67%"></i></div><span class="small"><b>4</b> of 12</span></div></td><td class="r"><a class="btn sm" href="#placement" data-toast="A1.1 needs no test · reception will call you to confirm your seat">Reserve</a></td></tr>
+              <tr data-b="Online"><td><span class="pill" style="background:var(--red);color:#fff">B1.1</span></td><td class="num">G-126</td><td><span class="pill online">Online</span></td><td>Sun / Wed · 10:00 – 13:00</td><td>Karim Fawzy</td><td>Sun 21 Dec</td><td><div class="seats"><div class="bar red"><i style="width:79%"></i></div><span class="small"><b>3</b> of 14</span></div></td><td class="r"><a class="btn ghost sm" href="#placement">Test first</a></td></tr>
+              <tr data-b="Online"><td><span class="pill ink">A1.1</span></td><td class="num">G-134</td><td><span class="pill online">Online</span></td><td>Sun / Wed · 19:00 – 22:00</td><td>Sara Mostafa</td><td>Sun 4 Jan</td><td><div class="seats"><div class="bar"><i style="width:57%"></i></div><span class="small"><b>6</b> of 14</span></div></td><td class="r"><a class="btn sm" href="#placement" data-toast="A1.1 needs no test · reception will call you to confirm your seat">Reserve</a></td></tr>
+              <tr data-b="Nasr City"><td><span class="pill ink">A1.1</span></td><td class="num">G-133</td><td>Nasr City · München</td><td>Mon / Thu · 18:00 – 21:00</td><td>Omar Tarek</td><td>Mon 5 Jan</td><td><div class="seats"><div class="bar"><i style="width:25%"></i></div><span class="small"><b>9</b> of 12</span></div></td><td class="r"><a class="btn sm" href="#placement" data-toast="A1.1 needs no test · reception will call you to confirm your seat">Reserve</a></td></tr>
+              <tr data-b="Online"><td><span class="pill gold">Konv.</span></td><td class="num">G-138</td><td><span class="pill online">Online</span></td><td>Tue · 20:00 – 22:00</td><td>Laila Samir</td><td>Tue 6 Jan</td><td><div class="seats"><div class="bar red"><i style="width:60%"></i></div><span class="small"><b>4</b> of 10</span></div></td><td class="r"><a class="btn ghost sm" href="#placement">Test first</a></td></tr>
+              <tr data-b="Heliopolis"><td><span class="pill ink">A2.1</span></td><td class="num">G-135</td><td>Heliopolis · Berlin</td><td>Sat / Tue · 10:00 – 13:00</td><td>Ahmed Nabil</td><td>Sat 10 Jan</td><td><div class="seats"><div class="bar"><i style="width:58%"></i></div><span class="small"><b>5</b> of 12</span></div></td><td class="r"><a class="btn ghost sm" href="#placement">Test first</a></td></tr>
+              <tr data-b="Giza"><td><span class="pill gold">Prüf. B1</span></td><td class="num">G-137</td><td>Giza · Kassel</td><td>Sat · 13:30 – 16:30</td><td>Karim Fawzy</td><td>Sat 10 Jan</td><td><div class="seats"><div class="bar"><i style="width:57%"></i></div><span class="small"><b>6</b> of 14</span></div></td><td class="r"><a class="btn ghost sm" href="#placement">Test first</a></td></tr>
+              <tr data-b="Heliopolis"><td><span class="pill" style="background:var(--red);color:#fff">B1.1</span></td><td class="num">G-136</td><td>Heliopolis · Frankfurt</td><td>Mon / Thu · 17:00 – 20:00</td><td>Dina Ashraf</td><td>Mon 12 Jan</td><td><div class="seats"><div class="bar"><i style="width:42%"></i></div><span class="small"><b>7</b> of 12</span></div></td><td class="r"><a class="btn ghost sm" href="#placement">Test first</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card-f small muted">Seats update live from the academy's system. Not sure about your level? The placement test tells you, and reception holds a seat for 48 hours after it.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Branches -->
+  <section class="sec alt" id="branches">
+    <div class="wrap">
+      <div class="sec-h"><div><div class="k">Branches</div><h2>Three branches and a virtual one</h2></div><p class="sp">Open Saturday to Thursday, 10:00 – 22:00. Placement tests every day without waiting.</p></div>
+      <div class="grid g4">
+        <div class="card br">
+          <h3>Giza</h3>
+          <p class="small muted" style="margin-top:4px">Main branch · near Giza Square</p>
+          <div class="rooms"><span class="chip">Kassel</span><span class="chip">Bremen</span><span class="chip">Leipzig</span><span class="chip">Hamburg · test room</span></div>
+          <dl class="dl small"><dt>Address</dt><dd>14 Murad St., Giza</dd><dt>Parking</dt><dd>Nearby</dd></dl>
+          <button class="btn ghost sm" style="margin-top:14px" data-toast="Opening directions to the Giza branch">Directions</button>
+        </div>
+        <div class="card br">
+          <h3>Nasr City</h3>
+          <p class="small muted" style="margin-top:4px">Close to City Stars</p>
+          <div class="rooms"><span class="chip">München</span><span class="chip">Köln</span><span class="chip">Dresden</span></div>
+          <dl class="dl small"><dt>Address</dt><dd>27 Abbas El Akkad St., Nasr City</dd><dt>Metro</dt><dd>Stadium line</dd></dl>
+          <button class="btn ghost sm" style="margin-top:14px" data-toast="Opening directions to the Nasr City branch">Directions</button>
+        </div>
+        <div class="card br">
+          <h3>Heliopolis</h3>
+          <p class="small muted" style="margin-top:4px">Near Korba</p>
+          <div class="rooms"><span class="chip">Berlin</span><span class="chip">Frankfurt</span></div>
+          <dl class="dl small"><dt>Address</dt><dd>8 El Merghany St., Heliopolis</dd><dt>Parking</dt><dd>Street</dd></dl>
+          <button class="btn ghost sm" style="margin-top:14px" data-toast="Opening directions to the Heliopolis branch">Directions</button>
+        </div>
+        <div class="card br dark">
+          <h3>Online</h3>
+          <p class="small muted" style="margin-top:4px">Live on Zoom, all of Egypt</p>
+          <div class="rooms"><span class="chip" style="background:#26262a;color:#fff;border-color:#4a4740">DFA-Online-1 … 6</span></div>
+          <dl class="dl small"><dt class="muted">Needs</dt><dd>Laptop or tablet, headset</dd><dt class="muted">Test</dt><dd>Online, same day</dd></dl>
+          <a class="btn gold sm" style="margin-top:14px" href="#online">How online works</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-h"><div><div class="k">Students</div><h2>What our students say</h2></div></div>
+      <div class="grid g3">
+        <figure class="card quote" style="margin:0">
+          <blockquote>I started at A1.1 in Giza with no German at all. Two years later I passed Goethe B2 and now I study medicine in Munich. The teachers really prepared me for the oral exam.</blockquote>
+          <figcaption class="who"><span class="avatar red">MA</span><div><b>Mariam Adel</b><small>A1.1 → B2.2 · Giza · now in Munich</small></div></figcaption>
+        </figure>
+        <figure class="card quote" style="margin:0">
+          <blockquote>I work in Hurghada, so online was the only way. The live classes feel like a real classroom, and when I miss one the recording is there the next morning.</blockquote>
+          <figcaption class="who"><span class="avatar gold">OK</span><div><b>Omar Khaled</b><small>A2.1 → B1.2 · Online</small></div></figcaption>
+        </figure>
+        <figure class="card quote" style="margin:0">
+          <blockquote>The Prüfungsvorbereitung course was exactly what I needed for my visa. Three model exams with feedback, and I passed Goethe B1 at the first try.</blockquote>
+          <figcaption class="who"><span class="avatar ink">NS</span><div><b>Nada Sherif</b><small>Goethe B1 · Heliopolis</small></div></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="sec alt" id="faq">
+    <div class="wrap" style="display:grid;grid-template-columns:340px minmax(0,1fr);gap:48px">
+      <div><div class="sec-h" style="margin-bottom:14px"><div><div class="k">FAQ</div><h2>Questions before you start</h2></div></div><p class="muted">Anything else? Call or WhatsApp reception, Saturday to Thursday 10:00 – 22:00.</p><a class="btn outline" style="margin-top:16px" href="#placement">Book a placement test</a></div>
+      <div class="faq">
+        <details open><summary>Do I need a placement test?</summary><p>Only if you already know some German. Complete beginners start at A1.1 directly. The test costs EGP 300 and is free if you enrol within 7 days.</p></details>
+        <details><summary>How long is one level?</summary><p>Each level step (for example A2.1) has 16 lessons of 3 hours, two lessons a week, so about 8 weeks. It ends with an exam in reading, listening, grammar, writing and speaking.</p></details>
+        <details><summary>Can I pay in instalments?</summary><p>Yes. In-branch courses can be paid in 2 instalments of EGP 2,400; online courses in 3 instalments. You can pay by card, Vodafone Cash, InstaPay, Fawry or at reception.</p></details>
+        <details><summary>What if I miss a class?</summary><p>Every class is recorded. The recording appears in your student account the next morning and stays there until the end of your level.</p></details>
+        <details><summary>Can I change my group or pause?</summary><p>Yes. Send a request from your student account. One group change per level is free, and you can freeze your course for up to 2 months.</p></details>
+        <details><summary>Do you prepare for the Goethe exams?</summary><p>Yes. Our Prüfungsvorbereitung courses prepare you for Goethe A2, B1 and B2 with model exams and personal feedback on writing and speaking.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <footer class="s-foot">
+    <div class="stripe"></div>
+    <div class="wrap">
+      <div>
+        <span class="logo-plate"><img src="../assets/img/dfa-logo.png" alt="DFA"></span>
+        <p style="margin-top:16px;max-width:300px" class="small">German courses in Cairo, from A1 to C1, in branch and online.</p>
+      </div>
+      <div><h4>Courses</h4><a href="#courses">In branch</a><a href="#online">Online live</a><a href="#courses">Private</a><a href="#levels">Konversation</a><a href="#levels">Goethe preparation</a></div>
+      <div><h4>Academy</h4><a href="#levels">Levels</a><a href="#branches">Branches</a><a href="#groups">Upcoming groups</a><a href="#faq">FAQ</a><a href="#placement">Placement test</a></div>
+      <div><h4>Students</h4><a href="../login.html">Sign in</a><a href="../student/home.html">Student account</a><a href="../student/payments.html">Pay an instalment</a><a href="#" data-toast="Opening WhatsApp chat with reception">WhatsApp reception</a></div>
+    </div>
+    <div class="base"><div class="wrap"><span>© 2026 DFA · Cairo</span><span class="sp">Privacy · Terms · Student rules</span></div></div>
+  </footer>
+
+</main>
+
+<script src="../assets/js/app.js"></script>
+<script>
+(function () {
+  var form = document.getElementById("book-form"), ok = document.getElementById("book-ok");
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (!form.reportValidity()) return;
+    var where = form.querySelector('input[name="where"]:checked').value;
+    var place = { Giza: "Giza branch · Hamburg test room", "Nasr City": "Nasr City branch", Heliopolis: "Heliopolis branch", Online: "Online · Zoom link by SMS" }[where];
+    var first = form.elements["name"].value.trim().split(/\s+/)[0];
+    document.getElementById("ok-h").textContent = "You are booked, " + first + "!";
+    document.getElementById("ok-p").textContent = "We sent the details by SMS to " + form.mobile.value.trim() + ". Reception will call you if anything changes.";
+    var dl = document.getElementById("ok-dl"); dl.innerHTML = "";
+    [["Booking", "PT-26-1207"], ["When", form.date.value + " · " + form.time.value], ["Where", place], ["Fee", "EGP 300 · free if you enrol within 7 days"]].forEach(function (r) {
+      var dt = document.createElement("dt"), dd = document.createElement("dd");
+      dt.textContent = r[0]; dd.textContent = r[1]; dl.append(dt, dd);
+    });
+    form.classList.add("hidden"); ok.classList.remove("hidden");
+    DFAtoast("Placement test booked · it appears in reception's list right away", "ok");
+  });
+  document.getElementById("book-again").addEventListener("click", function () { form.reset(); ok.classList.add("hidden"); form.classList.remove("hidden"); });
+
+  document.getElementById("grp-filter").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-b]"); if (!b) return;
+    this.querySelectorAll("button").forEach(function (x) { x.classList.toggle("on", x === b); });
+    document.querySelectorAll("#grp-tbl tbody tr").forEach(function (r) { r.hidden = b.dataset.b !== "all" && r.dataset.b !== b.dataset.b; });
+  });
+})();
+</script>
+</body>
+</html>

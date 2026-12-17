@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teachers · DFA demo</title>
+<link rel="icon" href="../assets/img/dfa-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/dfa.css">
+<style>
+  .drawer.wide { width: min(820px, 100%); }
+  #t-teachers tbody tr { cursor: pointer; }
+  #t-teachers td:nth-child(3) { white-space: normal; min-width: 110px; }
+  .hrs { display: flex; align-items: center; gap: 8px; }
+  .hrs .bar { width: 80px; }
+  .av { border-collapse: collapse; width: 100%; font-size: 12.5px; }
+  .av th, .av td { border: 1px solid var(--line); padding: 6px; text-align: center; }
+  .av th { background: var(--soft); color: var(--muted); font-weight: 500; }
+  .av td.t { background: var(--ink); color: #fff; }
+  .av td.a { background: var(--ok-bg); color: var(--ok); }
+  .av td.n { background: #fff; color: var(--muted); }
+  .av td.o { background: #e6eefc; color: #1f4fa8; }
+  .av th:first-child { text-align: start; }
+</style>
+</head>
+<body data-app="admin" data-page="teachers" data-root="../" data-title="Teachers" data-crumbs="Teaching · 8 teachers · all branches">
+
+<template id="top-actions">
+  <button class="btn ghost sm" data-toast="Teacher availability requests sent for the January term">Ask for January availability</button>
+  <button class="btn red sm" data-open="m-add">+ Add teacher</button>
+</template>
+
+<main id="content">
+
+  <section class="grid g4" aria-label="Teacher figures">
+    <div class="kpi"><small>Teaching hours this week</small><b>142 h</b><span class="delta">Average 17.8 h per teacher</span></div>
+    <div class="kpi"><small>Average student rating</small><b>4.6 / 5</b><span class="delta up">▲ 0.1 vs last term</span></div>
+    <div class="kpi danger"><small>Papers waiting to be graded</small><b>20</b><span class="delta down">14 with Ahmed Nabil</span></div>
+    <div class="kpi"><small>Free slots next term</small><b>31</b><span class="delta">Used by Scheduling suggestions</span></div>
+  </section>
+
+  <section class="card flush">
+    <div class="toolbar" style="padding:16px 18px 0">
+      <div class="search"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input placeholder="Search teacher or level" data-filter="t-teachers" aria-label="Search teachers"></div>
+      <button class="chip on" data-chip>Giza</button>
+      <button class="chip on" data-chip>Nasr City</button>
+      <button class="chip on" data-chip>Heliopolis</button>
+      <button class="chip on" data-chip>Online</button>
+      <span class="sp small muted">Click a teacher for profile, schedule and availability</span>
+    </div>
+    <div class="tbl-wrap">
+      <table class="tbl" id="t-teachers">
+        <thead><tr><th>Teacher</th><th>Levels</th><th>Branches</th><th>Groups</th><th>Hours / week</th><th>Attendance</th><th>Pass rate</th><th>Rating</th><th>Grading backlog</th></tr></thead>
+        <tbody>
+          <tr data-ini="MH" data-lv="A2 / B1" data-br="Giza · Online"><td><div class="person"><span class="avatar red">MH</span><div><b>Mona Hassan</b><div class="small muted">Senior teacher · full time</div></div></div></td><td>A2 · B1</td><td>Giza · Online</td><td class="num">4</td><td><div class="hrs"><div class="bar"><i style="width:75%"></i></div><span class="num">24 h</span></div></td><td class="num">91%</td><td class="num">88%</td><td class="num">4.8</td><td><span class="pill ok">Up to date</span></td></tr>
+          <tr data-ini="KF" data-lv="B1 / B2" data-br="Giza · Nasr City · Online"><td><div class="person"><span class="avatar">KF</span><div><b>Karim Fawzy</b><div class="small muted">Full time</div></div></div></td><td>B1 · B2</td><td>Giza · Nasr City · Online</td><td class="num">3</td><td><div class="hrs"><div class="bar"><i style="width:56%"></i></div><span class="num">18 h</span></div></td><td class="num">84%</td><td class="num">81%</td><td class="num">4.5</td><td><span class="pill warn">6 papers</span></td></tr>
+          <tr data-ini="SM" data-lv="A1" data-br="Giza · Online"><td><div class="person"><span class="avatar gold">SM</span><div><b>Sara Mostafa</b><div class="small" style="color:var(--bad)">⚠ Double-booked Sat 17:00</div></div></div></td><td>A1</td><td>Giza · Online</td><td class="num">5</td><td><div class="hrs"><div class="bar red"><i style="width:94%"></i></div><span class="num">30 h</span></div></td><td class="num">88%</td><td class="num">90%</td><td class="num">4.7</td><td><span class="pill ok">Up to date</span></td></tr>
+          <tr data-ini="AN" data-lv="A2" data-br="Giza"><td><div class="person"><span class="avatar">AN</span><div><b>Ahmed Nabil</b><div class="small muted">Full time · oral examiner</div></div></div></td><td>A2</td><td>Giza</td><td class="num">3</td><td><div class="hrs"><div class="bar"><i style="width:56%"></i></div><span class="num">18 h</span></div></td><td class="num">72%</td><td class="num">69%</td><td class="num">4.1</td><td><span class="pill bad">14 papers</span></td></tr>
+          <tr data-ini="HG" data-lv="B2 / C1" data-br="Giza"><td><div class="person"><span class="avatar ink">HG</span><div><b>Hany Gamal</b><div class="small muted">Part time · Goethe examiner</div></div></div></td><td>B2 · C1 · Prüfung</td><td>Giza</td><td class="num">2</td><td><div class="hrs"><div class="bar"><i style="width:38%"></i></div><span class="num">12 h</span></div></td><td class="num">93%</td><td class="num">94%</td><td class="num">4.9</td><td><span class="pill ok">Up to date</span></td></tr>
+          <tr data-ini="LS" data-lv="Konversation" data-br="Giza · Nasr City"><td><div class="person"><span class="avatar">LS</span><div><b>Laila Samir</b><div class="small muted">Part time · native speaker</div></div></div></td><td>Konversation</td><td>Giza · Nasr City</td><td class="num">2</td><td><div class="hrs"><div class="bar"><i style="width:22%"></i></div><span class="num">7 h</span></div></td><td class="num">89%</td><td class="muted">None</td><td class="num">4.8</td><td><span class="pill ok">No exams</span></td></tr>
+          <tr data-ini="OT" data-lv="A1" data-br="Nasr City"><td><div class="person"><span class="avatar">OT</span><div><b>Omar Tarek</b><div class="small muted">Full time</div></div></div></td><td>A1</td><td>Nasr City</td><td class="num">3</td><td><div class="hrs"><div class="bar"><i style="width:56%"></i></div><span class="num">18 h</span></div></td><td class="num">82%</td><td class="num">86%</td><td class="num">4.4</td><td><span class="pill ok">Up to date</span></td></tr>
+          <tr data-ini="DA" data-lv="B1" data-br="Heliopolis"><td><div class="person"><span class="avatar">DA</span><div><b>Dina Ashraf</b><div class="small muted">Full time</div></div></div></td><td>B1</td><td>Heliopolis</td><td class="num">2</td><td><div class="hrs"><div class="bar"><i style="width:38%"></i></div><span class="num">12 h</span></div></td><td class="num">80%</td><td class="num">83%</td><td class="num">4.3</td><td><span class="pill warn">1 sheet missing</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="grid g3">
+    <div class="card">
+      <div class="card-h"><h3>Grading backlog</h3><a class="sp btn ghost sm" href="results.html">Results</a></div>
+      <ul class="list-plain">
+        <li><span class="avatar">AN</span><div><b>Ahmed Nabil</b><div class="small muted">G-112 writing papers · oldest 6 days</div></div><span class="sp pill bad">14</span></li>
+        <li><span class="avatar">KF</span><div><b>Karim Fawzy</b><div class="small muted">G-109 Quiz 3 writing · 2 days</div></div><span class="sp pill warn">6</span></li>
+      </ul>
+      <div class="sug" style="margin-top:12px">
+        <span class="pill ai">AI suggests · you approve</span>
+        <p style="margin-top:8px">Move 7 of Ahmed's papers to Mona Hassan</p>
+        <small>Mona grades A2 writing, has no backlog and a free afternoon on Saturday.</small>
+        <div class="acts row" style="gap:6px"><button class="btn sm" data-approve="7 papers reassigned to Mona Hassan">Approve</button><button class="btn ghost sm" data-dismiss>Dismiss</button></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-h"><h3>Load next term</h3><span class="sp small muted">From January</span></div>
+      <div class="stack">
+        <div><div class="row small"><span>Sara Mostafa</span><b class="sp num">30 h · near limit</b></div><div class="bar red"><i style="width:94%"></i></div></div>
+        <div><div class="row small"><span>Mona Hassan</span><b class="sp num">30 h with G-128</b></div><div class="bar"><i style="width:94%"></i></div></div>
+        <div><div class="row small"><span>Ahmed Nabil</span><b class="sp num">24 h with G-130</b></div><div class="bar"><i style="width:75%"></i></div></div>
+        <div><div class="row small"><span>Karim Fawzy</span><b class="sp num">18 h</b></div><div class="bar gold"><i style="width:56%"></i></div></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-h"><h3>Leave &amp; substitutes</h3></div>
+      <ul class="list-plain">
+        <li><div><b>Karim Fawzy</b><div class="small muted">Annual leave · 4 – 8 Jan 2027</div></div><span class="sp pill warn">Needs cover · G-109</span></li>
+        <li><div><b>Mona Hassan</b><div class="small muted">Sick leave · 29 Nov (taken)</div></div><span class="sp pill plain">Made up</span></li>
+        <li><div><b>Hany Gamal</b><div class="small muted">Goethe examining · 11 Jan</div></div><span class="sp pill ok">Covered</span></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<!-- Teacher drawer -->
+<aside class="drawer wide" id="d-teacher" aria-label="Teacher profile">
+  <div class="modal-h" style="align-items:flex-start">
+    <span class="avatar red lg" id="t-ini">MH</span>
+    <div style="flex:1">
+      <h3 id="t-name" style="font-size:20px">Mona Hassan</h3>
+      <div class="small muted" id="t-sub">A2 / B1 · Giza · Online · teaching at DFA since 2017</div>
+      <div class="row" style="gap:6px;margin-top:10px">
+        <button class="btn sm" data-toast="Message sent in the teacher app">Message</button>
+        <a class="btn ghost sm" href="scheduling.html">Plan a group</a>
+        <button class="btn ghost sm" data-toast="Leave request form opened">Add leave</button>
+      </div>
+    </div>
+    <button class="x" data-close aria-label="Close">×</button>
+  </div>
+  <div style="padding:14px 20px 0">
+    <div class="tabs" data-tabs="d-teacher" style="margin-bottom:0">
+      <button class="on" data-tab="tp">Profile</button>
+      <button data-tab="ts">Weekly schedule</button>
+      <button data-tab="ta">Availability</button>
+    </div>
+  </div>
+  <div class="modal-b">
+    <div data-pane="tp">
+      <div class="grid g4" style="margin-bottom:16px">
+        <div class="kpi"><small>Groups</small><b>4</b></div>
+        <div class="kpi"><small>Hours / week</small><b>24</b></div>
+        <div class="kpi"><small>Rating</small><b>4.8</b></div>
+        <div class="kpi"><small>Pass rate</small><b>88%</b></div>
+      </div>
+      <div class="grid g2">
+        <dl class="dl">
+          <dt>Mobile</dt><dd class="num">010 6612 0934</dd>
+          <dt>Email</dt><dd>mona.hassan@dfa-academy.com</dd>
+          <dt>Contract</dt><dd>Full time · up to 32 h / week</dd>
+          <dt>Qualifications</dt><dd>Goethe C2 · DaF certificate</dd>
+          <dt>Exams</dt><dd>Grades A2 / B1 writing and oral</dd>
+        </dl>
+        <div>
+          <div class="lbl">Current groups</div>
+          <ul class="list-plain small">
+            <li><a href="group.html"><b>G-121</b></a> A2.1 · Giza, Bremen · Sat / Tue 10:00<span class="sp muted">9 / 16</span></li>
+            <li><a href="group.html"><b>G-118</b></a> A1.1 · Giza, Kassel · Sun / Wed 10:00<span class="sp muted">6 / 16</span></li>
+            <li><a href="group.html"><b>G-122</b></a> B1.2 · Giza, Kassel · Mon / Thu 17:00<span class="sp muted">12 / 16</span></li>
+            <li><a href="group.html"><b>G-131</b></a> A2.1 · Online · Sun / Wed 19:00<span class="sp muted">9 / 16</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <div class="lbl">Latest student comments</div>
+      <ul class="list-plain small">
+        <li>“Explains the Perfekt really clearly.” <span class="sp muted">G-121 · 14 Dec</span></li>
+        <li>“Always gives homework back with comments.” <span class="sp muted">G-131 · 14 Dec</span></li>
+      </ul>
+    </div>
+
+    <div data-pane="ts" class="hidden">
+      <div class="tbl-wrap">
+        <div class="tt" style="grid-template-columns:96px repeat(6,minmax(90px,1fr));min-width:640px">
+          <div class="h rh">Time</div><div class="h">Sat</div><div class="h">Sun</div><div class="h">Mon</div><div class="h">Tue</div><div class="h">Wed</div><div class="h">Thu</div>
+          <div class="rh">10:00</div>
+          <div><div class="blk gold"><b>G-121</b><span>Bremen</span></div></div>
+          <div><div class="blk"><b>G-118</b><span>Kassel</span></div></div>
+          <div><div class="blk free">Free</div></div>
+          <div><div class="blk gold"><b>G-121</b><span>Bremen</span></div></div>
+          <div><div class="blk"><b>G-118</b><span>Kassel</span></div></div>
+          <div><div class="blk free">Free</div></div>
+          <div class="rh">13:30</div>
+          <div><div class="blk free">Grading</div></div>
+          <div><div class="blk free">Free</div></div>
+          <div><div class="blk free">Free</div></div>
+          <div><div class="blk free">Free</div></div>
+          <div><div class="blk free">Free</div></div>
+          <div><div class="blk free">Free</div></div>
+          <div class="rh">17:00</div>
+          <div><div class="blk free">Not available</div></div>
+          <div><div class="blk free">Prep</div></div>
+          <div><div class="blk grey"><b>G-122</b><span>Kassel</span></div></div>
+          <div><div class="blk free">Not available</div></div>
+          <div><div class="blk free">Prep</div></div>
+          <div><div class="blk grey"><b>G-122</b><span>Kassel</span></div></div>
+          <div class="rh">19:00<small>online</small></div>
+          <div><div class="blk free">Free</div></div>
+          <div><div class="blk red"><b>G-131</b><span>Zoom</span></div></div>
+          <div><div class="blk free">Free</div></div>
+          <div><div class="blk free">Free</div></div>
+          <div><div class="blk red"><b>G-131</b><span>Zoom</span></div></div>
+          <div><div class="blk free">Free</div></div>
+        </div>
+      </div>
+      <p class="small muted" style="margin-top:10px">Same schedule the teacher sees in the teacher portal. Changes made in Scheduling appear here right away.</p>
+    </div>
+
+    <div data-pane="ta" class="hidden">
+      <p class="small muted" style="margin-bottom:10px">Set by the teacher for the January term · last updated 12 Dec 2026. Scheduling only suggests green or blue slots.</p>
+      <table class="av">
+        <thead><tr><th>Slot</th><th>Sat</th><th>Sun</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th></tr></thead>
+        <tbody>
+          <tr><th>10:00 – 13:00</th><td class="t">G-121</td><td class="t">G-118</td><td class="a">Available</td><td class="t">G-121</td><td class="t">G-118</td><td class="a">Available</td><td class="n">Off</td></tr>
+          <tr><th>13:30 – 16:30</th><td class="a">Available</td><td class="a">Available</td><td class="a">Available</td><td class="a">Available</td><td class="a">Available</td><td class="a">Available</td><td class="n">Off</td></tr>
+          <tr><th>17:00 – 20:00</th><td class="n">No</td><td class="n">No</td><td class="t">G-122</td><td class="n">No</td><td class="n">No</td><td class="t">G-122</td><td class="n">Off</td></tr>
+          <tr><th>19:00 – 22:00</th><td class="o">Online only</td><td class="t">G-131</td><td class="o">Online only</td><td class="o">Online only</td><td class="t">G-131</td><td class="o">Online only</td><td class="n">Off</td></tr>
+        </tbody>
+      </table>
+      <div class="row small" style="margin-top:10px;gap:14px">
+        <span><span class="pill ink plain">Teaching</span></span><span class="pill ok">Available</span><span class="pill online">Online only</span><span class="pill plain">Not available</span>
+      </div>
+      <div class="divider"></div>
+      <button class="btn ghost sm" data-toast="Availability change request sent to Mona Hassan">Ask teacher to update</button>
+    </div>
+  </div>
+</aside>
+
+<!-- Add teacher -->
+<div class="overlay" id="m-add" role="dialog" aria-modal="true" aria-labelledby="m-add-t">
+  <div class="modal">
+    <div class="modal-h"><h3 id="m-add-t">Add teacher</h3><button class="x" data-close aria-label="Close">×</button></div>
+    <div class="modal-b">
+      <div class="grid g2">
+        <label class="field"><span>Full name</span><input class="input" placeholder="e.g. Rania Hamdy"></label>
+        <label class="field"><span>Mobile</span><input class="input" placeholder="01X XXXX XXXX"></label>
+        <label class="field"><span>Levels</span><select class="input"><option>A1</option><option>A2</option><option>B1</option><option>B2</option><option>C1</option><option>Konversation</option></select></label>
+        <label class="field"><span>Branches</span><select class="input"><option>Giza</option><option>Nasr City</option><option>Heliopolis</option><option>Online</option></select></label>
+      </div>
+      <p class="small muted">The teacher gets a login for the teacher portal by SMS and is asked to fill in availability.</p>
+    </div>
+    <div class="modal-f"><button class="btn ghost" data-close>Cancel</button><button class="btn" data-toast="Teacher added · login sent by SMS" data-toast-type="ok" data-close-after>Add teacher</button></div>
+  </div>
+</div>
+
+<script src="../assets/js/app.js"></script>
+<script>
+document.getElementById("t-teachers").addEventListener("click", function (e) {
+  var r = e.target.closest("tbody tr"); if (!r) return;
+  document.getElementById("t-name").textContent = r.querySelector("b").textContent;
+  document.getElementById("t-ini").textContent = r.dataset.ini;
+  document.getElementById("t-sub").textContent = r.dataset.lv + " · " + r.dataset.br;
+  window.DFAopen("d-teacher");
+});
+</script>
+</body>
+</html>

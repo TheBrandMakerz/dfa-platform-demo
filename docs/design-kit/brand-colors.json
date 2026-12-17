@@ -1,0 +1,86 @@
+{
+  "brand": "DFA",
+  "logo": "dfa-logo.png",
+  "logo_colors": {
+    "black": "#000000",
+    "red": "#C0392B",
+    "gold": "#F2C500"
+  },
+  "palette": [
+    {
+      "name": "Ink / black",
+      "hex": "#0B0B0C",
+      "use": "Main UI color: primary buttons, active menu, hero cards"
+    },
+    {
+      "name": "Red",
+      "hex": "#C0392B",
+      "use": "Main call to action, alerts, progress"
+    },
+    {
+      "name": "Gold",
+      "hex": "#F2C500",
+      "use": "Highlights, active states, badges"
+    },
+    {
+      "name": "Paper",
+      "hex": "#FAF8F3",
+      "use": "Page background"
+    },
+    {
+      "name": "Card",
+      "hex": "#FFFFFF",
+      "use": "Cards and panels"
+    },
+    {
+      "name": "Line",
+      "hex": "#E6E1D6",
+      "use": "Borders and dividers"
+    },
+    {
+      "name": "Muted text",
+      "hex": "#6A655C",
+      "use": "Secondary text"
+    },
+    {
+      "name": "Soft",
+      "hex": "#F1EDE3",
+      "use": "Table headers, subtle fills"
+    },
+    {
+      "name": "Success",
+      "hex": "#1E7A4C",
+      "use": "Positive status"
+    },
+    {
+      "name": "Warning",
+      "hex": "#A86400",
+      "use": "Pending status"
+    },
+    {
+      "name": "Danger",
+      "hex": "#B3261E",
+      "use": "Negative status"
+    }
+  ],
+  "typography": {
+    "style": "clean geometric sans-serif, close to the logo lettering",
+    "suggested": "Readex Pro",
+    "weights": [
+      400,
+      500,
+      600,
+      700
+    ]
+  },
+  "shape": {
+    "card_radius_px": 12,
+    "button_radius_px": 8,
+    "pill_radius_px": 99
+  },
+  "signature": "thin three-colour stripe (black, red, gold) under the top bar",
+  "language": {
+    "default": "English, left to right",
+    "second": "Arabic"
+  }
+}

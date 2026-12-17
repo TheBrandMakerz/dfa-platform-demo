@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Results · DFA demo</title>
+<link rel="icon" href="../assets/img/dfa-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/dfa.css">
+<style>
+  .skill { display: grid; grid-template-columns: 90px minmax(0, 1fr) 64px; gap: 12px; align-items: center; font-size: 13.5px; padding: 7px 0; }
+  .skill .bar { height: 10px; }
+  .hist { display: flex; align-items: flex-end; gap: 10px; height: 150px; padding-top: 10px; border-bottom: 1px solid var(--line); }
+  .hist div { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 4px; font-size: 12px; }
+  .hist i { display: block; width: 100%; max-width: 46px; background: var(--ink); border-radius: 6px 6px 0 0; }
+  .hist i.f { background: var(--red); }
+  .hist-l { display: flex; gap: 10px; }
+  .hist-l span { flex: 1; text-align: center; font-size: 11.5px; color: var(--muted); padding-top: 6px; }
+  .rs th, .rs td { padding: 9px 11px; }
+  .rs td.sc { text-align: end; font-variant-numeric: tabular-nums; }
+  .rs td.sc.lo { color: var(--bad); font-weight: 600; }
+  .rs td.tot { text-align: end; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .rs td small { display: block; color: var(--muted); font-size: 11.5px; }
+  .audit { border-inline-start: 3px solid var(--gold); padding: 8px 12px; background: var(--gold-bg); border-radius: 0 8px 8px 0; font-size: 13px; }
+</style>
+</head>
+<body data-app="admin" data-page="results" data-root="../" data-title="Results" data-crumbs="Exams">
+
+<template id="top-actions">
+  <button class="btn ghost sm" data-toast="Exported results_End-of-A2.2_G-114_G-116.xlsx">Export</button>
+  <button class="btn red sm" data-open="release">Release results</button>
+</template>
+
+<main id="content">
+
+  <section class="card">
+    <div class="row">
+      <label class="field" style="margin:0;min-width:360px"><span>Exam</span>
+        <select class="input" aria-label="Exam">
+          <option selected>End of A2.2 exam · G-114, G-116 · 13 – 15 Dec 2026</option>
+          <option>End of B2.1 exam · G-102 · 10 Dec 2026</option>
+          <option>Goethe-Zertifikat A2 · mock · 6 Dec 2026</option>
+          <option>Quiz · Lektion 4: Modalverben · G-117</option>
+          <option>Quiz · Lektion 12: Relativsätze · G-109</option>
+        </select>
+      </label>
+      <div>
+        <span class="lbl">Group</span>
+        <div class="seg" id="grp-seg">
+          <button class="on" data-g="all">All · 17</button>
+          <button data-g="G-114">G-114 · Giza · 11</button>
+          <button data-g="G-116">G-116 · Online · 6</button>
+        </div>
+      </div>
+      <dl class="dl sp" style="grid-template-columns:max-content max-content">
+        <dt>Teachers</dt><dd>Ahmed Nabil · Mona Hassan</dd>
+        <dt>Pass mark</dt><dd>60 / 100</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="grid g4" aria-label="Result figures">
+    <div class="kpi"><small>Pass rate (graded so far)</small><b>86%</b><span class="delta up">12 of 14 · ▲ 4 pts vs last A2.2 round</span></div>
+    <div class="kpi"><small>Average score</small><b>72.8</b><span class="delta">out of 100 · highest 90</span></div>
+    <div class="kpi"><small>Waiting for a teacher</small><b>3</b><span class="delta down">2 writing · 1 oral on 18 Dec</span></div>
+    <div class="kpi"><small>Ready to release</small><b>8</b><span class="delta">G-114 · approved by Ahmed Nabil</span></div>
+  </section>
+
+  <section class="grid g3">
+    <div class="card">
+      <div class="card-h"><h3>Average per skill</h3><span class="sp small muted">out of 20</span></div>
+      <div class="skill"><span>Reading</span><div class="bar"><i style="width:79%"></i></div><b class="num r">15.8</b></div>
+      <div class="skill"><span>Listening</span><div class="bar"><i style="width:71.5%"></i></div><b class="num r">14.3</b></div>
+      <div class="skill"><span>Grammar</span><div class="bar"><i style="width:73%"></i></div><b class="num r">14.6</b></div>
+      <div class="skill"><span>Writing</span><div class="bar red"><i style="width:68%"></i></div><b class="num r">13.6</b></div>
+      <div class="skill"><span>Oral</span><div class="bar gold"><i style="width:72%"></i></div><b class="num r">14.4</b></div>
+      <p class="small muted" style="margin-top:8px">Writing is the weakest skill again — 5 of 14 under 12 / 20. Suggest an extra Schreibwerkstatt in A2.2.</p>
+    </div>
+    <div class="card">
+      <div class="card-h"><h3>Score distribution</h3><span class="sp small muted">14 graded papers</span></div>
+      <div class="hist" aria-label="Number of students per score band">
+        <div><b class="num">0</b><i class="f" style="height:2%"></i></div>
+        <div><b class="num">2</b><i class="f" style="height:40%"></i></div>
+        <div><b class="num">4</b><i style="height:80%"></i></div>
+        <div><b class="num">4</b><i style="height:80%"></i></div>
+        <div><b class="num">2</b><i style="height:40%"></i></div>
+        <div><b class="num">2</b><i style="height:40%"></i></div>
+      </div>
+      <div class="hist-l"><span>&lt; 50</span><span>50 – 59</span><span>60 – 69</span><span>70 – 79</span><span>80 – 89</span><span>90 – 100</span></div>
+      <div class="row small muted" style="margin-top:10px;gap:14px"><span><span class="pill bad plain" style="padding:0 6px">■</span> Below pass mark</span><span><span class="pill ink plain" style="padding:0 6px">■</span> Passed</span></div>
+    </div>
+    <div class="card">
+      <div class="card-h"><h3>Grading progress</h3><span class="sp pill warn">14 / 17</span></div>
+      <div class="bar ok" style="margin-bottom:14px"><i style="width:82%"></i></div>
+      <ul class="list-plain small">
+        <li><span class="pill ok">Sent to student</span><span class="sp num">6</span></li>
+        <li><span class="pill ink">Approved</span><span class="sp num">8</span></li>
+        <li><span class="pill warn">Waiting for teacher</span><span class="sp num">2</span></li>
+        <li><span class="pill plain">Auto-graded</span><span class="sp num">1</span></li>
+      </ul>
+      <p class="small muted" style="margin-top:8px">Reading, Listening and Grammar were scored the moment each student submitted. Writing has an AI suggestion; nothing reaches a student until the teacher approves.</p>
+    </div>
+  </section>
+
+  <section class="card flush">
+    <div class="card-h">
+      <h3>Students</h3>
+      <div class="row" style="gap:6px">
+        <button class="chip on" data-chip>Passed</button><button class="chip on" data-chip>Below pass mark</button><button class="chip on" data-chip>Not finished</button>
+      </div>
+      <label class="search sp"><input data-filter="rs-tbl" placeholder="Search student" aria-label="Search students"></label>
+    </div>
+    <div class="tbl-wrap" style="margin-top:12px">
+      <table class="tbl rs" id="rs-tbl">
+        <thead><tr><th>Student</th><th>Group</th><th class="r">Reading</th><th class="r">Listening</th><th class="r">Grammar</th><th class="r">Writing</th><th class="r">Oral</th><th class="r">Total</th><th>Result</th><th>Status</th><th></th></tr></thead>
+        <tbody>
+          <tr data-g="G-114"><td><div class="person"><span class="avatar">MA</span>Mariam Adel</div></td><td>G-114</td><td class="sc">17</td><td class="sc">15</td><td class="sc">16</td><td class="sc">15</td><td class="sc">16</td><td class="tot">79</td><td><span class="pill ok">Passed</span></td><td><span class="pill ink">Approved</span></td><td><button class="btn ghost sm" data-toast="Mariam Adel · paper opened">Open</button></td></tr>
+          <tr data-g="G-114"><td><div class="person"><span class="avatar">OK</span>Omar Khaled</div></td><td>G-114</td><td class="sc">14</td><td class="sc">12</td><td class="sc">13</td><td class="sc">11<small>edited</small></td><td class="sc">12</td><td class="tot">62</td><td><span class="pill ok">Passed</span></td><td><span class="pill ink">Approved</span></td><td><button class="btn ghost sm" data-open="paper-omar">Open</button></td></tr>
+          <tr data-g="G-114"><td><div class="person"><span class="avatar gold">NS</span>Nada Sherif</div></td><td>G-114</td><td class="sc">19</td><td class="sc">18</td><td class="sc">18</td><td class="sc">17</td><td class="sc">18</td><td class="tot">90</td><td><span class="pill ok">Passed</span></td><td><span class="pill ink">Approved</span></td><td><button class="btn ghost sm" data-toast="Nada Sherif · paper opened">Open</button></td></tr>
+          <tr data-g="G-114"><td><div class="person"><span class="avatar">AS</span>Ahmed Samy</div></td><td>G-114</td><td class="sc">12</td><td class="sc lo">10</td><td class="sc lo">11</td><td class="sc lo">9</td><td class="sc lo">10</td><td class="tot">52</td><td><span class="pill bad">Below 60</span></td><td><span class="pill ink">Approved</span></td><td><button class="btn ghost sm" data-toast="Retake offer prepared for Ahmed Samy · reception will call">Retake</button></td></tr>
+          <tr data-g="G-114"><td><div class="person"><span class="avatar">SH</span>Salma Hany</div></td><td>G-114</td><td class="sc">16</td><td class="sc">14</td><td class="sc">15</td><td class="sc muted">13<small>AI</small></td><td class="sc">14</td><td class="tot muted">72*</td><td><span class="pill plain">Pending</span></td><td><span class="pill warn">Waiting for teacher</span></td><td><button class="btn sm" data-open="paper-salma">Review</button></td></tr>
+          <tr data-g="G-114"><td><div class="person"><span class="avatar">MR</span>Mostafa Reda</div></td><td>G-114</td><td class="sc">15</td><td class="sc">13</td><td class="sc">14</td><td class="sc">12</td><td class="sc">13</td><td class="tot">67</td><td><span class="pill ok">Passed</span></td><td><span class="pill ink">Approved</span></td><td><button class="btn ghost sm" data-toast="Mostafa Reda · paper opened">Open</button></td></tr>
+          <tr data-g="G-114"><td><div class="person"><span class="avatar red">HW</span>Habiba Wael</div></td><td>G-114</td><td class="sc">18</td><td class="sc">16</td><td class="sc">17</td><td class="sc">16</td><td class="sc">17</td><td class="tot">84</td><td><span class="pill ok">Passed</span></td><td><span class="pill ink">Approved</span></td><td><button class="btn ghost sm" data-toast="Habiba Wael · paper opened">Open</button></td></tr>
+          <tr data-g="G-114"><td><div class="person"><span class="avatar">AM</span>Ali Mahmoud</div></td><td>G-114</td><td class="sc">13</td><td class="sc">11</td><td class="sc">12</td><td class="sc muted">—</td><td class="sc muted">—</td><td class="tot muted">36 / 60</td><td><span class="pill plain">Pending</span></td><td><span class="pill plain">Auto-graded</span></td><td><button class="btn ghost sm" data-toast="Ali Mahmoud was ill on 15 Dec · writing and oral booked for 18 Dec 11:00">Details</button></td></tr>
+          <tr data-g="G-114"><td><div class="person"><span class="avatar">FE</span>Farah Essam</div></td><td>G-114</td><td class="sc">16</td><td class="sc">15</td><td class="sc">13</td><td class="sc">14</td><td class="sc">15</td><td class="tot">73</td><td><span class="pill ok">Passed</span></td><td><span class="pill ink">Approved</span></td><td><button class="btn ghost sm" data-toast="Farah Essam · paper opened">Open</button></td></tr>
+          <tr data-g="G-114"><td><div class="person"><span class="avatar">KA</span>Kareem Ashraf</div></td><td>G-114</td><td class="sc">14</td><td class="sc">13</td><td class="sc">12</td><td class="sc muted">12<small>AI</small></td><td class="sc">13</td><td class="tot muted">64*</td><td><span class="pill plain">Pending</span></td><td><span class="pill warn">Waiting for teacher</span></td><td><button class="btn sm" data-toast="Reminder sent to Ahmed Nabil: approve Kareem Ashraf's writing">Remind</button></td></tr>
+          <tr data-g="G-114"><td><div class="person"><span class="avatar gold">RM</span>Rana Magdy</div></td><td>G-114</td><td class="sc">17</td><td class="sc">16</td><td class="sc">15</td><td class="sc">15</td><td class="sc">14</td><td class="tot">77</td><td><span class="pill ok">Passed</span></td><td><span class="pill ink">Approved</span></td><td><button class="btn ghost sm" data-toast="Rana Magdy · paper opened">Open</button></td></tr>
+          <tr data-g="G-116"><td><div class="person"><span class="avatar">JT</span>Jana Tamer</div></td><td>G-116</td><td class="sc">18</td><td class="sc">17</td><td class="sc">16</td><td class="sc">16</td><td class="sc">17</td><td class="tot">84</td><td><span class="pill ok">Passed</span></td><td><span class="pill ok">Sent to student</span></td><td><button class="btn ghost sm" data-toast="Jana Tamer · paper opened">Open</button></td></tr>
+          <tr data-g="G-116"><td><div class="person"><span class="avatar">HF</span>Hassan Fathy</div></td><td>G-116</td><td class="sc">15</td><td class="sc">13</td><td class="sc">14</td><td class="sc">12</td><td class="sc">14</td><td class="tot">68</td><td><span class="pill ok">Passed</span></td><td><span class="pill ok">Sent to student</span></td><td><button class="btn ghost sm" data-toast="Hassan Fathy · paper opened">Open</button></td></tr>
+          <tr data-g="G-116"><td><div class="person"><span class="avatar red">MA</span>Malak Ayman</div></td><td>G-116</td><td class="sc">19</td><td class="sc">18</td><td class="sc">17</td><td class="sc">18</td><td class="sc">18</td><td class="tot">90</td><td><span class="pill ok">Passed</span></td><td><span class="pill ok">Sent to student</span></td><td><button class="btn ghost sm" data-toast="Malak Ayman · paper opened">Open</button></td></tr>
+          <tr data-g="G-116"><td><div class="person"><span class="avatar">SA</span>Seif Amr</div></td><td>G-116</td><td class="sc lo">11</td><td class="sc lo">10</td><td class="sc">12</td><td class="sc lo">9</td><td class="sc lo">11</td><td class="tot">53</td><td><span class="pill bad">Below 60</span></td><td><span class="pill ok">Sent to student</span></td><td><button class="btn ghost sm" data-toast="Seif Amr booked for a retake on 3 Jan 2027">Retake</button></td></tr>
+          <tr data-g="G-116"><td><div class="person"><span class="avatar">YH</span>Yara Hesham</div></td><td>G-116</td><td class="sc">16</td><td class="sc">15</td><td class="sc">16</td><td class="sc">14</td><td class="sc">15</td><td class="tot">76</td><td><span class="pill ok">Passed</span></td><td><span class="pill ok">Sent to student</span></td><td><button class="btn ghost sm" data-toast="Yara Hesham · paper opened">Open</button></td></tr>
+          <tr data-g="G-116"><td><div class="person"><span class="avatar">AT</span>Adham Tarek</div></td><td>G-116</td><td class="sc">14</td><td class="sc">12</td><td class="sc">13</td><td class="sc">13</td><td class="sc">12</td><td class="tot">64</td><td><span class="pill ok">Passed</span></td><td><span class="pill ok">Sent to student</span></td><td><button class="btn ghost sm" data-toast="Adham Tarek · paper opened">Open</button></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card-f"><span class="small muted">* includes an AI writing suggestion that is not approved yet — not counted in averages</span><a class="sp btn ghost sm" href="exams.html">All exams</a></div>
+  </section>
+
+</main>
+
+<!-- Release modal -->
+<div class="overlay" id="release" role="dialog" aria-modal="true" aria-labelledby="rel-h">
+  <div class="modal">
+    <div class="modal-h"><h3 id="rel-h">Release results</h3><button class="x" data-close aria-label="Close">×</button></div>
+    <div class="modal-b">
+      <p style="margin-bottom:12px"><b>8 approved results</b> in G-114 will appear in each student's account under “Exams &amp; results”.</p>
+      <ul class="list-plain small" style="margin-bottom:12px">
+        <li><span class="pill ink">Approved</span>Will be sent now<span class="sp num">8</span></li>
+        <li><span class="pill warn">Waiting for teacher</span>Stay hidden until approved<span class="sp num">2</span></li>
+        <li><span class="pill plain">Auto-graded</span>Oral on 18 Dec<span class="sp num">1</span></li>
+      </ul>
+      <label class="check small"><input type="checkbox" checked> Send a WhatsApp message “Your result is ready”</label><br>
+      <label class="check small"><input type="checkbox" checked> Offer next level (A2.2 → B1.1) to students who passed</label><br>
+      <label class="check small"><input type="checkbox"> Also send to parents (2 students under 18)</label>
+    </div>
+    <div class="modal-f">
+      <button class="btn ghost" data-close>Cancel</button>
+      <button class="btn red" id="rel-go">Release 8 results</button>
+    </div>
+  </div>
+</div>
+
+<!-- Paper drawer: Omar Khaled (approved, edited grade) -->
+<aside class="drawer" id="paper-omar" aria-labelledby="po-h">
+  <div class="modal-h"><span class="avatar">OK</span><div><h3 id="po-h">Omar Khaled</h3><div class="small muted">End of A2.2 exam · G-114 · 15 Dec 2026</div></div><button class="x" data-close aria-label="Close">×</button></div>
+  <div class="modal-b stack">
+    <div class="row"><b style="font-size:28px" class="num">62</b><span class="muted">/ 100</span><span class="pill ok">Passed</span><span class="sp pill ink">Approved</span></div>
+    <table class="tbl">
+      <tbody>
+        <tr><td>Reading</td><td class="r num">14 / 20</td><td><span class="pill ok">Auto</span></td></tr>
+        <tr><td>Listening</td><td class="r num">12 / 20</td><td><span class="pill ok">Auto</span></td></tr>
+        <tr><td>Grammar</td><td class="r num">13 / 20</td><td><span class="pill ok">Auto</span></td></tr>
+        <tr><td>Writing</td><td class="r num">11 / 20</td><td><span class="pill ai">AI · approved</span></td></tr>
+        <tr><td>Oral</td><td class="r num">12 / 20</td><td><span class="pill warn">Teacher</span></td></tr>
+      </tbody>
+    </table>
+    <div>
+      <span class="lbl">Grade history</span>
+      <div class="audit"><b>Writing 9 → 11</b> · Ahmed Nabil · 16 Dec 2026, 14:20<br><span class="muted">“Task 2 answers all four points — re-read after the student's question in class.”</span></div>
+    </div>
+    <div>
+      <span class="lbl">Teacher note to student</span>
+      <p class="small de" style="background:var(--soft);border-radius:8px;padding:10px 12px">Gute Arbeit beim Lesen. Achte beim Schreiben auf die Verbposition im Nebensatz: „…, weil ich keine Zeit <b>hatte</b>.“</p>
+    </div>
+    <p class="small muted">Answers are kept with the paper. Teachers can correct a grade after release; every change keeps the old value, the reason and who made it.</p>
+  </div>
+  <div class="modal-f"><button class="btn ghost" data-toast="PDF of the paper downloaded">Download PDF</button><button class="btn" data-close>Close</button></div>
+</aside>
+
+<!-- Paper drawer: Salma Hany (waiting for teacher) -->
+<aside class="drawer" id="paper-salma" aria-labelledby="ps-h">
+  <div class="modal-h"><span class="avatar">SH</span><div><h3 id="ps-h">Salma Hany</h3><div class="small muted">End of A2.2 exam · G-114 · Writing task 2</div></div><button class="x" data-close aria-label="Close">×</button></div>
+  <div class="modal-b stack">
+    <span class="pill ai">AI suggests · you approve</span>
+    <div style="background:var(--soft);border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.7" class="de">
+      Liebe Frau Schneider,<br>ich schreibe Ihnen, weil ich am Montag nicht zum Kurs kommen <span style="background:var(--bad-bg);color:var(--bad);border-radius:3px;padding:0 3px">kann nicht</span>. Mein Bruder <span style="background:var(--bad-bg);color:var(--bad);border-radius:3px;padding:0 3px">hat</span> aus Alexandria gekommen und wir fahren zusammen zu meiner Oma. Können Sie mir die Hausaufgaben per E-Mail schicken? Ich <span style="background:var(--bad-bg);color:var(--bad);border-radius:3px;padding:0 3px">danke Sie</span> sehr.<br>Viele Grüße<br>Salma
+    </div>
+    <ul class="list-plain small">
+      <li><span class="pill bad plain">1</span><span><s>kann nicht</s> → <b>kann</b> (doppelte Verneinung)</span></li>
+      <li><span class="pill bad plain">2</span><span><s>hat</s> → <b>ist</b> (Perfekt mit „sein“)</span></li>
+      <li><span class="pill bad plain">3</span><span><s>danke Sie</s> → <b>danke Ihnen</b> (Dativ)</span></li>
+    </ul>
+    <table class="tbl">
+      <thead><tr><th>Rubric</th><th class="r">AI</th><th class="r">Teacher (draft)</th></tr></thead>
+      <tbody>
+        <tr><td>Inhalt</td><td class="r num muted">2 / 3</td><td class="r"><input class="input sm" style="width:64px" value="2" aria-label="Inhalt"></td></tr>
+        <tr><td>Wortschatz</td><td class="r num muted">2 / 3</td><td class="r"><input class="input sm" style="width:64px" value="2" aria-label="Wortschatz"></td></tr>
+        <tr><td>Grammatik</td><td class="r num muted">2 / 3</td><td class="r"><input class="input sm" style="width:64px" value="2" aria-label="Grammatik"></td></tr>
+        <tr><td>Form</td><td class="r num muted">2 / 3</td><td class="r"><input class="input sm" style="width:64px" value="2" aria-label="Form"></td></tr>
+      </tbody>
+    </table>
+    <p class="small muted">Only the group teacher can approve. Task 1 already approved: 5 / 8. Task 2 suggestion: 8 / 12. Total writing with this suggestion: 13 / 20.</p>
+  </div>
+  <div class="modal-f"><button class="btn ghost" data-toast="Comment added for Ahmed Nabil" data-close-after>Add comment</button><button class="btn red" data-toast="Ahmed Nabil reminded in the teacher portal: approve Salma Hany's writing" data-toast-type="ok" data-close-after>Remind Ahmed Nabil to approve</button></div>
+</aside>
+
+<script src="../assets/js/app.js"></script>
+<script>
+(function () {
+  const seg = document.querySelectorAll("#grp-seg [data-g]");
+  seg.forEach((b) => b.addEventListener("click", () => {
+    seg.forEach((x) => x.classList.toggle("on", x === b));
+    document.querySelectorAll("#rs-tbl tbody tr").forEach((r) => { r.hidden = b.dataset.g !== "all" && r.dataset.g !== b.dataset.g; });
+  }));
+  document.getElementById("rel-go").addEventListener("click", () => {
+    document.querySelectorAll("#rs-tbl .pill.ink").forEach((p) => { p.className = "pill ok"; p.textContent = "Sent to student"; });
+    DFAclose();
+    DFAtoast("8 results released · students notified on WhatsApp", "ok");
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exams &amp; quizzes · DFA demo</title>
+<link rel="icon" href="../assets/img/dfa-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/dfa.css">
+<style>
+  .ex-tbl td small { display: block; color: var(--muted); font-size: 12px; line-height: 1.35; }
+  .ex-tbl th, .ex-tbl td { padding: 10px 11px; }
+  .ex-tbl tr.blocked td { background: #fdf3f2; }
+  .ex-tbl tr.blocked-note td { background: #fdf3f2; padding-top: 0; white-space: normal; }
+  .ex-tbl tr.blocked-note .alert { align-items: center; }
+  .ex-tbl tr.blocked-note .alert .btn { margin-inline-start: auto; }
+  .chk li { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 13.5px; }
+  .chk li:last-child { border-bottom: 0; }
+  .chk .t { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; flex: none; background: var(--ok-bg); color: var(--ok); font-weight: 700; }
+  .chk .t.x { background: var(--bad-bg); color: var(--bad); }
+  .chk small { display: block; color: var(--muted); font-size: 12px; }
+</style>
+</head>
+<body data-app="admin" data-page="exams" data-root="../" data-title="Exams &amp; quizzes" data-crumbs="Exams">
+
+<template id="top-actions">
+  <button class="btn ghost sm" data-toast="Calendar view: 9 exams in the next 14 days">Calendar</button>
+  <a class="btn red sm" href="exam-builder.html">+ New exam</a>
+</template>
+
+<main id="content">
+
+  <section class="grid g4" aria-label="Exam figures">
+    <div class="kpi"><small>Open now</small><b>3</b><span class="delta">2 quizzes · online placement test</span></div>
+    <div class="kpi"><small>Scheduled · next 14 days</small><b>9</b><span class="delta">incl. End of A2.1 exam today 17:00</span></div>
+    <div class="kpi"><small>Papers waiting for a teacher</small><b>20</b><span class="delta down">Writing and oral · 3 teachers</span></div>
+    <div class="kpi danger"><small>Blocked exams</small><b>1</b><span class="delta down">G-125 has no start date</span></div>
+  </section>
+
+  <div class="card flush">
+      <div class="card-h">
+        <h3>All exams and quizzes</h3>
+        <div class="row" style="gap:6px" id="type-chips">
+          <button class="chip on" data-type="all">All · 13</button>
+          <button class="chip" data-type="placement">Placement test</button>
+          <button class="chip" data-type="quiz">Quiz</button>
+          <button class="chip" data-type="end">End-of-level exam</button>
+          <button class="chip" data-type="goethe">Goethe mock</button>
+        </div>
+        <label class="search sp" style="min-width:200px"><input data-filter="ex-tbl" placeholder="Search exam or group" aria-label="Search exams"></label>
+      </div>
+      <div class="tbl-wrap" style="margin-top:12px">
+        <table class="tbl ex-tbl" id="ex-tbl">
+          <thead><tr><th>Exam</th><th>Type</th><th>Level</th><th>Groups</th><th>Window</th><th class="r">Duration</th><th class="r">Pass</th><th>Status</th><th></th></tr></thead>
+          <tbody>
+            <tr data-type="end"><td><b>End of A2.1 exam</b><small>25 questions · 100 points · Hamburg</small></td><td>End-of-level</td><td>A2.1</td><td>G-112</td><td>Today 17:00<small>closes 18:30</small></td><td class="r num">90 min</td><td class="r num">60%</td><td><span class="pill gold">Scheduled · today</span></td><td><button class="btn ghost sm" data-toast="Exam monitor opens at 16:45: 11 students, Ahmed Nabil supervising">Monitor</button></td></tr>
+            <tr data-type="placement"><td><b>Placement test · online</b><small>Adaptive · A1.1 to C1.1 · 5 skills</small></td><td>Placement test</td><td>All</td><td>New students</td><td>Always open<small>6 started today</small></td><td class="r num">75 min</td><td class="r muted">—</td><td><span class="pill ok">Open now</span></td><td><button class="btn ghost sm" data-toast="6 tests in progress · 2 finished today, results sent to reception">Monitor</button></td></tr>
+            <tr data-type="quiz"><td><b>Quiz · Lektion 12: Relativsätze</b><small>10 questions · auto-graded</small></td><td>Quiz</td><td>B1.1</td><td>G-109</td><td>16 Dec 20:00<small>closes 18 Dec 23:59</small></td><td class="r num">15 min</td><td class="r num">50%</td><td><span class="pill ok">Open now</span></td><td><button class="btn ghost sm" data-toast="9 of 13 students finished · average 7.8 / 10">Monitor</button></td></tr>
+            <tr data-type="quiz"><td><b>Quiz · Lektion 9: Das Perfekt</b><small>12 questions · auto-graded</small></td><td>Quiz</td><td>A2.1</td><td>G-131, G-121</td><td>Today 22:00<small>closes 20 Dec 23:59</small></td><td class="r num">20 min</td><td class="r num">50%</td><td><span class="pill plain">Scheduled</span></td><td><a class="btn ghost sm" href="exam-builder.html">Edit</a></td></tr>
+            <tr class="blocked" id="row-g125" data-type="end"><td><b>End of A1.1 exam</b><small>25 questions · 100 points</small></td><td>End-of-level</td><td>A1.1</td><td>G-125</td><td class="muted" id="g125-window">Cannot compute<small>group has no dates</small></td><td class="r num">75 min</td><td class="r num">60%</td><td id="g125-status"><span class="pill bad">Blocked</span></td><td><a class="btn ghost sm" href="exam-builder.html">Edit</a></td></tr>
+            <tr class="blocked-note" id="note-g125" data-type="end"><td colspan="9"><div class="alert bad"><span>⚠</span><div><b>Blocked: group G-125 has no start date — set it to open this exam.</b> In the old system this exam would have stayed closed on the day without any warning.</div><button class="btn red sm" data-open="fix-g125">Fix</button></div></td></tr>
+            <tr data-type="end"><td><b>End of A1.2 exam</b><small>25 questions · 100 points · online</small></td><td>End-of-level</td><td>A1.2</td><td>G-110</td><td>18 Dec 10:00<small>closes 11:30</small></td><td class="r num">75 min</td><td class="r num">60%</td><td><span class="pill plain">Scheduled</span></td><td><a class="btn ghost sm" href="exam-builder.html">Edit</a></td></tr>
+            <tr data-type="goethe"><td><b>Goethe-Zertifikat B1 · mock</b><small>Lesen · Hören · Schreiben · Sprechen</small></td><td>Goethe mock</td><td>B1.2</td><td>PV-04</td><td>20 Dec 10:00<small>closes 13:30 · Hamburg</small></td><td class="r num">190 min</td><td class="r num">60%</td><td><span class="pill plain">Scheduled</span></td><td><a class="btn ghost sm" href="exam-builder.html">Edit</a></td></tr>
+            <tr data-type="end"><td><b>End of A2.2 exam</b><small>25 questions · 100 points</small></td><td>End-of-level</td><td>A2.2</td><td>G-114, G-116</td><td>15 Dec 13:30<small>closed · G-116 on 13 Dec</small></td><td class="r num">90 min</td><td class="r num">60%</td><td><span class="pill warn">Grading · 14 / 17</span></td><td><a class="btn ghost sm" href="results.html">Results</a></td></tr>
+            <tr data-type="quiz"><td><b>Quiz · Lektion 4: Modalverben</b><small>8 questions + 1 short writing</small></td><td>Quiz</td><td>A1.2</td><td>G-117</td><td>14 Dec 18:00<small>closed 16 Dec</small></td><td class="r num">25 min</td><td class="r num">50%</td><td><span class="pill warn">Grading · 6 papers</span></td><td><a class="btn ghost sm" href="results.html">Results</a></td></tr>
+            <tr data-type="end"><td><b>End of A1.2 exam</b><small>Draft by Sara Mostafa</small></td><td>End-of-level</td><td>A1.2</td><td>G-117</td><td>3 Jan 2027 17:00<small>from group dates</small></td><td class="r num">75 min</td><td class="r num">60%</td><td><span class="pill plain" style="background:#fff;border:1px solid var(--line)">Draft</span></td><td><a class="btn ghost sm" href="exam-builder.html">Edit</a></td></tr>
+            <tr data-type="end"><td><b>End of B2.1 exam</b><small>25 questions · 100 points</small></td><td>End-of-level</td><td>B2.1</td><td>G-102</td><td>10 Dec 17:00<small>closed</small></td><td class="r num">120 min</td><td class="r num">60%</td><td><span class="pill ok">Results sent</span></td><td><a class="btn ghost sm" href="results.html">Results</a></td></tr>
+            <tr data-type="goethe"><td><b>Goethe-Zertifikat A2 · mock</b><small>Lesen · Hören · Schreiben · Sprechen</small></td><td>Goethe mock</td><td>A2.2</td><td>G-114, G-116</td><td>6 Dec 10:00<small>closed</small></td><td class="r num">130 min</td><td class="r num">60%</td><td><span class="pill ok">Results sent</span></td><td><a class="btn ghost sm" href="results.html">Results</a></td></tr>
+            <tr data-type="placement"><td><b>Placement test · in branch</b><small>Tablet in Hamburg test room</small></td><td>Placement test</td><td>All</td><td>Walk-ins</td><td>Daily 10:00 – 20:00<small>6 booked today</small></td><td class="r num">75 min</td><td class="r muted">—</td><td><span class="pill ok">Open now</span></td><td><a class="btn ghost sm" href="reception.html">Bookings</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card-f"><span class="small muted">13 exams · Giza and Online · December 2026</span><button class="sp btn ghost sm" data-toast="Exported exams-december-2026.xlsx">Export</button></div>
+    </div>
+
+  <section class="grid g3" style="align-items:start">
+      <div class="card">
+        <div class="card-h"><h3>Before an exam can open</h3></div>
+        <p class="small muted" style="margin-bottom:6px">The platform checks every exam the day before and tells the branch manager what is missing — instead of failing silently on exam day.</p>
+        <ul class="list-plain chk">
+          <li><span class="t">✓</span><div>Group has a start date and 16 lessons<small>Window = lesson 16 start → +90 min</small></div></li>
+          <li><span class="t">✓</span><div>Sections add up to 100 points</div></li>
+          <li><span class="t">✓</span><div>A teacher is assigned to grade Writing and Oral</div></li>
+          <li><span class="t">✓</span><div>Room booked (in branch) or Zoom link ready (online)</div></li>
+          <li><span class="t">✓</span><div>Students have paid or have an approved plan</div></li>
+          <li><span class="t x" id="chk-x">!</span><div><b style="font-weight:500">1 exam failing a check</b><small id="chk-x-note">End of A1.1 exam · G-125 · no start date</small></div></li>
+        </ul>
+      </div>
+
+      <div class="card dark">
+        <div class="row"><b style="font-size:15px">Today 17:00 · End of A2.1 exam</b></div>
+        <p class="small muted" style="margin:4px 0 12px">G-112 · Ahmed Nabil · Hamburg test room · 11 students</p>
+        <dl class="dl" style="color:#fff">
+          <dt class="muted">Checked in</dt><dd>0 / 11 · opens 16:45</dd>
+          <dt class="muted">Unpaid</dt><dd>1 · Ziad Osama (plan approved)</dd>
+          <dt class="muted">Oral interviews</dt><dd>18:40 – 20:00 · Bremen</dd>
+        </dl>
+        <button class="btn gold block" style="margin-top:14px" data-toast="Exam monitor opens at 16:45">Open exam monitor</button>
+      </div>
+
+      <div class="card">
+        <div class="card-h"><h3>Grading backlog</h3><a class="sp btn ghost sm" href="results.html">Results</a></div>
+        <ul class="list-plain">
+          <li><span class="avatar">AN</span><div><b style="font-weight:500">Ahmed Nabil</b><div class="small muted">A2.2 exam and 2 quizzes · writing</div></div><span class="sp pill bad">14 papers</span></li>
+          <li><span class="avatar">KF</span><div><b style="font-weight:500">Karim Fawzy</b><div class="small muted">B1.1 quizzes · G-109</div></div><span class="sp pill warn">6 papers</span></li>
+          <li><span class="avatar gold">SM</span><div><b style="font-weight:500">Sara Mostafa</b><div class="small muted">Lektion 4 quiz · G-117</div></div><span class="sp pill ok">0 · done today</span></li>
+        </ul>
+        <button class="btn ghost sm block" style="margin-top:8px" data-toast="Reminder sent to Ahmed Nabil and Karim Fawzy in the teacher portal">Remind teachers</button>
+      </div>
+  </section>
+
+</main>
+
+<!-- Fix G-125 modal -->
+<div class="overlay" id="fix-g125" role="dialog" aria-modal="true" aria-labelledby="fix-h">
+  <div class="modal">
+    <div class="modal-h"><h3 id="fix-h">Set dates for G-125 · A1.1</h3><button class="x" data-close aria-label="Close">×</button></div>
+    <div class="modal-b">
+      <div class="alert info" style="margin-bottom:14px"><span>ⓘ</span><div>The exam window is computed from the group's dates. Set the start date once — lessons, attendance sheets and the exam all follow it.</div></div>
+      <div class="grid g2" style="gap:12px">
+        <label class="field"><span>Start date</span><input class="input" type="date" value="2026-12-20"></label>
+        <label class="field"><span>Days and time</span><select class="input"><option>Sat / Tue · 17:00 – 20:00</option><option>Sat / Tue · 20:00 – 22:00</option></select></label>
+        <label class="field"><span>Room</span><select class="input"><option>Leipzig · 10 seats</option><option>Bremen · 12 seats</option></select></label>
+        <label class="field"><span>Teacher</span><select class="input"><option>Sara Mostafa</option><option>Omar Tarek</option></select></label>
+      </div>
+      <dl class="dl" style="background:var(--soft);border-radius:10px;padding:12px 14px">
+        <dt>Lesson 1</dt><dd>Sat 20 Dec 2026, 17:00</dd>
+        <dt>Lesson 16</dt><dd>Tue 10 Feb 2027, 17:00</dd>
+        <dt>Exam window</dt><dd>Tue 10 Feb 2027 · 17:00 – 18:15</dd>
+      </dl>
+    </div>
+    <div class="modal-f">
+      <a class="btn ghost" href="group.html">Open group G-125</a>
+      <button class="btn red" id="fix-save">Save dates and unblock exam</button>
+    </div>
+  </div>
+</div>
+
+<script src="../assets/js/app.js"></script>
+<script>
+(function () {
+  const chips = document.querySelectorAll("#type-chips [data-type]");
+  chips.forEach((c) => c.addEventListener("click", () => {
+    chips.forEach((x) => x.classList.toggle("on", x === c));
+    document.querySelectorAll("#ex-tbl tbody tr").forEach((r) => {
+      r.hidden = c.dataset.type !== "all" && r.dataset.type !== c.dataset.type;
+    });
+  }));
+  document.getElementById("fix-save").addEventListener("click", () => {
+    const row = document.getElementById("row-g125");
+    row.classList.remove("blocked");
+    document.getElementById("note-g125").remove();
+    document.getElementById("g125-window").innerHTML = "10 Feb 2027 17:00<small>closes 18:15 · from group dates</small>";
+    document.getElementById("g125-window").classList.remove("muted");
+    document.getElementById("g125-status").innerHTML = '<span class="pill plain">Scheduled</span>';
+    const x = document.getElementById("chk-x");
+    x.classList.remove("x"); x.textContent = "✓";
+    document.getElementById("chk-x-note").textContent = "All exams pass every check";
+    x.nextElementSibling.querySelector("b").textContent = "No exams blocked";
+    const k = document.querySelector(".kpi.danger");
+    k.classList.remove("danger"); k.querySelector("b").textContent = "0"; k.querySelector(".delta").textContent = "G-125 fixed just now";
+    DFAclose();
+    DFAtoast("G-125 starts 20 Dec · End of A1.1 exam scheduled for 10 Feb 2027", "ok");
+  });
+})();
+</script>
+</body>
+</html>

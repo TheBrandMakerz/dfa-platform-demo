@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recordings & materials · DFA demo</title>
+<link rel="icon" href="../assets/img/dfa-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/dfa.css">
+<style>
+  .rec { border-radius: 10px; overflow: hidden; border: 1px solid var(--line); background: #fff; text-align: start; padding: 0; width: 100%; display: block; }
+  .rec:hover { border-color: var(--ink); }
+  .rec .thumb { background: var(--ink); aspect-ratio: 16 / 9; display: grid; place-items: center; color: #fff; position: relative; }
+  .rec .thumb .pl { width: 48px; height: 48px; border-radius: 50%; background: var(--gold); color: var(--ink); display: grid; place-items: center; position: relative; z-index: 1; }
+  .rec .thumb .dur { position: absolute; inset-inline-end: 10px; bottom: 8px; font-size: 11.5px; background: rgba(255,255,255,.14); padding: 1px 7px; border-radius: 4px; }
+  .rec .thumb .ln { position: absolute; inset-inline-start: 12px; top: 10px; font-size: 11.5px; color: var(--gold); font-weight: 600; letter-spacing: .04em; }
+  .rec .body { padding: 10px 12px 12px; }
+  .rec .body b { display: block; font-size: 13.5px; font-weight: 500; }
+  .rec .bar { margin-top: 8px; }
+  .rec .watermark::after { font-size: 10.5px; letter-spacing: .04em; }
+  .rec.soon .thumb { background: #2a2925; }
+  .rec.soon .pl { background: #4a4740; color: #d9d4c8; }
+  .lf { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .lf button { cursor: pointer; }
+  .player { background: var(--ink); aspect-ratio: 16 / 9; border-radius: 10px; position: relative; color: #fff; display: grid; place-items: center; }
+  .player .ctrl { position: absolute; inset-inline: 14px; bottom: 12px; display: flex; gap: 12px; align-items: center; font-size: 12.5px; z-index: 2; }
+  .player .ctrl .bar { flex: 1; background: rgba(255,255,255,.18); }
+  .player .ctrl .bar > i { background: var(--gold); }
+  .player .big { width: 64px; height: 64px; border-radius: 50%; background: var(--gold); color: var(--ink); border: 0; display: grid; place-items: center; position: relative; z-index: 2; }
+  .player .cap { position: absolute; top: 12px; inset-inline-start: 14px; font-size: 12.5px; color: #d9d4c8; z-index: 2; }
+  .player.watermark::after { font-size: 17px; color: rgba(255,255,255,.2); }
+  .vstack > .card { padding: 12px 16px; }
+  .vstack > * + * { margin-top: 10px; }
+  .ficon { width: 34px; height: 40px; border-radius: 6px; background: var(--bad-bg); color: var(--bad); font-size: 10px; font-weight: 700; display: grid; place-items: center; flex: none; }
+  .ficon.mp3 { background: var(--gold-bg); color: #6b5600; }
+  .ficon.doc { background: #e6eefc; color: #1f4fa8; }
+</style>
+</head>
+<body data-app="student" data-page="materials" data-root="../">
+<main id="content">
+
+  <div class="phead">
+    <div>
+      <div class="muted small">A2.1 · Group G-131 · Mona Hassan</div>
+      <h1>Recordings & materials</h1>
+    </div>
+    <div class="sp row" style="gap:8px">
+      <div class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="search" id="q" placeholder="Search recordings, PDFs, words" aria-label="Search materials"></div>
+    </div>
+  </div>
+
+  <div class="alert info">
+    <div><b>Protected recordings.</b> Every class is recorded and appears here the morning after. Videos stream only (no download) and show your name and mobile as a watermark. They stay available until the end of your level (14 Jan 2027); after you pass, the next level's recordings take their place.</div>
+  </div>
+
+  <section class="grid g4" aria-label="Summary">
+    <div class="kpi"><small>Recordings</small><b>8</b><span class="delta">Lektion 9 tomorrow morning</span></div>
+    <div class="kpi"><small>Watched</small><b>5 of 8</b><span class="delta">2 started · Lektion 8 is new</span></div>
+    <div class="kpi"><small>PDFs & worksheets</small><b>14</b><span class="delta">3 new this week</span></div>
+    <div class="kpi"><small>Words learned</small><b>312</b><span class="delta">of 386 in A2.1 so far</span></div>
+  </section>
+
+  <div class="card">
+    <div class="row" style="margin-bottom:14px">
+      <span class="lbl" style="margin:0">Filter by lesson</span>
+      <div class="lf" id="lesson-filter" role="group" aria-label="Lesson filter">
+        <button class="chip on" data-lf="all">All lessons</button>
+        <button class="chip" data-lf="9">L9 · Perfekt</button>
+        <button class="chip" data-lf="8">L8</button>
+        <button class="chip" data-lf="7">L7</button>
+        <button class="chip" data-lf="6">L6</button>
+        <button class="chip" data-lf="5">L5</button>
+        <button class="chip" data-lf="4">L4</button>
+        <button class="chip" data-lf="3">L3</button>
+        <button class="chip" data-lf="2">L2</button>
+        <button class="chip" data-lf="1">L1</button>
+      </div>
+    </div>
+
+    <div class="tabs" data-tabs>
+      <button class="on" data-tab="recordings">Recordings <span class="pill plain" style="margin-inline-start:4px">8</span></button>
+      <button data-tab="pdfs">PDFs & worksheets <span class="pill plain" style="margin-inline-start:4px">14</span></button>
+      <button data-tab="vocab">Vocabulary lists <span class="pill plain" style="margin-inline-start:4px">9</span></button>
+    </div>
+
+    <!-- Recordings -->
+    <div data-pane="recordings">
+      <div class="grid g4" id="rec-grid">
+        <div class="rec soon" data-lesson="9">
+          <div class="thumb"><span class="ln">LEKTION 9</span><span class="pl"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span></div>
+          <div class="body"><b class="de" lang="de">Das Perfekt</b><span class="small muted">Today 19:00 · available Thu 18 Dec, 09:00</span></div>
+        </div>
+        <button class="rec" data-lesson="8" data-play="Lektion 8 · Präteritum von sein und haben" data-dur="2:48:12">
+          <div class="thumb watermark" data-wm="Youssef Ibrahim · 010 2345 6781"><span class="ln">LEKTION 8</span><span class="pl"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span><span class="dur num">2:48:12</span></div>
+          <div class="body"><b class="de" lang="de">Präteritum von sein und haben</b><span class="small muted">Sun 14 Dec · <span class="pill gold" style="font-size:11px">New</span></span><div class="bar thin"><i style="width:0%"></i></div></div>
+        </button>
+        <button class="rec" data-lesson="7" data-play="Lektion 7 · Kleidung: Komparativ und Superlativ" data-dur="2:55:40">
+          <div class="thumb watermark" data-wm="Youssef Ibrahim · 010 2345 6781"><span class="ln">LEKTION 7</span><span class="pl"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span><span class="dur num">2:55:40</span></div>
+          <div class="body"><b class="de" lang="de">Kleidung: Komparativ und Superlativ</b><span class="small muted">Wed 10 Dec · watched 62%</span><div class="bar thin gold"><i style="width:62%"></i></div></div>
+        </button>
+        <button class="rec" data-lesson="6" data-play="Lektion 6 · Einkaufen: Adjektive nach ein/kein" data-dur="2:51:05">
+          <div class="thumb watermark" data-wm="Youssef Ibrahim · 010 2345 6781"><span class="ln">LEKTION 6</span><span class="pl"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span><span class="dur num">2:51:05</span></div>
+          <div class="body"><b class="de" lang="de">Einkaufen: Adjektive nach ein/kein</b><span class="small muted">Sun 7 Dec · watched</span><div class="bar thin ok"><i style="width:100%"></i></div></div>
+        </button>
+        <button class="rec" data-lesson="5" data-play="Lektion 5 · Freizeit: Reflexive Verben" data-dur="2:57:30">
+          <div class="thumb watermark" data-wm="Youssef Ibrahim · 010 2345 6781"><span class="ln">LEKTION 5</span><span class="pl"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span><span class="dur num">2:57:30</span></div>
+          <div class="body"><b class="de" lang="de">Freizeit: Reflexive Verben</b><span class="small muted">Wed 3 Dec · watched</span><div class="bar thin ok"><i style="width:100%"></i></div></div>
+        </button>
+        <button class="rec" data-lesson="4" data-play="Lektion 4 · Wohnen: stellen, stehen, legen, liegen" data-dur="2:46:18">
+          <div class="thumb watermark" data-wm="Youssef Ibrahim · 010 2345 6781"><span class="ln">LEKTION 4</span><span class="pl"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span><span class="dur num">2:46:18</span></div>
+          <div class="body"><b class="de" lang="de">Wohnen: stellen, stehen, legen, liegen</b><span class="small muted">Sun 30 Nov · you were absent · watched</span><div class="bar thin ok"><i style="width:100%"></i></div></div>
+        </button>
+        <button class="rec" data-lesson="3" data-play="Lektion 3 · Wohnen: Wechselpräpositionen" data-dur="2:53:47">
+          <div class="thumb watermark" data-wm="Youssef Ibrahim · 010 2345 6781"><span class="ln">LEKTION 3</span><span class="pl"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span><span class="dur num">2:53:47</span></div>
+          <div class="body"><b class="de" lang="de">Wohnen: Wechselpräpositionen</b><span class="small muted">Wed 26 Nov · watched</span><div class="bar thin ok"><i style="width:100%"></i></div></div>
+        </button>
+        <button class="rec" data-lesson="2" data-play="Lektion 2 · Familie: Possessivartikel im Dativ" data-dur="2:49:02">
+          <div class="thumb watermark" data-wm="Youssef Ibrahim · 010 2345 6781"><span class="ln">LEKTION 2</span><span class="pl"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span><span class="dur num">2:49:02</span></div>
+          <div class="body"><b class="de" lang="de">Familie: Possessivartikel im Dativ</b><span class="small muted">Sun 23 Nov · watched 35%</span><div class="bar thin gold"><i style="width:35%"></i></div></div>
+        </button>
+        <button class="rec" data-lesson="1" data-play="Lektion 1 · Wiederholung: Präsens und Akkusativ" data-dur="2:58:21">
+          <div class="thumb watermark" data-wm="Youssef Ibrahim · 010 2345 6781"><span class="ln">LEKTION 1</span><span class="pl"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span><span class="dur num">2:58:21</span></div>
+          <div class="body"><b class="de" lang="de">Wiederholung: Präsens und Akkusativ</b><span class="small muted">Wed 19 Nov · watched</span><div class="bar thin ok"><i style="width:100%"></i></div></div>
+        </button>
+      </div>
+      <p class="small muted" style="margin-top:14px">Available until end of level · 14 Jan 2027. Streaming only. Sharing your account is against the student rules.</p>
+    </div>
+
+    <!-- PDFs -->
+    <div data-pane="pdfs" class="hidden">
+      <div class="tbl-wrap">
+        <table class="tbl" id="pdf-tbl">
+          <thead><tr><th>File</th><th>Lesson</th><th>Type</th><th>Size</th><th>Added</th><th class="r">Actions</th></tr></thead>
+          <tbody>
+            <tr data-lesson="9"><td><div class="person"><span class="ficon">PDF</span><div><b class="de" lang="de">Arbeitsblatt: Perfekt mit haben oder sein</b><div class="small muted">2 pages · with answer key after class</div></div></div></td><td>L9</td><td><span class="pill gold">Worksheet</span></td><td class="num">340 KB</td><td>Today</td><td class="r"><button class="btn ghost sm" data-open="pdf-modal">Open</button> <button class="btn ghost sm" data-toast="Downloading Arbeitsblatt_Perfekt_L9.pdf">Download</button></td></tr>
+            <tr data-lesson="9"><td><div class="person"><span class="ficon">PDF</span><div><b class="de" lang="de">Grammatik-Übersicht: Partizip II (regelmäßig / unregelmäßig)</b><div class="small muted">1 page · Mona Hassan</div></div></div></td><td>L9</td><td><span class="pill plain">Summary</span></td><td class="num">180 KB</td><td>Today</td><td class="r"><button class="btn ghost sm" data-open="pdf-modal">Open</button> <button class="btn ghost sm" data-toast="Downloading Partizip_II_Uebersicht.pdf">Download</button></td></tr>
+            <tr data-lesson="9"><td><div class="person"><span class="ficon mp3">MP3</span><div><b class="de" lang="de">Hörtext 9.4: Mein Wochenende</b><div class="small muted">Kursbuch track 2.14 · 1:52</div></div></div></td><td>L9</td><td><span class="pill plain">Audio</span></td><td class="num">1.8 MB</td><td>Today</td><td class="r"><button class="btn ghost sm" data-toast="Playing Hörtext 9.4 (streaming)">Play</button></td></tr>
+            <tr data-lesson="8"><td><div class="person"><span class="ficon">PDF</span><div><b class="de" lang="de">Arbeitsblatt: war oder hatte?</b><div class="small muted">2 pages · answer key included</div></div></div></td><td>L8</td><td><span class="pill gold">Worksheet</span></td><td class="num">295 KB</td><td>14 Dec</td><td class="r"><button class="btn ghost sm" data-open="pdf-modal">Open</button> <button class="btn ghost sm" data-toast="Downloading Arbeitsblatt_war_hatte.pdf">Download</button></td></tr>
+            <tr data-lesson="8"><td><div class="person"><span class="ficon doc">DOC</span><div><b>Homework sheet: Arbeitsbuch S. 88, Übung 3 – 6</b><div class="small muted">Due Sun 21 Dec</div></div></div></td><td>L8</td><td><span class="pill warn">Homework</span></td><td class="num">64 KB</td><td>14 Dec</td><td class="r"><button class="btn ghost sm" data-open="pdf-modal">Open</button> <button class="btn ghost sm" data-toast="Downloading Hausaufgabe_L8.docx">Download</button></td></tr>
+            <tr data-lesson="7"><td><div class="person"><span class="ficon">PDF</span><div><b class="de" lang="de">Komparativ & Superlativ: Tabelle und Übungen</b><div class="small muted">3 pages</div></div></div></td><td>L7</td><td><span class="pill gold">Worksheet</span></td><td class="num">410 KB</td><td>10 Dec</td><td class="r"><button class="btn ghost sm" data-open="pdf-modal">Open</button> <button class="btn ghost sm" data-toast="Downloading Komparativ_Superlativ.pdf">Download</button></td></tr>
+            <tr data-lesson="7"><td><div class="person"><span class="ficon">PDF</span><div><b class="de" lang="de">Rollenspiel: Im Kleidungsgeschäft</b><div class="small muted">Dialogue cards for pair work</div></div></div></td><td>L7</td><td><span class="pill plain">Speaking</span></td><td class="num">220 KB</td><td>10 Dec</td><td class="r"><button class="btn ghost sm" data-open="pdf-modal">Open</button> <button class="btn ghost sm" data-toast="Downloading Rollenspiel_Kleidung.pdf">Download</button></td></tr>
+            <tr data-lesson="6"><td><div class="person"><span class="ficon">PDF</span><div><b class="de" lang="de">Adjektivdeklination nach ein/kein</b><div class="small muted">2 pages · colour-coded endings</div></div></div></td><td>L6</td><td><span class="pill plain">Summary</span></td><td class="num">260 KB</td><td>7 Dec</td><td class="r"><button class="btn ghost sm" data-open="pdf-modal">Open</button> <button class="btn ghost sm" data-toast="Downloading Adjektivdeklination.pdf">Download</button></td></tr>
+            <tr data-lesson="5"><td><div class="person"><span class="ficon">PDF</span><div><b class="de" lang="de">Reflexive Verben: sich freuen, sich treffen, sich interessieren</b><div class="small muted">2 pages</div></div></div></td><td>L5</td><td><span class="pill gold">Worksheet</span></td><td class="num">230 KB</td><td>3 Dec</td><td class="r"><button class="btn ghost sm" data-open="pdf-modal">Open</button> <button class="btn ghost sm" data-toast="Downloading Reflexive_Verben.pdf">Download</button></td></tr>
+            <tr data-lesson="4"><td><div class="person"><span class="ficon">PDF</span><div><b class="de" lang="de">stellen – stehen, legen – liegen: Bildübung</b><div class="small muted">2 pages · with pictures of a flat</div></div></div></td><td>L4</td><td><span class="pill gold">Worksheet</span></td><td class="num">520 KB</td><td>30 Nov</td><td class="r"><button class="btn ghost sm" data-open="pdf-modal">Open</button> <button class="btn ghost sm" data-toast="Downloading Bildübung_Wohnung.pdf">Download</button></td></tr>
+            <tr data-lesson="3"><td><div class="person"><span class="ficon">PDF</span><div><b class="de" lang="de">Wechselpräpositionen: Wo? oder Wohin?</b><div class="small muted">2 pages</div></div></div></td><td>L3</td><td><span class="pill plain">Summary</span></td><td class="num">190 KB</td><td>26 Nov</td><td class="r"><button class="btn ghost sm" data-open="pdf-modal">Open</button> <button class="btn ghost sm" data-toast="Downloading Wechselpraepositionen.pdf">Download</button></td></tr>
+            <tr data-lesson="2"><td><div class="person"><span class="ficon">PDF</span><div><b class="de" lang="de">Mein Stammbaum: Schreibaufgabe</b><div class="small muted">1 page</div></div></div></td><td>L2</td><td><span class="pill warn">Homework</span></td><td class="num">120 KB</td><td>23 Nov</td><td class="r"><button class="btn ghost sm" data-open="pdf-modal">Open</button> <button class="btn ghost sm" data-toast="Downloading Stammbaum.pdf">Download</button></td></tr>
+            <tr data-lesson="1"><td><div class="person"><span class="ficon">PDF</span><div><b>A2.1 course plan · 16 lessons</b><div class="small muted">Dates, topics and exam day</div></div></div></td><td>L1</td><td><span class="pill ink">Course plan</span></td><td class="num">150 KB</td><td>19 Nov</td><td class="r"><button class="btn ghost sm" data-open="pdf-modal">Open</button> <button class="btn ghost sm" data-toast="Downloading A2.1_Kursplan.pdf">Download</button></td></tr>
+            <tr data-lesson="1"><td><div class="person"><span class="ficon">PDF</span><div><b class="de" lang="de">Wiederholung A1: Akkusativ-Tabelle</b><div class="small muted">1 page</div></div></div></td><td>L1</td><td><span class="pill plain">Summary</span></td><td class="num">110 KB</td><td>19 Nov</td><td class="r"><button class="btn ghost sm" data-open="pdf-modal">Open</button> <button class="btn ghost sm" data-toast="Downloading Akkusativ_Tabelle.pdf">Download</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Vocabulary -->
+    <div data-pane="vocab" class="hidden">
+      <div class="grid g-side" style="align-items:start">
+        <div class="card flush" data-lesson="9">
+          <div class="card-h"><h3 class="de" lang="de">Wortliste Lektion 9 · Das Perfekt</h3><span class="pill gold">New</span><span class="sp small muted">42 words · 28 learned</span></div>
+          <div class="tbl-wrap" style="margin-top:12px">
+            <table class="tbl">
+              <thead><tr><th>Infinitiv</th><th>Partizip II</th><th>Hilfsverb</th><th>English</th><th style="text-align:end">العربية</th></tr></thead>
+              <tbody lang="de">
+                <tr><td>aufstehen</td><td>aufgestanden</td><td><span class="pill plain" style="background:var(--bad-bg);color:var(--bad)">sein</span></td><td lang="en">to get up</td><td dir="rtl" lang="ar">يستيقظ</td></tr>
+                <tr><td>fahren</td><td>gefahren</td><td><span class="pill plain" style="background:var(--bad-bg);color:var(--bad)">sein</span></td><td lang="en">to drive, to go</td><td dir="rtl" lang="ar">يسافر / يقود</td></tr>
+                <tr><td>fliegen</td><td>geflogen</td><td><span class="pill plain" style="background:var(--bad-bg);color:var(--bad)">sein</span></td><td lang="en">to fly</td><td dir="rtl" lang="ar">يطير</td></tr>
+                <tr><td>bleiben</td><td>geblieben</td><td><span class="pill plain" style="background:var(--bad-bg);color:var(--bad)">sein</span></td><td lang="en">to stay</td><td dir="rtl" lang="ar">يبقى</td></tr>
+                <tr><td>besuchen</td><td>besucht</td><td><span class="pill plain">haben</span></td><td lang="en">to visit</td><td dir="rtl" lang="ar">يزور</td></tr>
+                <tr><td>einkaufen</td><td>eingekauft</td><td><span class="pill plain">haben</span></td><td lang="en">to go shopping</td><td dir="rtl" lang="ar">يتسوّق</td></tr>
+                <tr><td>essen</td><td>gegessen</td><td><span class="pill plain">haben</span></td><td lang="en">to eat</td><td dir="rtl" lang="ar">يأكل</td></tr>
+                <tr><td>schreiben</td><td>geschrieben</td><td><span class="pill plain">haben</span></td><td lang="en">to write</td><td dir="rtl" lang="ar">يكتب</td></tr>
+                <tr><td>vergessen</td><td>vergessen</td><td><span class="pill plain">haben</span></td><td lang="en">to forget</td><td dir="rtl" lang="ar">ينسى</td></tr>
+                <tr><td>telefonieren</td><td>telefoniert</td><td><span class="pill plain">haben</span></td><td lang="en">to phone</td><td dir="rtl" lang="ar">يتصل هاتفيًا</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="card-f"><span class="small muted">Showing 10 of 42</span><button class="sp btn sm" data-toast="Flashcards: 14 words left to learn in Lektion 9">Practise with flashcards</button><button class="btn ghost sm" data-toast="Downloading Wortliste_L9.pdf">Download PDF</button></div>
+        </div>
+        <div class="stack vstack">
+          <div class="card" data-lesson="8"><div class="row"><div><b class="de" lang="de">Lektion 8 · Präteritum</b><div class="small muted">36 words · 36 learned</div></div><span class="sp pill ok">Done</span></div><div class="bar ok thin" style="margin-top:8px"><i style="width:100%"></i></div></div>
+          <div class="card" data-lesson="7"><div class="row"><div><b class="de" lang="de">Lektion 7 · Kleidung</b><div class="small muted">48 words · 41 learned</div></div><button class="sp btn ghost sm" data-toast="Flashcards: 7 words left in Lektion 7">Practise</button></div><div class="bar gold thin" style="margin-top:8px"><i style="width:85%"></i></div></div>
+          <div class="card" data-lesson="6"><div class="row"><div><b class="de" lang="de">Lektion 6 · Einkaufen</b><div class="small muted">52 words · 50 learned</div></div><button class="sp btn ghost sm" data-toast="Flashcards: 2 words left in Lektion 6">Practise</button></div><div class="bar gold thin" style="margin-top:8px"><i style="width:96%"></i></div></div>
+          <div class="card" data-lesson="5"><div class="row"><div><b class="de" lang="de">Lektion 5 · Freizeit</b><div class="small muted">40 words · 40 learned</div></div><span class="sp pill ok">Done</span></div><div class="bar ok thin" style="margin-top:8px"><i style="width:100%"></i></div></div>
+          <div class="card" data-lesson="4"><div class="row"><div><b class="de" lang="de">Lektion 4 · Möbel und Zimmer</b><div class="small muted">44 words · 38 learned</div></div><button class="sp btn ghost sm" data-toast="Flashcards: 6 words left in Lektion 4">Practise</button></div><div class="bar gold thin" style="margin-top:8px"><i style="width:86%"></i></div></div>
+          <div class="card" data-lesson="3"><div class="row"><div><b class="de" lang="de">Lektion 3 · Wohnen</b><div class="small muted">38 words · 30 learned</div></div><button class="sp btn ghost sm" data-toast="Flashcards: 8 words left in Lektion 3">Practise</button></div><div class="bar gold thin" style="margin-top:8px"><i style="width:79%"></i></div></div>
+          <div class="card" data-lesson="2"><div class="row"><div><b class="de" lang="de">Lektion 2 · Familie</b><div class="small muted">46 words · 40 learned</div></div><button class="sp btn ghost sm" data-toast="Flashcards: 6 words left in Lektion 2">Practise</button></div><div class="bar gold thin" style="margin-top:8px"><i style="width:87%"></i></div></div>
+          <div class="card" data-lesson="1"><div class="row"><div><b class="de" lang="de">Lektion 1 · Wiederholung A1</b><div class="small muted">40 words · 9 learned</div></div><button class="sp btn ghost sm" data-toast="Flashcards: 31 words left in Lektion 1">Practise</button></div><div class="bar red thin" style="margin-top:8px"><i style="width:23%"></i></div></div>
+        </div>
+      </div>
+    </div>
+    <p class="empty hidden" id="no-match">Nothing for this lesson in this tab yet.</p>
+  </div>
+
+</main>
+
+<!-- Video player modal -->
+<div class="overlay" id="video-modal" role="dialog" aria-modal="true" aria-labelledby="video-title">
+  <div class="modal wide">
+    <div class="modal-h"><h3 id="video-title" class="de" lang="de">Lektion</h3><span class="pill plain">Protected</span><button class="x" data-close aria-label="Close">×</button></div>
+    <div class="modal-b">
+      <div class="player watermark" data-wm="Youssef Ibrahim · 010 2345 6781 · G-131">
+        <span class="cap">A2.1 · G-131 · Mona Hassan</span>
+        <button class="big" id="vplay" aria-label="Play"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></button>
+        <div class="ctrl"><span class="num" id="vtime">0:00:00</span><div class="bar thin"><i id="vbar" style="width:0%"></i></div><span class="num" id="vdur">2:48:12</span><span>1×</span></div>
+      </div>
+      <div class="row small muted" style="margin-top:12px;gap:18px">
+        <span>Streaming only · no download</span>
+        <span>Watermark: your name and mobile</span>
+        <span>Available until 14 Jan 2027</span>
+        <button class="sp btn ghost sm" data-toast="Question sent to Mona Hassan with the time stamp">Ask about this moment</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PDF preview modal -->
+<div class="overlay" id="pdf-modal" role="dialog" aria-modal="true" aria-labelledby="pdf-title">
+  <div class="modal wide">
+    <div class="modal-h"><h3 id="pdf-title" class="de" lang="de">Arbeitsblatt: Perfekt mit haben oder sein</h3><button class="x" data-close aria-label="Close">×</button></div>
+    <div class="modal-b" lang="de">
+      <div class="card" style="background:var(--paper)">
+        <div class="row"><b>DFA · A2.1 · Lektion 9</b><span class="sp small muted">Name: Youssef Ibrahim</span></div>
+        <div class="divider"></div>
+        <p><b>1. haben oder sein? Ergänzen Sie.</b></p>
+        <ol style="margin:8px 0 14px;padding-inline-start:22px">
+          <li>Gestern ____ ich um 7 Uhr aufgestanden.</li>
+          <li>Wir ____ am Wochenende Pizza gegessen.</li>
+          <li>Mariam ____ nach Alexandria gefahren.</li>
+          <li>____ du schon deine Oma besucht?</li>
+          <li>Die Kinder ____ zu Hause geblieben.</li>
+        </ol>
+        <p><b>2. Schreiben Sie das Partizip II.</b></p>
+        <p class="muted" style="margin-top:6px">kaufen → ______ · trinken → ______ · kommen → ______ · lesen → ______ · anrufen → ______</p>
+      </div>
+    </div>
+    <div class="modal-f"><button class="btn ghost" data-close>Close</button><button class="btn" data-toast="Downloading Arbeitsblatt_Perfekt_L9.pdf" data-close-after>Download PDF</button></div>
+  </div>
+</div>
+
+<script src="../assets/js/app.js"></script>
+<script>
+(function () {
+  // lesson filter + search
+  var cur = "all";
+  var q = document.getElementById("q");
+  function apply() {
+    var term = q.value.trim().toLowerCase();
+    document.querySelectorAll("#content [data-lesson]").forEach(function (el) {
+      var okL = cur === "all" || el.dataset.lesson === cur;
+      var okQ = !term || el.textContent.toLowerCase().indexOf(term) > -1;
+      el.classList.toggle("hidden", !(okL && okQ));
+    });
+    var pane = document.querySelector("[data-pane]:not(.hidden)");
+    var any = pane && pane.querySelector("[data-lesson]:not(.hidden)");
+    document.getElementById("no-match").classList.toggle("hidden", !!any);
+  }
+  document.getElementById("lesson-filter").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-lf]");
+    if (!b) return;
+    cur = b.dataset.lf;
+    this.querySelectorAll("[data-lf]").forEach(function (x) { x.classList.toggle("on", x === b); });
+    apply();
+  });
+  q.addEventListener("input", apply);
+  document.querySelector(".tabs").addEventListener("click", function () { setTimeout(apply, 0); });
+
+  // simulated protected player
+  var timer = null, secs = 0;
+  var bar = document.getElementById("vbar"), time = document.getElementById("vtime"), play = document.getElementById("vplay");
+  function fmt(s) { var h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return h + ":" + String(m).padStart(2, "0") + ":" + String(x).padStart(2, "0"); }
+  function stop() { clearInterval(timer); timer = null; play.style.opacity = 1; }
+  document.querySelectorAll("[data-play]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      stop(); secs = 0; bar.style.width = "0%"; time.textContent = fmt(0);
+      document.getElementById("video-title").textContent = b.dataset.play;
+      document.getElementById("vdur").textContent = b.dataset.dur;
+      DFAopen("video-modal");
+    });
+  });
+  play.addEventListener("click", function () {
+    if (timer) { stop(); return; }
+    play.style.opacity = .35;
+    timer = setInterval(function () { secs += 30; time.textContent = fmt(secs); bar.style.width = Math.min(100, secs / 10092 * 100) + "%"; }, 250);
+  });
+  document.getElementById("video-modal").addEventListener("click", function (e) { if (e.target.closest("[data-close]") || e.target === this) stop(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") stop(); });
+})();
+</script>
+</body>
+</html>

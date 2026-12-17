@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard · DFA demo</title>
+<link rel="icon" href="../assets/img/dfa-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/dfa.css">
+</head>
+<body data-app="admin" data-page="dashboard" data-root="../" data-title="Good morning, Nourhan" data-crumbs="Wednesday 17 December 2026 · Giza branch">
+
+<template id="top-actions">
+  <a class="btn red sm" href="reception.html">+ Register student</a>
+</template>
+
+<main id="content">
+
+  <!-- KPIs -->
+  <section class="grid g4" aria-label="Key figures">
+    <div class="kpi"><small>Active students</small><b>1,248</b><span class="delta up">▲ 6% vs last month</span></div>
+    <div class="kpi"><small>Classes today</small><b>37</b><span class="delta">9 online · 28 in branch</span></div>
+    <div class="kpi"><small>Attendance this week</small><b>86%</b><span class="delta up">▲ 2 pts</span></div>
+    <div class="kpi danger"><small>Overdue payments</small><b>54</b><span class="delta down">EGP 96,400 outstanding</span></div>
+  </section>
+
+  <section class="grid g-side">
+    <div class="stack">
+
+      <!-- Today's rooms -->
+      <div class="card">
+        <div class="card-h">
+          <h3>Today's rooms</h3>
+          <span class="pill plain">Giza · 4 rooms</span>
+          <div class="sp seg" data-tabs>
+            <button class="on" data-tab="rooms-day">Day</button>
+            <button data-tab="rooms-week" data-toast="Week view is part of Scheduling">Week</button>
+          </div>
+        </div>
+        <div class="tbl-wrap">
+          <div class="tt" style="grid-template-columns:120px repeat(4,minmax(130px,1fr))">
+            <div class="h rh">Room</div>
+            <div class="h">10:00 – 13:00</div>
+            <div class="h">13:30 – 16:30</div>
+            <div class="h">17:00 – 20:00</div>
+            <div class="h">20:00 – 22:00</div>
+
+            <div class="rh">Kassel<small>14 seats</small></div>
+            <div><div class="blk"><b>A1.1 · G-118</b><span>Mona Hassan · 12/14</span></div></div>
+            <div><div class="blk free">Free</div></div>
+            <div><div class="blk red"><b>B1.1 · G-109</b><span>Karim Fawzy · 13/14</span></div></div>
+            <div><div class="blk grey"><b>Konversation</b><span>Laila Samir · 8/10</span></div></div>
+
+            <div class="rh">Bremen<small>12 seats</small></div>
+            <div><div class="blk free">Free</div></div>
+            <div><div class="blk gold"><b>A2.2 · G-114</b><span>Ahmed Nabil · 11/12</span></div></div>
+            <div><div class="blk"><b>A1.2 · G-117</b><span>Sara Mostafa · 10/12</span></div></div>
+            <div><div class="blk free">Free</div></div>
+
+            <div class="rh">Leipzig<small>10 seats</small></div>
+            <div><div class="blk free">Free</div></div>
+            <div><div class="blk red"><b>B2.1 · G-102</b><span>Hany Gamal · 7/10</span></div></div>
+            <div><div class="blk grey"><b>Goethe B1 mock</b><span>Prüfungsvorbereitung · 9</span></div></div>
+            <div><div class="blk free">Free</div></div>
+
+            <div class="rh">Hamburg<small>Test room · 20</small></div>
+            <div><div class="blk grey"><b>Placement tests</b><span>6 booked</span></div></div>
+            <div><div class="blk free">Free</div></div>
+            <div><div class="blk red"><b>End of A2.1 exam</b><span>G-112 · 11 students</span></div></div>
+            <div><div class="blk free">Free</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Teacher performance -->
+      <div class="card flush">
+        <div class="card-h"><h3>Teacher performance</h3><span class="muted small">Last 30 days</span><a class="sp btn ghost sm" href="teachers.html">All teachers</a></div>
+        <div class="tbl-wrap" style="margin-top:12px">
+          <table class="tbl">
+            <thead><tr><th>Teacher</th><th>Groups</th><th>Attendance</th><th>Pass rate</th><th>Student rating</th><th>Grading backlog</th></tr></thead>
+            <tbody>
+              <tr><td><div class="person"><span class="avatar red">MH</span>Mona Hassan</div></td><td class="num">4</td><td><div class="row" style="gap:8px"><div class="bar" style="width:80px"><i style="width:91%"></i></div><span class="num">91%</span></div></td><td class="num">88%</td><td class="num">4.8 / 5</td><td><span class="pill ok">Up to date</span></td></tr>
+              <tr><td><div class="person"><span class="avatar">KF</span>Karim Fawzy</div></td><td class="num">3</td><td><div class="row" style="gap:8px"><div class="bar" style="width:80px"><i style="width:84%"></i></div><span class="num">84%</span></div></td><td class="num">81%</td><td class="num">4.5 / 5</td><td><span class="pill warn">6 papers</span></td></tr>
+              <tr><td><div class="person"><span class="avatar gold">SM</span>Sara Mostafa</div></td><td class="num">5</td><td><div class="row" style="gap:8px"><div class="bar" style="width:80px"><i style="width:88%"></i></div><span class="num">88%</span></div></td><td class="num">90%</td><td class="num">4.7 / 5</td><td><span class="pill ok">Up to date</span></td></tr>
+              <tr><td><div class="person"><span class="avatar">AN</span>Ahmed Nabil</div></td><td class="num">3</td><td><div class="row" style="gap:8px"><div class="bar red" style="width:80px"><i style="width:72%"></i></div><span class="num">72%</span></div></td><td class="num">69%</td><td class="num">4.1 / 5</td><td><span class="pill bad">14 papers</span></td></tr>
+              <tr><td><div class="person"><span class="avatar ink">HG</span>Hany Gamal</div></td><td class="num">2</td><td><div class="row" style="gap:8px"><div class="bar" style="width:80px"><i style="width:93%"></i></div><span class="num">93%</span></div></td><td class="num">94%</td><td class="num">4.9 / 5</td><td><span class="pill ok">Up to date</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid g2">
+        <div class="card">
+          <div class="card-h"><h3>Starting this week</h3><span class="sp pill plain">3 groups</span></div>
+          <ul class="list-plain">
+            <li><span class="avatar ink">A1</span><div><b>A1.1 · G-125</b><div class="small muted">Sat / Tue · 17:00 · Leipzig · 8 / 12 seats</div></div><span class="sp pill warn">Needs 2 more</span></li>
+            <li><span class="avatar red">B1</span><div><b>B1.1 · G-126</b><div class="small muted">Sun / Wed · 10:00 · Online · 11 / 14</div></div><span class="sp pill ok">Ready</span></li>
+            <li><span class="avatar gold">A2</span><div><b>A2.1 · G-127</b><div class="small muted">Mon / Thu · 13:30 · Bremen · 12 / 12</div></div><span class="sp pill ok">Full</span></li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-h"><h3>Exams this week</h3><a class="sp btn ghost sm" href="exams.html">Open exams</a></div>
+          <ul class="list-plain">
+            <li><div><b>End of A2.1 exam</b><div class="small muted">G-112 · Today 17:00 · Hamburg</div></div><span class="sp pill gold">Today</span></li>
+            <li><div><b>End of A1.2 exam</b><div class="small muted">G-110 · Thu 10:00 · Online</div></div><span class="sp pill plain">Scheduled</span></li>
+            <li><div><b>Writing papers to grade</b><div class="small muted">20 papers across 3 teachers</div></div><span class="sp pill warn">Pending</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Schedule suggestions -->
+    <aside class="stack" aria-label="Schedule suggestions">
+      <div class="card">
+        <div class="card-h"><h3>Schedule suggestions</h3></div>
+        <span class="pill ai" style="margin-bottom:12px">AI suggests · you approve</span>
+        <div class="alert bad" style="margin:12px 0"><span>⚠</span><div><b>Conflict:</b> Sara Mostafa is booked for G-117 and G-125 at 17:00 on Saturday.</div></div>
+
+        <div class="sug">
+          <p>Move G-125 to Bremen, 20:00 – 22:00</p>
+          <small>Room is free and Sara has no class at 20:00. Fixes the conflict above.</small>
+          <div class="acts row" style="gap:6px"><button class="btn sm" data-approve="G-125 moved to Bremen 20:00">Approve</button><button class="btn ghost sm" data-dismiss>Dismiss</button></div>
+        </div>
+        <div class="sug">
+          <p>Merge A1.1 G-125 (8) with G-119 (5)</p>
+          <small>Same level and days. Saves one teacher slot; 13 / 14 seats.</small>
+          <div class="acts row" style="gap:6px"><button class="btn sm" data-approve="Merge sent to reception for confirmation">Approve</button><button class="btn ghost sm" data-dismiss>Dismiss</button></div>
+        </div>
+        <div class="sug">
+          <p>Open a new B1.1 group on Sun / Wed 20:00</p>
+          <small>14 students on the B1.1 waiting list at Giza. Karim Fawzy is free.</small>
+          <div class="acts row" style="gap:6px"><button class="btn sm" data-approve="Draft group G-128 created">Approve</button><button class="btn ghost sm" data-dismiss>Dismiss</button></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-h"><h3>Income this month</h3><span class="sp small muted">Giza</span></div>
+        <b style="font-size:26px" class="num">EGP 412,800</b>
+        <div class="small muted" style="margin-bottom:10px">Target EGP 500,000 · 83%</div>
+        <div class="bar gold"><i style="width:83%"></i></div>
+        <div class="divider"></div>
+        <dl class="dl">
+          <dt>Paid today</dt><dd class="num">EGP 18,600</dd>
+          <dt>Instalments due this week</dt><dd class="num">EGP 42,000</dd>
+          <dt>Refund requests</dt><dd class="num">2</dd>
+        </dl>
+      </div>
+
+      <div class="card">
+        <div class="card-h"><h3>Needs attention</h3></div>
+        <ul class="list-plain">
+          <li><span class="badge-num">7</span><a href="requests.html">Open requests and complaints</a></li>
+          <li><span class="badge-num">12</span><a href="leads.html">Leads to call back today</a></li>
+          <li><span class="badge-num">3</span><a href="students.html">Group change requests</a></li>
+        </ul>
+      </div>
+    </aside>
+  </section>
+
+</main>
+<script src="../assets/js/app.js"></script>
+</body>
+</html>

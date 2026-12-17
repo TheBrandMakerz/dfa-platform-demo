@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invoices · DFA demo</title>
+<link rel="icon" href="../assets/img/dfa-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/dfa.css">
+<style>
+  .inv th, .inv td { padding: 10px 11px; }
+  .inv td small { display: block; color: var(--muted); font-size: 11.5px; }
+  .pm { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pm label { cursor: pointer; }
+  .pm input { position: absolute; opacity: 0; pointer-events: none; }
+  .pm span { display: inline-block; padding: 6px 12px; border: 1px solid var(--line); border-radius: 99px; font-size: 13px; background: #fff; }
+  .pm input:checked + span { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .pm input:focus-visible + span { outline: 3px solid var(--gold); outline-offset: 2px; }
+  .hit { border: 2px solid var(--gold); border-radius: 10px; padding: 10px 12px; display: flex; gap: 10px; align-items: center; background: var(--gold-bg); margin-top: -6px; margin-bottom: 14px; font-size: 13.5px; }
+  .sum { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+  .sum .dl { grid-template-columns: 1fr max-content; }
+  .sum .dl dd { text-align: end; font-variant-numeric: tabular-nums; }
+  .paper { border: 1px solid var(--line); border-radius: 10px; padding: 22px; background: #fff; font-size: 13px; }
+  .paper .tbl th, .paper .tbl td { padding: 8px 10px; }
+</style>
+</head>
+<body data-app="admin" data-page="invoices" data-root="../" data-title="Invoices" data-crumbs="Management">
+
+<template id="top-actions">
+  <button class="btn ghost sm" data-toast="Exported invoices-december-2026.xlsx · 412 rows">Export</button>
+  <button class="btn red sm" data-open="new-inv">+ Create invoice</button>
+</template>
+
+<main id="content">
+
+  <section class="grid g4" aria-label="December figures">
+    <div class="kpi"><small>Invoiced · December</small><b>EGP 486,200</b><span class="delta up">▲ 9% vs November · 412 invoices</span></div>
+    <div class="kpi"><small>Collected · December</small><b>EGP 412,800</b><span class="delta">83% of the EGP 500,000 target</span></div>
+    <div class="kpi"><small>Still to collect</small><b>EGP 73,400</b><span class="delta">on December invoices · 38 instalments</span></div>
+    <div class="kpi"><small>Refunds</small><b>EGP 9,600</b><span class="delta">2 refunds · 1 waiting for approval</span></div>
+  </section>
+
+  <div class="card flush">
+      <div class="card-h">
+        <h3>Invoices</h3>
+        <div class="row" style="gap:6px">
+          <button class="chip on" data-chip>Paid</button><button class="chip on" data-chip>Partly paid</button><button class="chip" data-chip>Cancelled</button><button class="chip" data-chip>Refunded</button>
+        </div>
+        <label class="search sp" style="min-width:210px"><input data-filter="inv-tbl" placeholder="Number, student or mobile" aria-label="Search invoices"></label>
+      </div>
+      <div class="tbl-wrap" style="margin-top:12px">
+        <table class="tbl inv" id="inv-tbl">
+          <thead><tr><th>Invoice</th><th>Student</th><th>Items</th><th class="r">Total</th><th class="r">Paid</th><th class="r">Remaining</th><th>Status</th><th></th></tr></thead>
+          <tbody>
+            <tr><td><b style="font-weight:500">INV-2026-1874</b><small>17 Dec · Card</small></td><td>Mariam Adel<small>Giza</small></td><td>B1.1 level step<small>G-109 · 16 lessons</small></td><td class="r num">4,800</td><td class="r num">4,800</td><td class="r num muted">0</td><td><span class="pill ok">Paid</span></td><td><button class="btn ghost sm" data-toast="Invoice INV-2026-1874 opened">View</button></td></tr>
+            <tr><td><b style="font-weight:500">INV-2026-1873</b><small>17 Dec · Cash</small></td><td>Rahma Saad<small>Giza</small></td><td>Placement test<small>free if enrolled by 24 Dec</small></td><td class="r num">300</td><td class="r num">300</td><td class="r num muted">0</td><td><span class="pill ok">Paid</span></td><td><button class="btn ghost sm" data-toast="Invoice INV-2026-1873 opened">View</button></td></tr>
+            <tr><td><b style="font-weight:500">INV-2026-1871</b><small>16 Dec · Vodafone Cash</small></td><td>Habiba Wael<small>Giza</small></td><td>B1.1 level step<small>2 instalments · next 14 Jan</small></td><td class="r num">4,800</td><td class="r num">2,400</td><td class="r num">2,400</td><td><span class="pill warn">Partly paid</span></td><td><button class="btn ghost sm" data-toast="Invoice INV-2026-1871 opened">View</button></td></tr>
+            <tr><td><b style="font-weight:500">INV-2026-1868</b><small>16 Dec · InstaPay</small></td><td>Jana Tamer<small>Online</small></td><td>B1.1 level step · online<small>G-126</small></td><td class="r num">4,200</td><td class="r num">4,200</td><td class="r num muted">0</td><td><span class="pill ok">Paid</span></td><td><button class="btn ghost sm" data-toast="Invoice INV-2026-1868 opened">View</button></td></tr>
+            <tr><td><b style="font-weight:500">INV-2026-1865</b><small>15 Dec · Cash</small></td><td>Ziad Osama<small>Giza</small></td><td>A2.1 level step + Kursbuch<small>2 instalments · plan approved</small></td><td class="r num">5,150</td><td class="r num">2,400</td><td class="r num">2,750</td><td><span class="pill warn">Partly paid</span></td><td><button class="btn ghost sm" data-toast="Invoice INV-2026-1865 opened">View</button></td></tr>
+            <tr><td><b style="font-weight:500">INV-2026-1862</b><small>15 Dec · Card</small></td><td>Dalia Fekry<small>Nasr City</small></td><td>Konversation<small>8 sessions · Laila Samir</small></td><td class="r num">2,200</td><td class="r num">2,200</td><td class="r num muted">0</td><td><span class="pill ok">Paid</span></td><td><button class="btn ghost sm" data-toast="Invoice INV-2026-1862 opened">View</button></td></tr>
+            <tr><td><b style="font-weight:500">INV-2026-1859</b><small>14 Dec · —</small></td><td>Hassan Fathy<small>Heliopolis</small></td><td>B1.1 level step<small>replaced by INV-2026-1860 (online)</small></td><td class="r num muted"><s>4,800</s></td><td class="r num muted">0</td><td class="r num muted">0</td><td><span class="pill plain">Cancelled</span></td><td><button class="btn ghost sm" data-toast="Cancelled by Mai Khaled · reason: moved to an online group">View</button></td></tr>
+            <tr><td><b style="font-weight:500">INV-2026-1858</b><small>14 Dec · Bank transfer</small></td><td>Salma Hany<small>Giza</small></td><td>A2.2 level step<small>G-114</small></td><td class="r num">4,800</td><td class="r num">4,800</td><td class="r num muted">0</td><td><span class="pill ok">Paid</span></td><td><button class="btn ghost sm" data-toast="Invoice INV-2026-1858 opened">View</button></td></tr>
+            <tr><td><b style="font-weight:500">INV-2026-1851</b><small>13 Dec · Card</small></td><td>Omar Khaled<small>Giza</small></td><td>Prüfungsvorbereitung B1<small>refund after 6 of 12 sessions</small></td><td class="r num">3,900</td><td class="r num">1,950</td><td class="r num muted">0</td><td><span class="pill bad">Refunded 1,950</span></td><td><button class="btn ghost sm" data-toast="Refund approved by Nourhan Adel on 15 Dec">View</button></td></tr>
+            <tr><td><b style="font-weight:500">INV-2026-1847</b><small>12 Dec · Card</small></td><td>Farah Essam<small>Heliopolis</small></td><td>Prüfungsvorbereitung B1<small>12 sessions · Dina Ashraf</small></td><td class="r num">3,900</td><td class="r num">3,900</td><td class="r num muted">0</td><td><span class="pill ok">Paid</span></td><td><button class="btn ghost sm" data-toast="Invoice INV-2026-1847 opened">View</button></td></tr>
+            <tr><td><b style="font-weight:500">INV-2026-1840</b><small>10 Dec · InstaPay</small></td><td>Malak Ayman<small>Online</small></td><td>B1.1 level step · online<small>sibling discount 10%</small></td><td class="r num">3,780</td><td class="r num">3,780</td><td class="r num muted">0</td><td><span class="pill ok">Paid</span></td><td><button class="btn ghost sm" data-toast="Invoice INV-2026-1840 opened">View</button></td></tr>
+            <tr><td><b style="font-weight:500">INV-2026-1833</b><small>8 Dec · Cash</small></td><td>Ali Mahmoud<small>Giza</small></td><td>A2.2 level step<small>2nd instalment late 9 days</small></td><td class="r num">4,800</td><td class="r num">2,400</td><td class="r num" style="color:var(--bad)">2,400</td><td><span class="pill warn">Partly paid</span></td><td><a class="btn ghost sm" href="overdue.html">Overdue</a></td></tr>
+            <tr class="sel"><td><b style="font-weight:500">INV-2026-1796</b><small>23 Nov · Vodafone Cash</small></td><td>Youssef Ibrahim<small>Online · G-131</small></td><td>A2.1 level step · online<small>3 instalments · next 21 Dec</small></td><td class="r num">4,200</td><td class="r num">3,000</td><td class="r num">1,200</td><td><span class="pill warn">Partly paid</span></td><td><button class="btn sm" data-open="inv-preview">Preview</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card-f"><span class="small muted">Showing 13 of 412 · December 2026 · amounts in EGP</span><button class="sp btn ghost sm" data-toast="Page 2 of 32">Next page</button></div>
+    </div>
+
+  <section class="grid g3" style="align-items:start">
+      <div class="card">
+        <div class="card-h"><h3>Collected by method</h3><span class="sp small muted">December</span></div>
+        <div class="stack" style="--gap:10px">
+          <div><div class="row small"><span>Cash</span><span class="sp num">EGP 148,600 · 36%</span></div><div class="bar"><i style="width:36%"></i></div></div>
+          <div><div class="row small"><span>Card</span><span class="sp num">EGP 107,300 · 26%</span></div><div class="bar"><i style="width:26%"></i></div></div>
+          <div><div class="row small"><span>Vodafone Cash</span><span class="sp num">EGP 74,300 · 18%</span></div><div class="bar red"><i style="width:18%"></i></div></div>
+          <div><div class="row small"><span>InstaPay</span><span class="sp num">EGP 61,900 · 15%</span></div><div class="bar gold"><i style="width:15%"></i></div></div>
+          <div><div class="row small"><span>Bank transfer</span><span class="sp num">EGP 20,700 · 5%</span></div><div class="bar"><i style="width:5%"></i></div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-h"><h3>Due this week</h3><a class="sp btn ghost sm" href="overdue.html">Overdue · 54</a></div>
+        <ul class="list-plain small">
+          <li><div><b style="font-weight:500">Youssef Ibrahim</b><div class="muted">G-131 · instalment 3 of 3</div></div><span class="sp num">1,200 · 21 Dec</span></li>
+          <li><div><b style="font-weight:500">Hassan Fathy</b><div class="muted">G-126 · instalment 2 of 2</div></div><span class="sp num">2,100 · 19 Dec</span></li>
+          <li><div><b style="font-weight:500">Bassel Nader</b><div class="muted">G-121 · instalment 2 of 2</div></div><span class="sp num">2,400 · 20 Dec</span></li>
+          <li><div><b style="font-weight:500">Nour Hesham</b><div class="muted">G-131 · instalment 2 of 2</div></div><span class="sp num">2,100 · 22 Dec</span></li>
+        </ul>
+        <p class="small muted" style="margin-top:6px">Automatic WhatsApp reminder 3 days before each due date.</p>
+      </div>
+      <div class="card">
+        <div class="card-h"><h3>Cash drawer · Giza</h3><span class="sp pill ok">Balanced</span></div>
+        <dl class="dl"><dt>Opened 09:00</dt><dd class="num">EGP 2,000</dd><dt>Cash in today</dt><dd class="num">EGP 7,500</dd><dt>Expected now</dt><dd class="num">EGP 9,500</dd></dl>
+        <button class="btn ghost sm block" style="margin-top:12px" data-toast="End-of-day report prepared for Mai Khaled">Close the day</button>
+      </div>
+  </section>
+
+</main>
+
+<!-- Create invoice modal -->
+<div class="overlay" id="new-inv" role="dialog" aria-modal="true" aria-labelledby="ni-h">
+  <div class="modal wide" style="width:min(980px,100%)">
+    <div class="modal-h"><h3 id="ni-h">Create invoice</h3><span class="pill plain">Giza · Mai Khaled</span><button class="x" data-close aria-label="Close">×</button></div>
+    <div class="modal-b">
+      <div class="grid" style="grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px">
+        <div>
+          <label class="field"><span>Student</span>
+            <div class="search" style="min-width:0"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input value="Mariam" aria-label="Search student by name or mobile"></div>
+          </label>
+          <div class="hit"><span class="avatar">MA</span><div><b style="font-weight:500">Mariam Adel</b> · 011 4587 2290<div class="small muted">Passed A2.2 on 15 Dec (79 / 100) · offered B1.1 · no open balance</div></div><span class="sp pill ok">Selected</span></div>
+
+          <div class="grid g2" style="gap:12px">
+            <label class="field"><span>Service</span>
+              <select class="input" id="ni-svc">
+                <option value="4800" selected>B1.1 level step · in branch — EGP 4,800</option>
+                <option value="4200">B1.1 level step · online — EGP 4,200</option>
+                <option value="3900">Prüfungsvorbereitung B1 — EGP 3,900</option>
+                <option value="2200">Konversation · 8 sessions — EGP 2,200</option>
+                <option value="300">Placement test — EGP 300</option>
+              </select>
+            </label>
+            <label class="field"><span>Group</span><select class="input"><option>G-109 · Karim Fawzy · Kassel · 13 / 14</option><option>G-126 · Online · Sun / Wed 10:00 · 11 / 14</option><option>Waiting list · B1.1</option></select></label>
+          </div>
+
+          <span class="lbl">Instalment plan</span>
+          <div class="seg" id="ni-plan" style="margin-bottom:14px">
+            <button data-n="1">Pay in full</button>
+            <button class="on" data-n="2">2 instalments</button>
+            <button data-n="3">3 instalments</button>
+          </div>
+
+          <div class="grid g2" style="gap:12px">
+            <label class="field"><span>Discount</span>
+              <select class="input" id="ni-disc">
+                <option value="0">None</option>
+                <option value="5" selected>Re-enrolment within 14 days · 5%</option>
+                <option value="10">Sibling · 10%</option>
+                <option value="50">Staff family · 50% (needs approval)</option>
+              </select>
+            </label>
+            <label class="field"><span>Add-ons</span><select class="input" id="ni-add"><option value="0" selected>None</option><option value="380">B1 Kursbuch + Arbeitsbuch — EGP 380</option></select></label>
+          </div>
+
+          <span class="lbl">Payment method (today)</span>
+          <div class="pm" style="margin-bottom:14px">
+            <label><input type="radio" name="pm" checked><span>Cash</span></label>
+            <label><input type="radio" name="pm"><span>Card</span></label>
+            <label><input type="radio" name="pm"><span>Vodafone Cash</span></label>
+            <label><input type="radio" name="pm"><span>InstaPay</span></label>
+            <label><input type="radio" name="pm"><span>Bank transfer</span></label>
+          </div>
+          <label class="field"><span>Note on invoice</span><input class="input" value="Re-enrolment discount: A2.2 passed on 15 Dec 2026"></label>
+        </div>
+
+        <div>
+          <div class="sum">
+            <span class="lbl">Summary</span>
+            <dl class="dl">
+              <dt>Service</dt><dd id="s-svc">4,800</dd>
+              <dt>Add-ons</dt><dd id="s-add">0</dd>
+              <dt>Discount</dt><dd id="s-disc">− 240</dd>
+              <dt><b>Total</b></dt><dd><b id="s-tot">EGP 4,560</b></dd>
+            </dl>
+            <div class="divider"></div>
+            <span class="lbl">Schedule</span>
+            <table class="tbl" id="s-sched"><tbody></tbody></table>
+            <div class="divider"></div>
+            <div class="row"><span>Pay today</span><b class="sp num" style="font-size:20px" id="s-now">EGP 2,280</b></div>
+          </div>
+          <p class="small muted" style="margin-top:10px">The student gets the receipt and the schedule on WhatsApp and sees both under Payments in their account.</p>
+        </div>
+      </div>
+    </div>
+    <div class="modal-f">
+      <button class="btn ghost" data-close>Cancel</button>
+      <button class="btn ghost" data-open="inv-preview">Preview invoice</button>
+      <button class="btn red" data-toast="INV-2026-1875 created for Mariam Adel · receipt sent on WhatsApp" data-toast-type="ok" data-close-after>Create and take payment</button>
+    </div>
+  </div>
+</div>
+
+<!-- Printable invoice preview drawer -->
+<aside class="drawer" id="inv-preview" aria-labelledby="ip-h" style="width:min(620px,100%)">
+  <div class="modal-h"><h3 id="ip-h">INV-2026-1796</h3><span class="pill warn">Partly paid</span><button class="x" data-close aria-label="Close">×</button></div>
+  <div class="modal-b" style="background:var(--paper)">
+    <div class="paper">
+      <div class="row" style="align-items:flex-start">
+        <img src="../assets/img/dfa-logo.png" alt="DFA" style="height:52px;width:auto">
+        <div class="sp" style="text-align:end">
+          <b style="font-size:18px">Invoice</b>
+          <div class="muted">INV-2026-1796</div>
+          <div class="muted">Issued 23 Nov 2026</div>
+        </div>
+      </div>
+      <div class="stripe" style="margin:14px 0"></div>
+      <div class="grid g2" style="gap:14px;margin-bottom:14px">
+        <div><span class="lbl">Billed to</span><b style="font-weight:500">Youssef Ibrahim</b><div class="muted">010 2345 6781</div><div class="muted">Student no. DFA-24-0917</div></div>
+        <div><span class="lbl">Course</span><b style="font-weight:500">A2.1 · group G-131</b><div class="muted">Online · Sun / Wed 19:00 – 22:00</div><div class="muted">Teacher: Mona Hassan</div></div>
+      </div>
+      <table class="tbl">
+        <thead><tr><th>Item</th><th class="r">Qty</th><th class="r">Amount</th></tr></thead>
+        <tbody>
+          <tr><td>A2.1 level step · online<br><span class="small muted">16 lessons × 3 hours</span></td><td class="r num">1</td><td class="r num">EGP 4,200</td></tr>
+          <tr><td>Placement test<br><span class="small muted">free · enrolled within 7 days</span></td><td class="r num">1</td><td class="r num">EGP 0</td></tr>
+        </tbody>
+        <tfoot>
+          <tr><td colspan="2"><b>Total</b></td><td class="r num"><b>EGP 4,200</b></td></tr>
+        </tfoot>
+      </table>
+      <span class="lbl" style="margin-top:14px">Instalments</span>
+      <table class="tbl">
+        <thead><tr><th>#</th><th>Due</th><th class="r">Amount</th><th>Paid</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>23 Nov 2026</td><td class="r num">1,800</td><td><span class="pill ok">23 Nov · Vodafone Cash</span></td></tr>
+          <tr><td>2</td><td>7 Dec 2026</td><td class="r num">1,200</td><td><span class="pill ok">6 Dec · InstaPay</span></td></tr>
+          <tr><td>3</td><td>21 Dec 2026</td><td class="r num">1,200</td><td><span class="pill warn">Due in 4 days</span></td></tr>
+        </tbody>
+      </table>
+      <div class="row" style="margin-top:14px"><span class="muted">Paid</span><b class="sp num">EGP 3,000</b></div>
+      <div class="row"><span class="muted">Remaining</span><b class="sp num" style="color:var(--red)">EGP 1,200</b></div>
+      <div class="divider"></div>
+      <p class="small muted">DFA · Giza branch · Issued by Mai Khaled. Thank you — vielen Dank!</p>
+    </div>
+  </div>
+  <div class="modal-f">
+    <button class="btn ghost" data-toast="Invoice sent to 010 2345 6781 on WhatsApp">Send on WhatsApp</button>
+    <button class="btn ghost" data-toast="PDF downloaded: INV-2026-1796.pdf">Download PDF</button>
+    <button class="btn" data-toast="Sent to printer · Reception Giza">Print</button>
+  </div>
+</aside>
+
+<script src="../assets/js/app.js"></script>
+<script>
+(function () {
+  const fmt = (n) => n.toLocaleString("en-US");
+  const svc = document.getElementById("ni-svc"), disc = document.getElementById("ni-disc"), add = document.getElementById("ni-add");
+  let n = 2;
+  function calc() {
+    const base = +svc.value, a = +add.value, d = Math.round(base * +disc.value / 100);
+    const tot = base + a - d;
+    document.getElementById("s-svc").textContent = fmt(base);
+    document.getElementById("s-add").textContent = fmt(a);
+    document.getElementById("s-disc").textContent = d ? "− " + fmt(d) : "0";
+    document.getElementById("s-tot").textContent = "EGP " + fmt(tot);
+    const parts = [];
+    const each = Math.round(tot / n / 10) * 10;
+    for (let i = 0; i < n; i++) parts.push(i === 0 ? tot - each * (n - 1) : each);
+    const dates = ["Today", "At lesson 6", "At lesson 11"];
+    if (n === 2) dates[1] = "At lesson 8";
+    document.querySelector("#s-sched tbody").innerHTML = parts.map((p, i) => "<tr><td>" + (i + 1) + "</td><td>" + dates[i] + '</td><td class="r num">' + fmt(p) + "</td></tr>").join("");
+    document.getElementById("s-now").textContent = "EGP " + fmt(parts[0]);
+  }
+  [svc, disc, add].forEach((el) => el.addEventListener("change", calc));
+  document.querySelectorAll("#ni-plan [data-n]").forEach((b) => b.addEventListener("click", () => {
+    document.querySelectorAll("#ni-plan [data-n]").forEach((x) => x.classList.toggle("on", x === b));
+    n = +b.dataset.n; calc();
+  }));
+  calc();
+})();
+</script>
+</body>
+</html>

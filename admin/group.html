@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>G-121 · DFA demo</title>
+<link rel="icon" href="../assets/img/dfa-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/dfa.css">
+<style>
+  .gh { display: grid; grid-template-columns: auto 1fr auto; gap: 18px; align-items: center; }
+  .facts { display: grid; grid-template-columns: repeat(3, max-content); gap: 8px 40px; font-size: 13.5px; }
+  .facts span { color: var(--muted); font-size: 12px; display: block; }
+  .att { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 6px; font-size: 12px; font-weight: 600; }
+  .att.y { background: var(--ok-bg); color: var(--ok); }
+  .att.n { background: var(--bad-bg); color: var(--bad); }
+  .att.l { background: var(--warn-bg); color: var(--warn); }
+  .att.f { background: var(--soft); color: var(--muted); }
+  .grid-att th, .grid-att td { padding: 8px 6px; text-align: center; }
+  .grid-att th:first-child, .grid-att td:first-child { text-align: start; padding-inline-start: 14px; }
+  tr.cxl td { color: var(--muted); text-decoration: line-through; text-decoration-color: rgba(0,0,0,.25); }
+  tr.cxl td:last-child, tr.cxl td:nth-last-child(2) { text-decoration: none; }
+  tr.next td { background: var(--gold-bg); }
+  .crit { display: grid; grid-template-columns: 190px 1fr 44px; gap: 12px; align-items: center; font-size: 13.5px; }
+  .crit + .crit { margin-top: 10px; }
+  .ses td:nth-child(4) { white-space: normal; min-width: 200px; }
+  .exm-t td:nth-child(5), .exm-t td:nth-child(2) { white-space: normal; min-width: 110px; }
+  .val { border: 1px dashed var(--line); border-radius: 10px; padding: 14px; }
+</style>
+</head>
+<body data-app="admin" data-page="groups" data-root="../" data-title="A2.1 · G-121" data-crumbs="Teaching · Groups">
+
+<template id="top-actions">
+  <a class="btn ghost sm" href="groups.html">All groups</a>
+  <button class="btn ghost sm" data-open="m-msg">Message group</button>
+  <button class="btn sm" data-open="m-edit">Edit group</button>
+</template>
+
+<main id="content">
+
+  <section class="card">
+    <div class="gh">
+      <span class="avatar gold lg">A2</span>
+      <div>
+        <div class="row" style="gap:8px;margin-bottom:8px"><h2 style="font-size:20px">G-121 · A2.1 General German</h2><span class="pill ok">Running</span><span class="pill plain">Lesson 9 of 16 done</span></div>
+        <div class="facts">
+          <div><span>Branch · room</span>Giza · Bremen (12 seats)</div>
+          <div><span>Days · time</span>Sat / Tue · 10:00 – 13:00</div>
+          <div><span>Teacher</span>Mona Hassan</div>
+          <div><span>Dates</span>15 Nov 2026 – 10 Jan 2027</div>
+          <div><span>Level exam</span>Tue 13 Jan 2027 · 10:00</div>
+          <div><span>Book</span><i class="de">Netzwerk neu A2</i> · Kap. 1–6</div>
+        </div>
+      </div>
+      <div style="width:260px">
+        <div class="row small"><span class="muted">Course progress</span><b class="sp num">56%</b></div>
+        <div class="bar gold" style="margin:4px 0 10px"><i style="width:56%"></i></div>
+        <div class="row small"><span class="muted">Seats</span><b class="sp num">9 / 12 · +1 on Sat</b></div>
+        <div class="bar" style="margin:4px 0 10px"><i style="width:75%"></i></div>
+        <div class="row small"><span class="muted">Attendance</span><b class="sp num">86%</b></div>
+        <div class="bar ok" style="margin-top:4px"><i style="width:86%"></i></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="tabs" data-tabs="g-panes" role="tablist">
+      <button class="on" data-tab="ses">Sessions</button>
+      <button data-tab="stu">Students <span class="muted">10</span></button>
+      <button data-tab="att">Attendance</button>
+      <button data-tab="exm">Exams</button>
+      <button data-tab="fb">Feedback</button>
+    </div>
+
+    <div id="g-panes">
+    <!-- Sessions -->
+    <div data-pane="ses">
+      <div class="toolbar">
+        <span class="small muted">16 lessons × 3 hours · one session cancelled and added at the end</span>
+        <div class="sp row" style="gap:6px"><span class="pill ok">Done 9</span><span class="pill gold">Next</span><span class="pill bad">Cancelled 1</span><span class="pill plain">Planned 7</span></div>
+      </div>
+      <div class="tbl-wrap">
+        <table class="tbl ses">
+          <thead><tr><th>#</th><th>Date</th><th>Time</th><th>Topic</th><th>Room</th><th>Attendance</th><th>Status</th><th></th></tr></thead>
+          <tbody>
+            <tr><td class="num">1</td><td>Sat 15 Nov 2026</td><td class="num">10:00 – 13:00</td><td class="de">Lektion 1: Familie und Freunde</td><td>Bremen</td><td class="num">9 / 9</td><td><span class="pill ok">Done</span></td><td></td></tr>
+            <tr><td class="num">2</td><td>Tue 18 Nov 2026</td><td class="num">10:00 – 13:00</td><td class="de">Lektion 2: Meine Wohnung</td><td>Bremen</td><td class="num">9 / 9</td><td><span class="pill ok">Done</span></td><td></td></tr>
+            <tr><td class="num">3</td><td>Sat 22 Nov 2026</td><td class="num">10:00 – 13:00</td><td class="de">Lektion 3: Essen und Trinken</td><td>Bremen</td><td class="num">8 / 9</td><td><span class="pill ok">Done</span></td><td></td></tr>
+            <tr><td class="num">4</td><td>Tue 25 Nov 2026</td><td class="num">10:00 – 13:00</td><td class="de">Lektion 4: Arbeit und Beruf · Quiz 1</td><td>Bremen</td><td class="num">9 / 9</td><td><span class="pill ok">Done</span></td><td></td></tr>
+            <tr class="cxl"><td class="num">–</td><td>Sat 29 Nov 2026</td><td class="num">10:00 – 13:00</td><td>Cancelled: teacher sick leave</td><td>Bremen</td><td class="muted">None</td><td><span class="pill bad">Cancelled</span></td><td class="small muted">Students notified by SMS</td></tr>
+            <tr><td class="num">5</td><td>Tue 2 Dec 2026</td><td class="num">10:00 – 13:00</td><td class="de">Lektion 5: Freizeit und Hobbys</td><td>Bremen</td><td class="num">6 / 9</td><td><span class="pill ok">Done</span></td><td></td></tr>
+            <tr><td class="num">6</td><td>Sat 6 Dec 2026</td><td class="num">10:00 – 13:00</td><td class="de">Lektion 6: Beim Arzt</td><td>Bremen</td><td class="num">8 / 9</td><td><span class="pill ok">Done</span></td><td></td></tr>
+            <tr><td class="num">7</td><td>Tue 9 Dec 2026</td><td class="num">10:00 – 13:00</td><td class="de">Lektion 7: Einkaufen und Kleidung</td><td>Bremen</td><td class="num">7 / 9</td><td><span class="pill ok">Done</span></td><td></td></tr>
+            <tr><td class="num">8</td><td>Sat 13 Dec 2026</td><td class="num">10:00 – 13:00</td><td class="de">Lektion 8: Reisen und Verkehr · Quiz 2</td><td>Bremen</td><td class="num">7 / 9</td><td><span class="pill ok">Done</span></td><td></td></tr>
+            <tr><td class="num">9</td><td>Tue 16 Dec 2026</td><td class="num">10:00 – 13:00</td><td class="de">Lektion 9: Das Perfekt</td><td>Bremen</td><td class="num">7 / 9</td><td><span class="pill ok">Done</span></td><td></td></tr>
+            <tr class="next"><td class="num">10</td><td><b>Sat 20 Dec 2026</b></td><td class="num">10:00 – 13:00</td><td class="de">Lektion 10: Feste und Feiern</td><td>Bremen</td><td class="muted">10 expected</td><td><span class="pill gold">Next</span></td><td><button class="btn ghost sm" data-open="m-shift">Shift</button> <button class="btn ghost sm" data-open="m-cancel">Cancel</button></td></tr>
+            <tr><td class="num">11</td><td>Tue 23 Dec 2026</td><td class="num">10:00 – 13:00</td><td class="de">Lektion 11: Wetter und Jahreszeiten</td><td>Bremen</td><td class="muted">None</td><td><span class="pill plain">Planned</span></td><td><button class="btn ghost sm" data-open="m-shift">Shift</button> <button class="btn ghost sm" data-open="m-cancel">Cancel</button></td></tr>
+            <tr><td class="num">12</td><td>Sat 27 Dec 2026</td><td class="num">10:00 – 13:00</td><td class="de">Lektion 12: Medien im Alltag · Quiz 3</td><td>Bremen</td><td class="muted">None</td><td><span class="pill plain">Planned</span></td><td><button class="btn ghost sm" data-open="m-shift">Shift</button> <button class="btn ghost sm" data-open="m-cancel">Cancel</button></td></tr>
+            <tr><td class="num">13</td><td>Tue 30 Dec 2026</td><td class="num">10:00 – 13:00</td><td class="de">Lektion 13: Nebensätze mit „weil“ und „dass“</td><td>Bremen</td><td class="muted">None</td><td><span class="pill plain">Planned</span></td><td><button class="btn ghost sm" data-open="m-shift">Shift</button> <button class="btn ghost sm" data-open="m-cancel">Cancel</button></td></tr>
+            <tr><td class="num">14</td><td>Sat 3 Jan 2027</td><td class="num">10:00 – 13:00</td><td class="de">Lektion 14: Wohnen in Deutschland</td><td>Bremen</td><td class="muted">None</td><td><span class="pill plain">Planned</span></td><td><button class="btn ghost sm" data-open="m-shift">Shift</button> <button class="btn ghost sm" data-open="m-cancel">Cancel</button></td></tr>
+            <tr><td class="num">15</td><td>Tue 6 Jan 2027</td><td class="num">10:00 – 13:00</td><td class="de">Lektion 15: Prüfungstraining</td><td>Bremen</td><td class="muted">None</td><td><span class="pill plain">Planned</span></td><td><button class="btn ghost sm" data-open="m-shift">Shift</button> <button class="btn ghost sm" data-open="m-cancel">Cancel</button></td></tr>
+            <tr><td class="num">16</td><td>Sat 10 Jan 2027</td><td class="num">10:00 – 13:00</td><td class="de">Lektion 16: Wiederholung und Abschluss</td><td>Bremen</td><td class="muted">None</td><td><span class="pill plain">Make-up · added</span></td><td><button class="btn ghost sm" data-open="m-shift">Shift</button> <button class="btn ghost sm" data-open="m-cancel">Cancel</button></td></tr>
+            <tr><td class="num">Exam</td><td>Tue 13 Jan 2027</td><td class="num">10:00 – 13:00</td><td>End of A2.1 exam · written + oral</td><td>Hamburg</td><td class="muted">None</td><td><span class="pill plain">Scheduled</span></td><td><button class="btn ghost sm" data-open="m-shift">Shift</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Students -->
+    <div data-pane="stu" class="hidden">
+      <div class="toolbar">
+        <div class="search"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input placeholder="Search student" data-filter="t-gstu" aria-label="Search students in group"></div>
+        <span class="sp small muted">Balance = what is still owed for this level</span>
+        <a class="btn ghost sm" href="reception.html">+ Add student</a>
+      </div>
+      <div class="tbl-wrap">
+        <table class="tbl" id="t-gstu">
+          <thead><tr><th>Student</th><th>Mobile</th><th>Joined</th><th>Attendance</th><th>Quiz 1</th><th>Quiz 2</th><th class="r">Balance</th><th>Status</th><th></th></tr></thead>
+          <tbody>
+            <tr><td><div class="person"><span class="avatar">MA</span>Mariam Adel</div></td><td class="num">012 5598 0021</td><td>15 Nov</td><td><div class="row" style="gap:8px"><div class="bar ok" style="width:70px"><i style="width:100%"></i></div><span class="num">9 / 9</span></div></td><td class="num">19/20</td><td class="num">18/20</td><td class="r num">EGP 0</td><td><span class="pill ok">Good</span></td><td><a class="btn ghost sm" href="students.html">Profile</a></td></tr>
+            <tr><td><div class="person"><span class="avatar">ZO</span>Ziad Osama</div></td><td class="num">015 5021 7764</td><td>15 Nov</td><td><div class="row" style="gap:8px"><div class="bar ok" style="width:70px"><i style="width:89%"></i></div><span class="num">8 / 9</span></div></td><td class="num">16/20</td><td class="num">15/20</td><td class="r num">EGP 0</td><td><span class="pill ok">Good</span></td><td><a class="btn ghost sm" href="students.html">Profile</a></td></tr>
+            <tr><td><div class="person"><span class="avatar">YF</span>Yasmin Farouk</div></td><td class="num">010 4417 3302</td><td>15 Nov</td><td><div class="row" style="gap:8px"><div class="bar ok" style="width:70px"><i style="width:100%"></i></div><span class="num">9 / 9</span></div></td><td class="num">18/20</td><td class="num">17/20</td><td class="r num" style="color:var(--warn)">EGP 2,400</td><td><span class="pill warn">Due 3 Jan</span></td><td><a class="btn ghost sm" href="students.html">Profile</a></td></tr>
+            <tr><td><div class="person"><span class="avatar">TM</span>Tarek Mansour</div></td><td class="num">012 0098 6631</td><td>15 Nov</td><td><div class="row" style="gap:8px"><div class="bar ok" style="width:70px"><i style="width:89%"></i></div><span class="num">8 / 9</span></div></td><td class="num">15/20</td><td class="num">14/20</td><td class="r num">EGP 0</td><td><span class="pill ok">Good</span></td><td><a class="btn ghost sm" href="students.html">Profile</a></td></tr>
+            <tr><td><div class="person"><span class="avatar">AM</span>Aya Mohsen</div></td><td class="num">011 7765 2109</td><td>15 Nov</td><td><div class="row" style="gap:8px"><div class="bar ok" style="width:70px"><i style="width:100%"></i></div><span class="num">9 / 9</span></div></td><td class="num">17/20</td><td class="num">16/20</td><td class="r num">EGP 0</td><td><span class="pill ok">Good</span></td><td><a class="btn ghost sm" href="students.html">Profile</a></td></tr>
+            <tr><td><div class="person"><span class="avatar">KW</span>Karim Wagdy</div></td><td class="num">010 2290 5574</td><td>15 Nov</td><td><div class="row" style="gap:8px"><div class="bar" style="width:70px"><i style="width:78%"></i></div><span class="num">7 / 9</span></div></td><td class="num">14/20</td><td class="num">12/20</td><td class="r num" style="color:var(--warn)">EGP 2,400</td><td><span class="pill warn">Due 3 Jan</span></td><td><a class="btn ghost sm" href="students.html">Profile</a></td></tr>
+            <tr><td><div class="person"><span class="avatar">HE</span>Hana Ezzat</div></td><td class="num">012 3341 8890</td><td>18 Nov</td><td><div class="row" style="gap:8px"><div class="bar ok" style="width:70px"><i style="width:89%"></i></div><span class="num">8 / 9</span></div></td><td class="num">16/20</td><td class="num">15/20</td><td class="r num">EGP 0</td><td><span class="pill ok">Good</span></td><td><a class="btn ghost sm" href="students.html">Profile</a></td></tr>
+            <tr><td><div class="person"><span class="avatar">NS</span>Nour Saeed</div></td><td class="num">011 9054 7712</td><td>15 Nov</td><td><div class="row" style="gap:8px"><div class="bar" style="width:70px"><i style="width:78%"></i></div><span class="num">7 / 9</span></div></td><td class="num">13/20</td><td class="num">13/20</td><td class="r num">EGP 0</td><td><span class="pill ok">Good</span></td><td><a class="btn ghost sm" href="students.html">Profile</a></td></tr>
+            <tr><td><div class="person"><span class="avatar red">NS</span>Nada Sherif</div></td><td class="num">011 2097 5543</td><td>15 Nov</td><td><div class="row" style="gap:8px"><div class="bar red" style="width:70px"><i style="width:56%"></i></div><span class="num">5 / 9</span></div></td><td class="num">12/20</td><td class="muted">Absent</td><td class="r num" style="color:var(--bad)">EGP 2,400</td><td><span class="pill bad">4 absences</span></td><td><button class="btn sm" data-toast="WhatsApp reminder sent to Nada Sherif" data-toast-type="ok">Remind</button></td></tr>
+            <tr><td><div class="person"><span class="avatar gold">HW</span>Habiba Wael</div></td><td class="num">011 4589 2210</td><td>Today</td><td class="muted small">Starts Sat 20 Dec · catch-up pack sent</td><td class="muted">None</td><td class="muted">None</td><td class="r num">EGP 0</td><td><span class="pill gold">New</span></td><td><a class="btn ghost sm" href="students.html">Profile</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Attendance grid -->
+    <div data-pane="att" class="hidden">
+      <div class="toolbar">
+        <span class="small muted">Taken by the teacher in class (tablet) or automatically from Zoom for online groups</span>
+        <div class="sp row" style="gap:6px"><span class="att y">✓</span><span class="small">Present</span><span class="att l">L</span><span class="small">Late</span><span class="att n">✕</span><span class="small">Absent</span></div>
+        <button class="btn ghost sm" data-toast="Attendance sheet exported to PDF">Export</button>
+      </div>
+      <div class="tbl-wrap">
+        <table class="tbl grid-att">
+          <thead><tr><th>Student</th><th>1<br><span class="small">15/11</span></th><th>2<br><span class="small">18/11</span></th><th>3<br><span class="small">22/11</span></th><th>4<br><span class="small">25/11</span></th><th>5<br><span class="small">2/12</span></th><th>6<br><span class="small">6/12</span></th><th>7<br><span class="small">9/12</span></th><th>8<br><span class="small">13/12</span></th><th>9<br><span class="small">16/12</span></th><th>10<br><span class="small">20/12</span></th><th>11</th><th>12</th><th>Total</th></tr></thead>
+          <tbody>
+            <tr><td>Mariam Adel</td><td><span class="att y">✓</span></td><td><span class="att y">✓</span></td><td><span class="att y">✓</span></td><td><span class="att y">✓</span></td><td><span class="att y">✓</span></td><td><span class="att y">✓</span></td><td><span class="att y">✓</span></td><td><span class="att y">✓</span></td><td><span class="att y">✓</span></td><td><span class="att f">·</span></td><td><span class="att f">·</span></td><td><span class="att f">·</span></td><td class="num"><b>100%</b></td></tr>
+            <tr><td>Ziad Osama</td><td><span class="att y">✓</span></td><td><span class="att y">✓</span></td><td><span class="att y">✓</span></td><td><span class="att y">✓</span></td><td><span class="att n">✕</span></td><td><span class="att y">✓</span></td><td><span class="att y">✓</span></td><td><span class="att y">✓</span></td><td><span class="att y">✓</span></td><td><span class="att f">·</span></td><td><span class="att f">·</span></td><td><span class="att f">·</span></td><td class="num"><b>89%</b></td></tr>
+            <tr><td>Yasmin Farouk</td><td><span class="att y">✓</span></td><td><span class="att y">✓</span></td><td><span class="att y">✓</span></td><td><span class="att y">✓</span></td><td><span class="att y">✓</span></td><td><span class="att y">✓</span></td><td><span class="att l">L</span></td><td><span class="att y">✓</span></td><td><span class="att y">✓</span></td><td><span class="att f">·</span></td><td><span class="att f">·</span></td><td><span class="att f">·</span></td><td class="num"><b>100%</b></td></tr>
+            <tr><td>Tarek Mansour</td><td><span class="att y">✓</span></td><td><span class="att y">✓</span></td><td><span class="att n">✕</span></td><td><span class="att y">✓</span></td><td><span class="att y">✓</span></td><td><span class="att y">✓</span></td><td><span class="att y">✓</span></td><td><span class="att y">✓</span></td><td><span class="att l">L</span></td><td><span class="att f">·</span></td><td><span class="att f">·</span></td><td><span class="att f">·</span></td><td class="num"><b>89%</b></td></tr>
+            <tr><td>Aya Mohsen</td><td><span class="att y">✓</span></td><td><span class="att y">✓</span></td><td><span class="att y">✓</span></td><td><span class="att y">✓</span></td><td><span class="att y">✓</span></td><td><span class="att y">✓</span></td><td><span class="att y">✓</span></td><td><span class="att y">✓</span></td><td><span class="att y">✓</span></td><td><span class="att f">·</span></td><td><span class="att f">·</span></td><td><span class="att f">·</span></td><td class="num"><b>100%</b></td></tr>
+            <tr><td>Karim Wagdy</td><td><span class="att y">✓</span></td><td><span class="att y">✓</span></td><td><span class="att y">✓</span></td><td><span class="att y">✓</span></td><td><span class="att n">✕</span></td><td><span class="att y">✓</span></td><td><span class="att n">✕</span></td><td><span class="att y">✓</span></td><td><span class="att y">✓</span></td><td><span class="att f">·</span></td><td><span class="att f">·</span></td><td><span class="att f">·</span></td><td class="num"><b>78%</b></td></tr>
+            <tr><td>Hana Ezzat</td><td><span class="att y">✓</span></td><td><span class="att y">✓</span></td><td><span class="att y">✓</span></td><td><span class="att y">✓</span></td><td><span class="att y">✓</span></td><td><span class="att n">✕</span></td><td><span class="att y">✓</span></td><td><span class="att y">✓</span></td><td><span class="att y">✓</span></td><td><span class="att f">·</span></td><td><span class="att f">·</span></td><td><span class="att f">·</span></td><td class="num"><b>89%</b></td></tr>
+            <tr><td>Nour Saeed</td><td><span class="att y">✓</span></td><td><span class="att y">✓</span></td><td><span class="att y">✓</span></td><td><span class="att y">✓</span></td><td><span class="att y">✓</span></td><td><span class="att y">✓</span></td><td><span class="att y">✓</span></td><td><span class="att n">✕</span></td><td><span class="att n">✕</span></td><td><span class="att f">·</span></td><td><span class="att f">·</span></td><td><span class="att f">·</span></td><td class="num"><b>78%</b></td></tr>
+            <tr><td><b style="color:var(--bad)">Nada Sherif</b></td><td><span class="att y">✓</span></td><td><span class="att y">✓</span></td><td><span class="att y">✓</span></td><td><span class="att y">✓</span></td><td><span class="att n">✕</span></td><td><span class="att y">✓</span></td><td><span class="att n">✕</span></td><td><span class="att n">✕</span></td><td><span class="att n">✕</span></td><td><span class="att f">·</span></td><td><span class="att f">·</span></td><td><span class="att f">·</span></td><td class="num"><b style="color:var(--bad)">56%</b></td></tr>
+            <tr><td>Habiba Wael <span class="pill gold" style="margin-inline-start:4px">New</span></td><td colspan="9" class="small muted" style="text-align:center">Joins from lesson 10 · recordings of lessons 1 – 9 unlocked</td><td><span class="att f">·</span></td><td><span class="att f">·</span></td><td><span class="att f">·</span></td><td class="muted">None</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="alert warn" style="margin-top:14px"><span>⚠</span><div><b>Nada Sherif</b> missed 3 sessions in a row. A WhatsApp reminder went out automatically on 16 Dec; Reception is asked to call her today. <a href="attendance.html">See all absence alerts</a></div></div>
+    </div>
+
+    <!-- Exams -->
+    <div data-pane="exm" class="hidden">
+      <div class="alert ok" style="margin-bottom:16px"><span>✓</span><div><b>Exams open automatically between the group's start and end dates.</b> Each quiz is linked to G-121 and opens after its lesson, for 48 hours. The end-of-level exam opens on the exam day only. Nobody has to remember to switch it on.</div></div>
+      <div class="tbl-wrap" style="margin-bottom:18px">
+        <table class="tbl exm-t">
+          <thead><tr><th>Exam</th><th>Covers</th><th>Opens</th><th>Closes</th><th>Format</th><th>Taken</th><th>Average</th><th>Status</th><th></th></tr></thead>
+          <tbody>
+            <tr><td><b>Quiz 1</b></td><td class="de">Lektion 1 – 4</td><td>Tue 25 Nov · 13:00</td><td>Thu 27 Nov · 13:00</td><td>Online · 20 questions</td><td class="num">9 / 9</td><td class="num">16.1 / 20</td><td><span class="pill ok">Graded</span></td><td><a class="btn ghost sm" href="results.html">Results</a></td></tr>
+            <tr><td><b>Quiz 2</b></td><td class="de">Lektion 5 – 8</td><td>Sat 13 Dec · 13:00</td><td>Mon 15 Dec · 13:00</td><td>Online · 20 questions</td><td class="num">8 / 9</td><td class="num">15.0 / 20</td><td><span class="pill ok">Graded</span></td><td><a class="btn ghost sm" href="results.html">Results</a></td></tr>
+            <tr><td><b>Quiz 3</b></td><td class="de">Lektion 9 – 12</td><td>Sat 27 Dec · 13:00</td><td>Mon 29 Dec · 13:00</td><td>Online · 20 questions</td><td class="muted">None</td><td class="muted">None</td><td><span class="pill plain">Opens automatically</span></td><td><a class="btn ghost sm" href="exams.html">Preview</a></td></tr>
+            <tr><td><b>End of A2.1 exam</b></td><td>Whole level</td><td>Tue 13 Jan · 10:00</td><td>Tue 13 Jan · 13:00</td><td>Hamburg room · written + oral</td><td class="muted">None</td><td class="muted">None</td><td><span class="pill plain">Scheduled</span></td><td><a class="btn ghost sm" href="exam-builder.html">Edit exam</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid g2">
+        <div class="val">
+          <div class="row" style="margin-bottom:10px"><h3 style="font-size:15px">Why an exam can't open: check before you publish</h3></div>
+          <dl class="dl" style="margin-bottom:12px">
+            <dt>Group</dt><dd>G-128 · B1.1 · Giza (draft)</dd>
+            <dt>Start date</dt><dd style="color:var(--bad)">Not set</dd>
+            <dt>End date</dt><dd style="color:var(--bad)">Not set</dd>
+            <dt>Exam</dt><dd>Quiz 1 · <i class="de">Lektion 1 – 4</i></dd>
+          </dl>
+          <div class="alert bad" style="margin-bottom:12px"><span>⚠</span><div><b>Can't link this quiz to G-128.</b> The group has no start or end date, so the system doesn't know when the quiz should open. Set the group's dates in Scheduling first.</div></div>
+          <div class="row"><a class="btn sm" href="scheduling.html">Set dates in Scheduling</a><button class="btn ghost sm" data-toast="Blocked: G-128 has no start and end date" data-toast-type="bad">Try to publish anyway</button></div>
+        </div>
+        <div class="val" style="background:var(--paper)">
+          <h3 style="font-size:15px;margin-bottom:10px">What changed from the old system</h3>
+          <ul class="list-plain small">
+            <li><span class="pill bad">Before</span><div>A quiz linked to a group without dates was saved without any warning, then silently never started. Students saw “no exams”.</div></li>
+            <li><span class="pill ok">Now</span><div>Dates are required before an exam can be linked. The page says exactly what is missing and where to fix it.</div></li>
+            <li><span class="pill ok">Now</span><div>Shifting or cancelling a session moves the quiz and exam dates with it, with a warning to the teacher.</div></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Feedback -->
+    <div data-pane="fb" class="hidden">
+      <div class="grid" style="grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)">
+        <div>
+          <div class="row" style="margin-bottom:14px"><h3 style="font-size:16px">Course rating after lesson 8</h3><span class="pill plain">8 of 9 students answered</span><span class="sp small muted">Anonymous · in English or Arabic</span></div>
+          <div class="crit"><span>Teacher's explanations</span><div class="bar ok"><i style="width:96%"></i></div><b class="num">4.8</b></div>
+          <div class="crit"><span>Lesson pace</span><div class="bar"><i style="width:82%"></i></div><b class="num">4.1</b></div>
+          <div class="crit"><span>Course book &amp; materials</span><div class="bar"><i style="width:86%"></i></div><b class="num">4.3</b></div>
+          <div class="crit"><span>Speaking practice</span><div class="bar gold"><i style="width:76%"></i></div><b class="num">3.8</b></div>
+          <div class="crit"><span>Homework &amp; corrections</span><div class="bar"><i style="width:90%"></i></div><b class="num">4.5</b></div>
+          <div class="crit"><span>Room &amp; equipment</span><div class="bar red"><i style="width:70%"></i></div><b class="num">3.5</b></div>
+          <div class="crit"><span>Overall satisfaction</span><div class="bar ok"><i style="width:92%"></i></div><b class="num">4.6</b></div>
+          <div class="divider"></div>
+          <div class="row"><span class="small muted">Overall</span><b style="font-size:22px" class="num">4.2 / 5</b><span class="pill ok">Above branch average 4.0</span></div>
+        </div>
+        <div>
+          <div class="lbl">Comments</div>
+          <ul class="list-plain small">
+            <li><div>“Ms Mona explains the Perfekt really clearly. I'd like more speaking in pairs.”</div></li>
+            <li><div>“The air conditioning in Bremen is too loud, hard to hear the listening tracks.”</div></li>
+            <li><div dir="rtl" lang="ar" style="text-align:right;width:100%">“الشرح ممتاز بس محتاجين وقت أكتر للمحادثة.”</div></li>
+            <li><div>“Homework feedback comes back fast, very helpful.”</div></li>
+          </ul>
+          <div class="sug" style="margin-top:12px">
+            <span class="pill ai">AI suggests · you approve</span>
+            <p style="margin-top:8px">Raise a maintenance request for the Bremen air conditioning</p>
+            <small>3 of 8 comments mention noise in the room. Also seen in G-114 feedback.</small>
+            <div class="acts row" style="gap:6px"><button class="btn sm" data-approve="Maintenance request R-412 created">Approve</button><button class="btn ghost sm" data-dismiss>Dismiss</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Shift session -->
+<div class="overlay" id="m-shift" role="dialog" aria-modal="true" aria-labelledby="m-shift-t">
+  <div class="modal">
+    <div class="modal-h"><h3 id="m-shift-t">Shift session</h3><button class="x" data-close aria-label="Close">×</button></div>
+    <div class="modal-b">
+      <div class="grid g2">
+        <label class="field"><span>New date</span><select class="input"><option>Sun 21 Dec 2026</option><option>Mon 22 Dec 2026</option></select></label>
+        <label class="field"><span>Time · room</span><select class="input"><option>10:00 – 13:00 · Bremen (free)</option><option>13:30 – 16:30 · Kassel (free)</option></select></label>
+      </div>
+      <label class="check" style="margin-bottom:12px"><input type="checkbox"> Shift all following sessions by one slot</label>
+      <div class="alert ok"><span>✓</span><div>Mona Hassan is free and the room is free. Students get an SMS and the change shows in their account.</div></div>
+    </div>
+    <div class="modal-f"><button class="btn ghost" data-close>Cancel</button><button class="btn" data-toast="Session moved · 10 students and Mona Hassan notified" data-toast-type="ok" data-close-after>Move session</button></div>
+  </div>
+</div>
+
+<!-- Cancel session -->
+<div class="overlay" id="m-cancel" role="dialog" aria-modal="true" aria-labelledby="m-cancel-t">
+  <div class="modal">
+    <div class="modal-h"><h3 id="m-cancel-t">Cancel session</h3><button class="x" data-close aria-label="Close">×</button></div>
+    <div class="modal-b">
+      <label class="field"><span>Reason</span><select class="input"><option>Teacher sick leave</option><option>Public holiday</option><option>Room not available</option><option>Other</option></select></label>
+      <label class="field"><span>Make-up</span><select class="input"><option>Add a session at the end (new end date Tue 13 Jan 2027)</option><option>Pick a date myself</option></select></label>
+      <div class="alert warn"><span>⚠</span><div>The end-of-level exam moves from Tue 13 Jan to Sat 17 Jan 2027 so it stays after the last lesson. Quiz 3 is not affected.</div></div>
+    </div>
+    <div class="modal-f"><button class="btn ghost" data-close>Keep session</button><button class="btn red" data-toast="Session cancelled · make-up added · exam moved to Sat 17 Jan" data-close-after>Cancel session</button></div>
+  </div>
+</div>
+
+<!-- Message group -->
+<div class="overlay" id="m-msg" role="dialog" aria-modal="true" aria-labelledby="m-msg-t">
+  <div class="modal">
+    <div class="modal-h"><h3 id="m-msg-t">Message G-121</h3><button class="x" data-close aria-label="Close">×</button></div>
+    <div class="modal-b">
+      <label class="field"><span>Channel</span><select class="input"><option>WhatsApp + student app</option><option>SMS</option><option>Student app only</option></select></label>
+      <label class="field"><span>Message</span><textarea class="input">Reminder: Quiz 3 opens on Sat 27 Dec after class and stays open for 48 hours. Viel Erfolg!</textarea></label>
+    </div>
+    <div class="modal-f"><button class="btn ghost" data-close>Cancel</button><button class="btn" data-toast="Message sent to 10 students" data-toast-type="ok" data-close-after>Send</button></div>
+  </div>
+</div>
+
+<!-- Edit group -->
+<div class="overlay" id="m-edit" role="dialog" aria-modal="true" aria-labelledby="m-edit-t">
+  <div class="modal">
+    <div class="modal-h"><h3 id="m-edit-t">Edit G-121</h3><button class="x" data-close aria-label="Close">×</button></div>
+    <div class="modal-b">
+      <div class="grid g2">
+        <label class="field"><span>Teacher</span><select class="input"><option>Mona Hassan</option><option>Ahmed Nabil</option></select></label>
+        <label class="field"><span>Room</span><select class="input"><option>Bremen (12)</option><option>Kassel (14)</option><option>Leipzig (10)</option></select></label>
+        <label class="field"><span>Start date</span><input class="input" value="15 Nov 2026"></label>
+        <label class="field"><span>End date</span><input class="input" value="10 Jan 2027"></label>
+      </div>
+      <p class="small muted">Start and end dates are required: quizzes and the level exam are opened from them.</p>
+    </div>
+    <div class="modal-f"><button class="btn ghost" data-close>Cancel</button><button class="btn" data-toast="Group saved" data-toast-type="ok" data-close-after>Save</button></div>
+  </div>
+</div>
+
+<script src="../assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My students · DFA demo</title>
+<link rel="icon" href="../assets/img/dfa-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/dfa.css">
+<style>
+  .qbars { display: flex; gap: 6px; align-items: flex-end; height: 64px; }
+  .qbars div { flex: 0 0 48px; background: var(--ink); border-radius: 4px 4px 0 0; position: relative; min-width: 18px; }
+  .qbars div span { position: absolute; top: -18px; left: 0; right: 0; text-align: center; font-size: 11px; color: var(--muted); }
+  .qlbl { display: flex; gap: 6px; font-size: 11px; color: var(--muted); }
+  .qlbl span { flex: 0 0 48px; text-align: center; min-width: 18px; }
+  #stu th, #stu td { padding: 10px 10px; }
+  #stu td.wrap .pill { margin: 2px 0; }
+  .skill { display: grid; grid-template-columns: 90px 1fr 46px; gap: 10px; align-items: center; font-size: 13px; margin-bottom: 6px; }
+</style>
+</head>
+<body data-app="teacher" data-page="students" data-root="../" data-title="My students">
+
+<main id="content">
+
+  <div class="phead">
+    <div>
+      <div class="muted small">4 groups · Winter term 2026</div>
+      <h1>My students</h1>
+    </div>
+    <div class="sp row">
+      <button class="btn ghost" data-toast="Student list exported to Excel (45 rows)">Export</button>
+      <button class="btn" data-open="msg-modal">Message students</button>
+    </div>
+  </div>
+
+  <section class="grid g4" aria-label="Student figures">
+    <div class="kpi"><small>Students</small><b id="k-total">45</b><span class="delta">A1.1 · A2.1 · B1.2</span></div>
+    <div class="kpi"><small>Average attendance</small><b id="k-att">–</b><span class="delta up">▲ 3 pts vs November</span></div>
+    <div class="kpi"><small>Quiz average</small><b id="k-quiz">–</b><span class="delta">Last 30 days</span></div>
+    <div class="kpi danger"><small>Flagged</small><b id="k-flag">–</b><span class="delta down">3+ absences or overdue homework</span></div>
+  </section>
+
+  <section class="grid g-side">
+    <div class="card flush">
+      <div class="card-h" style="padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:0">
+        <label class="search"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" style="color:var(--muted)"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" placeholder="Search name or mobile" aria-label="Search students"></label>
+        <div class="seg" id="grp">
+          <button class="on" data-g="all">All</button>
+          <button data-g="G-131">G-131</button>
+          <button data-g="G-121">G-121</button>
+          <button data-g="G-118">G-118</button>
+          <button data-g="G-122">G-122</button>
+        </div>
+        <button class="chip" id="only-flag">⚠ Only flagged</button>
+        <span class="sp small muted" id="shown"></span>
+      </div>
+      <div class="tbl-wrap">
+        <table class="tbl" id="stu">
+          <thead><tr><th>Student</th><th>Group</th><th>Attendance</th><th>Last exam</th><th>Flags</th><th class="r"></th></tr></thead>
+          <tbody>
+<tr data-name="Youssef Ibrahim" data-group="G-131" data-level="A2.1" data-loc="Online" data-ses="9" data-att="8" data-mob="010 2345 6781" data-q="8,9,9" data-hw="0" data-flag="0"><td><div class="person"><span class="avatar ">YI</span><div><b>Youssef Ibrahim</b><div class="small muted num">010 2345 6781</div></div></div></td><td>A2.1 · G-131<div class="small muted">Online</div></td><td><div class="row" style="gap:8px"><div class="bar " style="width:60px" title="8 of 9 classes"><i style="width:89%"></i></div><span class="num small">8 / 9 · 89%</span></div></td><td><span class="pill ok">Quiz 3 · 9 / 10</span></td><td class="wrap" style="min-width:150px"><span class="muted small">—</span></td><td class="r"><button class="btn ghost sm" data-view>View</button></td></tr>
+<tr data-name="Mariam Adel" data-group="G-131" data-level="A2.1" data-loc="Online" data-ses="9" data-att="9" data-mob="010 9313 4517" data-q="7,8,8" data-hw="0" data-flag="0"><td><div class="person"><span class="avatar ink">MA</span><div><b>Mariam Adel</b><div class="small muted num">010 9313 4517</div></div></div></td><td>A2.1 · G-131<div class="small muted">Online</div></td><td><div class="row" style="gap:8px"><div class="bar " style="width:60px" title="9 of 9 classes"><i style="width:100%"></i></div><span class="num small">9 / 9 · 100%</span></div></td><td><span class="pill ok">Quiz 3 · 8 / 10</span></td><td class="wrap" style="min-width:150px"><span class="muted small">—</span></td><td class="r"><button class="btn ghost sm" data-view>View</button></td></tr>
+<tr data-name="Omar Khaled" data-group="G-131" data-level="A2.1" data-loc="Online" data-ses="9" data-att="8" data-mob="011 2486 7955" data-q="7,9,8" data-hw="0" data-flag="0"><td><div class="person"><span class="avatar ">OK</span><div><b>Omar Khaled</b><div class="small muted num">011 2486 7955</div></div></div></td><td>A2.1 · G-131<div class="small muted">Online</div></td><td><div class="row" style="gap:8px"><div class="bar " style="width:60px" title="8 of 9 classes"><i style="width:89%"></i></div><span class="num small">8 / 9 · 89%</span></div></td><td><span class="pill ok">Quiz 3 · 8 / 10</span></td><td class="wrap" style="min-width:150px"><span class="muted small">—</span></td><td class="r"><button class="btn ghost sm" data-view>View</button></td></tr>
+<tr data-name="Nada Sherif" data-group="G-131" data-level="A2.1" data-loc="Online" data-ses="9" data-att="9" data-mob="010 7499 1812" data-q="8,7,8" data-hw="0" data-flag="0"><td><div class="person"><span class="avatar red">NS</span><div><b>Nada Sherif</b><div class="small muted num">010 7499 1812</div></div></div></td><td>A2.1 · G-131<div class="small muted">Online</div></td><td><div class="row" style="gap:8px"><div class="bar " style="width:60px" title="9 of 9 classes"><i style="width:100%"></i></div><span class="num small">9 / 9 · 100%</span></div></td><td><span class="pill ok">Quiz 3 · 8 / 10</span></td><td class="wrap" style="min-width:150px"><span class="muted small">—</span></td><td class="r"><button class="btn ghost sm" data-view>View</button></td></tr>
+<tr data-name="Ahmed Samy" data-group="G-131" data-level="A2.1" data-loc="Online" data-ses="9" data-att="7" data-mob="012 7867 3363" data-q="10,10,9" data-hw="2" data-flag="1"><td><div class="person"><span class="avatar ">AS</span><div><b>Ahmed Samy</b><div class="small muted num">012 7867 3363</div></div></div></td><td>A2.1 · G-131<div class="small muted">Online</div></td><td><div class="row" style="gap:8px"><div class="bar " style="width:60px" title="7 of 9 classes"><i style="width:78%"></i></div><span class="num small">7 / 9 · 78%</span></div></td><td><span class="pill ok">Quiz 3 · 9 / 10</span></td><td class="wrap" style="min-width:150px"><span class="pill warn">2 homework late</span></td><td class="r"><button class="btn ghost sm" data-view>View</button></td></tr>
+<tr data-name="Salma Hany" data-group="G-131" data-level="A2.1" data-loc="Online" data-ses="9" data-att="9" data-mob="011 7101 2596" data-q="9,9,8" data-hw="0" data-flag="0"><td><div class="person"><span class="avatar gold">SH</span><div><b>Salma Hany</b><div class="small muted num">011 7101 2596</div></div></div></td><td>A2.1 · G-131<div class="small muted">Online</div></td><td><div class="row" style="gap:8px"><div class="bar " style="width:60px" title="9 of 9 classes"><i style="width:100%"></i></div><span class="num small">9 / 9 · 100%</span></div></td><td><span class="pill ok">Quiz 3 · 8 / 10</span></td><td class="wrap" style="min-width:150px"><span class="muted small">—</span></td><td class="r"><button class="btn ghost sm" data-view>View</button></td></tr>
+<tr data-name="Mostafa Reda" data-group="G-131" data-level="A2.1" data-loc="Online" data-ses="9" data-att="8" data-mob="011 9133 9711" data-q="7,7,6" data-hw="0" data-flag="0"><td><div class="person"><span class="avatar ">MR</span><div><b>Mostafa Reda</b><div class="small muted num">011 9133 9711</div></div></div></td><td>A2.1 · G-131<div class="small muted">Online</div></td><td><div class="row" style="gap:8px"><div class="bar " style="width:60px" title="8 of 9 classes"><i style="width:89%"></i></div><span class="num small">8 / 9 · 89%</span></div></td><td><span class="pill warn">Quiz 3 · 6 / 10</span></td><td class="wrap" style="min-width:150px"><span class="muted small">—</span></td><td class="r"><button class="btn ghost sm" data-view>View</button></td></tr>
+<tr data-name="Habiba Wael" data-group="G-131" data-level="A2.1" data-loc="Online" data-ses="9" data-att="9" data-mob="012 8628 8424" data-q="9,10,10" data-hw="0" data-flag="0"><td><div class="person"><span class="avatar ink">HW</span><div><b>Habiba Wael</b><div class="small muted num">012 8628 8424</div></div></div></td><td>A2.1 · G-131<div class="small muted">Online</div></td><td><div class="row" style="gap:8px"><div class="bar " style="width:60px" title="9 of 9 classes"><i style="width:100%"></i></div><span class="num small">9 / 9 · 100%</span></div></td><td><span class="pill ok">Quiz 3 · 10 / 10</span></td><td class="wrap" style="min-width:150px"><span class="muted small">—</span></td><td class="r"><button class="btn ghost sm" data-view>View</button></td></tr>
+<tr data-name="Farah Essam" data-group="G-131" data-level="A2.1" data-loc="Online" data-ses="9" data-att="9" data-mob="012 9604 9111" data-q="7,10,7" data-hw="0" data-flag="0"><td><div class="person"><span class="avatar ">FE</span><div><b>Farah Essam</b><div class="small muted num">012 9604 9111</div></div></div></td><td>A2.1 · G-131<div class="small muted">Online</div></td><td><div class="row" style="gap:8px"><div class="bar " style="width:60px" title="9 of 9 classes"><i style="width:100%"></i></div><span class="num small">9 / 9 · 100%</span></div></td><td><span class="pill ok">Quiz 3 · 7 / 10</span></td><td class="wrap" style="min-width:150px"><span class="muted small">—</span></td><td class="r"><button class="btn ghost sm" data-view>View</button></td></tr>
+<tr data-name="Kareem Ashraf" data-group="G-131" data-level="A2.1" data-loc="Online" data-ses="9" data-att="8" data-mob="010 2934 9387" data-q="7,8,7" data-hw="3" data-flag="1"><td><div class="person"><span class="avatar red">KA</span><div><b>Kareem Ashraf</b><div class="small muted num">010 2934 9387</div></div></div></td><td>A2.1 · G-131<div class="small muted">Online</div></td><td><div class="row" style="gap:8px"><div class="bar " style="width:60px" title="8 of 9 classes"><i style="width:89%"></i></div><span class="num small">8 / 9 · 89%</span></div></td><td><span class="pill ok">Quiz 3 · 7 / 10</span></td><td class="wrap" style="min-width:150px"><span class="pill warn">3 homework late</span></td><td class="r"><button class="btn ghost sm" data-view>View</button></td></tr>
+<tr data-name="Rana Magdy" data-group="G-131" data-level="A2.1" data-loc="Online" data-ses="9" data-att="5" data-mob="010 6140 6572" data-q="5,6,6" data-hw="4" data-flag="1"><td><div class="person"><span class="avatar ">RM</span><div><b>Rana Magdy</b><div class="small muted num">010 6140 6572</div></div></div></td><td>A2.1 · G-131<div class="small muted">Online</div></td><td><div class="row" style="gap:8px"><div class="bar red" style="width:60px" title="5 of 9 classes"><i style="width:56%"></i></div><span class="num small">5 / 9 · 56%</span></div></td><td><span class="pill warn">Quiz 3 · 6 / 10</span></td><td class="wrap" style="min-width:150px"><span class="pill bad">4 absences</span> <span class="pill warn">4 homework late</span></td><td class="r"><button class="btn ghost sm" data-view>View</button></td></tr>
+<tr data-name="Jana Tamer" data-group="G-121" data-level="A2.1" data-loc="Giza · Bremen" data-ses="9" data-att="7" data-mob="015 2126 2533" data-q="7,7,9" data-hw="0" data-flag="0"><td><div class="person"><span class="avatar gold">JT</span><div><b>Jana Tamer</b><div class="small muted num">015 2126 2533</div></div></div></td><td>A2.1 · G-121<div class="small muted">Giza · Bremen</div></td><td><div class="row" style="gap:8px"><div class="bar " style="width:60px" title="7 of 9 classes"><i style="width:78%"></i></div><span class="num small">7 / 9 · 78%</span></div></td><td><span class="pill ok">Quiz 3 · 9 / 10</span></td><td class="wrap" style="min-width:150px"><span class="muted small">—</span></td><td class="r"><button class="btn ghost sm" data-view>View</button></td></tr>
+<tr data-name="Hassan Fathy" data-group="G-121" data-level="A2.1" data-loc="Giza · Bremen" data-ses="9" data-att="9" data-mob="015 5662 7320" data-q="6,8,10" data-hw="0" data-flag="0"><td><div class="person"><span class="avatar ">HF</span><div><b>Hassan Fathy</b><div class="small muted num">015 5662 7320</div></div></div></td><td>A2.1 · G-121<div class="small muted">Giza · Bremen</div></td><td><div class="row" style="gap:8px"><div class="bar " style="width:60px" title="9 of 9 classes"><i style="width:100%"></i></div><span class="num small">9 / 9 · 100%</span></div></td><td><span class="pill ok">Quiz 3 · 10 / 10</span></td><td class="wrap" style="min-width:150px"><span class="muted small">—</span></td><td class="r"><button class="btn ghost sm" data-view>View</button></td></tr>
+<tr data-name="Malak Ayman" data-group="G-121" data-level="A2.1" data-loc="Giza · Bremen" data-ses="9" data-att="7" data-mob="012 3753 2918" data-q="9,6,10" data-hw="0" data-flag="0"><td><div class="person"><span class="avatar ink">MA</span><div><b>Malak Ayman</b><div class="small muted num">012 3753 2918</div></div></div></td><td>A2.1 · G-121<div class="small muted">Giza · Bremen</div></td><td><div class="row" style="gap:8px"><div class="bar " style="width:60px" title="7 of 9 classes"><i style="width:78%"></i></div><span class="num small">7 / 9 · 78%</span></div></td><td><span class="pill ok">Quiz 3 · 10 / 10</span></td><td class="wrap" style="min-width:150px"><span class="muted small">—</span></td><td class="r"><button class="btn ghost sm" data-view>View</button></td></tr>
+<tr data-name="Seif Amr" data-group="G-121" data-level="A2.1" data-loc="Giza · Bremen" data-ses="9" data-att="6" data-mob="015 9134 2320" data-q="10,9,8" data-hw="0" data-flag="1"><td><div class="person"><span class="avatar ">SA</span><div><b>Seif Amr</b><div class="small muted num">015 9134 2320</div></div></div></td><td>A2.1 · G-121<div class="small muted">Giza · Bremen</div></td><td><div class="row" style="gap:8px"><div class="bar red" style="width:60px" title="6 of 9 classes"><i style="width:67%"></i></div><span class="num small">6 / 9 · 67%</span></div></td><td><span class="pill ok">Quiz 3 · 8 / 10</span></td><td class="wrap" style="min-width:150px"><span class="pill bad">3 absences</span></td><td class="r"><button class="btn ghost sm" data-view>View</button></td></tr>
+<tr data-name="Yara Hossam" data-group="G-121" data-level="A2.1" data-loc="Giza · Bremen" data-ses="9" data-att="9" data-mob="011 8053 5561" data-q="9,6,8" data-hw="0" data-flag="0"><td><div class="person"><span class="avatar red">YH</span><div><b>Yara Hossam</b><div class="small muted num">011 8053 5561</div></div></div></td><td>A2.1 · G-121<div class="small muted">Giza · Bremen</div></td><td><div class="row" style="gap:8px"><div class="bar " style="width:60px" title="9 of 9 classes"><i style="width:100%"></i></div><span class="num small">9 / 9 · 100%</span></div></td><td><span class="pill ok">Quiz 3 · 8 / 10</span></td><td class="wrap" style="min-width:150px"><span class="muted small">—</span></td><td class="r"><button class="btn ghost sm" data-view>View</button></td></tr>
+<tr data-name="Tarek Saeed" data-group="G-121" data-level="A2.1" data-loc="Giza · Bremen" data-ses="9" data-att="7" data-mob="011 2359 3887" data-q="7,8,10" data-hw="2" data-flag="1"><td><div class="person"><span class="avatar ">TS</span><div><b>Tarek Saeed</b><div class="small muted num">011 2359 3887</div></div></div></td><td>A2.1 · G-121<div class="small muted">Giza · Bremen</div></td><td><div class="row" style="gap:8px"><div class="bar " style="width:60px" title="7 of 9 classes"><i style="width:78%"></i></div><span class="num small">7 / 9 · 78%</span></div></td><td><span class="pill ok">Quiz 3 · 10 / 10</span></td><td class="wrap" style="min-width:150px"><span class="pill warn">2 homework late</span></td><td class="r"><button class="btn ghost sm" data-view>View</button></td></tr>
+<tr data-name="Menna Ibrahim" data-group="G-121" data-level="A2.1" data-loc="Giza · Bremen" data-ses="9" data-att="9" data-mob="015 3987 5304" data-q="6,8,9" data-hw="0" data-flag="0"><td><div class="person"><span class="avatar gold">MI</span><div><b>Menna Ibrahim</b><div class="small muted num">015 3987 5304</div></div></div></td><td>A2.1 · G-121<div class="small muted">Giza · Bremen</div></td><td><div class="row" style="gap:8px"><div class="bar " style="width:60px" title="9 of 9 classes"><i style="width:100%"></i></div><span class="num small">9 / 9 · 100%</span></div></td><td><span class="pill ok">Quiz 3 · 9 / 10</span></td><td class="wrap" style="min-width:150px"><span class="muted small">—</span></td><td class="r"><button class="btn ghost sm" data-view>View</button></td></tr>
+<tr data-name="Nadine Kamal" data-group="G-121" data-level="A2.1" data-loc="Giza · Bremen" data-ses="9" data-att="9" data-mob="011 9445 1884" data-q="9,8,7" data-hw="0" data-flag="0"><td><div class="person"><span class="avatar ">NK</span><div><b>Nadine Kamal</b><div class="small muted num">011 9445 1884</div></div></div></td><td>A2.1 · G-121<div class="small muted">Giza · Bremen</div></td><td><div class="row" style="gap:8px"><div class="bar " style="width:60px" title="9 of 9 classes"><i style="width:100%"></i></div><span class="num small">9 / 9 · 100%</span></div></td><td><span class="pill ok">Quiz 3 · 7 / 10</span></td><td class="wrap" style="min-width:150px"><span class="muted small">—</span></td><td class="r"><button class="btn ghost sm" data-view>View</button></td></tr>
+<tr data-name="Karim Hosny" data-group="G-121" data-level="A2.1" data-loc="Giza · Bremen" data-ses="9" data-att="8" data-mob="015 7521 7536" data-q="9,10,6" data-hw="0" data-flag="0"><td><div class="person"><span class="avatar ink">KH</span><div><b>Karim Hosny</b><div class="small muted num">015 7521 7536</div></div></div></td><td>A2.1 · G-121<div class="small muted">Giza · Bremen</div></td><td><div class="row" style="gap:8px"><div class="bar " style="width:60px" title="8 of 9 classes"><i style="width:89%"></i></div><span class="num small">8 / 9 · 89%</span></div></td><td><span class="pill warn">Quiz 3 · 6 / 10</span></td><td class="wrap" style="min-width:150px"><span class="muted small">—</span></td><td class="r"><button class="btn ghost sm" data-view>View</button></td></tr>
+<tr data-name="Ahmed Hesham" data-group="G-118" data-level="A1.1" data-loc="Giza · Kassel" data-ses="5" data-att="5" data-mob="011 2103 4420" data-q="6" data-hw="0" data-flag="0"><td><div class="person"><span class="avatar ">AH</span><div><b>Ahmed Hesham</b><div class="small muted num">011 2103 4420</div></div></div></td><td>A1.1 · G-118<div class="small muted">Giza · Kassel</div></td><td><div class="row" style="gap:8px"><div class="bar " style="width:60px" title="5 of 5 classes"><i style="width:100%"></i></div><span class="num small">5 / 5 · 100%</span></div></td><td><span class="pill warn">Quiz 1 · 6 / 10</span></td><td class="wrap" style="min-width:150px"><span class="muted small">—</span></td><td class="r"><button class="btn ghost sm" data-view>View</button></td></tr>
+<tr data-name="Basma Fawzy" data-group="G-118" data-level="A1.1" data-loc="Giza · Kassel" data-ses="5" data-att="4" data-mob="011 2801 6571" data-q="8" data-hw="0" data-flag="0"><td><div class="person"><span class="avatar red">BF</span><div><b>Basma Fawzy</b><div class="small muted num">011 2801 6571</div></div></div></td><td>A1.1 · G-118<div class="small muted">Giza · Kassel</div></td><td><div class="row" style="gap:8px"><div class="bar " style="width:60px" title="4 of 5 classes"><i style="width:80%"></i></div><span class="num small">4 / 5 · 80%</span></div></td><td><span class="pill ok">Quiz 1 · 8 / 10</span></td><td class="wrap" style="min-width:150px"><span class="muted small">—</span></td><td class="r"><button class="btn ghost sm" data-view>View</button></td></tr>
+<tr data-name="Mazen Sobhy" data-group="G-118" data-level="A1.1" data-loc="Giza · Kassel" data-ses="5" data-att="5" data-mob="010 6957 1417" data-q="9" data-hw="0" data-flag="0"><td><div class="person"><span class="avatar ">MS</span><div><b>Mazen Sobhy</b><div class="small muted num">010 6957 1417</div></div></div></td><td>A1.1 · G-118<div class="small muted">Giza · Kassel</div></td><td><div class="row" style="gap:8px"><div class="bar " style="width:60px" title="5 of 5 classes"><i style="width:100%"></i></div><span class="num small">5 / 5 · 100%</span></div></td><td><span class="pill ok">Quiz 1 · 9 / 10</span></td><td class="wrap" style="min-width:150px"><span class="muted small">—</span></td><td class="r"><button class="btn ghost sm" data-view>View</button></td></tr>
+<tr data-name="Rawan Hatem" data-group="G-118" data-level="A1.1" data-loc="Giza · Kassel" data-ses="5" data-att="5" data-mob="015 3433 5132" data-q="9" data-hw="0" data-flag="0"><td><div class="person"><span class="avatar gold">RH</span><div><b>Rawan Hatem</b><div class="small muted num">015 3433 5132</div></div></div></td><td>A1.1 · G-118<div class="small muted">Giza · Kassel</div></td><td><div class="row" style="gap:8px"><div class="bar " style="width:60px" title="5 of 5 classes"><i style="width:100%"></i></div><span class="num small">5 / 5 · 100%</span></div></td><td><span class="pill ok">Quiz 1 · 9 / 10</span></td><td class="wrap" style="min-width:150px"><span class="muted small">—</span></td><td class="r"><button class="btn ghost sm" data-view>View</button></td></tr>
+<tr data-name="Islam Mostafa" data-group="G-118" data-level="A1.1" data-loc="Giza · Kassel" data-ses="5" data-att="2" data-mob="010 8996 8634" data-q="4" data-hw="2" data-flag="1"><td><div class="person"><span class="avatar ">IM</span><div><b>Islam Mostafa</b><div class="small muted num">010 8996 8634</div></div></div></td><td>A1.1 · G-118<div class="small muted">Giza · Kassel</div></td><td><div class="row" style="gap:8px"><div class="bar red" style="width:60px" title="2 of 5 classes"><i style="width:40%"></i></div><span class="num small">2 / 5 · 40%</span></div></td><td><span class="pill bad">Quiz 1 · 4 / 10</span></td><td class="wrap" style="min-width:150px"><span class="pill bad">3 absences</span> <span class="pill warn">2 homework late</span></td><td class="r"><button class="btn ghost sm" data-view>View</button></td></tr>
+<tr data-name="Shahd Walid" data-group="G-118" data-level="A1.1" data-loc="Giza · Kassel" data-ses="5" data-att="4" data-mob="012 2407 3361" data-q="7" data-hw="0" data-flag="0"><td><div class="person"><span class="avatar ink">SW</span><div><b>Shahd Walid</b><div class="small muted num">012 2407 3361</div></div></div></td><td>A1.1 · G-118<div class="small muted">Giza · Kassel</div></td><td><div class="row" style="gap:8px"><div class="bar " style="width:60px" title="4 of 5 classes"><i style="width:80%"></i></div><span class="num small">4 / 5 · 80%</span></div></td><td><span class="pill ok">Quiz 1 · 7 / 10</span></td><td class="wrap" style="min-width:150px"><span class="muted small">—</span></td><td class="r"><button class="btn ghost sm" data-view>View</button></td></tr>
+<tr data-name="Hamza Nasser" data-group="G-118" data-level="A1.1" data-loc="Giza · Kassel" data-ses="5" data-att="4" data-mob="015 3645 9459" data-q="8" data-hw="0" data-flag="0"><td><div class="person"><span class="avatar ">HN</span><div><b>Hamza Nasser</b><div class="small muted num">015 3645 9459</div></div></div></td><td>A1.1 · G-118<div class="small muted">Giza · Kassel</div></td><td><div class="row" style="gap:8px"><div class="bar " style="width:60px" title="4 of 5 classes"><i style="width:80%"></i></div><span class="num small">4 / 5 · 80%</span></div></td><td><span class="pill ok">Quiz 1 · 8 / 10</span></td><td class="wrap" style="min-width:150px"><span class="muted small">—</span></td><td class="r"><button class="btn ghost sm" data-view>View</button></td></tr>
+<tr data-name="Lojain Amr" data-group="G-118" data-level="A1.1" data-loc="Giza · Kassel" data-ses="5" data-att="5" data-mob="012 3401 9899" data-q="6" data-hw="0" data-flag="0"><td><div class="person"><span class="avatar red">LA</span><div><b>Lojain Amr</b><div class="small muted num">012 3401 9899</div></div></div></td><td>A1.1 · G-118<div class="small muted">Giza · Kassel</div></td><td><div class="row" style="gap:8px"><div class="bar " style="width:60px" title="5 of 5 classes"><i style="width:100%"></i></div><span class="num small">5 / 5 · 100%</span></div></td><td><span class="pill warn">Quiz 1 · 6 / 10</span></td><td class="wrap" style="min-width:150px"><span class="muted small">—</span></td><td class="r"><button class="btn ghost sm" data-view>View</button></td></tr>
+<tr data-name="Adham Sherif" data-group="G-118" data-level="A1.1" data-loc="Giza · Kassel" data-ses="5" data-att="5" data-mob="012 9493 7008" data-q="10" data-hw="0" data-flag="0"><td><div class="person"><span class="avatar ">AS</span><div><b>Adham Sherif</b><div class="small muted num">012 9493 7008</div></div></div></td><td>A1.1 · G-118<div class="small muted">Giza · Kassel</div></td><td><div class="row" style="gap:8px"><div class="bar " style="width:60px" title="5 of 5 classes"><i style="width:100%"></i></div><span class="num small">5 / 5 · 100%</span></div></td><td><span class="pill ok">Quiz 1 · 10 / 10</span></td><td class="wrap" style="min-width:150px"><span class="muted small">—</span></td><td class="r"><button class="btn ghost sm" data-view>View</button></td></tr>
+<tr data-name="Nourhan Saad" data-group="G-118" data-level="A1.1" data-loc="Giza · Kassel" data-ses="5" data-att="5" data-mob="011 9725 9873" data-q="7" data-hw="0" data-flag="0"><td><div class="person"><span class="avatar gold">NS</span><div><b>Nourhan Saad</b><div class="small muted num">011 9725 9873</div></div></div></td><td>A1.1 · G-118<div class="small muted">Giza · Kassel</div></td><td><div class="row" style="gap:8px"><div class="bar " style="width:60px" title="5 of 5 classes"><i style="width:100%"></i></div><span class="num small">5 / 5 · 100%</span></div></td><td><span class="pill ok">Quiz 1 · 7 / 10</span></td><td class="wrap" style="min-width:150px"><span class="muted small">—</span></td><td class="r"><button class="btn ghost sm" data-view>View</button></td></tr>
+<tr data-name="Yehia Kamal" data-group="G-118" data-level="A1.1" data-loc="Giza · Kassel" data-ses="5" data-att="5" data-mob="011 4922 7564" data-q="7" data-hw="0" data-flag="0"><td><div class="person"><span class="avatar ">YK</span><div><b>Yehia Kamal</b><div class="small muted num">011 4922 7564</div></div></div></td><td>A1.1 · G-118<div class="small muted">Giza · Kassel</div></td><td><div class="row" style="gap:8px"><div class="bar " style="width:60px" title="5 of 5 classes"><i style="width:100%"></i></div><span class="num small">5 / 5 · 100%</span></div></td><td><span class="pill ok">Quiz 1 · 7 / 10</span></td><td class="wrap" style="min-width:150px"><span class="muted small">—</span></td><td class="r"><button class="btn ghost sm" data-view>View</button></td></tr>
+<tr data-name="Sama Ehab" data-group="G-118" data-level="A1.1" data-loc="Giza · Kassel" data-ses="5" data-att="5" data-mob="011 9480 9073" data-q="6" data-hw="1" data-flag="1"><td><div class="person"><span class="avatar ink">SE</span><div><b>Sama Ehab</b><div class="small muted num">011 9480 9073</div></div></div></td><td>A1.1 · G-118<div class="small muted">Giza · Kassel</div></td><td><div class="row" style="gap:8px"><div class="bar " style="width:60px" title="5 of 5 classes"><i style="width:100%"></i></div><span class="num small">5 / 5 · 100%</span></div></td><td><span class="pill warn">Quiz 1 · 6 / 10</span></td><td class="wrap" style="min-width:150px"><span class="pill warn">1 homework late</span></td><td class="r"><button class="btn ghost sm" data-view>View</button></td></tr>
+<tr data-name="Abdelrahman Zaki" data-group="G-122" data-level="B1.2" data-loc="Giza · Kassel" data-ses="12" data-att="12" data-mob="011 6640 8327" data-q="7,4,8,6" data-hw="0" data-flag="0"><td><div class="person"><span class="avatar ">AZ</span><div><b>Abdelrahman Zaki</b><div class="small muted num">011 6640 8327</div></div></div></td><td>B1.2 · G-122<div class="small muted">Giza · Kassel</div></td><td><div class="row" style="gap:8px"><div class="bar " style="width:60px" title="12 of 12 classes"><i style="width:100%"></i></div><span class="num small">12 / 12 · 100%</span></div></td><td><span class="pill warn">Quiz 4 · 6 / 10</span></td><td class="wrap" style="min-width:150px"><span class="muted small">—</span></td><td class="r"><button class="btn ghost sm" data-view>View</button></td></tr>
+<tr data-name="Mayar Hesham" data-group="G-122" data-level="B1.2" data-loc="Giza · Kassel" data-ses="12" data-att="10" data-mob="011 8701 4222" data-q="10,8,7,8" data-hw="0" data-flag="0"><td><div class="person"><span class="avatar red">MH</span><div><b>Mayar Hesham</b><div class="small muted num">011 8701 4222</div></div></div></td><td>B1.2 · G-122<div class="small muted">Giza · Kassel</div></td><td><div class="row" style="gap:8px"><div class="bar " style="width:60px" title="10 of 12 classes"><i style="width:83%"></i></div><span class="num small">10 / 12 · 83%</span></div></td><td><span class="pill ok">Quiz 4 · 8 / 10</span></td><td class="wrap" style="min-width:150px"><span class="muted small">—</span></td><td class="r"><button class="btn ghost sm" data-view>View</button></td></tr>
+<tr data-name="Fady Nabil" data-group="G-122" data-level="B1.2" data-loc="Giza · Kassel" data-ses="12" data-att="12" data-mob="015 6636 2389" data-q="8,10,10,6" data-hw="0" data-flag="0"><td><div class="person"><span class="avatar ">FN</span><div><b>Fady Nabil</b><div class="small muted num">015 6636 2389</div></div></div></td><td>B1.2 · G-122<div class="small muted">Giza · Kassel</div></td><td><div class="row" style="gap:8px"><div class="bar " style="width:60px" title="12 of 12 classes"><i style="width:100%"></i></div><span class="num small">12 / 12 · 100%</span></div></td><td><span class="pill warn">Quiz 4 · 6 / 10</span></td><td class="wrap" style="min-width:150px"><span class="muted small">—</span></td><td class="r"><button class="btn ghost sm" data-view>View</button></td></tr>
+<tr data-name="Esraa Salah" data-group="G-122" data-level="B1.2" data-loc="Giza · Kassel" data-ses="12" data-att="10" data-mob="011 8109 6447" data-q="9,9,8,7" data-hw="0" data-flag="0"><td><div class="person"><span class="avatar gold">ES</span><div><b>Esraa Salah</b><div class="small muted num">011 8109 6447</div></div></div></td><td>B1.2 · G-122<div class="small muted">Giza · Kassel</div></td><td><div class="row" style="gap:8px"><div class="bar " style="width:60px" title="10 of 12 classes"><i style="width:83%"></i></div><span class="num small">10 / 12 · 83%</span></div></td><td><span class="pill ok">Quiz 4 · 7 / 10</span></td><td class="wrap" style="min-width:150px"><span class="muted small">—</span></td><td class="r"><button class="btn ghost sm" data-view>View</button></td></tr>
+<tr data-name="Moataz Hamdy" data-group="G-122" data-level="B1.2" data-loc="Giza · Kassel" data-ses="12" data-att="12" data-mob="010 3602 3785" data-q="9,5,7,9" data-hw="0" data-flag="0"><td><div class="person"><span class="avatar ">MH</span><div><b>Moataz Hamdy</b><div class="small muted num">010 3602 3785</div></div></div></td><td>B1.2 · G-122<div class="small muted">Giza · Kassel</div></td><td><div class="row" style="gap:8px"><div class="bar " style="width:60px" title="12 of 12 classes"><i style="width:100%"></i></div><span class="num small">12 / 12 · 100%</span></div></td><td><span class="pill ok">Quiz 4 · 9 / 10</span></td><td class="wrap" style="min-width:150px"><span class="muted small">—</span></td><td class="r"><button class="btn ghost sm" data-view>View</button></td></tr>
+<tr data-name="Reem Khalil" data-group="G-122" data-level="B1.2" data-loc="Giza · Kassel" data-ses="12" data-att="12" data-mob="015 6741 3554" data-q="10,8,6,8" data-hw="0" data-flag="0"><td><div class="person"><span class="avatar ink">RK</span><div><b>Reem Khalil</b><div class="small muted num">015 6741 3554</div></div></div></td><td>B1.2 · G-122<div class="small muted">Giza · Kassel</div></td><td><div class="row" style="gap:8px"><div class="bar " style="width:60px" title="12 of 12 classes"><i style="width:100%"></i></div><span class="num small">12 / 12 · 100%</span></div></td><td><span class="pill ok">Quiz 4 · 8 / 10</span></td><td class="wrap" style="min-width:150px"><span class="muted small">—</span></td><td class="r"><button class="btn ghost sm" data-view>View</button></td></tr>
+<tr data-name="Omar Abdallah" data-group="G-122" data-level="B1.2" data-loc="Giza · Kassel" data-ses="12" data-att="11" data-mob="010 9627 3281" data-q="8,8,8,6" data-hw="0" data-flag="0"><td><div class="person"><span class="avatar ">OA</span><div><b>Omar Abdallah</b><div class="small muted num">010 9627 3281</div></div></div></td><td>B1.2 · G-122<div class="small muted">Giza · Kassel</div></td><td><div class="row" style="gap:8px"><div class="bar " style="width:60px" title="11 of 12 classes"><i style="width:92%"></i></div><span class="num small">11 / 12 · 92%</span></div></td><td><span class="pill warn">Quiz 4 · 6 / 10</span></td><td class="wrap" style="min-width:150px"><span class="muted small">—</span></td><td class="r"><button class="btn ghost sm" data-view>View</button></td></tr>
+<tr data-name="Heba Sayed" data-group="G-122" data-level="B1.2" data-loc="Giza · Kassel" data-ses="12" data-att="11" data-mob="011 5799 9211" data-q="9,8,8,8" data-hw="0" data-flag="0"><td><div class="person"><span class="avatar red">HS</span><div><b>Heba Sayed</b><div class="small muted num">011 5799 9211</div></div></div></td><td>B1.2 · G-122<div class="small muted">Giza · Kassel</div></td><td><div class="row" style="gap:8px"><div class="bar " style="width:60px" title="11 of 12 classes"><i style="width:92%"></i></div><span class="num small">11 / 12 · 92%</span></div></td><td><span class="pill ok">Quiz 4 · 8 / 10</span></td><td class="wrap" style="min-width:150px"><span class="muted small">—</span></td><td class="r"><button class="btn ghost sm" data-view>View</button></td></tr>
+<tr data-name="Kirollos Maged" data-group="G-122" data-level="B1.2" data-loc="Giza · Kassel" data-ses="12" data-att="12" data-mob="010 6796 8506" data-q="8,7,5,7" data-hw="0" data-flag="0"><td><div class="person"><span class="avatar ">KM</span><div><b>Kirollos Maged</b><div class="small muted num">010 6796 8506</div></div></div></td><td>B1.2 · G-122<div class="small muted">Giza · Kassel</div></td><td><div class="row" style="gap:8px"><div class="bar " style="width:60px" title="12 of 12 classes"><i style="width:100%"></i></div><span class="num small">12 / 12 · 100%</span></div></td><td><span class="pill ok">Quiz 4 · 7 / 10</span></td><td class="wrap" style="min-width:150px"><span class="muted small">—</span></td><td class="r"><button class="btn ghost sm" data-view>View</button></td></tr>
+<tr data-name="Dina Farouk" data-group="G-122" data-level="B1.2" data-loc="Giza · Kassel" data-ses="12" data-att="10" data-mob="011 9713 3487" data-q="5,6,5,9" data-hw="0" data-flag="0"><td><div class="person"><span class="avatar gold">DF</span><div><b>Dina Farouk</b><div class="small muted num">011 9713 3487</div></div></div></td><td>B1.2 · G-122<div class="small muted">Giza · Kassel</div></td><td><div class="row" style="gap:8px"><div class="bar " style="width:60px" title="10 of 12 classes"><i style="width:83%"></i></div><span class="num small">10 / 12 · 83%</span></div></td><td><span class="pill ok">Quiz 4 · 9 / 10</span></td><td class="wrap" style="min-width:150px"><span class="muted small">—</span></td><td class="r"><button class="btn ghost sm" data-view>View</button></td></tr>
+<tr data-name="Ali Hassanein" data-group="G-122" data-level="B1.2" data-loc="Giza · Kassel" data-ses="12" data-att="11" data-mob="011 3823 3319" data-q="5,8,8,6" data-hw="0" data-flag="0"><td><div class="person"><span class="avatar ">AH</span><div><b>Ali Hassanein</b><div class="small muted num">011 3823 3319</div></div></div></td><td>B1.2 · G-122<div class="small muted">Giza · Kassel</div></td><td><div class="row" style="gap:8px"><div class="bar " style="width:60px" title="11 of 12 classes"><i style="width:92%"></i></div><span class="num small">11 / 12 · 92%</span></div></td><td><span class="pill warn">Quiz 4 · 6 / 10</span></td><td class="wrap" style="min-width:150px"><span class="muted small">—</span></td><td class="r"><button class="btn ghost sm" data-view>View</button></td></tr>
+<tr data-name="Tasneem Adel" data-group="G-122" data-level="B1.2" data-loc="Giza · Kassel" data-ses="12" data-att="11" data-mob="015 2738 1930" data-q="7,7,10,9" data-hw="0" data-flag="0"><td><div class="person"><span class="avatar ink">TA</span><div><b>Tasneem Adel</b><div class="small muted num">015 2738 1930</div></div></div></td><td>B1.2 · G-122<div class="small muted">Giza · Kassel</div></td><td><div class="row" style="gap:8px"><div class="bar " style="width:60px" title="11 of 12 classes"><i style="width:92%"></i></div><span class="num small">11 / 12 · 92%</span></div></td><td><span class="pill ok">Quiz 4 · 9 / 10</span></td><td class="wrap" style="min-width:150px"><span class="muted small">—</span></td><td class="r"><button class="btn ghost sm" data-view>View</button></td></tr>
+<tr data-name="Marwan Sobhy" data-group="G-122" data-level="B1.2" data-loc="Giza · Kassel" data-ses="12" data-att="12" data-mob="010 2038 8262" data-q="8,8,9,9" data-hw="0" data-flag="0"><td><div class="person"><span class="avatar ">MS</span><div><b>Marwan Sobhy</b><div class="small muted num">010 2038 8262</div></div></div></td><td>B1.2 · G-122<div class="small muted">Giza · Kassel</div></td><td><div class="row" style="gap:8px"><div class="bar " style="width:60px" title="12 of 12 classes"><i style="width:100%"></i></div><span class="num small">12 / 12 · 100%</span></div></td><td><span class="pill ok">Quiz 4 · 9 / 10</span></td><td class="wrap" style="min-width:150px"><span class="muted small">—</span></td><td class="r"><button class="btn ghost sm" data-view>View</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <aside class="stack" aria-label="Needs attention">
+      <div class="card">
+        <div class="card-h"><h3>Needs attention</h3><span class="sp pill bad plain">This week</span></div>
+        <ul class="list-plain">
+          <li><span class="avatar red">RM</span><div><b>Rana Magdy</b><div class="small muted">G-131 · 4 absences, 4 homework overdue</div></div><button class="sp btn ghost sm" data-toast="Reception will call Rana Magdy's family today" data-toast-type="ok">Ask reception</button></li>
+          <li><span class="avatar">IM</span><div><b>Islam Mostafa</b><div class="small muted">G-118 · 3 absences in 5 classes</div></div><button class="sp btn ghost sm" data-toast="Reception will call Islam Mostafa today" data-toast-type="ok">Ask reception</button></li>
+          <li><span class="avatar">SA</span><div><b>Seif Amr</b><div class="small muted">G-121 · 3 absences</div></div><button class="sp btn ghost sm" data-toast="Reminder sent to Seif Amr">Remind</button></li>
+          <li><span class="avatar">KA</span><div><b>Kareem Ashraf</b><div class="small muted">G-131 · 3 homework overdue</div></div><button class="sp btn ghost sm" data-toast="Reminder sent to Kareem Ashraf">Remind</button></li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-h"><h3>Ready for the next level</h3><span class="sp pill ai">AI suggests · you approve</span></div>
+        <p class="small muted" style="margin-bottom:10px">Based on quizzes, attendance and your feedback. Reception sees only what you approve.</p>
+        <div class="sug">
+          <p>Habiba Wael could take the A2.2 fast track</p>
+          <small>Quiz average 9.7 / 10, full attendance, feedback 5.0.</small>
+          <div class="acts row" style="gap:6px"><button class="btn sm" data-approve="Recommendation sent to reception">Approve</button><button class="btn ghost sm" data-dismiss>Dismiss</button></div>
+        </div>
+        <div class="sug">
+          <p>Offer Rana Magdy a catch-up session</p>
+          <small>Missed Lektion 3, 6 and 8 and has not joined today. Recordings watched: 1 of 3.</small>
+          <div class="acts row" style="gap:6px"><button class="btn sm" data-approve="Catch-up session request sent to reception">Approve</button><button class="btn ghost sm" data-dismiss>Dismiss</button></div>
+        </div>
+      </div>
+    </aside>
+  </section>
+
+</main>
+
+<!-- Student drawer -->
+<aside class="drawer" id="stu-drawer" aria-label="Student progress">
+  <div class="modal-h">
+    <span class="avatar lg gold" id="d-ini">YI</span>
+    <div><h3 id="d-name">Youssef Ibrahim</h3><div class="small muted" id="d-sub">A2.1 · G-131 · Online</div></div>
+    <button class="x" data-close aria-label="Close">×</button>
+  </div>
+  <div class="modal-b">
+    <div class="alert bad hidden" id="d-alert" style="margin-bottom:14px"><span>⚠</span><div id="d-alert-t"></div></div>
+    <dl class="dl" style="margin-bottom:16px">
+      <dt>Mobile</dt><dd class="num" id="d-mob"></dd>
+      <dt>Group</dt><dd id="d-grp"></dd>
+      <dt>Teacher</dt><dd>Mona Hassan</dd>
+      <dt>Placement test</dt><dd id="d-place"></dd>
+    </dl>
+
+    <div class="lbl">Level progress</div>
+    <div class="row" style="gap:10px;margin-bottom:14px"><div class="bar" style="flex:1"><i id="d-lbar"></i></div><span class="num small" id="d-lt"></span></div>
+
+    <div class="lbl">Attendance</div>
+    <div class="row" style="gap:10px;margin-bottom:16px"><div class="bar ok" style="flex:1" id="d-abar-w"><i id="d-abar"></i></div><span class="num small" id="d-at"></span></div>
+
+    <div class="lbl">Quizzes</div>
+    <div id="d-quiz" style="margin:22px 0 16px"></div>
+
+    <div id="d-skills"></div>
+
+    <div class="lbl">Homework</div>
+    <p class="small" id="d-hw" style="margin-bottom:16px"></p>
+
+    <label class="field"><span>Private note (teachers and staff only)</span><textarea class="input" id="d-note" placeholder="Write a note about this student"></textarea></label>
+  </div>
+  <div class="modal-f">
+    <a class="btn ghost" href="class.html">Open group</a>
+    <button class="btn ghost" data-toast="Note saved to the student's record" data-toast-type="ok">Save note</button>
+    <button class="btn" data-toast="Message sent in the student's account and by SMS" data-toast-type="ok">Message student</button>
+  </div>
+</aside>
+
+<!-- Message modal -->
+<div class="overlay" id="msg-modal" role="dialog" aria-modal="true" aria-labelledby="msg-h">
+  <div class="modal">
+    <div class="modal-h"><h3 id="msg-h">Message students</h3><button class="x" data-close aria-label="Close">×</button></div>
+    <div class="modal-b">
+      <label class="field"><span>To</span><select class="input"><option>G-131 · 11 students</option><option>G-121 · 9 students</option><option>G-118 · 12 students</option><option>G-122 · 13 students</option><option>All my students · 45</option><option>Only flagged students</option></select></label>
+      <label class="field"><span>Message</span><textarea class="input de">Liebe Studierende, bitte macht die Übungen 3 und 4 auf Seite 52 bis Sonntag. Viele Grüße, Mona</textarea></label>
+      <label class="check small"><input type="checkbox" checked> Also send by SMS</label>
+    </div>
+    <div class="modal-f"><button class="btn ghost" data-close>Cancel</button><button class="btn" data-toast="Message sent to 11 students" data-toast-type="ok" data-close-after>Send</button></div>
+  </div>
+</div>
+
+<script src="../assets/js/app.js"></script>
+<script>
+  (function () {
+    var $ = function (id) { return document.getElementById(id); };
+    var rows = Array.prototype.slice.call(document.querySelectorAll("#stu tbody tr"));
+    var g = "all", flagOnly = false;
+
+    // KPIs
+    var a = 0, s = 0, qs = 0, qn = 0, f = 0;
+    rows.forEach(function (r) {
+      a += +r.dataset.att; s += +r.dataset.ses;
+      if (r.dataset.q) r.dataset.q.split(",").forEach(function (x) { qs += +x; qn++; });
+      if (r.dataset.flag === "1") f++;
+    });
+    $("k-total").textContent = rows.length;
+    $("k-att").textContent = Math.round(100 * a / s) + "%";
+    $("k-quiz").textContent = (qs / qn).toFixed(1) + " / 10";
+    $("k-flag").textContent = f;
+
+    function apply() {
+      var q = $("q").value.trim().toLowerCase(), n = 0;
+      rows.forEach(function (r) {
+        var show = (g === "all" || r.dataset.group === g) && (!flagOnly || r.dataset.flag === "1") && (!q || r.textContent.toLowerCase().indexOf(q) >= 0);
+        r.hidden = !show; if (show) n++;
+      });
+      $("shown").textContent = n + " of " + rows.length + " students";
+    }
+    $("q").addEventListener("input", apply);
+    $("grp").addEventListener("click", function (e) {
+      var b = e.target.closest("[data-g]"); if (!b) return;
+      g = b.dataset.g;
+      $("grp").querySelectorAll("button").forEach(function (x) { x.classList.toggle("on", x === b); });
+      apply();
+    });
+    $("only-flag").addEventListener("click", function () { flagOnly = !flagOnly; this.classList.toggle("on", flagOnly); apply(); });
+    apply();
+
+    var PLACE = { "A1.1": "Beginner · no test", "A2.1": "A2", "B1.2": "Continued from B1.1 at DFA" };
+    var LESSONS = { "G-131": "Lektion 9: Das Perfekt", "G-121": "Lektion 9: Das Perfekt", "G-118": "Lektion 5: Mein Tag", "G-122": "Lektion 12: Arbeitswelt" };
+
+    document.getElementById("stu").addEventListener("click", function (e) {
+      var tr = e.target.closest("tr[data-name]"); if (!tr || !e.target.closest("[data-view], .person")) return;
+      var d = tr.dataset, name = d.name, ses = +d.ses, att = +d.att, abs = ses - att;
+      $("d-ini").textContent = name.split(" ").map(function (w) { return w[0]; }).join("");
+      $("d-name").textContent = name;
+      $("d-sub").textContent = d.level + " · " + d.group + " · " + d.loc;
+      $("d-mob").textContent = d.mob;
+      $("d-grp").textContent = d.level + " · " + d.group + " (" + d.loc + ")";
+      $("d-place").textContent = name === "Youssef Ibrahim" ? "A2 · 71 / 100 on 2 Nov 2026" : (PLACE[d.level] || "–");
+      $("d-lbar").style.width = (ses / 16 * 100) + "%";
+      $("d-lt").textContent = "Lesson " + ses + " of 16 · " + LESSONS[d.group];
+      $("d-abar").style.width = Math.round(att / ses * 100) + "%";
+      $("d-abar-w").className = "bar " + (att / ses < .75 ? "red" : "ok");
+      $("d-at").textContent = att + " of " + ses + " · " + Math.round(att / ses * 100) + "%";
+      var q = d.q ? d.q.split(",") : [];
+      $("d-quiz").innerHTML = q.length ? '<div class="qbars">' + q.map(function (v) { return '<div style="height:' + (v * 10) + '%;background:' + (v < 6 ? "var(--red)" : "var(--ink)") + '"><span>' + v + "</span></div>"; }).join("") + '</div><div class="qlbl">' + q.map(function (v, i) { return "<span>Quiz " + (i + 1) + "</span>"; }).join("") + "</div>"
+        : '<p class="small muted">No quizzes yet.</p>';
+      $("d-skills").innerHTML = name === "Youssef Ibrahim"
+        ? '<div class="lbl">Placement test by skill</div>' + [["Reading", 17], ["Listening", 14], ["Grammar", 15], ["Writing", 12], ["Oral", 13]].map(function (x) {
+            return '<div class="skill"><span>' + x[0] + '</span><div class="bar ' + (x[1] < 13 ? "red" : "") + '"><i style="width:' + x[1] * 5 + '%"></i></div><span class="num small">' + x[1] + " / 20</span></div>";
+          }).join("") + '<div style="height:10px"></div>' : "";
+      var hw = +d.hw;
+      $("d-hw").innerHTML = hw ? '<span class="pill warn">' + hw + " overdue</span> Last handed in on Sun 7 Dec." : '<span class="pill ok">Up to date</span> All homework handed in on time.';
+      var warn = [];
+      if (abs >= 3) warn.push(abs + " absences — the parent got an SMS after the third");
+      if (hw >= 2) warn.push(hw + " homework tasks overdue");
+      $("d-alert").classList.toggle("hidden", !warn.length);
+      $("d-alert-t").textContent = warn.join(" · ");
+      $("d-note").value = name === "Youssef Ibrahim" ? "Sehr motiviert. Writing is his weakest skill — give extra Perfekt practice." : "";
+      DFAopen("stu-drawer");
+    });
+  })();
+</script>
+</body>
+</html>

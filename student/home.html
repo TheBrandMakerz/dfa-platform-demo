@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home · DFA demo</title>
+<link rel="icon" href="../assets/img/dfa-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/dfa.css">
+<style>
+  .hero { display: flex; align-items: center; gap: 28px; padding: 26px 30px; }
+  .hero .lbl { color: var(--gold); text-transform: uppercase; letter-spacing: .08em; font-size: 12px; font-weight: 600; margin: 0 0 6px; }
+  .hero h2 { font-size: 26px; font-weight: 600; }
+  .hero .meta { display: flex; gap: 8px 22px; flex-wrap: wrap; margin-top: 10px; color: #d9d4c8; font-size: 13.5px; }
+  .hero .acts { margin-inline-start: auto; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+  .hero .when { font-size: 13px; color: #b8b2a5; }
+  .hero .when b { color: #fff; font-weight: 600; }
+  .mini { display: flex; gap: 18px; align-items: center; }
+  .mini h3 { font-size: 15px; }
+  .mini .big { font-size: 26px; font-weight: 600; line-height: 1.2; font-variant-numeric: tabular-nums; }
+  .dots { display: flex; gap: 5px; margin-top: 8px; }
+  .dots i { width: 14px; height: 14px; border-radius: 4px; background: var(--ink); }
+  .dots i.miss { background: var(--bad-bg); outline: 1.5px solid var(--bad); outline-offset: -1.5px; }
+  .dots i.next { background: var(--soft); outline: 1.5px dashed var(--line); outline-offset: -1.5px; }
+  .todo-ic { width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; flex: none; background: var(--soft); }
+  .todo-ic.red { background: var(--bad-bg); color: var(--red); }
+  .todo-ic.gold { background: var(--gold-bg); color: #6b5600; }
+  .rec { border-radius: 10px; overflow: hidden; border: 1px solid var(--line); background: #fff; text-decoration: none; display: block; }
+  .rec .thumb { background: var(--ink); aspect-ratio: 16 / 9; display: grid; place-items: center; color: #fff; position: relative; }
+  .rec .thumb .pl { width: 48px; height: 48px; border-radius: 50%; background: var(--gold); color: var(--ink); display: grid; place-items: center; position: relative; z-index: 1; }
+  .rec .thumb .dur { position: absolute; inset-inline-end: 10px; bottom: 8px; font-size: 11.5px; background: rgba(255,255,255,.14); padding: 1px 7px; border-radius: 4px; }
+  .rec .thumb .ln { position: absolute; inset-inline-start: 12px; top: 10px; font-size: 11.5px; color: var(--gold); font-weight: 600; letter-spacing: .04em; }
+  .rec .body { padding: 10px 12px 12px; }
+  .rec .body b { display: block; font-size: 13.5px; font-weight: 500; }
+  .rec:hover { border-color: var(--ink); }
+  .rec .watermark::after { font-size: 10.5px; letter-spacing: .04em; }
+  .wk { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  .wk > div { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+  .wk > div.today { border: 2px solid var(--gold); }
+  .wk small { display: block; color: var(--muted); font-size: 12px; }
+  .ann + .ann { border-top: 1px solid var(--line); padding-top: 12px; margin-top: 12px; }
+  .ann .row { gap: 8px; }
+</style>
+</head>
+<body data-app="student" data-page="home" data-root="../">
+<main id="content">
+
+  <div class="phead">
+    <div>
+      <div class="muted small">Wednesday 17 December 2026</div>
+      <h1>Guten Abend, Youssef</h1>
+    </div>
+    <div class="sp row" style="gap:8px">
+      <span class="pill ink">A2.1 · Lektion 9 of 16</span>
+      <span class="pill online">Group G-131 · Online</span>
+    </div>
+  </div>
+
+  <!-- Next class hero -->
+  <section class="card dark hero" aria-label="Next class">
+    <div>
+      <p class="lbl">Next class · Today</p>
+      <h2>A2.1 · <span class="de" lang="de">Lektion 9: Das Perfekt</span></h2>
+      <div class="meta">
+        <span>Today 19:00 – 22:00</span>
+        <span>Teacher Mona Hassan</span>
+        <span>Zoom room DFA-Online-3</span>
+        <span>Bring: Kursbuch p. 92 – 97</span>
+      </div>
+    </div>
+    <div class="acts">
+      <button class="btn gold lg" data-toast="Opening Zoom room DFA-Online-3 … your attendance is recorded automatically" data-toast-type="ok">Join live class</button>
+      <span class="when">Room opens at <b>18:50</b> · attendance is taken on join</span>
+    </div>
+  </section>
+
+  <!-- Three small cards -->
+  <section class="grid g3" aria-label="My level at a glance">
+    <div class="card mini">
+      <div class="ring" style="--p:56"><b class="num">9/16</b></div>
+      <div>
+        <h3>Level progress</h3>
+        <div class="small muted">A2.1 · 9 of 16 lessons</div>
+        <div class="small" style="margin-top:6px">End-of-level exam <b>Wed 14 Jan 2027</b></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="row" style="gap:8px"><h3 style="font-size:15px">Attendance</h3><span class="sp pill ok">Good</span></div>
+      <div class="big num" style="font-size:26px;font-weight:600;margin-top:4px">89% <span class="small muted" style="font-weight:400">8 of 9 classes</span></div>
+      <div class="dots" aria-label="Attendance by class"><i></i><i></i><i></i><i></i><i class="miss" title="Missed · Sun 30 Nov"></i><i></i><i></i><i></i><i></i><i class="next" title="Today"></i></div>
+      <div class="small muted" style="margin-top:6px">Missed Sun 30 Nov · recording watched</div>
+    </div>
+    <div class="card">
+      <div class="row" style="gap:8px"><h3 style="font-size:15px">Next instalment</h3><span class="sp pill warn">Due in 4 days</span></div>
+      <div class="num" style="font-size:26px;font-weight:600;margin-top:4px">EGP 1,200</div>
+      <div class="small muted">Instalment 2 of 3 · due Sun 21 Dec 2026</div>
+      <div class="row" style="margin-top:10px;gap:8px">
+        <a class="btn sm" href="payments.html">Pay now</a>
+        <a class="btn ghost sm" href="payments.html">See schedule</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid g-main">
+    <div class="stack">
+
+      <!-- To do -->
+      <div class="card">
+        <div class="card-h"><h3>To do</h3><span class="badge-num">3</span><span class="sp small muted">Updated 17:30</span></div>
+        <ul class="list-plain">
+          <li>
+            <span class="todo-ic red"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h4"/></svg></span>
+            <div>
+              <b class="de" lang="de">Quiz 4 · Perfekt mit haben/sein</b>
+              <div class="small muted">Open until Thu 18 Dec, 23:59 · 8 questions · 25 minutes · one attempt</div>
+            </div>
+            <span class="sp pill bad">Open now</span>
+            <a class="btn red sm" href="exam.html">Start</a>
+          </li>
+          <li>
+            <span class="todo-ic gold"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5 3.5-5 3.5z"/></svg></span>
+            <div>
+              <b>New recording: <span class="de" lang="de">Lektion 8 · Präteritum von sein und haben</span></b>
+              <div class="small muted">Uploaded by Mona Hassan · 2 h 48 min · available until end of level</div>
+            </div>
+            <span class="sp pill gold">New</span>
+            <a class="btn ghost sm" href="materials.html">Watch</a>
+          </li>
+          <li>
+            <span class="todo-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg></span>
+            <div>
+              <b>Homework: <span class="de" lang="de">Arbeitsbuch S. 88, Übung 3 – 6</span></b>
+              <div class="small muted">For Sunday 21 Dec · upload a photo or type your answers</div>
+            </div>
+            <span class="sp pill plain">Due Sun</span>
+            <button class="btn ghost sm" data-open="hw-modal">Hand in</button>
+          </li>
+          <li>
+            <span class="todo-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 12l3 3 5-6"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div>
+              <b class="muted">Quiz 3 · Präteritum sein/haben</b>
+              <div class="small muted">Done Sun 14 Dec · 16 / 20 auto-graded · writing with your teacher</div>
+            </div>
+            <span class="sp pill ok">Done</span>
+            <a class="btn ghost sm" href="results.html">Results</a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Recordings -->
+      <div class="card">
+        <div class="card-h">
+          <h3>Latest recordings</h3>
+          <span class="pill plain">Protected · watermarked with your name</span>
+          <a class="sp btn ghost sm" href="materials.html">All recordings</a>
+        </div>
+        <div class="grid g3">
+          <a class="rec" href="materials.html">
+            <div class="thumb watermark" data-wm="Youssef Ibrahim · 010 2345 6781">
+              <span class="ln">LEKTION 8</span>
+              <span class="pl"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span>
+              <span class="dur num">2:48:12</span>
+            </div>
+            <div class="body"><b class="de" lang="de">Präteritum von sein und haben</b><span class="small muted">Sun 14 Dec · not watched yet</span></div>
+          </a>
+          <a class="rec" href="materials.html">
+            <div class="thumb watermark" data-wm="Youssef Ibrahim · 010 2345 6781">
+              <span class="ln">LEKTION 7</span>
+              <span class="pl"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span>
+              <span class="dur num">2:55:40</span>
+            </div>
+            <div class="body"><b class="de" lang="de">Kleidung: Komparativ und Superlativ</b><span class="small muted">Wed 10 Dec · watched 62%</span></div>
+          </a>
+          <a class="rec" href="materials.html">
+            <div class="thumb watermark" data-wm="Youssef Ibrahim · 010 2345 6781">
+              <span class="ln">LEKTION 6</span>
+              <span class="pl"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span>
+              <span class="dur num">2:51:05</span>
+            </div>
+            <div class="body"><b class="de" lang="de">Einkaufen: Adjektive nach ein/kein</b><span class="small muted">Sun 7 Dec · watched</span></div>
+          </a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-h"><h3>Coming up</h3><span class="sp small muted">Next 7 days</span></div>
+        <div class="wk">
+          <div class="today"><small>Today · Wed 17 Dec</small><b class="de" lang="de">Lektion 9</b><div class="small">19:00 · Zoom</div></div>
+          <div><small>Thu 18 Dec</small><b>Quiz 4 closes</b><div class="small">23:59 · one attempt</div></div>
+          <div><small>Sun 21 Dec</small><b class="de" lang="de">Lektion 10</b><div class="small">Homework due · instalment 2</div></div>
+          <div><small>Wed 24 Dec</small><b class="de" lang="de">Lektion 11</b><div class="small">19:00 · Zoom</div></div>
+        </div>
+      </div>
+    </div>
+
+    <aside class="stack" aria-label="Announcements and group">
+      <div class="card">
+        <div class="card-h"><h3>Announcements</h3><span class="sp pill gold">2 new</span></div>
+        <div class="ann">
+          <div class="row"><span class="avatar red">MH</span><div><b>Mona Hassan</b><div class="small muted">Teacher · today 14:10</div></div><span class="sp pill gold">New</span></div>
+          <p style="margin-top:8px">Heute üben wir das Perfekt. Please revise the Partizip II list from Lektion 8 before class. Quiz 4 is open until tomorrow night.</p>
+        </div>
+        <div class="ann">
+          <div class="row"><span class="avatar ink">DFA</span><div><b>DFA Online</b><div class="small muted">Academy · yesterday</div></div><span class="sp pill gold">New</span></div>
+          <p style="margin-top:8px">Winter break: no classes from 1 to 3 January 2027. Your group G-131 continues on Sunday 4 January. The end-of-level exam stays on 14 January.</p>
+        </div>
+        <div class="ann">
+          <div class="row"><span class="avatar">DFA</span><div><b>Exams office</b><div class="small muted">Academy · 9 Dec</div></div></div>
+          <p style="margin-top:8px">Goethe-Zertifikat A2 registration for March 2027 opens on 5 January. Ask reception about the Prüfungsvorbereitung course.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-h"><h3>My group</h3><span class="sp pill online">Online</span></div>
+        <dl class="dl">
+          <dt>Group</dt><dd>G-131 · A2.1</dd>
+          <dt>Teacher</dt><dd>Mona Hassan</dd>
+          <dt>Days</dt><dd>Sun / Wed · 19:00 – 22:00</dd>
+          <dt>Zoom room</dt><dd>DFA-Online-3</dd>
+          <dt>Classmates</dt><dd>12 students</dd>
+          <dt>Level dates</dt><dd>19 Nov 2026 – 14 Jan 2027</dd>
+        </dl>
+        <div class="divider"></div>
+        <div class="row" style="gap:8px">
+          <a class="btn ghost sm" href="requests.html">Change group</a>
+          <button class="btn ghost sm" data-toast="Message sent to Mona Hassan's inbox">Message teacher</button>
+        </div>
+      </div>
+    </aside>
+  </section>
+
+</main>
+
+<!-- Homework modal -->
+<div class="overlay" id="hw-modal" role="dialog" aria-modal="true" aria-labelledby="hw-title">
+  <div class="modal">
+    <div class="modal-h"><h3 id="hw-title">Hand in homework</h3><button class="x" data-close aria-label="Close">×</button></div>
+    <div class="modal-b">
+      <p class="small muted" style="margin-bottom:12px"><span class="de" lang="de">Arbeitsbuch S. 88, Übung 3 – 6</span> · for Sunday 21 Dec · Mona Hassan</p>
+      <label class="field"><span>Your answers</span><textarea class="input" lang="de">Übung 3: a) bin … gefahren  b) habe … gekauft  c) ist … gekommen</textarea></label>
+      <div class="alert info"><div><b>Or attach a photo</b> of your Arbeitsbuch page (JPG or PDF, max 10 MB).</div></div>
+    </div>
+    <div class="modal-f">
+      <button class="btn ghost" data-close>Cancel</button>
+      <button class="btn" data-toast="Homework handed in · Mona Hassan will see it in her grading list" data-toast-type="ok" data-close-after>Hand in</button>
+    </div>
+  </div>
+</div>
+
+<script src="../assets/js/app.js"></script>
+</body>
+</html>

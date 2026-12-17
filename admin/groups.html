@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Groups · DFA demo</title>
+<link rel="icon" href="../assets/img/dfa-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/dfa.css">
+<style>
+  #t-groups tbody tr { cursor: pointer; }
+  .seats { display: flex; align-items: center; gap: 8px; }
+  .seats .bar { width: 70px; }
+</style>
+</head>
+<body data-app="admin" data-page="groups" data-root="../" data-title="Groups" data-crumbs="Teaching · 64 groups this term">
+
+<template id="top-actions">
+  <button class="btn ghost sm" data-toast="Group list exported to Excel (64 rows)">Export</button>
+  <a class="btn red sm" href="scheduling.html">+ New group</a>
+</template>
+
+<main id="content">
+
+  <section class="grid g4" aria-label="Group figures">
+    <div class="kpi"><small>Running groups</small><b>52</b><span class="delta">Giza 21 · Nasr City 13 · Heliopolis 9 · Online 9</span></div>
+    <div class="kpi"><small>Starting in the next 14 days</small><b>7</b><span class="delta">2 still need students</span></div>
+    <div class="kpi"><small>Average fill rate</small><b>84%</b><span class="delta up">▲ 3 pts vs last term</span></div>
+    <div class="kpi danger"><small>Scheduling conflicts</small><b>1</b><span class="delta down">G-125 · teacher double-booked</span></div>
+  </section>
+
+  <section class="card flush">
+    <div class="toolbar" style="padding:16px 18px 0">
+      <div class="seg" id="f-status" role="tablist" aria-label="Status">
+        <button class="on" data-s="">All</button>
+        <button data-s="soon">Starting soon</button>
+        <button data-s="run">Running</button>
+        <button data-s="done">Finished</button>
+      </div>
+      <div class="search"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input placeholder="Search group, teacher, room" data-filter="t-groups" aria-label="Search groups"></div>
+      <div class="sp row" style="gap:8px">
+        <select class="input sm" id="f-branch" aria-label="Branch" style="width:150px"><option value="">All branches</option><option>Giza</option><option>Nasr City</option><option>Heliopolis</option><option>Online</option></select>
+        <select class="input sm" id="f-level" aria-label="Level" style="width:150px"><option value="">All levels</option><option>A1</option><option>A2</option><option>B1</option><option>B2</option><option>C1</option><option value="K">Konversation</option></select>
+      </div>
+    </div>
+    <div class="tbl-wrap">
+      <table class="tbl" id="t-groups">
+        <thead><tr><th>Group</th><th>Level</th><th>Branch · room</th><th>Days · time</th><th>Teacher</th><th>Seats</th><th>Progress</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr data-href="group.html" data-s="run" data-b="Giza" data-l="A2"><td><a href="group.html"><b>G-121</b></a><div class="small muted">15 Nov – 10 Jan</div></td><td>A2.1</td><td class="wrap" style="min-width:120px">Giza · Bremen</td><td>Sat / Tue · 10:00 – 13:00</td><td>Mona Hassan</td><td><div class="seats"><div class="bar"><i style="width:75%"></i></div><span class="num">9 / 12</span></div></td><td><div class="seats"><div class="bar gold"><i style="width:56%"></i></div><span class="num">9 of 16</span></div></td><td><span class="pill ok">Running</span></td></tr>
+          <tr data-href="group.html" data-s="run" data-b="Online" data-l="A2"><td><a href="group.html"><b>G-131</b></a><div class="small muted">19 Nov – 11 Jan</div></td><td>A2.1</td><td class="wrap" style="min-width:120px"><span class="pill online">Online</span> DFA-Online-3</td><td>Sun / Wed · 19:00 – 22:00</td><td>Mona Hassan</td><td><div class="seats"><div class="bar"><i style="width:79%"></i></div><span class="num">11 / 14</span></div></td><td><div class="seats"><div class="bar gold"><i style="width:50%"></i></div><span class="num">8 of 16</span></div></td><td><span class="pill gold">Class today 19:00</span></td></tr>
+          <tr data-href="group.html" data-s="run" data-b="Giza" data-l="A1"><td><a href="group.html"><b>G-118</b></a><div class="small muted">30 Nov – 25 Jan</div></td><td>A1.1</td><td class="wrap" style="min-width:120px">Giza · Kassel</td><td>Sun / Wed · 10:00 – 13:00</td><td>Mona Hassan</td><td><div class="seats"><div class="bar"><i style="width:86%"></i></div><span class="num">12 / 14</span></div></td><td><div class="seats"><div class="bar gold"><i style="width:31%"></i></div><span class="num">5 of 16</span></div></td><td><span class="pill ok">Running</span></td></tr>
+          <tr data-href="group.html" data-s="run" data-b="Giza" data-l="B1"><td><a href="group.html"><b>G-122</b></a><div class="small muted">3 Nov – 1 Jan</div></td><td>B1.2</td><td class="wrap" style="min-width:120px">Giza · Kassel</td><td>Mon / Thu · 17:00 – 20:00</td><td>Mona Hassan</td><td><div class="seats"><div class="bar"><i style="width:93%"></i></div><span class="num">13 / 14</span></div></td><td><div class="seats"><div class="bar gold"><i style="width:75%"></i></div><span class="num">12 of 16</span></div></td><td><span class="pill ok">Running</span></td></tr>
+          <tr data-href="group.html" data-s="run" data-b="Giza" data-l="A2"><td><a href="group.html"><b>G-112</b></a><div class="small muted">13 Oct – 11 Dec</div></td><td>A2.1</td><td class="wrap" style="min-width:120px">Giza · Bremen</td><td>Mon / Thu · 17:00 – 20:00</td><td>Ahmed Nabil</td><td><div class="seats"><div class="bar"><i style="width:92%"></i></div><span class="num">11 / 12</span></div></td><td><div class="seats"><div class="bar ok"><i style="width:100%"></i></div><span class="num">16 of 16</span></div></td><td><span class="pill gold">Exam today 17:00</span></td></tr>
+          <tr data-href="group.html" data-s="run" data-b="Giza" data-l="A2"><td><a href="group.html"><b>G-114</b></a><div class="small muted">23 Nov – 18 Jan</div></td><td>A2.2</td><td class="wrap" style="min-width:120px">Giza · Bremen</td><td>Sun / Wed · 13:30 – 16:30</td><td>Ahmed Nabil</td><td><div class="seats"><div class="bar"><i style="width:92%"></i></div><span class="num">11 / 12</span></div></td><td><div class="seats"><div class="bar gold"><i style="width:44%"></i></div><span class="num">7 of 16</span></div></td><td><span class="pill ok">Running</span></td></tr>
+          <tr data-href="group.html" data-s="run" data-b="Giza" data-l="B1"><td><a href="group.html"><b>G-109</b></a><div class="small muted">9 Nov – 4 Jan</div></td><td>B1.1</td><td class="wrap" style="min-width:120px">Giza · Kassel</td><td>Sun / Wed · 17:00 – 20:00</td><td>Karim Fawzy</td><td><div class="seats"><div class="bar"><i style="width:93%"></i></div><span class="num">13 / 14</span></div></td><td><div class="seats"><div class="bar gold"><i style="width:69%"></i></div><span class="num">11 of 16</span></div></td><td><span class="pill ok">Running</span></td></tr>
+          <tr data-href="group.html" data-s="run" data-b="Giza" data-l="B2"><td><a href="group.html"><b>G-102</b></a><div class="small muted">29 Oct – 24 Dec</div></td><td>B2.1</td><td class="wrap" style="min-width:120px">Giza · Leipzig</td><td>Sun / Wed · 13:30 – 16:30</td><td>Hany Gamal</td><td><div class="seats"><div class="bar"><i style="width:70%"></i></div><span class="num">7 / 10</span></div></td><td><div class="seats"><div class="bar gold"><i style="width:88%"></i></div><span class="num">14 of 16</span></div></td><td><span class="pill ok">Running</span></td></tr>
+          <tr data-href="group.html" data-s="run" data-b="Giza" data-l="A1"><td><a href="group.html"><b>G-117</b></a><div class="small muted">26 Nov – 21 Jan</div></td><td>A1.2</td><td class="wrap" style="min-width:120px">Giza · Bremen</td><td>Sat / Wed · 17:00 – 20:00</td><td>Sara Mostafa</td><td><div class="seats"><div class="bar"><i style="width:83%"></i></div><span class="num">10 / 12</span></div></td><td><div class="seats"><div class="bar gold"><i style="width:38%"></i></div><span class="num">6 of 16</span></div></td><td><span class="pill ok">Running</span></td></tr>
+          <tr data-href="group.html" data-s="run" data-b="Giza" data-l="C1"><td><a href="group.html"><b>G-099</b></a><div class="small muted">20 Nov – 15 Jan</div></td><td>C1.1</td><td class="wrap" style="min-width:120px">Giza · Leipzig</td><td>Mon / Thu · 10:00 – 13:00</td><td>Hany Gamal</td><td><div class="seats"><div class="bar"><i style="width:80%"></i></div><span class="num">8 / 10</span></div></td><td><div class="seats"><div class="bar gold"><i style="width:50%"></i></div><span class="num">8 of 16</span></div></td><td><span class="pill ok">Running</span></td></tr>
+          <tr data-href="group.html" data-s="run" data-b="Nasr City" data-l="A1"><td><a href="group.html"><b>G-115</b></a><div class="small muted">12 Nov – 7 Jan</div></td><td>A1.2</td><td class="wrap" style="min-width:120px">Nasr City · Köln</td><td>Sun / Wed · 10:00 – 13:00</td><td>Omar Tarek</td><td><div class="seats"><div class="bar"><i style="width:83%"></i></div><span class="num">10 / 12</span></div></td><td><div class="seats"><div class="bar gold"><i style="width:63%"></i></div><span class="num">10 of 16</span></div></td><td><span class="pill ok">Running</span></td></tr>
+          <tr data-href="group.html" data-s="run" data-b="Heliopolis" data-l="B1"><td><a href="group.html"><b>G-103</b></a><div class="small muted">1 Nov – 27 Dec</div></td><td>B1.1</td><td class="wrap" style="min-width:120px">Heliopolis · Frankfurt</td><td>Sat / Tue · 17:00 – 20:00</td><td>Dina Ashraf</td><td><div class="seats"><div class="bar"><i style="width:75%"></i></div><span class="num">9 / 12</span></div></td><td><div class="seats"><div class="bar gold"><i style="width:81%"></i></div><span class="num">13 of 16</span></div></td><td><span class="pill ok">Running</span></td></tr>
+          <tr data-href="group.html" data-s="run" data-b="Online" data-l="A1"><td><a href="group.html"><b>G-110</b></a><div class="small muted">16 Oct – 15 Dec</div></td><td>A1.2</td><td class="wrap" style="min-width:120px"><span class="pill online">Online</span> DFA-Online-1</td><td>Mon / Thu · 10:00 – 13:00</td><td>Sara Mostafa</td><td><div class="seats"><div class="bar"><i style="width:71%"></i></div><span class="num">10 / 14</span></div></td><td><div class="seats"><div class="bar ok"><i style="width:100%"></i></div><span class="num">16 of 16</span></div></td><td><span class="pill gold">Exam Thu 10:00</span></td></tr>
+          <tr data-href="group.html" data-s="soon" data-b="Giza" data-l="A1"><td><a href="group.html"><b>G-125</b></a><div class="small muted">20 Dec – 14 Feb</div></td><td>A1.1</td><td class="wrap" style="min-width:120px">Giza · Leipzig</td><td>Sat / Tue · 17:00 – 20:00</td><td>Sara Mostafa</td><td><div class="seats"><div class="bar red"><i style="width:67%"></i></div><span class="num">8 / 12</span></div></td><td class="muted small">Starts Sat 20 Dec</td><td><span class="pill bad">⚠ Teacher conflict</span></td></tr>
+          <tr data-href="group.html" data-s="soon" data-b="Online" data-l="B1"><td><a href="group.html"><b>G-126</b></a><div class="small muted">21 Dec – 15 Feb</div></td><td>B1.1</td><td class="wrap" style="min-width:120px"><span class="pill online">Online</span> DFA-Online-2</td><td>Sun / Wed · 10:00 – 13:00</td><td>Karim Fawzy</td><td><div class="seats"><div class="bar"><i style="width:79%"></i></div><span class="num">11 / 14</span></div></td><td class="muted small">Starts Sun 21 Dec</td><td><span class="pill ok">Ready</span></td></tr>
+          <tr data-href="group.html" data-s="soon" data-b="Giza" data-l="A2"><td><a href="group.html"><b>G-127</b></a><div class="small muted">22 Dec – 16 Feb</div></td><td>A2.1</td><td class="wrap" style="min-width:120px">Giza · Bremen</td><td>Mon / Thu · 13:30 – 16:30</td><td>Ahmed Nabil</td><td><div class="seats"><div class="bar ok"><i style="width:100%"></i></div><span class="num">12 / 12</span></div></td><td class="muted small">Starts Mon 22 Dec</td><td><span class="pill ok">Full</span></td></tr>
+          <tr data-href="group.html" data-s="soon" data-b="Nasr City" data-l="K"><td><a href="group.html"><b>G-120</b></a><div class="small muted">20 Dec – 4 Apr</div></td><td>Konversation</td><td class="wrap" style="min-width:120px">Nasr City · München</td><td>Sat · 12:00 – 15:00</td><td>Laila Samir</td><td><div class="seats"><div class="bar"><i style="width:80%"></i></div><span class="num">8 / 10</span></div></td><td class="muted small">Starts Sat 20 Dec</td><td><span class="pill ok">Ready</span></td></tr>
+          <tr data-href="group.html" data-s="soon" data-b="Giza" data-l="A2"><td><a href="group.html"><b>G-130</b></a><div class="small muted">3 Jan – 28 Feb</div></td><td>A2.1</td><td class="wrap" style="min-width:120px">Giza · Leipzig</td><td>Sat / Tue · 13:30 – 16:30</td><td>Ahmed Nabil</td><td><div class="seats"><div class="bar red"><i style="width:60%"></i></div><span class="num">6 / 10</span></div></td><td class="muted small">Starts Sat 3 Jan</td><td><span class="pill warn">Needs 2 more</span></td></tr>
+          <tr data-href="scheduling.html" data-s="soon" data-b="Giza" data-l="B1"><td><a href="scheduling.html"><b>G-128</b></a><div class="small muted">No dates yet</div></td><td>B1.1</td><td class="wrap" style="min-width:120px">Giza · not set</td><td class="muted">Not set</td><td class="muted">Not set</td><td><div class="seats"><div class="bar"><i style="width:0%"></i></div><span class="num">0 / 14</span></div></td><td class="muted small">Draft</td><td><span class="pill plain">Draft</span></td></tr>
+          <tr data-href="group.html" data-s="done" data-b="Heliopolis" data-l="B1"><td><a href="group.html"><b>G-097</b></a><div class="small muted">28 Sep – 23 Nov</div></td><td>B1.2</td><td class="wrap" style="min-width:120px">Heliopolis · Berlin</td><td>Sun / Wed · 17:00 – 20:00</td><td>Dina Ashraf</td><td><div class="seats"><div class="bar"><i style="width:83%"></i></div><span class="num">10 / 12</span></div></td><td><div class="seats"><div class="bar ok"><i style="width:100%"></i></div><span class="num">16 of 16</span></div></td><td><span class="pill plain">Finished</span></td></tr>
+          <tr data-href="group.html" data-s="done" data-b="Giza" data-l="A1"><td><a href="group.html"><b>G-106</b></a><div class="small muted">4 Oct – 29 Nov</div></td><td>A1.1</td><td class="wrap" style="min-width:120px">Giza · Kassel</td><td>Sat / Tue · 10:00 – 13:00</td><td>Sara Mostafa</td><td><div class="seats"><div class="bar"><i style="width:100%"></i></div><span class="num">14 / 14</span></div></td><td><div class="seats"><div class="bar ok"><i style="width:100%"></i></div><span class="num">16 of 16</span></div></td><td><span class="pill plain">Finished</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card-f"><span class="small muted" id="shown">Showing 21 of 64 groups</span><span class="sp small muted">Click a group to open sessions, students, attendance and exams</span></div>
+  </section>
+
+  <section class="grid g3">
+    <div class="card">
+      <div class="card-h"><h3>Needs action</h3></div>
+      <div class="alert bad" style="margin-bottom:10px"><span>⚠</span><div><b>G-125:</b> Sara Mostafa also teaches G-117 on Saturday 17:00. <a href="scheduling.html">Fix in Scheduling</a></div></div>
+      <div class="alert warn" style="margin-bottom:10px"><span>⚠</span><div><b>G-128</b> has no dates or teacher: exams and attendance can't be created until it is scheduled.</div></div>
+      <div class="alert warn"><span>⚠</span><div><b>G-130</b> needs 2 more students by Sat 27 Dec to start on time.</div></div>
+    </div>
+    <div class="card">
+      <div class="card-h"><h3>Fill rate by level</h3><span class="sp small muted">Running groups</span></div>
+      <div class="stack">
+        <div><div class="row small"><span>A1</span><b class="sp num">86%</b></div><div class="bar"><i style="width:86%"></i></div></div>
+        <div><div class="row small"><span>A2</span><b class="sp num">89%</b></div><div class="bar"><i style="width:89%"></i></div></div>
+        <div><div class="row small"><span>B1</span><b class="sp num">84%</b></div><div class="bar"><i style="width:84%"></i></div></div>
+        <div><div class="row small"><span>B2 / C1</span><b class="sp num">74%</b></div><div class="bar gold"><i style="width:74%"></i></div></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-h"><h3>Waiting lists</h3><span class="sp small muted">Giza</span></div>
+      <ul class="list-plain">
+        <li>B1.1 · mornings<b class="sp num">14</b><a class="btn ghost sm" href="scheduling.html">Open group</a></li>
+        <li>A2.1 · mornings<b class="sp num">3</b><span class="btn ghost sm is-disabled" aria-disabled="true">Too few</span></li>
+        <li>Prüfungsvorbereitung B2<b class="sp num">7</b><a class="btn ghost sm" href="scheduling.html">Open group</a></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<script src="../assets/js/app.js"></script>
+<script>
+(function () {
+  var tbl = document.getElementById("t-groups"), st = "";
+  var fb = document.getElementById("f-branch"), fl = document.getElementById("f-level");
+  function apply() {
+    var n = 0;
+    tbl.querySelectorAll("tbody tr").forEach(function (r) {
+      var ok = (!st || r.dataset.s === st) && (!fb.value || r.dataset.b === fb.value) && (!fl.value || r.dataset.l === fl.value);
+      r.hidden = !ok; if (ok) n++;
+    });
+    document.getElementById("shown").textContent = "Showing " + n + " groups";
+  }
+  document.getElementById("f-status").addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    this.querySelectorAll("button").forEach(function (x) { x.classList.toggle("on", x === b); });
+    st = b.dataset.s; apply();
+  });
+  fb.addEventListener("change", apply); fl.addEventListener("change", apply);
+  tbl.addEventListener("click", function (e) {
+    if (e.target.closest("a")) return;
+    var r = e.target.closest("tbody tr[data-href]"); if (r) location.href = r.dataset.href;
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A2.1 · G-131 · DFA demo</title>
+<link rel="icon" href="../assets/img/dfa-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/dfa.css">
+<style>
+  .att th, .att td { padding: 8px 6px; text-align: center; }
+  .att th:first-child, .att td:first-child { text-align: start; padding-inline-start: 16px; position: sticky; left: 0; background: #fff; z-index: 1; }
+  .att th:first-child { background: var(--soft); }
+  .att th small { display: block; font-size: 10.5px; font-weight: 400; }
+  .att input { width: 16px; height: 16px; accent-color: var(--ink); }
+  .att .today { background: var(--gold-bg) !important; }
+  .att .fut { opacity: .45; }
+  .gr input.g { width: 72px; text-align: center; }
+  .gr tr.changed td { background: #fffbea; }
+  .fbt select { width: 64px; }
+  .fbt td, .fbt th { padding: 8px 10px; }
+  .drop { border: 1.5px dashed var(--line); border-radius: 10px; padding: 22px; text-align: center; background: #fcfbf8; }
+  .hist li { font-size: 13px; }
+  .mat th, .mat td { padding: 10px 10px; }
+</style>
+</head>
+<body data-app="teacher" data-page="classes" data-root="../" data-title="A2.1 · G-131">
+
+<main id="content">
+
+  <div class="phead">
+    <div>
+      <a class="small muted" href="classes.html" style="text-decoration:none">← My classes</a>
+      <h1>A2.1 · G-131</h1>
+      <div class="row small muted" style="gap:10px;margin-top:4px">
+        <span class="pill online">Online</span><span>Zoom · DFA-Online-3</span><span>·</span><span>Sun / Wed 19:00 – 22:00</span><span>·</span><span>11 / 14 students</span><span>·</span><span>19 Nov 2026 – 11 Jan 2027</span>
+      </div>
+    </div>
+    <div class="sp row">
+      <button class="btn ghost" data-toast="Message sent to all 11 students of G-131 (app and SMS)">Message the group</button>
+      <a class="btn red" href="classes.html">Start online class</a>
+    </div>
+  </div>
+
+  <section class="grid g4" aria-label="Group figures">
+    <div class="kpi"><small>Lessons done</small><b>8 / 16</b><div class="bar thin" style="margin-top:8px"><i style="width:50%"></i></div></div>
+    <div class="kpi"><small>Attendance</small><b>90%</b><span class="delta">89 of 99 places filled</span></div>
+    <div class="kpi"><small>Average grade so far</small><b>79 / 100</b><span class="delta up">▲ 4 since Lektion 6</span></div>
+    <div class="kpi danger"><small>Needs attention</small><b>3</b><span class="delta down">Rana Magdy, Kareem Ashraf, Ahmed Samy</span></div>
+  </section>
+
+  <section class="card">
+    <div class="tabs" data-tabs role="tablist">
+      <button class="on" data-tab="t-students">Students</button>
+      <button data-tab="t-att">Attendance</button>
+      <button data-tab="t-grades">Grades sheet</button>
+      <button data-tab="t-fb">Feedback</button>
+      <button data-tab="t-mat">Materials</button>
+    </div>
+
+    <!-- Students -->
+    <div data-pane="t-students">
+      <div class="toolbar">
+        <label class="search"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" style="color:var(--muted)"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input placeholder="Search students" data-filter="stu-tbl" aria-label="Search students"></label>
+        <span class="small muted">One record per student: attendance, grades and payments come from the same account.</span>
+        <button class="sp btn ghost sm" data-toast="Group list exported (PDF)">Export list</button>
+      </div>
+      <div class="tbl-wrap">
+        <table class="tbl" id="stu-tbl">
+          <thead><tr><th>Student</th><th>Attendance</th><th>Quiz average</th><th>Homework</th><th>Payment</th><th>Flags</th></tr></thead>
+          <tbody>
+<tr><td><div class="person"><span class="avatar gold">YI</span><div><a href="students.html">Youssef Ibrahim</a><div class="small muted num">010 2345 6781</div></div></div></td><td class="num">8 / 9</td><td class="num">84%</td><td class="num">8 / 8</td><td><span class="pill warn">Instalment due 21 Dec</span></td><td><span class="muted small">None</span></td></tr>
+<tr><td><div class="person"><span class="avatar ">MA</span><div><a href="students.html">Mariam Adel</a><div class="small muted num">011 4820 1937</div></div></div></td><td class="num">9 / 9</td><td class="num">93%</td><td class="num">8 / 8</td><td><span class="pill ok">Paid in full</span></td><td><span class="muted small">None</span></td></tr>
+<tr><td><div class="person"><span class="avatar ">OK</span><div><a href="students.html">Omar Khaled</a><div class="small muted num">012 7731 0482</div></div></div></td><td class="num">8 / 9</td><td class="num">72%</td><td class="num">7 / 8</td><td><span class="pill ok">Paid in full</span></td><td><span class="muted small">None</span></td></tr>
+<tr><td><div class="person"><span class="avatar ink">NS</span><div><a href="students.html">Nada Sherif</a><div class="small muted num">010 9914 2276</div></div></div></td><td class="num">9 / 9</td><td class="num">90%</td><td class="num">8 / 8</td><td><span class="pill ok">Paid in full</span></td><td><span class="muted small">None</span></td></tr>
+<tr><td><div class="person"><span class="avatar ">AS</span><div><a href="students.html">Ahmed Samy</a><div class="small muted num">015 3308 6612</div></div></div></td><td class="num">7 / 9</td><td class="num">64%</td><td class="num">5 / 8</td><td><span class="pill warn">Instalment due 21 Dec</span></td><td><span class="pill warn">Homework overdue</span></td></tr>
+<tr><td><div class="person"><span class="avatar ">SH</span><div><a href="students.html">Salma Hany</a><div class="small muted num">011 2067 5531</div></div></div></td><td class="num">9 / 9</td><td class="num">81%</td><td class="num">8 / 8</td><td><span class="pill ok">Paid in full</span></td><td><span class="muted small">None</span></td></tr>
+<tr><td><div class="person"><span class="avatar red">MR</span><div><a href="students.html">Mostafa Reda</a><div class="small muted num">010 6648 2290</div></div></div></td><td class="num">8 / 9</td><td class="num">70%</td><td class="num">6 / 8</td><td><span class="pill ok">Paid in full</span></td><td><span class="muted small">None</span></td></tr>
+<tr><td><div class="person"><span class="avatar ">HW</span><div><a href="students.html">Habiba Wael</a><div class="small muted num">012 5519 8804</div></div></div></td><td class="num">9 / 9</td><td class="num">95%</td><td class="num">8 / 8</td><td><span class="pill ok">Paid in full</span></td><td><span class="muted small">None</span></td></tr>
+<tr><td><div class="person"><span class="avatar gold">FE</span><div><a href="students.html">Farah Essam</a><div class="small muted num">010 3302 7719</div></div></div></td><td class="num">9 / 9</td><td class="num">80%</td><td class="num">8 / 8</td><td><span class="pill ok">Paid in full</span></td><td><span class="muted small">None</span></td></tr>
+<tr><td><div class="person"><span class="avatar ">KA</span><div><a href="students.html">Kareem Ashraf</a><div class="small muted num">012 9046 1183</div></div></div></td><td class="num">8 / 9</td><td class="num">66%</td><td class="num">4 / 8</td><td><span class="pill warn">Instalment due 24 Dec</span></td><td><span class="pill warn">Homework overdue</span></td></tr>
+<tr><td><div class="person"><span class="avatar ">RM</span><div><a href="students.html">Rana Magdy</a><div class="small muted num">015 7721 3368</div></div></div></td><td class="num">5 / 9</td><td class="num">52%</td><td class="num">3 / 8</td><td><span class="pill bad">Overdue 12 days</span></td><td><span class="pill bad">4 absences</span> <span class="pill warn">Homework overdue</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Attendance -->
+    <div data-pane="t-att" class="hidden">
+      <div class="toolbar">
+        <span class="pill gold">Session 9 · today</span>
+        <span class="small muted">Tick or untick any box. Past sessions can be corrected; every change is logged.</span>
+        <div class="sp row" style="gap:8px">
+          <button class="btn ghost sm" data-toast="Attendance exported to Excel">Export</button>
+          <button class="btn sm" id="att-save">Save attendance</button>
+        </div>
+      </div>
+      <div class="tbl-wrap">
+        <table class="tbl att" id="att-tbl">
+          <thead><tr><th>Student</th><th class="ses"><span class="num">1</span><small>19 Nov</small></th><th class="ses"><span class="num">2</span><small>23 Nov</small></th><th class="ses"><span class="num">3</span><small>26 Nov</small></th><th class="ses"><span class="num">4</span><small>30 Nov</small></th><th class="ses"><span class="num">5</span><small>3 Dec</small></th><th class="ses"><span class="num">6</span><small>7 Dec</small></th><th class="ses"><span class="num">7</span><small>10 Dec</small></th><th class="ses"><span class="num">8</span><small>14 Dec</small></th><th class="ses today"><span class="num">9</span><small>17 Dec</small></th><th class="ses fut"><span class="num">10</span><small>21 Dec</small></th><th class="ses fut"><span class="num">11</span><small>24 Dec</small></th><th class="ses fut"><span class="num">12</span><small>28 Dec</small></th><th class="ses fut"><span class="num">13</span><small>31 Dec</small></th><th class="ses fut"><span class="num">14</span><small>4 Jan</small></th><th class="ses fut"><span class="num">15</span><small>7 Jan</small></th><th class="ses fut"><span class="num">16</span><small>11 Jan</small></th><th class="r">Present</th></tr></thead>
+          <tbody>
+<tr><td>Youssef Ibrahim</td><td><input type="checkbox" checked aria-label="Youssef Ibrahim session 1"></td><td><input type="checkbox" checked aria-label="Youssef Ibrahim session 2"></td><td><input type="checkbox" checked aria-label="Youssef Ibrahim session 3"></td><td><input type="checkbox" aria-label="Youssef Ibrahim session 4"></td><td><input type="checkbox" checked aria-label="Youssef Ibrahim session 5"></td><td><input type="checkbox" checked aria-label="Youssef Ibrahim session 6"></td><td><input type="checkbox" checked aria-label="Youssef Ibrahim session 7"></td><td><input type="checkbox" checked aria-label="Youssef Ibrahim session 8"></td><td class="today"><input type="checkbox" checked aria-label="Youssef Ibrahim session 9"></td><td class="fut"><input type="checkbox" disabled aria-label="Youssef Ibrahim session 10"></td><td class="fut"><input type="checkbox" disabled aria-label="Youssef Ibrahim session 11"></td><td class="fut"><input type="checkbox" disabled aria-label="Youssef Ibrahim session 12"></td><td class="fut"><input type="checkbox" disabled aria-label="Youssef Ibrahim session 13"></td><td class="fut"><input type="checkbox" disabled aria-label="Youssef Ibrahim session 14"></td><td class="fut"><input type="checkbox" disabled aria-label="Youssef Ibrahim session 15"></td><td class="fut"><input type="checkbox" disabled aria-label="Youssef Ibrahim session 16"></td><td class="r num att-n">8 / 9</td></tr>
+<tr><td>Mariam Adel</td><td><input type="checkbox" checked aria-label="Mariam Adel session 1"></td><td><input type="checkbox" checked aria-label="Mariam Adel session 2"></td><td><input type="checkbox" checked aria-label="Mariam Adel session 3"></td><td><input type="checkbox" checked aria-label="Mariam Adel session 4"></td><td><input type="checkbox" checked aria-label="Mariam Adel session 5"></td><td><input type="checkbox" checked aria-label="Mariam Adel session 6"></td><td><input type="checkbox" checked aria-label="Mariam Adel session 7"></td><td><input type="checkbox" checked aria-label="Mariam Adel session 8"></td><td class="today"><input type="checkbox" checked aria-label="Mariam Adel session 9"></td><td class="fut"><input type="checkbox" disabled aria-label="Mariam Adel session 10"></td><td class="fut"><input type="checkbox" disabled aria-label="Mariam Adel session 11"></td><td class="fut"><input type="checkbox" disabled aria-label="Mariam Adel session 12"></td><td class="fut"><input type="checkbox" disabled aria-label="Mariam Adel session 13"></td><td class="fut"><input type="checkbox" disabled aria-label="Mariam Adel session 14"></td><td class="fut"><input type="checkbox" disabled aria-label="Mariam Adel session 15"></td><td class="fut"><input type="checkbox" disabled aria-label="Mariam Adel session 16"></td><td class="r num att-n">9 / 9</td></tr>
+<tr><td>Omar Khaled</td><td><input type="checkbox" checked aria-label="Omar Khaled session 1"></td><td><input type="checkbox" checked aria-label="Omar Khaled session 2"></td><td><input type="checkbox" checked aria-label="Omar Khaled session 3"></td><td><input type="checkbox" checked aria-label="Omar Khaled session 4"></td><td><input type="checkbox" checked aria-label="Omar Khaled session 5"></td><td><input type="checkbox" aria-label="Omar Khaled session 6"></td><td><input type="checkbox" checked aria-label="Omar Khaled session 7"></td><td><input type="checkbox" checked aria-label="Omar Khaled session 8"></td><td class="today"><input type="checkbox" checked aria-label="Omar Khaled session 9"></td><td class="fut"><input type="checkbox" disabled aria-label="Omar Khaled session 10"></td><td class="fut"><input type="checkbox" disabled aria-label="Omar Khaled session 11"></td><td class="fut"><input type="checkbox" disabled aria-label="Omar Khaled session 12"></td><td class="fut"><input type="checkbox" disabled aria-label="Omar Khaled session 13"></td><td class="fut"><input type="checkbox" disabled aria-label="Omar Khaled session 14"></td><td class="fut"><input type="checkbox" disabled aria-label="Omar Khaled session 15"></td><td class="fut"><input type="checkbox" disabled aria-label="Omar Khaled session 16"></td><td class="r num att-n">8 / 9</td></tr>
+<tr><td>Nada Sherif</td><td><input type="checkbox" checked aria-label="Nada Sherif session 1"></td><td><input type="checkbox" checked aria-label="Nada Sherif session 2"></td><td><input type="checkbox" checked aria-label="Nada Sherif session 3"></td><td><input type="checkbox" checked aria-label="Nada Sherif session 4"></td><td><input type="checkbox" checked aria-label="Nada Sherif session 5"></td><td><input type="checkbox" checked aria-label="Nada Sherif session 6"></td><td><input type="checkbox" checked aria-label="Nada Sherif session 7"></td><td><input type="checkbox" checked aria-label="Nada Sherif session 8"></td><td class="today"><input type="checkbox" checked aria-label="Nada Sherif session 9"></td><td class="fut"><input type="checkbox" disabled aria-label="Nada Sherif session 10"></td><td class="fut"><input type="checkbox" disabled aria-label="Nada Sherif session 11"></td><td class="fut"><input type="checkbox" disabled aria-label="Nada Sherif session 12"></td><td class="fut"><input type="checkbox" disabled aria-label="Nada Sherif session 13"></td><td class="fut"><input type="checkbox" disabled aria-label="Nada Sherif session 14"></td><td class="fut"><input type="checkbox" disabled aria-label="Nada Sherif session 15"></td><td class="fut"><input type="checkbox" disabled aria-label="Nada Sherif session 16"></td><td class="r num att-n">9 / 9</td></tr>
+<tr><td>Ahmed Samy</td><td><input type="checkbox" checked aria-label="Ahmed Samy session 1"></td><td><input type="checkbox" aria-label="Ahmed Samy session 2"></td><td><input type="checkbox" checked aria-label="Ahmed Samy session 3"></td><td><input type="checkbox" checked aria-label="Ahmed Samy session 4"></td><td><input type="checkbox" checked aria-label="Ahmed Samy session 5"></td><td><input type="checkbox" checked aria-label="Ahmed Samy session 6"></td><td><input type="checkbox" aria-label="Ahmed Samy session 7"></td><td><input type="checkbox" checked aria-label="Ahmed Samy session 8"></td><td class="today"><input type="checkbox" checked aria-label="Ahmed Samy session 9"></td><td class="fut"><input type="checkbox" disabled aria-label="Ahmed Samy session 10"></td><td class="fut"><input type="checkbox" disabled aria-label="Ahmed Samy session 11"></td><td class="fut"><input type="checkbox" disabled aria-label="Ahmed Samy session 12"></td><td class="fut"><input type="checkbox" disabled aria-label="Ahmed Samy session 13"></td><td class="fut"><input type="checkbox" disabled aria-label="Ahmed Samy session 14"></td><td class="fut"><input type="checkbox" disabled aria-label="Ahmed Samy session 15"></td><td class="fut"><input type="checkbox" disabled aria-label="Ahmed Samy session 16"></td><td class="r num att-n">7 / 9</td></tr>
+<tr><td>Salma Hany</td><td><input type="checkbox" checked aria-label="Salma Hany session 1"></td><td><input type="checkbox" checked aria-label="Salma Hany session 2"></td><td><input type="checkbox" checked aria-label="Salma Hany session 3"></td><td><input type="checkbox" checked aria-label="Salma Hany session 4"></td><td><input type="checkbox" checked aria-label="Salma Hany session 5"></td><td><input type="checkbox" checked aria-label="Salma Hany session 6"></td><td><input type="checkbox" checked aria-label="Salma Hany session 7"></td><td><input type="checkbox" checked aria-label="Salma Hany session 8"></td><td class="today"><input type="checkbox" checked aria-label="Salma Hany session 9"></td><td class="fut"><input type="checkbox" disabled aria-label="Salma Hany session 10"></td><td class="fut"><input type="checkbox" disabled aria-label="Salma Hany session 11"></td><td class="fut"><input type="checkbox" disabled aria-label="Salma Hany session 12"></td><td class="fut"><input type="checkbox" disabled aria-label="Salma Hany session 13"></td><td class="fut"><input type="checkbox" disabled aria-label="Salma Hany session 14"></td><td class="fut"><input type="checkbox" disabled aria-label="Salma Hany session 15"></td><td class="fut"><input type="checkbox" disabled aria-label="Salma Hany session 16"></td><td class="r num att-n">9 / 9</td></tr>
+<tr><td>Mostafa Reda</td><td><input type="checkbox" checked aria-label="Mostafa Reda session 1"></td><td><input type="checkbox" checked aria-label="Mostafa Reda session 2"></td><td><input type="checkbox" checked aria-label="Mostafa Reda session 3"></td><td><input type="checkbox" checked aria-label="Mostafa Reda session 4"></td><td><input type="checkbox" aria-label="Mostafa Reda session 5"></td><td><input type="checkbox" checked aria-label="Mostafa Reda session 6"></td><td><input type="checkbox" checked aria-label="Mostafa Reda session 7"></td><td><input type="checkbox" checked aria-label="Mostafa Reda session 8"></td><td class="today"><input type="checkbox" checked aria-label="Mostafa Reda session 9"></td><td class="fut"><input type="checkbox" disabled aria-label="Mostafa Reda session 10"></td><td class="fut"><input type="checkbox" disabled aria-label="Mostafa Reda session 11"></td><td class="fut"><input type="checkbox" disabled aria-label="Mostafa Reda session 12"></td><td class="fut"><input type="checkbox" disabled aria-label="Mostafa Reda session 13"></td><td class="fut"><input type="checkbox" disabled aria-label="Mostafa Reda session 14"></td><td class="fut"><input type="checkbox" disabled aria-label="Mostafa Reda session 15"></td><td class="fut"><input type="checkbox" disabled aria-label="Mostafa Reda session 16"></td><td class="r num att-n">8 / 9</td></tr>
+<tr><td>Habiba Wael</td><td><input type="checkbox" checked aria-label="Habiba Wael session 1"></td><td><input type="checkbox" checked aria-label="Habiba Wael session 2"></td><td><input type="checkbox" checked aria-label="Habiba Wael session 3"></td><td><input type="checkbox" checked aria-label="Habiba Wael session 4"></td><td><input type="checkbox" checked aria-label="Habiba Wael session 5"></td><td><input type="checkbox" checked aria-label="Habiba Wael session 6"></td><td><input type="checkbox" checked aria-label="Habiba Wael session 7"></td><td><input type="checkbox" checked aria-label="Habiba Wael session 8"></td><td class="today"><input type="checkbox" checked aria-label="Habiba Wael session 9"></td><td class="fut"><input type="checkbox" disabled aria-label="Habiba Wael session 10"></td><td class="fut"><input type="checkbox" disabled aria-label="Habiba Wael session 11"></td><td class="fut"><input type="checkbox" disabled aria-label="Habiba Wael session 12"></td><td class="fut"><input type="checkbox" disabled aria-label="Habiba Wael session 13"></td><td class="fut"><input type="checkbox" disabled aria-label="Habiba Wael session 14"></td><td class="fut"><input type="checkbox" disabled aria-label="Habiba Wael session 15"></td><td class="fut"><input type="checkbox" disabled aria-label="Habiba Wael session 16"></td><td class="r num att-n">9 / 9</td></tr>
+<tr><td>Farah Essam</td><td><input type="checkbox" checked aria-label="Farah Essam session 1"></td><td><input type="checkbox" checked aria-label="Farah Essam session 2"></td><td><input type="checkbox" checked aria-label="Farah Essam session 3"></td><td><input type="checkbox" checked aria-label="Farah Essam session 4"></td><td><input type="checkbox" checked aria-label="Farah Essam session 5"></td><td><input type="checkbox" checked aria-label="Farah Essam session 6"></td><td><input type="checkbox" checked aria-label="Farah Essam session 7"></td><td><input type="checkbox" checked aria-label="Farah Essam session 8"></td><td class="today"><input type="checkbox" checked aria-label="Farah Essam session 9"></td><td class="fut"><input type="checkbox" disabled aria-label="Farah Essam session 10"></td><td class="fut"><input type="checkbox" disabled aria-label="Farah Essam session 11"></td><td class="fut"><input type="checkbox" disabled aria-label="Farah Essam session 12"></td><td class="fut"><input type="checkbox" disabled aria-label="Farah Essam session 13"></td><td class="fut"><input type="checkbox" disabled aria-label="Farah Essam session 14"></td><td class="fut"><input type="checkbox" disabled aria-label="Farah Essam session 15"></td><td class="fut"><input type="checkbox" disabled aria-label="Farah Essam session 16"></td><td class="r num att-n">9 / 9</td></tr>
+<tr><td>Kareem Ashraf</td><td><input type="checkbox" checked aria-label="Kareem Ashraf session 1"></td><td><input type="checkbox" checked aria-label="Kareem Ashraf session 2"></td><td><input type="checkbox" checked aria-label="Kareem Ashraf session 3"></td><td><input type="checkbox" checked aria-label="Kareem Ashraf session 4"></td><td><input type="checkbox" checked aria-label="Kareem Ashraf session 5"></td><td><input type="checkbox" checked aria-label="Kareem Ashraf session 6"></td><td><input type="checkbox" checked aria-label="Kareem Ashraf session 7"></td><td><input type="checkbox" aria-label="Kareem Ashraf session 8"></td><td class="today"><input type="checkbox" checked aria-label="Kareem Ashraf session 9"></td><td class="fut"><input type="checkbox" disabled aria-label="Kareem Ashraf session 10"></td><td class="fut"><input type="checkbox" disabled aria-label="Kareem Ashraf session 11"></td><td class="fut"><input type="checkbox" disabled aria-label="Kareem Ashraf session 12"></td><td class="fut"><input type="checkbox" disabled aria-label="Kareem Ashraf session 13"></td><td class="fut"><input type="checkbox" disabled aria-label="Kareem Ashraf session 14"></td><td class="fut"><input type="checkbox" disabled aria-label="Kareem Ashraf session 15"></td><td class="fut"><input type="checkbox" disabled aria-label="Kareem Ashraf session 16"></td><td class="r num att-n">8 / 9</td></tr>
+<tr><td>Rana Magdy</td><td><input type="checkbox" checked aria-label="Rana Magdy session 1"></td><td><input type="checkbox" checked aria-label="Rana Magdy session 2"></td><td><input type="checkbox" aria-label="Rana Magdy session 3"></td><td><input type="checkbox" checked aria-label="Rana Magdy session 4"></td><td><input type="checkbox" checked aria-label="Rana Magdy session 5"></td><td><input type="checkbox" aria-label="Rana Magdy session 6"></td><td><input type="checkbox" checked aria-label="Rana Magdy session 7"></td><td><input type="checkbox" aria-label="Rana Magdy session 8"></td><td class="today"><input type="checkbox" aria-label="Rana Magdy session 9"></td><td class="fut"><input type="checkbox" disabled aria-label="Rana Magdy session 10"></td><td class="fut"><input type="checkbox" disabled aria-label="Rana Magdy session 11"></td><td class="fut"><input type="checkbox" disabled aria-label="Rana Magdy session 12"></td><td class="fut"><input type="checkbox" disabled aria-label="Rana Magdy session 13"></td><td class="fut"><input type="checkbox" disabled aria-label="Rana Magdy session 14"></td><td class="fut"><input type="checkbox" disabled aria-label="Rana Magdy session 15"></td><td class="fut"><input type="checkbox" disabled aria-label="Rana Magdy session 16"></td><td class="r num att-n">5 / 9</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small muted" style="margin-top:10px">Sessions 10 – 16 open on their class day. Three or more absences flag the student for reception and send an SMS to the parent.</p>
+    </div>
+
+    <!-- Grades -->
+    <div data-pane="t-grades" class="hidden">
+      <div class="alert ok" style="margin-bottom:14px"><span>✓</span><div><b>Grades stay editable after saving.</b> Change any score at any time; the total updates and the change is logged with who, when and the old value. Students see the new grade after you save.</div></div>
+      <div class="toolbar">
+        <span class="small muted" id="gr-status">Last saved Sun 14 Dec 2026, 22:14 by Mona Hassan</span>
+        <div class="sp row" style="gap:8px">
+          <button class="btn ghost sm" data-toast="Grades sheet exported to Excel">Export</button>
+          <button class="btn sm" id="gr-save">Save grades</button>
+        </div>
+      </div>
+      <div class="tbl-wrap">
+        <table class="tbl gr" id="gr-tbl">
+          <thead><tr><th>Student</th><th>Quizzes <span class="muted">/ 30</span></th><th>Attendance <span class="muted">/ 10</span></th><th>Participation &amp; homework <span class="muted">/ 20</span></th><th>Oral <span class="muted">/ 40</span></th><th class="r">Total</th><th>Status</th></tr></thead>
+          <tbody>
+<tr data-name="Youssef Ibrahim"><td>Youssef Ibrahim</td><td><input class="input sm g" type="number" min="0" max="30" value="26" data-max="30" data-orig="26" aria-label="Youssef Ibrahim"></td><td><input class="input sm g" type="number" min="0" max="10" value="9" data-max="10" data-orig="9" aria-label="Youssef Ibrahim"></td><td><input class="input sm g" type="number" min="0" max="20" value="17" data-max="20" data-orig="17" aria-label="Youssef Ibrahim"></td><td><input class="input sm g" type="number" min="0" max="40" value="33" data-max="40" data-orig="33" aria-label="Youssef Ibrahim"></td><td class="r"><b class="num tot">85</b><span class="muted small"> / 100</span></td><td class="st"></td></tr>
+<tr data-name="Mariam Adel"><td>Mariam Adel</td><td><input class="input sm g" type="number" min="0" max="30" value="28" data-max="30" data-orig="28" aria-label="Mariam Adel"></td><td><input class="input sm g" type="number" min="0" max="10" value="10" data-max="10" data-orig="10" aria-label="Mariam Adel"></td><td><input class="input sm g" type="number" min="0" max="20" value="19" data-max="20" data-orig="19" aria-label="Mariam Adel"></td><td><input class="input sm g" type="number" min="0" max="40" value="36" data-max="40" data-orig="36" aria-label="Mariam Adel"></td><td class="r"><b class="num tot">93</b><span class="muted small"> / 100</span></td><td class="st"></td></tr>
+<tr data-name="Omar Khaled"><td>Omar Khaled</td><td><input class="input sm g" type="number" min="0" max="30" value="22" data-max="30" data-orig="22" aria-label="Omar Khaled"></td><td><input class="input sm g" type="number" min="0" max="10" value="9" data-max="10" data-orig="9" aria-label="Omar Khaled"></td><td><input class="input sm g" type="number" min="0" max="20" value="15" data-max="20" data-orig="15" aria-label="Omar Khaled"></td><td><input class="input sm g" type="number" min="0" max="40" value="29" data-max="40" data-orig="29" aria-label="Omar Khaled"></td><td class="r"><b class="num tot">75</b><span class="muted small"> / 100</span></td><td class="st"></td></tr>
+<tr data-name="Nada Sherif"><td>Nada Sherif</td><td><input class="input sm g" type="number" min="0" max="30" value="27" data-max="30" data-orig="27" aria-label="Nada Sherif"></td><td><input class="input sm g" type="number" min="0" max="10" value="10" data-max="10" data-orig="10" aria-label="Nada Sherif"></td><td><input class="input sm g" type="number" min="0" max="20" value="18" data-max="20" data-orig="18" aria-label="Nada Sherif"></td><td><input class="input sm g" type="number" min="0" max="40" value="34" data-max="40" data-orig="34" aria-label="Nada Sherif"></td><td class="r"><b class="num tot">89</b><span class="muted small"> / 100</span></td><td class="st"><span class="pill gold">Edited</span></td></tr>
+<tr data-name="Ahmed Samy"><td>Ahmed Samy</td><td><input class="input sm g" type="number" min="0" max="30" value="19" data-max="30" data-orig="19" aria-label="Ahmed Samy"></td><td><input class="input sm g" type="number" min="0" max="10" value="8" data-max="10" data-orig="8" aria-label="Ahmed Samy"></td><td><input class="input sm g" type="number" min="0" max="20" value="13" data-max="20" data-orig="13" aria-label="Ahmed Samy"></td><td><input class="input sm g" type="number" min="0" max="40" value="27" data-max="40" data-orig="27" aria-label="Ahmed Samy"></td><td class="r"><b class="num tot">67</b><span class="muted small"> / 100</span></td><td class="st"></td></tr>
+<tr data-name="Salma Hany"><td>Salma Hany</td><td><input class="input sm g" type="number" min="0" max="30" value="25" data-max="30" data-orig="25" aria-label="Salma Hany"></td><td><input class="input sm g" type="number" min="0" max="10" value="10" data-max="10" data-orig="10" aria-label="Salma Hany"></td><td><input class="input sm g" type="number" min="0" max="20" value="17" data-max="20" data-orig="17" aria-label="Salma Hany"></td><td><input class="input sm g" type="number" min="0" max="40" value="31" data-max="40" data-orig="31" aria-label="Salma Hany"></td><td class="r"><b class="num tot">83</b><span class="muted small"> / 100</span></td><td class="st"></td></tr>
+<tr data-name="Mostafa Reda"><td>Mostafa Reda</td><td><input class="input sm g" type="number" min="0" max="30" value="21" data-max="30" data-orig="21" aria-label="Mostafa Reda"></td><td><input class="input sm g" type="number" min="0" max="10" value="9" data-max="10" data-orig="9" aria-label="Mostafa Reda"></td><td><input class="input sm g" type="number" min="0" max="20" value="14" data-max="20" data-orig="14" aria-label="Mostafa Reda"></td><td><input class="input sm g" type="number" min="0" max="40" value="30" data-max="40" data-orig="30" aria-label="Mostafa Reda"></td><td class="r"><b class="num tot">74</b><span class="muted small"> / 100</span></td><td class="st"></td></tr>
+<tr data-name="Habiba Wael"><td>Habiba Wael</td><td><input class="input sm g" type="number" min="0" max="30" value="29" data-max="30" data-orig="29" aria-label="Habiba Wael"></td><td><input class="input sm g" type="number" min="0" max="10" value="10" data-max="10" data-orig="10" aria-label="Habiba Wael"></td><td><input class="input sm g" type="number" min="0" max="20" value="19" data-max="20" data-orig="19" aria-label="Habiba Wael"></td><td><input class="input sm g" type="number" min="0" max="40" value="37" data-max="40" data-orig="37" aria-label="Habiba Wael"></td><td class="r"><b class="num tot">95</b><span class="muted small"> / 100</span></td><td class="st"></td></tr>
+<tr data-name="Farah Essam"><td>Farah Essam</td><td><input class="input sm g" type="number" min="0" max="30" value="24" data-max="30" data-orig="24" aria-label="Farah Essam"></td><td><input class="input sm g" type="number" min="0" max="10" value="10" data-max="10" data-orig="10" aria-label="Farah Essam"></td><td><input class="input sm g" type="number" min="0" max="20" value="18" data-max="20" data-orig="18" aria-label="Farah Essam"></td><td><input class="input sm g" type="number" min="0" max="40" value="32" data-max="40" data-orig="32" aria-label="Farah Essam"></td><td class="r"><b class="num tot">84</b><span class="muted small"> / 100</span></td><td class="st"></td></tr>
+<tr data-name="Kareem Ashraf"><td>Kareem Ashraf</td><td><input class="input sm g" type="number" min="0" max="30" value="20" data-max="30" data-orig="20" aria-label="Kareem Ashraf"></td><td><input class="input sm g" type="number" min="0" max="10" value="9" data-max="10" data-orig="9" aria-label="Kareem Ashraf"></td><td><input class="input sm g" type="number" min="0" max="20" value="12" data-max="20" data-orig="12" aria-label="Kareem Ashraf"></td><td><input class="input sm g" type="number" min="0" max="40" value="26" data-max="40" data-orig="26" aria-label="Kareem Ashraf"></td><td class="r"><b class="num tot">67</b><span class="muted small"> / 100</span></td><td class="st"></td></tr>
+<tr data-name="Rana Magdy"><td>Rana Magdy</td><td><input class="input sm g" type="number" min="0" max="30" value="15" data-max="30" data-orig="15" aria-label="Rana Magdy"></td><td><input class="input sm g" type="number" min="0" max="10" value="6" data-max="10" data-orig="6" aria-label="Rana Magdy"></td><td><input class="input sm g" type="number" min="0" max="20" value="10" data-max="20" data-orig="10" aria-label="Rana Magdy"></td><td><input class="input sm g" type="number" min="0" max="40" value="22" data-max="40" data-orig="22" aria-label="Rana Magdy"></td><td class="r"><b class="num tot">53</b><span class="muted small"> / 100</span></td><td class="st"></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="grid g2" style="margin-top:16px">
+        <div>
+          <h4 style="font-size:14px;margin-bottom:6px">Edit history</h4>
+          <ul class="list-plain hist" id="hist">
+            <li><span class="pill gold">Edited</span><span>Nada Sherif · Quizzes <b>21 → 27</b> · re-marked Quiz 3 after review</span><span class="sp small muted">Mon 15 Dec, 09:12 · Mona Hassan</span></li>
+            <li><span class="pill plain">Saved</span><span>All 11 students · grades after Lektion 8</span><span class="sp small muted">Sun 14 Dec, 22:14 · Mona Hassan</span></li>
+          </ul>
+        </div>
+        <div>
+          <h4 style="font-size:14px;margin-bottom:6px">How the total is built</h4>
+          <dl class="dl">
+            <dt>Quizzes</dt><dd>30 points · 3 lesson quizzes so far, auto-marked</dd>
+            <dt>Attendance</dt><dd>10 points · filled from the attendance sheet</dd>
+            <dt>Participation &amp; homework</dt><dd>20 points · your assessment</dd>
+            <dt>Oral</dt><dd>40 points · class presentations and speaking tasks</dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+
+    <!-- Feedback -->
+    <div data-pane="t-fb" class="hidden">
+      <div class="toolbar">
+        <span class="small muted">Rate each student from 1 (needs work) to 5 (excellent). Students see their feedback in their account after you send it.</span>
+        <div class="sp row" style="gap:8px">
+          <select class="input sm" style="width:auto" aria-label="Feedback round"><option>Mid-level feedback · after Lektion 8</option><option>Final feedback · after Lektion 16</option></select>
+          <button class="btn sm" data-toast="Feedback sent to 11 students and visible in their accounts" data-toast-type="ok">Send feedback to students</button>
+        </div>
+      </div>
+      <div class="tbl-wrap">
+        <table class="tbl fbt" id="fb-tbl">
+          <thead><tr><th>Student</th><th>Participation</th><th>Homework</th><th>Fluency</th><th>Pronunciation</th><th>Grammar</th><th>Vocabulary</th><th>Comprehension</th><th class="r">Average</th></tr></thead>
+          <tbody>
+<tr><td>Youssef Ibrahim</td><td><select class="input sm fbs" aria-label="Youssef Ibrahim Participation"><option>1</option><option>2</option><option>3</option><option selected>4</option><option>5</option></select></td><td><select class="input sm fbs" aria-label="Youssef Ibrahim Homework"><option>1</option><option>2</option><option>3</option><option>4</option><option selected>5</option></select></td><td><select class="input sm fbs" aria-label="Youssef Ibrahim Fluency"><option>1</option><option>2</option><option>3</option><option selected>4</option><option>5</option></select></td><td><select class="input sm fbs" aria-label="Youssef Ibrahim Pronunciation"><option>1</option><option>2</option><option>3</option><option selected>4</option><option>5</option></select></td><td><select class="input sm fbs" aria-label="Youssef Ibrahim Grammar"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></td><td><select class="input sm fbs" aria-label="Youssef Ibrahim Vocabulary"><option>1</option><option>2</option><option>3</option><option selected>4</option><option>5</option></select></td><td><select class="input sm fbs" aria-label="Youssef Ibrahim Comprehension"><option>1</option><option>2</option><option>3</option><option>4</option><option selected>5</option></select></td><td class="r num fav">4.1</td></tr>
+<tr><td>Mariam Adel</td><td><select class="input sm fbs" aria-label="Mariam Adel Participation"><option>1</option><option>2</option><option>3</option><option>4</option><option selected>5</option></select></td><td><select class="input sm fbs" aria-label="Mariam Adel Homework"><option>1</option><option>2</option><option>3</option><option>4</option><option selected>5</option></select></td><td><select class="input sm fbs" aria-label="Mariam Adel Fluency"><option>1</option><option>2</option><option>3</option><option>4</option><option selected>5</option></select></td><td><select class="input sm fbs" aria-label="Mariam Adel Pronunciation"><option>1</option><option>2</option><option>3</option><option selected>4</option><option>5</option></select></td><td><select class="input sm fbs" aria-label="Mariam Adel Grammar"><option>1</option><option>2</option><option>3</option><option>4</option><option selected>5</option></select></td><td><select class="input sm fbs" aria-label="Mariam Adel Vocabulary"><option>1</option><option>2</option><option>3</option><option>4</option><option selected>5</option></select></td><td><select class="input sm fbs" aria-label="Mariam Adel Comprehension"><option>1</option><option>2</option><option>3</option><option>4</option><option selected>5</option></select></td><td class="r num fav">4.9</td></tr>
+<tr><td>Omar Khaled</td><td><select class="input sm fbs" aria-label="Omar Khaled Participation"><option>1</option><option>2</option><option>3</option><option selected>4</option><option>5</option></select></td><td><select class="input sm fbs" aria-label="Omar Khaled Homework"><option>1</option><option>2</option><option>3</option><option selected>4</option><option>5</option></select></td><td><select class="input sm fbs" aria-label="Omar Khaled Fluency"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></td><td><select class="input sm fbs" aria-label="Omar Khaled Pronunciation"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></td><td><select class="input sm fbs" aria-label="Omar Khaled Grammar"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></td><td><select class="input sm fbs" aria-label="Omar Khaled Vocabulary"><option>1</option><option>2</option><option>3</option><option selected>4</option><option>5</option></select></td><td><select class="input sm fbs" aria-label="Omar Khaled Comprehension"><option>1</option><option>2</option><option>3</option><option selected>4</option><option>5</option></select></td><td class="r num fav">3.6</td></tr>
+<tr><td>Nada Sherif</td><td><select class="input sm fbs" aria-label="Nada Sherif Participation"><option>1</option><option>2</option><option>3</option><option>4</option><option selected>5</option></select></td><td><select class="input sm fbs" aria-label="Nada Sherif Homework"><option>1</option><option>2</option><option>3</option><option>4</option><option selected>5</option></select></td><td><select class="input sm fbs" aria-label="Nada Sherif Fluency"><option>1</option><option>2</option><option>3</option><option selected>4</option><option>5</option></select></td><td><select class="input sm fbs" aria-label="Nada Sherif Pronunciation"><option>1</option><option>2</option><option>3</option><option>4</option><option selected>5</option></select></td><td><select class="input sm fbs" aria-label="Nada Sherif Grammar"><option>1</option><option>2</option><option>3</option><option selected>4</option><option>5</option></select></td><td><select class="input sm fbs" aria-label="Nada Sherif Vocabulary"><option>1</option><option>2</option><option>3</option><option selected>4</option><option>5</option></select></td><td><select class="input sm fbs" aria-label="Nada Sherif Comprehension"><option>1</option><option>2</option><option>3</option><option>4</option><option selected>5</option></select></td><td class="r num fav">4.6</td></tr>
+<tr><td>Ahmed Samy</td><td><select class="input sm fbs" aria-label="Ahmed Samy Participation"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></td><td><select class="input sm fbs" aria-label="Ahmed Samy Homework"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select></td><td><select class="input sm fbs" aria-label="Ahmed Samy Fluency"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></td><td><select class="input sm fbs" aria-label="Ahmed Samy Pronunciation"><option>1</option><option>2</option><option>3</option><option selected>4</option><option>5</option></select></td><td><select class="input sm fbs" aria-label="Ahmed Samy Grammar"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select></td><td><select class="input sm fbs" aria-label="Ahmed Samy Vocabulary"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></td><td><select class="input sm fbs" aria-label="Ahmed Samy Comprehension"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></td><td class="r num fav">2.9</td></tr>
+<tr><td>Salma Hany</td><td><select class="input sm fbs" aria-label="Salma Hany Participation"><option>1</option><option>2</option><option>3</option><option selected>4</option><option>5</option></select></td><td><select class="input sm fbs" aria-label="Salma Hany Homework"><option>1</option><option>2</option><option>3</option><option>4</option><option selected>5</option></select></td><td><select class="input sm fbs" aria-label="Salma Hany Fluency"><option>1</option><option>2</option><option>3</option><option selected>4</option><option>5</option></select></td><td><select class="input sm fbs" aria-label="Salma Hany Pronunciation"><option>1</option><option>2</option><option>3</option><option selected>4</option><option>5</option></select></td><td><select class="input sm fbs" aria-label="Salma Hany Grammar"><option>1</option><option>2</option><option>3</option><option selected>4</option><option>5</option></select></td><td><select class="input sm fbs" aria-label="Salma Hany Vocabulary"><option>1</option><option>2</option><option>3</option><option selected>4</option><option>5</option></select></td><td><select class="input sm fbs" aria-label="Salma Hany Comprehension"><option>1</option><option>2</option><option>3</option><option selected>4</option><option>5</option></select></td><td class="r num fav">4.1</td></tr>
+<tr><td>Mostafa Reda</td><td><select class="input sm fbs" aria-label="Mostafa Reda Participation"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></td><td><select class="input sm fbs" aria-label="Mostafa Reda Homework"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></td><td><select class="input sm fbs" aria-label="Mostafa Reda Fluency"><option>1</option><option>2</option><option>3</option><option selected>4</option><option>5</option></select></td><td><select class="input sm fbs" aria-label="Mostafa Reda Pronunciation"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></td><td><select class="input sm fbs" aria-label="Mostafa Reda Grammar"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></td><td><select class="input sm fbs" aria-label="Mostafa Reda Vocabulary"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></td><td><select class="input sm fbs" aria-label="Mostafa Reda Comprehension"><option>1</option><option>2</option><option>3</option><option selected>4</option><option>5</option></select></td><td class="r num fav">3.3</td></tr>
+<tr><td>Habiba Wael</td><td><select class="input sm fbs" aria-label="Habiba Wael Participation"><option>1</option><option>2</option><option>3</option><option>4</option><option selected>5</option></select></td><td><select class="input sm fbs" aria-label="Habiba Wael Homework"><option>1</option><option>2</option><option>3</option><option>4</option><option selected>5</option></select></td><td><select class="input sm fbs" aria-label="Habiba Wael Fluency"><option>1</option><option>2</option><option>3</option><option>4</option><option selected>5</option></select></td><td><select class="input sm fbs" aria-label="Habiba Wael Pronunciation"><option>1</option><option>2</option><option>3</option><option>4</option><option selected>5</option></select></td><td><select class="input sm fbs" aria-label="Habiba Wael Grammar"><option>1</option><option>2</option><option>3</option><option>4</option><option selected>5</option></select></td><td><select class="input sm fbs" aria-label="Habiba Wael Vocabulary"><option>1</option><option>2</option><option>3</option><option>4</option><option selected>5</option></select></td><td><select class="input sm fbs" aria-label="Habiba Wael Comprehension"><option>1</option><option>2</option><option>3</option><option>4</option><option selected>5</option></select></td><td class="r num fav">5.0</td></tr>
+<tr><td>Farah Essam</td><td><select class="input sm fbs" aria-label="Farah Essam Participation"><option>1</option><option>2</option><option>3</option><option selected>4</option><option>5</option></select></td><td><select class="input sm fbs" aria-label="Farah Essam Homework"><option>1</option><option>2</option><option>3</option><option>4</option><option selected>5</option></select></td><td><select class="input sm fbs" aria-label="Farah Essam Fluency"><option>1</option><option>2</option><option>3</option><option selected>4</option><option>5</option></select></td><td><select class="input sm fbs" aria-label="Farah Essam Pronunciation"><option>1</option><option>2</option><option>3</option><option selected>4</option><option>5</option></select></td><td><select class="input sm fbs" aria-label="Farah Essam Grammar"><option>1</option><option>2</option><option>3</option><option selected>4</option><option>5</option></select></td><td><select class="input sm fbs" aria-label="Farah Essam Vocabulary"><option>1</option><option>2</option><option>3</option><option selected>4</option><option>5</option></select></td><td><select class="input sm fbs" aria-label="Farah Essam Comprehension"><option>1</option><option>2</option><option>3</option><option selected>4</option><option>5</option></select></td><td class="r num fav">4.1</td></tr>
+<tr><td>Kareem Ashraf</td><td><select class="input sm fbs" aria-label="Kareem Ashraf Participation"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></td><td><select class="input sm fbs" aria-label="Kareem Ashraf Homework"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select></td><td><select class="input sm fbs" aria-label="Kareem Ashraf Fluency"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></td><td><select class="input sm fbs" aria-label="Kareem Ashraf Pronunciation"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></td><td><select class="input sm fbs" aria-label="Kareem Ashraf Grammar"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></td><td><select class="input sm fbs" aria-label="Kareem Ashraf Vocabulary"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></td><td><select class="input sm fbs" aria-label="Kareem Ashraf Comprehension"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></td><td class="r num fav">2.9</td></tr>
+<tr><td>Rana Magdy</td><td><select class="input sm fbs" aria-label="Rana Magdy Participation"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select></td><td><select class="input sm fbs" aria-label="Rana Magdy Homework"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select></td><td><select class="input sm fbs" aria-label="Rana Magdy Fluency"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select></td><td><select class="input sm fbs" aria-label="Rana Magdy Pronunciation"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></td><td><select class="input sm fbs" aria-label="Rana Magdy Grammar"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select></td><td><select class="input sm fbs" aria-label="Rana Magdy Vocabulary"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select></td><td><select class="input sm fbs" aria-label="Rana Magdy Comprehension"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></td><td class="r num fav">2.3</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="grid g2" style="margin-top:16px">
+        <div class="sug">
+          <span class="pill ai">AI suggests · you approve</span>
+          <p style="margin-top:8px">Comment for Kareem Ashraf</p>
+          <small class="de">Kareem beteiligt sich gern im Unterricht. Bitte mach die Hausaufgaben regelmäßig und übe das Perfekt mit „sein“ (gegangen, gefahren).</small>
+          <div class="acts row" style="gap:6px"><button class="btn sm" data-approve="Comment added to Kareem's feedback">Approve</button><button class="btn ghost sm" data-dismiss>Dismiss</button></div>
+        </div>
+        <div class="sug">
+          <span class="pill ai">AI suggests · you approve</span>
+          <p style="margin-top:8px">Comment for Rana Magdy</p>
+          <small class="de">Rana hat viele Stunden verpasst. Bitte schau dir die Aufnahmen von Lektion 6 und 8 an und wiederhole die Verben mit trennbaren Präfixen.</small>
+          <div class="acts row" style="gap:6px"><button class="btn sm" data-approve="Comment added to Rana's feedback">Approve</button><button class="btn ghost sm" data-dismiss>Dismiss</button></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Materials -->
+    <div data-pane="t-mat" class="hidden">
+      <div class="grid" style="grid-template-columns:minmax(0,1fr) 230px">
+        <div class="tbl-wrap">
+          <table class="tbl mat" id="mat-tbl">
+            <thead><tr><th>Lesson</th><th>File</th><th>Type</th><th>Added</th><th>Views</th><th class="r">Students</th></tr></thead>
+            <tbody>
+              <tr><td>Lektion 9</td><td class="de">Arbeitsblatt – Das Perfekt</td><td><span class="pill plain">PDF · 1.2 MB</span></td><td>16 Dec</td><td class="num">9 / 11</td><td class="r"><span class="pill ok">Visible</span></td></tr>
+              <tr><td>Lektion 9</td><td class="de">Hörtext – Mein Wochenende</td><td><span class="pill plain">Audio · 4:12</span></td><td>16 Dec</td><td class="num">6 / 11</td><td class="r"><span class="pill ok">Visible</span></td></tr>
+              <tr><td>Lektion 8</td><td>Class recording · Sun 14 Dec</td><td><span class="pill warn">Missing</span></td><td>—</td><td class="num">—</td><td class="r"><button class="btn red sm" data-open="up-modal">Upload</button></td></tr>
+              <tr><td>Lektion 8</td><td class="de">Arbeitsblatt – Trennbare Verben</td><td><span class="pill plain">PDF · 0.9 MB</span></td><td>13 Dec</td><td class="num">11 / 11</td><td class="r"><span class="pill ok">Visible</span></td></tr>
+              <tr><td>Lektion 7</td><td>Class recording · Wed 10 Dec</td><td><span class="pill plain">Video · 2:54:10</span></td><td>10 Dec</td><td class="num">11 / 11</td><td class="r"><span class="pill ok">Watermarked</span></td></tr>
+              <tr><td>Lektion 7</td><td class="de">Wortschatz – Tagesablauf</td><td><span class="pill plain">PDF · 0.6 MB</span></td><td>9 Dec</td><td class="num">11 / 11</td><td class="r"><span class="pill ok">Visible</span></td></tr>
+              <tr><td>Lektion 6</td><td>Class recording · Sun 7 Dec</td><td><span class="pill plain">Video · 2:58:41</span></td><td>7 Dec</td><td class="num">10 / 11</td><td class="r"><span class="pill ok">Watermarked</span></td></tr>
+              <tr><td>Lektion 5</td><td>Class recording · Wed 3 Dec</td><td><span class="pill plain">Video · 2:51:02</span></td><td>3 Dec</td><td class="num">11 / 11</td><td class="r"><span class="pill ok">Watermarked</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div>
+          <div class="drop">
+            <b>Upload for G-131</b>
+            <p class="small muted" style="margin:4px 0 12px">Recordings (MP4), PDFs, audio. Students in this group only.</p>
+            <button class="btn" data-open="up-modal">Choose files</button>
+          </div>
+          <div class="divider"></div>
+          <dl class="dl">
+            <dt>Storage used</dt><dd>14.2 GB of 50 GB</dd>
+            <dt>Recordings</dt><dd>Watermarked with the student's name, no download</dd>
+            <dt>Zoom recordings</dt><dd>Added automatically after an online class</dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Upload modal -->
+<div class="overlay" id="up-modal" role="dialog" aria-modal="true" aria-labelledby="up-h">
+  <div class="modal">
+    <div class="modal-h"><h3 id="up-h">Upload material · G-131</h3><button class="x" data-close aria-label="Close">×</button></div>
+    <div class="modal-b">
+      <label class="field"><span>File</span><input class="input" type="file" aria-label="File"></label>
+      <div class="grid g2" style="gap:12px">
+        <label class="field"><span>Lesson</span><select class="input"><option>Lektion 8</option><option selected>Lektion 9</option><option>Lektion 10</option></select></label>
+        <label class="field"><span>Type</span><select class="input"><option>Class recording</option><option>PDF worksheet</option><option>Audio</option></select></label>
+      </div>
+      <label class="field"><span>Title</span><input class="input de" value="Class recording · Sun 14 Dec"></label>
+      <label class="check small"><input type="checkbox" checked> Notify the 11 students</label>
+    </div>
+    <div class="modal-f">
+      <button class="btn ghost" data-close>Cancel</button>
+      <button class="btn" data-toast="Uploaded. Students of G-131 can watch it now (watermarked)." data-toast-type="ok" data-close-after>Upload</button>
+    </div>
+  </div>
+</div>
+
+<script src="../assets/js/app.js"></script>
+<script>
+  (function () {
+    // Attendance counts
+    var att = document.getElementById("att-tbl");
+    att.addEventListener("change", function (e) {
+      var tr = e.target.closest("tr");
+      var n = tr.querySelectorAll("td:not(.fut) input:checked").length;
+      tr.querySelector(".att-n").textContent = n + " / 9";
+    });
+    document.getElementById("att-save").addEventListener("click", function () {
+      var absent = [];
+      att.querySelectorAll("tbody tr").forEach(function (tr) {
+        if (!tr.querySelector("td.today input").checked) absent.push(tr.cells[0].textContent);
+      });
+      DFAtoast("Session 9 saved · " + (att.querySelectorAll("tbody tr").length - absent.length) + " present" + (absent.length ? ". SMS sent for " + absent.join(", ") : ""), "ok");
+    });
+
+    // Grades: recompute, mark edited, log history
+    var gr = document.getElementById("gr-tbl");
+    var hist = document.getElementById("hist");
+    var labels = ["Quizzes", "Attendance", "Participation & homework", "Oral"];
+    var pending = [];
+    gr.addEventListener("input", function (e) {
+      var inp = e.target;
+      var max = +inp.dataset.max;
+      if (+inp.value > max) inp.value = max;
+      if (+inp.value < 0) inp.value = 0;
+      var tr = inp.closest("tr");
+      var t = 0;
+      tr.querySelectorAll("input.g").forEach(function (i) { t += +i.value || 0; });
+      tr.querySelector(".tot").textContent = t;
+      tr.classList.add("changed");
+      tr.querySelector(".st").innerHTML = '<span class="pill warn">Not saved</span>';
+    });
+    gr.addEventListener("change", function (e) {
+      var inp = e.target;
+      if (inp.value === inp.dataset.orig) return;
+      var idx = Array.prototype.indexOf.call(inp.closest("tr").querySelectorAll("input.g"), inp);
+      pending.push({ name: inp.closest("tr").dataset.name, what: labels[idx], from: inp.dataset.orig, to: inp.value, inp: inp });
+    });
+    document.getElementById("gr-save").addEventListener("click", function () {
+      var rows = gr.querySelectorAll("tr.changed");
+      if (!rows.length) { DFAtoast("No changes to save"); return; }
+      rows.forEach(function (tr) { tr.classList.remove("changed"); tr.querySelector(".st").innerHTML = '<span class="pill gold">Edited</span>'; });
+      pending.forEach(function (p) {
+        var li = document.createElement("li");
+        li.innerHTML = '<span class="pill gold">Edited</span><span>' + p.name + " · " + p.what + " <b>" + p.from + " → " + p.to + '</b></span><span class="sp small muted">Wed 17 Dec, just now · Mona Hassan</span>';
+        hist.prepend(li);
+        p.inp.dataset.orig = p.to;
+      });
+      pending = [];
+      document.getElementById("gr-status").textContent = "Last saved Wed 17 Dec 2026, just now by Mona Hassan";
+      DFAtoast("Grades saved. Students see the updated totals; the change is in the edit history.", "ok");
+    });
+
+    // Feedback averages
+    document.getElementById("fb-tbl").addEventListener("change", function (e) {
+      var tr = e.target.closest("tr");
+      var s = 0, n = 0;
+      tr.querySelectorAll("select").forEach(function (x) { s += +x.value; n++; });
+      tr.querySelector(".fav").textContent = (s / n).toFixed(1);
+    });
+  })();
+</script>
+</body>
+</html>

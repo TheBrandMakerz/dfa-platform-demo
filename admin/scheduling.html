@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scheduling · DFA demo</title>
+<link rel="icon" href="../assets/img/dfa-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/dfa.css">
+<style>
+  .opt { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; background: #fff; }
+  .opt + .opt { margin-top: 10px; }
+  .opt.first { border: 2px solid var(--gold); }
+  .opt.is-done { border-color: var(--ok); background: #f4faf6; }
+  .opt.is-dismissed { opacity: .5; }
+  .opt .rank { width: 26px; height: 26px; border-radius: 50%; display: inline-grid; place-items: center; background: var(--soft); font-weight: 600; font-size: 12.5px; flex: none; }
+  .opt.first .rank { background: var(--ink); color: var(--gold); }
+  .opt .meta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 16px; font-size: 13px; margin: 8px 0; }
+  .opt .meta span { color: var(--muted); }
+  .occ { display: flex; gap: 3px; }
+  .occ i { flex: 1; height: 22px; border-radius: 4px; background: var(--soft); }
+  .occ i.on { background: var(--ink); }
+  .occ i.gold { background: var(--gold); }
+  .occ i.test { background: #4a4740; }
+  .occ i.bad { background: var(--red); }
+  .occ i.sugg { background: #fff; outline: 2px dashed var(--red); outline-offset: -2px; }
+  .occ-tbl td { min-width: 120px; }
+  .legend { display: flex; gap: 14px; font-size: 12px; color: var(--muted); align-items: center; flex-wrap: wrap; }
+  .legend i { display: inline-block; width: 14px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-inline-end: 5px; }
+  #tt-panes .tt { min-width: 0; grid-template-columns: 84px repeat(6, minmax(0, 1fr)) !important; }
+  #tt-panes .blk { overflow-wrap: anywhere; }
+  #opts.loading { opacity: .35; pointer-events: none; }
+</style>
+</head>
+<body data-app="admin" data-page="scheduling" data-root="../" data-title="Scheduling" data-crumbs="Teaching · Create a group · Giza branch">
+
+<template id="top-actions">
+  <a class="btn ghost sm" href="groups.html">All groups</a>
+  <button class="btn ghost sm" data-toast="Holiday calendar: 7 Jan (Coptic Christmas) and 25 Jan are already blocked">Holidays</button>
+</template>
+
+<main id="content">
+
+  <section class="grid" style="grid-template-columns:minmax(0,1fr) minmax(0,1.55fr)">
+    <!-- New group -->
+    <div class="card">
+      <div class="card-h"><h3>New group</h3><span class="pill plain">Draft G-128</span><span class="sp pill ai">AI suggests · you approve</span></div>
+      <div class="grid g2" style="gap:0 12px">
+        <label class="field"><span>Course</span><select class="input"><option>B1.1 · General German</option><option>A1.1 · General German</option><option>A2.1 · General German</option><option>B2.1 · General German</option><option>Prüfungsvorbereitung B2</option><option>Konversation</option></select></label>
+        <label class="field"><span>Branch</span><select class="input"><option>Giza</option><option>Nasr City</option><option>Heliopolis</option><option>Online</option></select></label>
+        <label class="field"><span>Expected size</span><select class="input"><option>12 – 14 students</option><option>8 – 10 students</option><option>15 – 20 students</option></select></label>
+        <label class="field"><span>Preferred time</span><select class="input"><option>Any</option><option>Mornings</option><option>Evenings</option></select></label>
+        <label class="field"><span>Start from</span><select class="input"><option>Sat 3 Jan 2027</option><option>Sat 10 Jan 2027</option></select></label>
+        <label class="field"><span>Fill from</span><select class="input"><option>B1.1 waiting list (14)</option><option>Nobody yet</option></select></label>
+      </div>
+      <button class="btn red block" id="suggest">Suggest slots</button>
+      <div class="small muted" style="margin:10px 0 14px" id="checked">Checked 4 Giza rooms, 3 B1 teachers and 14 students' preferred times · 3 options, best first</div>
+
+      <div id="opts">
+        <div class="opt first" data-card>
+          <div class="row" style="gap:10px"><span class="rank">1</span><b>Mon / Thu · 10:00 – 13:00</b><span class="sp pill gold">Best match</span></div>
+          <div class="meta">
+            <div><span>Room</span> Kassel · 14 seats</div>
+            <div><span>Teacher</span> Mona Hassan</div>
+            <div><span>Dates</span> 5 Jan – 2 Mar 2027</div>
+            <div><span>Fits</span> 11 of 14 waiting students</div>
+          </div>
+          <div class="small" style="margin-bottom:6px">Most of the waiting list asked for mornings, and Mona's G-122 (B1.2) students know her style.</div>
+          <div class="row"><span class="pill ok">No room or teacher conflict</span><div class="sp acts row" style="gap:6px"><button class="btn sm" data-approve="G-128 created: B1.1 Mon / Thu 10:00, Kassel, Mona Hassan · 14 students invited">Approve</button><button class="btn ghost sm" data-dismiss>Skip</button></div></div>
+        </div>
+        <div class="opt" data-card>
+          <div class="row" style="gap:10px"><span class="rank">2</span><b>Sat / Tue · 17:00 – 20:00</b></div>
+          <div class="meta">
+            <div><span>Room</span> Kassel · 14 seats</div>
+            <div><span>Teacher</span> Karim Fawzy</div>
+            <div><span>Dates</span> 3 Jan – 28 Feb 2027</div>
+            <div><span>Fits</span> 8 of 14 waiting students</div>
+          </div>
+          <div class="small" style="margin-bottom:6px">Starts 2 days earlier. Good for working students; Karim has 2 free evenings.</div>
+          <div class="row"><span class="pill ok">No room or teacher conflict</span><div class="sp acts row" style="gap:6px"><button class="btn sm" data-approve="G-128 created: B1.1 Sat / Tue 17:00, Kassel, Karim Fawzy">Approve</button><button class="btn ghost sm" data-dismiss>Skip</button></div></div>
+        </div>
+        <div class="opt" data-card>
+          <div class="row" style="gap:10px"><span class="rank">3</span><b>Sat / Tue · 13:30 – 16:30</b></div>
+          <div class="meta">
+            <div><span>Room</span> Kassel · 14 seats</div>
+            <div><span>Teacher</span> Karim Fawzy</div>
+            <div><span>Dates</span> 3 Jan – 28 Feb 2027</div>
+            <div><span>Fits</span> 4 of 14 waiting students</div>
+          </div>
+          <div class="small" style="margin-bottom:6px">Free slot, but few students chose afternoons: expect a slow start.</div>
+          <div class="row"><span class="pill ok">No room or teacher conflict</span><div class="sp acts row" style="gap:6px"><button class="btn sm" data-approve="G-128 created: B1.1 Sat / Tue 13:30, Kassel, Karim Fawzy">Approve</button><button class="btn ghost sm" data-dismiss>Skip</button></div></div>
+        </div>
+      </div>
+      <div class="alert info" style="margin-top:14px"><span>ℹ</span><div>Nothing is booked until you approve. On approval the group gets its dates, 16 sessions and its quizzes, and the waiting-list students get an SMS offer.</div></div>
+    </div>
+
+    <!-- Teacher week -->
+    <div class="card">
+      <div class="card-h">
+        <h3>Teacher's week</h3>
+        <span class="small muted">Week of Sat 3 Jan 2027</span>
+        <div class="sp seg" data-tabs="tt-panes">
+          <button class="on" data-tab="tt-mona">Mona Hassan</button>
+          <button data-tab="tt-karim">Karim Fawzy</button>
+        </div>
+      </div>
+      <div id="tt-panes">
+        <div data-pane="tt-mona">
+          <div class="row small" style="margin-bottom:10px"><span class="avatar red">MH</span><div><b>Mona Hassan</b> · A2 / B1 · Giza + Online<div class="muted">4 groups · 24 h / week now · 30 h with option 1 (limit 32 h)</div></div></div>
+          <div class="tbl-wrap">
+            <div class="tt" style="grid-template-columns:110px repeat(6,minmax(100px,1fr))">
+              <div class="h rh">Time</div><div class="h">Sat</div><div class="h">Sun</div><div class="h">Mon</div><div class="h">Tue</div><div class="h">Wed</div><div class="h">Thu</div>
+
+              <div class="rh">10:00<small>– 13:00</small></div>
+              <div><div class="blk gold"><b>G-121</b><span>A2.1 · Bremen</span></div></div>
+              <div><div class="blk"><b>G-118</b><span>A1.1 · Kassel</span></div></div>
+              <div><div class="blk sugg"><b>G-128</b><span>B1.1 · Kassel · option 1</span></div></div>
+              <div><div class="blk gold"><b>G-121</b><span>A2.1 · Bremen</span></div></div>
+              <div><div class="blk"><b>G-118</b><span>A1.1 · Kassel</span></div></div>
+              <div><div class="blk sugg"><b>G-128</b><span>B1.1 · Kassel · option 1</span></div></div>
+
+              <div class="rh">13:30<small>– 16:30</small></div>
+              <div><div class="blk free">Free</div></div>
+              <div><div class="blk free">Free</div></div>
+              <div><div class="blk free">Free</div></div>
+              <div><div class="blk free">Free</div></div>
+              <div><div class="blk free">Free</div></div>
+              <div><div class="blk free">Free</div></div>
+
+              <div class="rh">17:00<small>– 20:00</small></div>
+              <div><div class="blk free">Not available</div></div>
+              <div><div class="blk free">Prep · G-131 at 19:00</div></div>
+              <div><div class="blk grey"><b>G-122</b><span>B1.2 · Kassel</span></div></div>
+              <div><div class="blk free">Not available</div></div>
+              <div><div class="blk free">Prep · G-131 at 19:00</div></div>
+              <div><div class="blk grey"><b>G-122</b><span>B1.2 · Kassel</span></div></div>
+
+              <div class="rh">19:00<small>– 22:00 online</small></div>
+              <div><div class="blk free">Free</div></div>
+              <div><div class="blk red"><b>G-131</b><span>A2.1 · Zoom DFA-Online-3</span></div></div>
+              <div><div class="blk free">Free</div></div>
+              <div><div class="blk free">Free</div></div>
+              <div><div class="blk red"><b>G-131</b><span>A2.1 · Zoom DFA-Online-3</span></div></div>
+              <div><div class="blk free">Free</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div data-pane="tt-karim" class="hidden">
+          <div class="row small" style="margin-bottom:10px"><span class="avatar">KF</span><div><b>Karim Fawzy</b> · B1 / B2 · Giza + Nasr City + Online<div class="muted">3 groups · 18 h / week now · 24 h with option 2</div></div></div>
+          <div class="tbl-wrap">
+            <div class="tt" style="grid-template-columns:110px repeat(6,minmax(100px,1fr))">
+              <div class="h rh">Time</div><div class="h">Sat</div><div class="h">Sun</div><div class="h">Mon</div><div class="h">Tue</div><div class="h">Wed</div><div class="h">Thu</div>
+
+              <div class="rh">10:00<small>– 13:00</small></div>
+              <div><div class="blk free">Not available</div></div>
+              <div><div class="blk red"><b>G-126</b><span>B1.1 · Online</span></div></div>
+              <div><div class="blk free">Free</div></div>
+              <div><div class="blk free">Not available</div></div>
+              <div><div class="blk red"><b>G-126</b><span>B1.1 · Online</span></div></div>
+              <div><div class="blk free">Free</div></div>
+
+              <div class="rh">13:30<small>– 16:30</small></div>
+              <div><div class="blk sugg"><b>G-128</b><span>B1.1 · Kassel · option 3</span></div></div>
+              <div><div class="blk free">Free</div></div>
+              <div><div class="blk grey"><b>G-108</b><span>B2.2 · Nasr City · Dresden</span></div></div>
+              <div><div class="blk sugg"><b>G-128</b><span>B1.1 · Kassel · option 3</span></div></div>
+              <div><div class="blk free">Free</div></div>
+              <div><div class="blk grey"><b>G-108</b><span>B2.2 · Nasr City · Dresden</span></div></div>
+
+              <div class="rh">17:00<small>– 20:00</small></div>
+              <div><div class="blk sugg"><b>G-128</b><span>B1.1 · Kassel · option 2</span></div></div>
+              <div><div class="blk"><b>G-109</b><span>B1.1 · Kassel</span></div></div>
+              <div><div class="blk free">Free</div></div>
+              <div><div class="blk sugg"><b>G-128</b><span>B1.1 · Kassel · option 2</span></div></div>
+              <div><div class="blk"><b>G-109</b><span>B1.1 · Kassel</span></div></div>
+              <div><div class="blk free">Free</div></div>
+
+              <div class="rh">19:00<small>– 22:00 online</small></div>
+              <div><div class="blk free">Free</div></div>
+              <div><div class="blk free">Not available</div></div>
+              <div><div class="blk free">Free</div></div>
+              <div><div class="blk free">Free</div></div>
+              <div><div class="blk free">Not available</div></div>
+              <div><div class="blk free">Free</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="legend" style="margin-top:12px">
+        <span><i style="background:var(--ink)"></i>Group in branch</span>
+        <span><i style="background:var(--red)"></i>Online group</span>
+        <span><i style="background:#fff;outline:2px dashed var(--red);outline-offset:-2px"></i>Suggested slot</span>
+        <span><i style="border:1px dashed var(--line)"></i>Free / not available</span>
+      </div>
+      <div class="divider"></div>
+      <div class="grid g3">
+        <div class="kpi"><small>Teaching hours</small><b>24 h</b><span class="delta">Limit 32 h / week</span></div>
+        <div class="kpi"><small>Student rating</small><b>4.8</b><span class="delta up">Top 2 in Giza</span></div>
+        <div class="kpi"><small>Grading backlog</small><b>0</b><span class="delta">Up to date</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Room occupancy -->
+  <section class="card flush">
+    <div class="card-h">
+      <h3>Room occupancy · Giza</h3>
+      <span class="small muted">Week of Sat 3 Jan 2027 · 4 slots a day: 10:00 · 13:30 · 17:00 · 20:00</span>
+      <div class="sp seg" data-tabs="occ-panes">
+        <button class="on" data-tab="occ-giza">Giza</button>
+        <button data-tab="occ-nasr">Nasr City</button>
+      </div>
+    </div>
+    <div id="occ-panes" style="padding:12px 0 0">
+      <div data-pane="occ-giza" class="tbl-wrap">
+        <table class="tbl occ-tbl">
+          <thead><tr><th>Room</th><th>Sat</th><th>Sun</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th class="r">Used</th></tr></thead>
+          <tbody>
+            <tr><td><b>Kassel</b><div class="small muted">14 seats</div></td>
+              <td><div class="occ"><i class="on" title="A1.2 · G-124"></i><i class="sugg" title="Option 3"></i><i class="sugg" title="Option 2"></i><i></i></div></td>
+              <td><div class="occ"><i class="on" title="G-118"></i><i></i><i class="on" title="G-109"></i><i class="test" title="Konversation"></i></div></td>
+              <td><div class="occ"><i class="sugg" title="Option 1"></i><i></i><i class="on" title="G-122"></i><i></i></div></td>
+              <td><div class="occ"><i class="on" title="A1.2 · G-124"></i><i class="sugg" title="Option 3"></i><i class="sugg" title="Option 2"></i><i></i></div></td>
+              <td><div class="occ"><i class="on" title="G-118"></i><i></i><i class="on" title="G-109"></i><i class="test" title="Konversation"></i></div></td>
+              <td><div class="occ"><i class="sugg" title="Option 1"></i><i></i><i class="on" title="G-122"></i><i></i></div></td>
+              <td class="r num"><b>42%</b> → 50%</td></tr>
+            <tr><td><b>Bremen</b><div class="small muted">12 seats</div></td>
+              <td><div class="occ"><i class="gold" title="G-121"></i><i></i><i class="on" title="G-117"></i><i></i></div></td>
+              <td><div class="occ"><i></i><i class="on" title="G-114"></i><i></i><i></i></div></td>
+              <td><div class="occ"><i></i><i class="gold" title="G-127"></i><i class="on" title="G-112"></i><i></i></div></td>
+              <td><div class="occ"><i class="gold" title="G-121"></i><i></i><i></i><i></i></div></td>
+              <td><div class="occ"><i></i><i class="on" title="G-114"></i><i class="on" title="G-117"></i><i></i></div></td>
+              <td><div class="occ"><i></i><i class="gold" title="G-127"></i><i class="on" title="G-112"></i><i></i></div></td>
+              <td class="r num"><b>42%</b></td></tr>
+            <tr><td><b>Leipzig</b><div class="small muted">10 seats</div></td>
+              <td><div class="occ"><i></i><i class="on" title="G-130"></i><i class="bad" title="G-125 · teacher conflict"></i><i></i></div></td>
+              <td><div class="occ"><i></i><i class="on" title="G-102"></i><i></i><i></i></div></td>
+              <td><div class="occ"><i class="on" title="G-099"></i><i></i><i></i><i></i></div></td>
+              <td><div class="occ"><i></i><i class="on" title="G-130"></i><i class="on" title="G-125"></i><i></i></div></td>
+              <td><div class="occ"><i></i><i class="on" title="G-102"></i><i></i><i></i></div></td>
+              <td><div class="occ"><i class="on" title="G-099"></i><i></i><i></i><i></i></div></td>
+              <td class="r num"><b>38%</b></td></tr>
+            <tr><td><b>Hamburg</b><div class="small muted">Test room · 20</div></td>
+              <td><div class="occ"><i class="test" title="Placement tests"></i><i></i><i></i><i></i></div></td>
+              <td><div class="occ"><i></i><i></i><i></i><i></i></div></td>
+              <td><div class="occ"><i></i><i></i><i></i><i></i></div></td>
+              <td><div class="occ"><i class="test" title="Placement tests"></i><i></i><i class="test" title="End of B2.1 exam · G-102"></i><i></i></div></td>
+              <td><div class="occ"><i class="test" title="Placement tests"></i><i></i><i></i><i></i></div></td>
+              <td><div class="occ"><i></i><i></i><i></i><i></i></div></td>
+              <td class="r num"><b>17%</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div data-pane="occ-nasr" class="tbl-wrap hidden">
+        <table class="tbl occ-tbl">
+          <thead><tr><th>Room</th><th>Sat</th><th>Sun</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th class="r">Used</th></tr></thead>
+          <tbody>
+            <tr><td><b>München</b></td>
+              <td><div class="occ"><i class="on"></i><i class="on" title="Konversation · G-120"></i><i class="on"></i><i></i></div></td>
+              <td><div class="occ"><i class="on"></i><i></i><i class="on"></i><i class="on"></i></div></td>
+              <td><div class="occ"><i></i><i class="on"></i><i class="on"></i><i></i></div></td>
+              <td><div class="occ"><i class="on"></i><i></i><i class="on"></i><i></i></div></td>
+              <td><div class="occ"><i class="on"></i><i></i><i class="on"></i><i class="on"></i></div></td>
+              <td><div class="occ"><i></i><i class="on"></i><i class="on"></i><i></i></div></td>
+              <td class="r num"><b>63%</b></td></tr>
+            <tr><td><b>Köln</b></td>
+              <td><div class="occ"><i></i><i></i><i class="on"></i><i></i></div></td>
+              <td><div class="occ"><i class="on" title="G-115"></i><i></i><i class="on"></i><i></i></div></td>
+              <td><div class="occ"><i class="on"></i><i></i><i></i><i></i></div></td>
+              <td><div class="occ"><i></i><i></i><i class="on"></i><i></i></div></td>
+              <td><div class="occ"><i class="on" title="G-115"></i><i></i><i class="on"></i><i></i></div></td>
+              <td><div class="occ"><i class="on"></i><i></i><i></i><i></i></div></td>
+              <td class="r num"><b>38%</b></td></tr>
+            <tr><td><b>Dresden</b></td>
+              <td><div class="occ"><i></i><i></i><i></i><i></i></div></td>
+              <td><div class="occ"><i></i><i></i><i class="on"></i><i></i></div></td>
+              <td><div class="occ"><i></i><i class="on" title="G-108"></i><i></i><i></i></div></td>
+              <td><div class="occ"><i></i><i></i><i></i><i></i></div></td>
+              <td><div class="occ"><i></i><i></i><i class="on"></i><i></i></div></td>
+              <td><div class="occ"><i></i><i class="on" title="G-108"></i><i></i><i></i></div></td>
+              <td class="r num"><b>17%</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card-f">
+      <div class="legend">
+        <span><i style="background:var(--ink)"></i>Running group</span>
+        <span><i style="background:var(--gold)"></i>G-121 / new group</span>
+        <span><i style="background:#4a4740"></i>Tests &amp; Konversation</span>
+        <span><i style="background:var(--red)"></i>Conflict</span>
+        <span><i style="background:#fff;outline:2px dashed var(--red);outline-offset:-2px"></i>Suggested</span>
+        <span><i style="background:var(--soft)"></i>Free</span>
+      </div>
+      <span class="sp small muted">Hover a slot to see the group</span>
+    </div>
+  </section>
+
+</main>
+
+<script src="../assets/js/app.js"></script>
+<script>
+document.getElementById("suggest").addEventListener("click", function () {
+  var o = document.getElementById("opts");
+  o.classList.add("loading");
+  document.getElementById("checked").textContent = "Checking rooms, teachers and the waiting list…";
+  setTimeout(function () {
+    o.classList.remove("loading");
+    document.getElementById("checked").textContent = "Checked 4 Giza rooms, 3 B1 teachers and 14 students' preferred times · 3 options, best first";
+    window.DFAtoast("3 slots found without conflicts", "ok");
+  }, 700);
+});
+</script>
+</body>
+</html>

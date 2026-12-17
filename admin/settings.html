@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Settings · DFA demo</title>
+<link rel="icon" href="../assets/img/dfa-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/dfa.css">
+<style>
+  .set-tabs { margin-bottom: 0; }
+  .br { display: flex; gap: 12px; align-items: center; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+  .br + .br { margin-top: 8px; }
+  .br.on { border: 2px solid var(--gold); background: var(--gold-bg); }
+  .br small { display: block; color: var(--muted); font-size: 12px; }
+  .st th, .st td { padding: 9px 12px; }
+  .plans th, .plans td { white-space: normal; padding: 9px 8px; }
+  .st td small { display: block; color: var(--muted); font-size: 11.5px; }
+  .perm th { text-align: center; }
+  .perm th:first-child, .perm td:first-child { text-align: start; }
+  .perm td { text-align: center; }
+  .pf { display: inline-block; min-width: 54px; padding: 2px 8px; border-radius: 6px; font-size: 12px; font-weight: 500; }
+  .pf.full { background: var(--ink); color: var(--gold); }
+  .pf.edit { background: var(--gold-bg); color: #6b5600; }
+  .pf.view { background: var(--soft); color: var(--ink); }
+  .pf.no { color: #b8b2a5; }
+  .pf.own { background: #e6eefc; color: #1f4fa8; }
+  .wa { background: #e9f6ee; border-radius: 12px; padding: 14px; font-size: 13.5px; line-height: 1.6; border: 1px solid #cfe9d9; }
+  .var { font-family: ui-monospace, Menlo, monospace; font-size: 12px; background: var(--gold-bg); border-radius: 4px; padding: 1px 5px; }
+  .integ { display: flex; gap: 14px; align-items: flex-start; }
+  .integ .lg { width: 44px; height: 44px; border-radius: 10px; display: grid; place-items: center; font-weight: 700; font-size: 13px; flex: none; }
+  .integ h4 { font-size: 15px; font-weight: 600; }
+  .integ p { font-size: 13px; color: var(--muted); margin: 2px 0 10px; }
+</style>
+</head>
+<body data-app="admin" data-page="settings" data-root="../" data-title="Settings" data-crumbs="Management">
+
+<template id="top-actions">
+  <button class="btn ghost sm" data-toast="Change log: 14 changes this month · last by Nourhan Adel, 16 Dec">Change log</button>
+</template>
+
+<main id="content">
+
+  <div class="tabs set-tabs" data-tabs="set-panes" role="tablist">
+    <button class="on" data-tab="rooms">Branches &amp; rooms</button>
+    <button data-tab="levels">Levels &amp; courses</button>
+    <button data-tab="prices">Prices &amp; instalments</button>
+    <button data-tab="roles">Roles &amp; permissions</button>
+    <button data-tab="notif">Notifications</button>
+    <button data-tab="integ">Integrations</button>
+  </div>
+
+  <div id="set-panes">
+
+    <!-- Branches & rooms -->
+    <section class="grid" data-pane="rooms" style="grid-template-columns:260px minmax(0,1fr);align-items:start">
+      <div class="card">
+        <div class="card-h"><h3>Branches</h3><button class="sp btn ghost sm" data-toast="New branch form">+ Add</button></div>
+        <div class="br on"><span class="avatar ink">GZ</span><div><b style="font-weight:500">Giza</b><small>5 rooms · Nourhan Adel · 10:00 – 22:00</small></div></div>
+        <div class="br"><span class="avatar">NC</span><div><b style="font-weight:500">Nasr City</b><small>4 rooms · 10:00 – 22:00</small></div></div>
+        <div class="br"><span class="avatar">HE</span><div><b style="font-weight:500">Heliopolis</b><small>3 rooms · 12:00 – 22:00</small></div></div>
+        <div class="br"><span class="avatar red">ON</span><div><b style="font-weight:500">Online</b><small>4 Zoom rooms · 08:00 – 23:00</small></div></div>
+        <div class="divider"></div>
+        <dl class="dl small"><dt>Weekly room use</dt><dd>78% · Giza</dd><dt>Days off</dt><dd>Friday</dd><dt>Class slots</dt><dd>10:00 · 13:30 · 17:00 · 20:00</dd></dl>
+      </div>
+      <div class="card flush">
+        <div class="card-h"><h3>Rooms · all branches</h3><span class="pill plain">16 rooms</span><button class="sp btn sm" data-open="room-new">+ Add room</button></div>
+        <div class="tbl-wrap" style="margin-top:12px">
+          <table class="tbl st">
+            <thead><tr><th>Room</th><th>Branch</th><th>Type</th><th class="r">Capacity</th><th>Equipment</th><th>Use this week</th><th></th></tr></thead>
+            <tbody>
+              <tr><td><b style="font-weight:500">Kassel</b></td><td>Giza</td><td><span class="pill ink">Teaching</span></td><td class="r num">14</td><td class="small">Smart TV · whiteboard · AC</td><td><div class="row" style="gap:8px;flex-wrap:nowrap"><div class="bar" style="width:56px"><i style="width:92%"></i></div><span class="num small">92%</span></div></td><td><button class="btn ghost sm" data-open="room-new">Edit</button></td></tr>
+              <tr><td><b style="font-weight:500">Bremen</b></td><td>Giza</td><td><span class="pill ink">Teaching</span></td><td class="r num">12</td><td class="small">Smart TV · whiteboard · AC</td><td><div class="row" style="gap:8px;flex-wrap:nowrap"><div class="bar" style="width:56px"><i style="width:84%"></i></div><span class="num small">84%</span></div></td><td><button class="btn ghost sm" data-open="room-new">Edit</button></td></tr>
+              <tr><td><b style="font-weight:500">Leipzig</b><small>AC repair today 12:00</small></td><td>Giza</td><td><span class="pill ink">Teaching</span></td><td class="r num">10</td><td class="small">Whiteboard · AC</td><td><div class="row" style="gap:8px;flex-wrap:nowrap"><div class="bar" style="width:56px"><i style="width:66%"></i></div><span class="num small">66%</span></div></td><td><button class="btn ghost sm" data-open="room-new">Edit</button></td></tr>
+              <tr><td><b style="font-weight:500">Hamburg</b></td><td>Giza</td><td><span class="pill gold">Test</span></td><td class="r num">20</td><td class="small">20 tablets · headphones</td><td><div class="row" style="gap:8px;flex-wrap:nowrap"><div class="bar gold" style="width:56px"><i style="width:58%"></i></div><span class="num small">58%</span></div></td><td><button class="btn ghost sm" data-open="room-new">Edit</button></td></tr>
+              <tr><td><b style="font-weight:500">Front office</b></td><td>Giza</td><td><span class="pill plain">Office</span></td><td class="r num">4</td><td class="small">Reception · cash drawer</td><td class="muted small">—</td><td><button class="btn ghost sm" data-open="room-new">Edit</button></td></tr>
+              <tr><td><b style="font-weight:500">München</b></td><td>Nasr City</td><td><span class="pill ink">Teaching</span></td><td class="r num">14</td><td class="small">Smart TV · AC</td><td><div class="row" style="gap:8px;flex-wrap:nowrap"><div class="bar" style="width:56px"><i style="width:81%"></i></div><span class="num small">81%</span></div></td><td><button class="btn ghost sm" data-open="room-new">Edit</button></td></tr>
+              <tr><td><b style="font-weight:500">Köln</b></td><td>Nasr City</td><td><span class="pill ink">Teaching</span></td><td class="r num">12</td><td class="small">Smart TV · AC</td><td><div class="row" style="gap:8px;flex-wrap:nowrap"><div class="bar" style="width:56px"><i style="width:77%"></i></div><span class="num small">77%</span></div></td><td><button class="btn ghost sm" data-open="room-new">Edit</button></td></tr>
+              <tr><td><b style="font-weight:500">Dresden</b></td><td>Nasr City</td><td><span class="pill gold">Test</span></td><td class="r num">16</td><td class="small">16 tablets · headphones</td><td><div class="row" style="gap:8px;flex-wrap:nowrap"><div class="bar gold" style="width:56px"><i style="width:41%"></i></div><span class="num small">41%</span></div></td><td><button class="btn ghost sm" data-open="room-new">Edit</button></td></tr>
+              <tr><td><b style="font-weight:500">Berlin</b></td><td>Heliopolis</td><td><span class="pill ink">Teaching</span></td><td class="r num">14</td><td class="small">Smart TV · AC · reopened 1 Dec</td><td><div class="row" style="gap:8px;flex-wrap:nowrap"><div class="bar" style="width:56px"><i style="width:63%"></i></div><span class="num small">63%</span></div></td><td><button class="btn ghost sm" data-open="room-new">Edit</button></td></tr>
+              <tr><td><b style="font-weight:500">Frankfurt</b></td><td>Heliopolis</td><td><span class="pill ink">Teaching</span></td><td class="r num">12</td><td class="small">Whiteboard · AC</td><td><div class="row" style="gap:8px;flex-wrap:nowrap"><div class="bar" style="width:56px"><i style="width:88%"></i></div><span class="num small">88%</span></div></td><td><button class="btn ghost sm" data-open="room-new">Edit</button></td></tr>
+              <tr><td><b style="font-weight:500">DFA-Online-1 … 4</b></td><td>Online</td><td><span class="pill online">Teaching · Zoom</span></td><td class="r num">14 each</td><td class="small">Recording + watermark</td><td><div class="row" style="gap:8px;flex-wrap:nowrap"><div class="bar" style="width:56px"><i style="width:71%"></i></div><span class="num small">71%</span></div></td><td><button class="btn ghost sm" data-open="room-new">Edit</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card-f"><span class="small muted">Room capacity limits group size: Scheduling never suggests a room smaller than the group.</span></div>
+      </div>
+    </section>
+
+    <!-- Levels & courses -->
+    <section class="card flush hidden" data-pane="levels">
+      <div class="card-h"><h3>Levels &amp; courses</h3><span class="pill plain">11 courses</span><button class="sp btn sm" data-toast="New course form">+ Add course</button></div>
+      <div class="tbl-wrap" style="margin-top:12px">
+        <table class="tbl st">
+          <thead><tr><th>Course</th><th class="r">Lessons</th><th class="r">Hours each</th><th class="r">Total hours</th><th class="r">Price in branch</th><th class="r">Price online</th><th>Book</th><th>End exam</th><th class="r">Active groups</th><th></th></tr></thead>
+          <tbody>
+            <tr><td><b style="font-weight:500">A1.1</b><small>Start Deutsch 1 · part 1</small></td><td class="r num">16</td><td class="r num">3</td><td class="r num">48</td><td class="r num">EGP 4,800</td><td class="r num">EGP 4,200</td><td class="small">A1 Kursbuch · EGP 350</td><td>End of A1.1 exam</td><td class="r num">14</td><td><button class="btn ghost sm" data-toast="Edit A1.1">Edit</button></td></tr>
+            <tr><td><b style="font-weight:500">A1.2</b><small>Start Deutsch 1 · part 2</small></td><td class="r num">16</td><td class="r num">3</td><td class="r num">48</td><td class="r num">EGP 4,800</td><td class="r num">EGP 4,200</td><td class="small">same book</td><td>End of A1.2 exam</td><td class="r num">11</td><td><button class="btn ghost sm" data-toast="Edit A1.2">Edit</button></td></tr>
+            <tr><td><b style="font-weight:500">A2.1</b></td><td class="r num">16</td><td class="r num">3</td><td class="r num">48</td><td class="r num">EGP 4,800</td><td class="r num">EGP 4,200</td><td class="small">A2 Kursbuch · EGP 350</td><td>End of A2.1 exam</td><td class="r num">10</td><td><button class="btn ghost sm" data-toast="Edit A2.1">Edit</button></td></tr>
+            <tr><td><b style="font-weight:500">A2.2</b></td><td class="r num">16</td><td class="r num">3</td><td class="r num">48</td><td class="r num">EGP 4,800</td><td class="r num">EGP 4,200</td><td class="small">same book</td><td>End of A2.2 exam</td><td class="r num">8</td><td><button class="btn ghost sm" data-toast="Edit A2.2">Edit</button></td></tr>
+            <tr><td><b style="font-weight:500">B1.1</b></td><td class="r num">16</td><td class="r num">3</td><td class="r num">48</td><td class="r num">EGP 4,800</td><td class="r num">EGP 4,200</td><td class="small">B1 Kursbuch · EGP 380</td><td>End of B1.1 exam</td><td class="r num">7</td><td><button class="btn ghost sm" data-toast="Edit B1.1">Edit</button></td></tr>
+            <tr><td><b style="font-weight:500">B1.2</b></td><td class="r num">16</td><td class="r num">3</td><td class="r num">48</td><td class="r num">EGP 4,800</td><td class="r num">EGP 4,200</td><td class="small">same book</td><td>End of B1.2 exam</td><td class="r num">5</td><td><button class="btn ghost sm" data-toast="Edit B1.2">Edit</button></td></tr>
+            <tr><td><b style="font-weight:500">B2.1</b></td><td class="r num">16</td><td class="r num">3</td><td class="r num">48</td><td class="r num">EGP 4,800</td><td class="r num">EGP 4,200</td><td class="small">B2 Kursbuch · EGP 420</td><td>End of B2.1 exam</td><td class="r num">3</td><td><button class="btn ghost sm" data-toast="Edit B2.1">Edit</button></td></tr>
+            <tr><td><b style="font-weight:500">B2.2</b></td><td class="r num">16</td><td class="r num">3</td><td class="r num">48</td><td class="r num">EGP 4,800</td><td class="r num">EGP 4,200</td><td class="small">same book</td><td>End of B2.2 exam</td><td class="r num">2</td><td><button class="btn ghost sm" data-toast="Edit B2.2">Edit</button></td></tr>
+            <tr><td><b style="font-weight:500">C1.1</b></td><td class="r num">16</td><td class="r num">3</td><td class="r num">48</td><td class="r num">EGP 4,800</td><td class="r num">EGP 4,200</td><td class="small">C1 Kursbuch · EGP 450</td><td>End of C1.1 exam</td><td class="r num">1</td><td><button class="btn ghost sm" data-toast="Edit C1.1">Edit</button></td></tr>
+            <tr><td><b style="font-weight:500">Konversation</b><small>B1 and up</small></td><td class="r num">8</td><td class="r num">2</td><td class="r num">16</td><td class="r num">EGP 2,200</td><td class="r num">EGP 1,900</td><td class="small muted">—</td><td class="muted">No exam</td><td class="r num">4</td><td><button class="btn ghost sm" data-toast="Edit Konversation">Edit</button></td></tr>
+            <tr><td><b style="font-weight:500">Prüfungsvorbereitung</b><small>Goethe A2 · B1 · B2</small></td><td class="r num">12</td><td class="r num">3</td><td class="r num">36</td><td class="r num">EGP 3,900</td><td class="r num">EGP 3,400</td><td class="small">Goethe Übungssätze</td><td>Goethe mock</td><td class="r num">5</td><td><button class="btn ghost sm" data-toast="Edit Prüfungsvorbereitung">Edit</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card-f"><span class="small muted">Lesson titles and materials per level are managed by the academic lead. Changing lessons per level only affects new groups.</span></div>
+    </section>
+
+    <!-- Prices & instalments -->
+    <section class="grid g3 hidden" data-pane="prices" style="align-items:start">
+      <div class="card">
+        <div class="card-h"><h3>Standard prices</h3><span class="sp small muted">from 1 Sep 2026</span></div>
+        <label class="field"><span>Level step · in branch</span><input class="input" value="EGP 4,800"></label>
+        <label class="field"><span>Level step · online</span><input class="input" value="EGP 4,200"></label>
+        <label class="field"><span>Placement test</span><input class="input" value="EGP 300"></label>
+        <label class="check small"><input type="checkbox" checked> Placement test free if the student enrols within 7 days</label>
+        <div class="divider"></div>
+        <button class="btn sm" data-toast="Prices saved · new invoices use them from tomorrow" data-toast-type="ok">Save prices</button>
+      </div>
+      <div class="card">
+        <div class="card-h"><h3>Instalment plans</h3><button class="sp btn ghost sm" data-toast="New plan form">+ Plan</button></div>
+        <table class="tbl st plans">
+          <thead><tr><th>Plan</th><th>Split</th><th>Due</th></tr></thead>
+          <tbody>
+            <tr><td><b style="font-weight:500">Pay in full</b></td><td class="num">4,800</td><td>At enrolment</td></tr>
+            <tr><td><b style="font-weight:500">2 instalments</b></td><td class="num">2,400 + 2,400</td><td>Enrolment · lesson 8</td></tr>
+            <tr><td><b style="font-weight:500">2 instalments · online</b></td><td class="num">2,100 + 2,100</td><td>Enrolment · lesson 8</td></tr>
+            <tr><td><b style="font-weight:500">3 instalments · online</b></td><td class="num">1,800 + 1,200 + 1,200</td><td>Every 2 weeks</td></tr>
+          </tbody>
+        </table>
+        <div class="divider"></div>
+        <label class="check small"><input type="checkbox" checked> Branch manager can approve a custom plan</label><br>
+        <label class="check small"><input type="checkbox"> Late fee on overdue instalments</label>
+      </div>
+      <div class="card">
+        <div class="card-h"><h3>Discounts</h3><button class="sp btn ghost sm" data-toast="New discount form">+ Discount</button></div>
+        <ul class="list-plain small">
+          <li><div><b style="font-weight:500">Re-enrolment within 14 days</b><div class="muted">Automatic · 186 used this quarter</div></div><span class="sp pill gold">5%</span></li>
+          <li><div><b style="font-weight:500">Sibling</b><div class="muted">Reception · 42 used</div></div><span class="sp pill gold">10%</span></li>
+          <li><div><b style="font-weight:500">University students</b><div class="muted">With student ID · 61 used</div></div><span class="sp pill gold">10%</span></li>
+          <li><div><b style="font-weight:500">Staff family</b><div class="muted">Branch manager approval</div></div><span class="sp pill gold">50%</span></li>
+        </ul>
+        <div class="alert info small" style="margin-top:10px"><span>ⓘ</span><div>Discounts don't stack. The highest one applies.</div></div>
+      </div>
+    </section>
+
+    <!-- Roles & permissions -->
+    <section class="card flush hidden" data-pane="roles">
+      <div class="card-h"><h3>Roles &amp; permissions</h3><div class="row small" style="gap:8px"><span class="pf full">Full</span><span class="pf edit">Edit</span><span class="pf own">Own only</span><span class="pf view">View</span><span class="pf no">—</span></div><button class="sp btn sm" data-toast="New role form">+ New role</button></div>
+      <div class="tbl-wrap" style="margin-top:12px">
+        <table class="tbl st perm">
+          <thead><tr><th>Module</th><th>Admin<br><span class="small muted">2 users</span></th><th>Branch manager<br><span class="small muted">4 users</span></th><th>Reception<br><span class="small muted">9 users</span></th><th>Teacher<br><span class="small muted">24 users</span></th><th>Accountant<br><span class="small muted">2 users</span></th></tr></thead>
+          <tbody>
+            <tr><td>Reception &amp; leads</td><td><span class="pf full">Full</span></td><td><span class="pf full">Full</span></td><td><span class="pf full">Full</span></td><td><span class="pf no">—</span></td><td><span class="pf no">—</span></td></tr>
+            <tr><td>Students</td><td><span class="pf full">Full</span></td><td><span class="pf full">Full</span></td><td><span class="pf edit">Edit</span></td><td><span class="pf own">Own only</span></td><td><span class="pf view">View</span></td></tr>
+            <tr><td>Groups &amp; scheduling</td><td><span class="pf full">Full</span></td><td><span class="pf full">Full</span></td><td><span class="pf view">View</span></td><td><span class="pf own">Own only</span></td><td><span class="pf view">View</span></td></tr>
+            <tr><td>Attendance</td><td><span class="pf full">Full</span></td><td><span class="pf edit">Edit</span></td><td><span class="pf view">View</span></td><td><span class="pf own">Own only</span></td><td><span class="pf no">—</span></td></tr>
+            <tr><td>Question bank</td><td><span class="pf full">Full</span></td><td><span class="pf view">View</span></td><td><span class="pf no">—</span></td><td><span class="pf edit">Edit</span></td><td><span class="pf no">—</span></td></tr>
+            <tr><td>Exams &amp; quizzes</td><td><span class="pf full">Full</span></td><td><span class="pf full">Full</span></td><td><span class="pf view">View</span></td><td><span class="pf own">Own only</span></td><td><span class="pf no">—</span></td></tr>
+            <tr><td>Grades · correct after release <span class="small muted">(logged)</span></td><td><span class="pf full">Full</span></td><td><span class="pf edit">Edit</span></td><td><span class="pf no">—</span></td><td><span class="pf own">Own only</span></td><td><span class="pf no">—</span></td></tr>
+            <tr><td>Invoices &amp; payments</td><td><span class="pf full">Full</span></td><td><span class="pf full">Full</span></td><td><span class="pf edit">Edit</span></td><td><span class="pf no">—</span></td><td><span class="pf full">Full</span></td></tr>
+            <tr><td>Refunds &amp; discounts</td><td><span class="pf full">Full</span></td><td><span class="pf edit">Approve</span></td><td><span class="pf view">Request</span></td><td><span class="pf no">—</span></td><td><span class="pf full">Full</span></td></tr>
+            <tr><td>Requests &amp; complaints</td><td><span class="pf full">Full</span></td><td><span class="pf full">Full</span></td><td><span class="pf edit">Edit</span></td><td><span class="pf own">Own only</span></td><td><span class="pf view">View</span></td></tr>
+            <tr><td>Reports</td><td><span class="pf full">Full</span></td><td><span class="pf view">Own branch</span></td><td><span class="pf no">—</span></td><td><span class="pf own">Own only</span></td><td><span class="pf view">Finance</span></td></tr>
+            <tr><td>Settings</td><td><span class="pf full">Full</span></td><td><span class="pf view">View</span></td><td><span class="pf no">—</span></td><td><span class="pf no">—</span></td><td><span class="pf view">Prices</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card-f"><span class="small muted">Branch managers and reception only see their own branch. Every sign-in uses HTTPS and two-step verification for Admin and Accountant.</span><button class="sp btn sm" data-toast="Permissions saved" data-toast-type="ok">Save</button></div>
+    </section>
+
+    <!-- Notifications -->
+    <section class="grid g-side hidden" data-pane="notif" style="align-items:start">
+      <div class="card flush">
+        <div class="card-h"><h3>Message templates</h3><span class="pill plain">WhatsApp 1,820 · SMS 214 this month</span><button class="sp btn sm" data-toast="New template form">+ Template</button></div>
+        <div class="tbl-wrap" style="margin-top:12px">
+          <table class="tbl st">
+            <thead><tr><th>Template</th><th>Channel</th><th>When</th><th>On</th></tr></thead>
+            <tbody>
+              <tr class="sel"><td><b style="font-weight:500">Instalment due</b><small>English · Arabic</small></td><td><span class="pill ok">WhatsApp</span> <span class="pill plain">SMS backup</span></td><td>3 days before due date</td><td><label class="check"><input type="checkbox" checked aria-label="On"></label></td></tr>
+              <tr><td><b style="font-weight:500">Instalment overdue</b><small>3 versions · friendly → last notice</small></td><td><span class="pill ok">WhatsApp</span></td><td>+1, +7, +30 days</td><td><label class="check"><input type="checkbox" checked aria-label="On"></label></td></tr>
+              <tr><td><b style="font-weight:500">Class reminder</b><small>with Zoom link for online groups</small></td><td><span class="pill ok">WhatsApp</span></td><td>2 hours before class</td><td><label class="check"><input type="checkbox" checked aria-label="On"></label></td></tr>
+              <tr><td><b style="font-weight:500">Absence alert</b><small>to student, and parent if under 18</small></td><td><span class="pill ok">WhatsApp</span> <span class="pill plain">SMS</span></td><td>After 2 absences in a row</td><td><label class="check"><input type="checkbox" checked aria-label="On"></label></td></tr>
+              <tr><td><b style="font-weight:500">Placement test booked</b></td><td><span class="pill plain">SMS</span></td><td>On booking + morning of test</td><td><label class="check"><input type="checkbox" checked aria-label="On"></label></td></tr>
+              <tr><td><b style="font-weight:500">Exam opens</b><small>window computed from group dates</small></td><td><span class="pill ok">WhatsApp</span></td><td>1 day before window</td><td><label class="check"><input type="checkbox" checked aria-label="On"></label></td></tr>
+              <tr><td><b style="font-weight:500">Result released</b></td><td><span class="pill ok">WhatsApp</span></td><td>When results are released</td><td><label class="check"><input type="checkbox" checked aria-label="On"></label></td></tr>
+              <tr><td><b style="font-weight:500">Next level offer</b><small>re-enrolment discount 5%</small></td><td><span class="pill ok">WhatsApp</span></td><td>2 days after passing</td><td><label class="check"><input type="checkbox" checked aria-label="On"></label></td></tr>
+              <tr><td><b style="font-weight:500">Birthday</b></td><td><span class="pill plain">SMS</span></td><td>On the day, 10:00</td><td><label class="check"><input type="checkbox" aria-label="On"></label></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-h"><h3>Instalment due</h3><span class="sp pill ok">WhatsApp</span></div>
+        <div class="wa">Hello <span class="var">{first_name}</span>, a friendly reminder from DFA <span class="var">{branch}</span>: your instalment of <b><span class="var">{amount}</span></b> for <span class="var">{level}</span> is due on <span class="var">{due_date}</span>. Pay at reception, by InstaPay or Vodafone Cash — see Payments in your account. Danke!</div>
+        <span class="lbl" style="margin-top:12px">Preview with real data</span>
+        <div class="wa" style="background:#fff">Hello Youssef, a friendly reminder from DFA Online: your instalment of <b>EGP 1,200</b> for A2.1 is due on 21 Dec 2026. Pay at reception, by InstaPay or Vodafone Cash — see Payments in your account. Danke!</div>
+        <div class="row" style="margin-top:12px"><button class="btn ghost sm" data-toast="Test message sent to Nourhan Adel's phone">Send test</button><button class="btn sm sp" data-toast="Template saved" data-toast-type="ok">Save template</button></div>
+      </div>
+    </section>
+
+    <!-- Integrations -->
+    <section class="grid g2 hidden" data-pane="integ">
+      <div class="card"><div class="integ"><span class="lg" style="background:#e6eefc;color:#1f4fa8">Zoom</span><div style="flex:1"><div class="row"><h4>Zoom</h4><span class="sp pill ok">Connected</span></div><p>4 rooms (DFA-Online-1 … 4). Classes start from the teacher portal; recordings import automatically with a student watermark.</p><dl class="dl small"><dt>Recordings this month</dt><dd>212 · 1.4 TB</dd><dt>Last sync</dt><dd>Today 10:40</dd></dl><div class="row" style="margin-top:12px"><button class="btn ghost sm" data-toast="Zoom settings">Configure</button><button class="btn ghost sm" data-toast="Test meeting created in DFA-Online-3">Test</button></div></div></div></div>
+      <div class="card"><div class="integ"><span class="lg" style="background:#e9f6ee;color:var(--ok)">WA</span><div style="flex:1"><div class="row"><h4>WhatsApp Business</h4><span class="sp pill ok">Connected</span></div><p>Verified sender “DFA”. Reminders, results and replies to requests go out from one number; replies land in Requests.</p><dl class="dl small"><dt>Messages this month</dt><dd>1,820 · 97% delivered</dd><dt>Approved templates</dt><dd>14</dd></dl><div class="row" style="margin-top:12px"><button class="btn ghost sm" data-toast="WhatsApp settings">Configure</button><button class="btn ghost sm" data-tab="notif" data-toast="Open Notifications to edit templates">Templates</button></div></div></div></div>
+      <div class="card"><div class="integ"><span class="lg" style="background:var(--gold-bg);color:#6b5600">EGP</span><div style="flex:1"><div class="row"><h4>Payment gateway</h4><span class="sp pill ok">Connected</span></div><p>Cards, Vodafone Cash and InstaPay. Students pay from a link in WhatsApp or their account; the invoice updates itself.</p><dl class="dl small"><dt>Paid online this month</dt><dd>EGP 189,400 · 214 payments</dd><dt>Settlement</dt><dd>Next business day</dd></dl><div class="row" style="margin-top:12px"><button class="btn ghost sm" data-toast="Payment gateway settings">Configure</button><button class="btn ghost sm" data-toast="Payout report downloaded">Payouts</button></div></div></div></div>
+      <div class="card"><div class="integ"><span class="lg" style="background:var(--soft);color:var(--ink)">G</span><div style="flex:1"><div class="row"><h4>Google Workspace</h4><span class="sp pill ok">Connected</span></div><p>Staff and teachers sign in with their DFA Google account. Class schedules sync to teachers' calendars.</p><dl class="dl small"><dt>Users</dt><dd>41 staff · 24 teachers</dd><dt>Calendar sync</dt><dd>On · every 15 min</dd></dl><div class="row" style="margin-top:12px"><button class="btn ghost sm" data-toast="Google Workspace settings">Configure</button></div></div></div></div>
+      <div class="card"><div class="integ"><span class="lg" style="background:var(--soft);color:var(--ink)">SMS</span><div style="flex:1"><div class="row"><h4>SMS provider</h4><span class="sp pill ok">Connected</span></div><p>Backup when WhatsApp fails, and for placement test bookings.</p><dl class="dl small"><dt>Balance</dt><dd>3,860 messages</dd></dl><div class="row" style="margin-top:12px"><button class="btn ghost sm" data-toast="Top-up request sent to the accountant">Top up</button></div></div></div></div>
+      <div class="card" style="border-style:dashed"><div class="integ"><span class="lg" style="background:var(--soft);color:var(--muted)">CSV</span><div style="flex:1"><div class="row"><h4>Goethe exam registration export</h4><span class="sp pill plain">Not connected</span></div><p>Export students who passed Prüfungsvorbereitung in the format the exam centre asks for.</p><div class="row" style="margin-top:12px"><button class="btn sm" data-toast="Export format set up · first export ready in Reports">Set up</button></div></div></div></div>
+    </section>
+
+  </div>
+
+</main>
+
+<!-- Room modal -->
+<div class="overlay" id="room-new" role="dialog" aria-modal="true" aria-labelledby="rn-h">
+  <div class="modal">
+    <div class="modal-h"><h3 id="rn-h">Room</h3><button class="x" data-close aria-label="Close">×</button></div>
+    <div class="modal-b">
+      <div class="grid g2" style="gap:12px">
+        <label class="field"><span>Name</span><input class="input" value="Kassel"></label>
+        <label class="field"><span>Branch</span><select class="input"><option>Giza</option><option>Nasr City</option><option>Heliopolis</option><option>Online</option></select></label>
+        <label class="field"><span>Type</span><select class="input"><option>Teaching</option><option>Test</option><option>Office</option></select></label>
+        <label class="field"><span>Capacity</span><input class="input" type="number" value="14"></label>
+      </div>
+      <span class="lbl">Equipment</span>
+      <div class="row small" style="gap:14px"><label class="check"><input type="checkbox" checked> Smart TV</label><label class="check"><input type="checkbox" checked> Whiteboard</label><label class="check"><input type="checkbox" checked> AC</label><label class="check"><input type="checkbox"> Tablets</label></div>
+    </div>
+    <div class="modal-f"><button class="btn ghost" data-close>Cancel</button><button class="btn" data-toast="Room saved" data-toast-type="ok" data-close-after>Save room</button></div>
+  </div>
+</div>
+
+<script src="../assets/js/app.js"></script>
+<script>
+  // "Templates" button on the WhatsApp card jumps to the Notifications tab
+  document.querySelectorAll('#set-panes [data-tab]').forEach((b) => b.addEventListener("click", () => {
+    const t = document.querySelector('.set-tabs [data-tab="' + b.dataset.tab + '"]');
+    if (t) t.click();
+  }));
+</script>
+</body>
+</html>

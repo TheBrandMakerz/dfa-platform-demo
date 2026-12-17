@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exams & grading · DFA demo</title>
+<link rel="icon" href="../assets/img/dfa-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/dfa.css">
+<style>
+  .pwrap { max-width: 1376px; }
+  .gwrap { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 18px; align-items: start; }
+  .queue { position: sticky; top: calc(var(--bar-h) + 12px); }
+  .queue ul { list-style: none; margin: 0; padding: 0; max-height: calc(100vh - 290px); overflow-y: auto; }
+  .queue li button { width: 100%; display: flex; gap: 10px; align-items: center; text-align: start; background: none; border: 0; border-bottom: 1px solid var(--line); padding: 10px 16px; }
+  .queue li button:hover { background: #fcfbf8; }
+  .queue li button.on { background: var(--gold-bg); box-shadow: inset 3px 0 0 var(--ink); }
+  .queue li small { display: block; color: var(--muted); font-size: 12px; }
+  .queue li .sp { font-size: 11.5px; }
+  .tile { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-card); padding: 14px 16px; }
+  .tile small { color: var(--muted); font-size: 12.5px; display: flex; justify-content: space-between; }
+  .tile b { font-size: 26px; font-weight: 600; display: block; font-variant-numeric: tabular-nums; }
+  .tile.wait { border: 2px dashed var(--red); }
+  .tile.wait b { font-size: 18px; color: var(--red); padding: 5px 0 4px; }
+  .essay { background: #fcfbf8; border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; line-height: 1.8; font-size: 14.5px; }
+  .essay mark { background: var(--bad-bg); color: var(--bad); border-bottom: 2px solid var(--bad); padding: 0 2px; border-radius: 3px; }
+  .essay mark sup { font-size: 10px; font-weight: 600; margin-inline-start: 2px; }
+  .corr li { align-items: flex-start; font-size: 13.5px; }
+  .corr .n { width: 20px; height: 20px; border-radius: 50%; background: var(--bad-bg); color: var(--bad); font-size: 11.5px; font-weight: 600; display: grid; place-items: center; flex: none; margin-top: 2px; }
+  .corr s { color: var(--bad); }
+  .corr ins { text-decoration: none; color: var(--ok); font-weight: 500; }
+  .rub { display: grid; grid-template-columns: 1fr auto auto; gap: 8px 12px; align-items: center; font-size: 13.5px; }
+  .rub .ai-v { font-size: 12px; color: var(--muted); }
+  .score { width: 64px; text-align: center; }
+  .score.empty { border-color: var(--red); background: #fffafa; }
+  .total-row { display: flex; align-items: baseline; gap: 8px; border-top: 1px solid var(--line); padding-top: 12px; margin-top: 12px; }
+  .total-row b { font-size: 22px; font-variant-numeric: tabular-nums; }
+  .done-card { border: 2px solid var(--ok); }
+</style>
+</head>
+<body data-app="teacher" data-page="grading" data-root="../" data-title="Exams & grading">
+
+<main id="content">
+
+  <div class="phead">
+    <div>
+      <div class="muted small">Wednesday 17 December 2026</div>
+      <h1>Exams &amp; grading</h1>
+    </div>
+    <div class="sp row">
+      <span class="small muted">Reading, listening and grammar are marked automatically. Writing and oral need you.</span>
+      <button class="btn ghost" data-open="rules-modal">Grading rules</button>
+    </div>
+  </div>
+
+  <div class="gwrap">
+    <!-- Queue -->
+    <aside class="card flush queue" aria-label="Papers waiting">
+      <div class="card-h"><h3>Papers waiting</h3><span class="badge-num" id="q-count">20</span></div>
+      <div style="padding:12px 16px 10px;border-bottom:1px solid var(--line)">
+        <select class="input sm" id="q-exam" aria-label="Exam" style="margin-bottom:8px">
+          <option>End of A2.1 exam · 20</option>
+          <option>End of B1.2 exam · 0</option>
+          <option>Placement tests · 0</option>
+        </select>
+        <div class="row" style="gap:6px" id="q-groups">
+          <button class="chip on" data-g="all">All</button>
+          <button class="chip" data-g="G-131">G-131</button>
+          <button class="chip" data-g="G-112">G-112</button>
+        </div>
+      </div>
+      <ul id="queue"></ul>
+    </aside>
+
+    <!-- Paper -->
+    <section class="stack" id="paper" aria-label="Selected paper">
+      <div class="card" style="padding:14px 18px">
+        <div class="row">
+          <span class="avatar gold" id="p-ini">YI</span>
+          <div>
+            <b id="p-name" style="font-size:17px">Youssef Ibrahim</b>
+            <div class="small muted"><span class="de">End of A2.1 exam</span> · <span id="p-group">G-131</span> · submitted <span id="p-time">Wed 17 Dec, 16:10</span> · reviewed all answers before submitting</div>
+          </div>
+          <div class="sp row" style="gap:8px">
+            <span class="small muted">Paper <b id="p-idx">1</b> of 20</span>
+            <button class="btn ghost sm" data-toast="Full answer sheet opened in a new tab: 25 questions with the student's choices">View full paper</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid g4">
+        <div class="tile"><small>Reading <span class="pill ok plain">auto</span></small><b id="t-r">18 / 20</b></div>
+        <div class="tile"><small>Listening <span class="pill ok plain">auto</span></small><b id="t-l">15 / 20</b></div>
+        <div class="tile"><small>Grammar <span class="pill ok plain">auto</span></small><b id="t-g">16 / 20</b></div>
+        <div class="tile wait" id="t-wo"><small>Writing + oral <span class="pill bad plain">you</span></small><b>Waiting for you</b></div>
+      </div>
+
+      <div class="grid" style="grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)">
+        <!-- Writing -->
+        <div class="card" id="w-card">
+          <div class="card-h">
+            <h3>Writing</h3>
+            <span class="pill ai" id="w-badge">AI suggestion · pending until you approve</span>
+            <span class="sp small muted">20 points</span>
+          </div>
+          <div class="lbl">Task</div>
+          <p class="de small" style="margin-bottom:10px">Schreiben Sie eine E-Mail an Ihre Freundin / Ihren Freund (60 – 80 Wörter): Was haben Sie am Wochenende gemacht?</p>
+          <div class="essay de" id="essay"></div>
+          <div class="small muted" style="margin:6px 0 14px" id="essay-meta">74 words · 3 mistakes found</div>
+
+          <div class="lbl">Corrections</div>
+          <ul class="list-plain corr" id="corr"></ul>
+
+          <div class="divider"></div>
+          <div class="rub" id="rub">
+            <span class="lbl" style="margin:0">Rubric</span><span class="lbl" style="margin:0">AI</span><span class="lbl" style="margin:0">Your score</span>
+          </div>
+          <div class="total-row"><span>Writing</span><b id="w-tot">15</b><span class="muted">/ 20</span>
+            <div class="sp row" style="gap:6px">
+              <button class="btn ghost sm" id="w-reset">Reset to AI</button>
+              <button class="btn sm" id="w-approve">Approve writing</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Oral -->
+        <div class="stack">
+          <div class="card" id="o-card">
+            <div class="card-h">
+              <h3>Oral</h3>
+              <span class="pill warn">Teacher only</span>
+              <span class="sp small muted">20 points</span>
+            </div>
+            <p class="small muted" style="margin-bottom:12px"><span id="o-where">Interview held on Zoom, Wed 17 Dec, 16:20 – 16:32.</span> Score each part from 0 to 5.</p>
+            <div class="rub" id="oral">
+              <span>Fluency <span class="muted small">(Flüssigkeit)</span></span><span></span><input class="input sm score empty" type="number" min="0" max="5" aria-label="Fluency" placeholder="–">
+              <span>Pronunciation <span class="muted small">(Aussprache)</span></span><span></span><input class="input sm score empty" type="number" min="0" max="5" aria-label="Pronunciation" placeholder="–">
+              <span>Grammar <span class="muted small">(Grammatik)</span></span><span></span><input class="input sm score empty" type="number" min="0" max="5" aria-label="Grammar" placeholder="–">
+              <span>Comprehension <span class="muted small">(Verstehen)</span></span><span></span><input class="input sm score empty" type="number" min="0" max="5" aria-label="Comprehension" placeholder="–">
+            </div>
+            <label class="field" style="margin:14px 0 0"><span>Note for the student (optional)</span>
+              <textarea class="input" id="o-note" style="min-height:70px" placeholder="Gute Aussprache. Übe noch die Wortstellung im Nebensatz."></textarea>
+            </label>
+            <div class="total-row"><span>Oral</span><b id="o-tot">–</b><span class="muted">/ 20</span></div>
+          </div>
+
+          <div class="card dark">
+            <div class="row" style="gap:10px">
+              <div>
+                <div class="small muted">Exam total</div>
+                <b style="font-size:30px" class="num" id="grand">49 + …</b><span class="muted"> / 100</span>
+              </div>
+              <span class="sp pill plain" id="pass" style="background:#2a2a2d;color:#b8b2a5">Pass mark 60</span>
+            </div>
+            <button class="btn red block lg" id="send" style="margin-top:14px" disabled>Approve and send result to student</button>
+            <p class="small muted" style="margin-top:8px" id="send-hint">Fill in the four oral scores to send. The AI writing suggestion is only used after you approve it.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Success state -->
+    <section class="hidden" id="done" aria-live="polite">
+      <div class="card done-card" style="padding:28px">
+        <div class="row" style="gap:16px">
+          <div class="ring" style="--p:82;--c:var(--ok)" id="d-ring"><b id="d-total">82</b></div>
+          <div>
+            <span class="pill ok">Result sent</span>
+            <h2 style="font-size:22px;margin-top:6px" id="d-title">Youssef Ibrahim passed the End of A2.1 exam</h2>
+            <p class="muted" id="d-sub">82 / 100 · visible in his account now, with your writing corrections and oral note. He also got an SMS.</p>
+          </div>
+        </div>
+        <div class="divider"></div>
+        <div class="grid g3">
+          <div><div class="lbl">What happens next</div><p class="small">Reception sees the result and offers enrolment in A2.2. The certificate is issued after the level is paid in full.</p></div>
+          <div><div class="lbl">Still editable</div><p class="small">You can change this result later from the student's page. Every change is logged.</p></div>
+          <div><div class="lbl">Queue</div><p class="small"><b id="d-left">19</b> papers waiting · about 6 minutes each</p></div>
+        </div>
+        <div class="row" style="margin-top:18px">
+          <button class="btn red lg" id="next">Next paper: <span id="d-next">Khaled Wagdy</span></button>
+          <a class="btn ghost" href="../student/result.html">See what the student sees</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+</main>
+
+<div class="overlay" id="rules-modal" role="dialog" aria-modal="true" aria-labelledby="rules-h">
+  <div class="modal">
+    <div class="modal-h"><h3 id="rules-h">Grading rules · End of A2.1 exam</h3><button class="x" data-close aria-label="Close">×</button></div>
+    <div class="modal-b">
+      <dl class="dl">
+        <dt>Reading</dt><dd>20 points · auto-marked</dd>
+        <dt>Listening</dt><dd>20 points · auto-marked</dd>
+        <dt>Grammar</dt><dd>20 points · auto-marked</dd>
+        <dt>Writing</dt><dd>20 points · AI suggests, teacher approves</dd>
+        <dt>Oral</dt><dd>20 points · teacher only</dd>
+        <dt>Pass mark</dt><dd>60 / 100</dd>
+        <dt>Deadline</dt><dd>Results within 48 hours of the exam</dd>
+      </dl>
+      <div class="alert info" style="margin-top:14px">Nothing AI-made reaches a student until a teacher approves it.</div>
+    </div>
+    <div class="modal-f"><button class="btn" data-close>Got it</button></div>
+  </div>
+</div>
+
+<script src="../assets/js/app.js"></script>
+<script>
+  (function () {
+    var $ = function (id) { return document.getElementById(id); };
+    var QUEUE = [
+      ["Youssef Ibrahim", "G-131", "16:10"], ["Khaled Wagdy", "G-112", "18:21"], ["Aya Mohsen", "G-112", "18:22"],
+      ["Mohamed Fathy", "G-112", "18:23"], ["Hana Sameh", "G-112", "18:24"], ["Amr Lotfy", "G-112", "18:25"],
+      ["Dalia Fouad", "G-112", "18:26"], ["Mahmoud Gaber", "G-112", "18:27"], ["Reem Atef", "G-112", "18:28"],
+      ["Ziad Osama", "G-112", "18:29"], ["Nour Hegazy", "G-112", "18:30"], ["Sherif Mounir", "G-112", "18:30"],
+      ["Mariam Adel", "G-131", "16:12"], ["Omar Khaled", "G-131", "16:14"], ["Nada Sherif", "G-131", "16:15"],
+      ["Ahmed Samy", "G-131", "16:17"], ["Salma Hany", "G-131", "16:18"], ["Mostafa Reda", "G-131", "16:20"],
+      ["Habiba Wael", "G-131", "16:21"], ["Farah Essam", "G-131", "16:23"]
+    ];
+    var TEXTS = [
+      {
+        html: "Liebe Sara,<br>wie geht es dir? Ich hatte ein schönes Wochenende. Am Samstag <mark>habe<sup>1</sup></mark> ich mit meiner Familie nach Alexandria gefahren. Das Wetter war sonnig und warm. Wir haben am Strand <mark>gespielt Fußball<sup>2</sup></mark> und danach haben wir Fisch gegessen. Am Abend sind wir spät nach Hause gekommen. Am Sonntag war ich sehr müde, <mark>weil ich habe viel gearbeitet<sup>3</sup></mark>. Was hast du am Wochenende gemacht? Schreib mir bald!<br>Viele Grüße<br>{first}",
+        words: 74,
+        corr: [
+          ["habe … gefahren", "bin … gefahren", "Verbs of movement (fahren, gehen) form the Perfekt with sein."],
+          ["gespielt Fußball", "Fußball gespielt", "The participle goes to the end of the sentence."],
+          ["weil ich habe viel gearbeitet", "weil ich viel gearbeitet habe", "After weil, the conjugated verb goes to the end."]
+        ],
+        ai: [5, 4, 3, 3]
+      },
+      {
+        html: "Lieber Karim,<br>danke für deine E-Mail. Am Wochenende war ich bei meiner Tante in Mansoura. Am Freitag <mark>sind<sup>1</sup></mark> wir zusammen gekocht und am Abend haben wir einen Film gesehen. Am Samstag bin ich früh aufgestanden und habe <mark>mein<sup>2</sup></mark> Hausaufgaben gemacht. Danach sind wir in den Park gegangen. Es war sehr schön, aber ich <mark>bin<sup>3</sup></mark> nicht gut geschlafen, weil es laut war. Und du? Was hast du gemacht?<br>Bis bald<br>{first}",
+        words: 71,
+        corr: [
+          ["sind … gekocht", "haben … gekocht", "kochen forms the Perfekt with haben."],
+          ["mein Hausaufgaben", "meine Hausaufgaben", "Hausaufgaben is plural: possessive takes -e."],
+          ["bin … geschlafen", "habe … geschlafen", "schlafen forms the Perfekt with haben."]
+        ],
+        ai: [4, 4, 4, 4]
+      },
+      {
+        html: "Liebe Nour,<br>wie war dein Wochenende? Meins war super! Am Samstag habe ich meine Freunde im Café getroffen. Wir haben viel <mark>geredet und gelacht gemacht<sup>1</sup></mark>. Am Sonntag bin ich mit dem Bus zur Uni <mark>gefahrt<sup>2</sup></mark>, weil ich eine Prüfung hatte. Die Prüfung war schwer, aber ich glaube, <mark>sie war gut gegangen<sup>3</sup></mark>. Am Abend habe ich lange geschlafen. Ich freue mich auf dein Antwort.<br>Liebe Grüße<br>{first}",
+        words: 68,
+        corr: [
+          ["geredet und gelacht gemacht", "geredet und gelacht", "Do not add gemacht: geredet and gelacht are already participles."],
+          ["gefahrt", "gefahren", "fahren is irregular: the participle is gefahren."],
+          ["sie war gut gegangen", "sie ist gut gegangen", "Use the Perfekt (ist … gegangen), not the Plusquamperfekt."]
+        ],
+        ai: [4, 3, 3, 4]
+      }
+    ];
+    var AUTO = [[18, 15, 16], [17, 18, 17], [14, 13, 15], [19, 17, 16], [12, 14, 13]];
+    var RUB = [["Task completion", "Aufgabe"], ["Coherence", "Textaufbau"], ["Grammar", "Grammatik"], ["Vocabulary", "Wortschatz"]];
+    var sent = {}, cur = 0, filter = "all", wApproved = false;
+
+    function ini(n) { return n.split(" ").map(function (w) { return w[0]; }).join(""); }
+    function renderQueue() {
+      var ul = $("queue"); ul.innerHTML = "";
+      var left = 0;
+      QUEUE.forEach(function (q, i) {
+        if (!sent[i]) left++;
+        if (filter !== "all" && q[1] !== filter) return;
+        var li = document.createElement("li");
+        li.innerHTML = '<button class="' + (i === cur ? "on" : "") + '" data-i="' + i + '"><span class="avatar">' + ini(q[0]) + "</span><span>" + q[0] + "<small>" + q[1] + (q[1] === "G-112" ? " · 2nd marker" : "") + " · " + q[2] + "</small></span>" +
+          '<span class="sp">' + (sent[i] ? '<span class="pill ok">Sent</span>' : '<span class="pill warn">Waiting</span>') + "</span></button>";
+        ul.append(li);
+      });
+      $("q-count").textContent = left;
+      return left;
+    }
+    function sumW() { var t = 0; $("rub").querySelectorAll("input").forEach(function (i) { t += +i.value || 0; }); return t; }
+    function oralVals() { return Array.prototype.map.call($("oral").querySelectorAll("input"), function (i) { return i.value === "" ? null : Math.max(0, Math.min(5, +i.value)); }); }
+    function update() {
+      var a = AUTO[cur % AUTO.length], auto = a[0] + a[1] + a[2];
+      var w = sumW(); $("w-tot").textContent = w;
+      var o = oralVals(), filled = o.every(function (v) { return v !== null; });
+      var os = o.reduce(function (s, v) { return s + (v || 0); }, 0);
+      $("o-tot").textContent = o.some(function (v) { return v !== null; }) ? os : "–";
+      $("oral").querySelectorAll("input").forEach(function (i) { i.classList.toggle("empty", i.value === ""); });
+      $("grand").textContent = filled ? (auto + w + os) : (auto + w) + " + oral";
+      $("send").disabled = !filled;
+      $("send-hint").textContent = filled ? "Writing (" + w + ") and oral (" + os + ") will be approved and the result sent to " + QUEUE[cur][0].split(" ")[0] + "." : "Fill in the four oral scores to send. The AI writing suggestion is only used after you approve it.";
+      if (filled) { var tot = auto + w + os; $("pass").textContent = tot >= 60 ? "Passed" : "Below pass mark"; $("pass").style.background = tot >= 60 ? "var(--ok)" : "var(--red)"; $("pass").style.color = "#fff"; }
+      else { $("pass").textContent = "Pass mark 60"; $("pass").style.background = "#2a2a2d"; $("pass").style.color = "#b8b2a5"; }
+    }
+    function load(i) {
+      cur = i; wApproved = false;
+      var q = QUEUE[i], t = TEXTS[i % TEXTS.length], a = AUTO[i % AUTO.length], first = q[0].split(" ")[0];
+      $("p-name").textContent = q[0]; $("p-ini").textContent = ini(q[0]); $("p-group").textContent = q[1] === "G-112" ? "G-112 · second marker for Ahmed Nabil" : q[1];
+      $("o-where").textContent = q[1] === "G-112" ? "Interview held in the Hamburg room after the written part, Wed 17 Dec." : "Interview held on Zoom, Wed 17 Dec, 16:20 – 16:32.";
+      $("p-time").textContent = (q[2].indexOf(" ") > 0 ? q[2] : "Wed 17 Dec, " + q[2]); $("p-idx").textContent = i + 1;
+      $("t-r").textContent = a[0] + " / 20"; $("t-l").textContent = a[1] + " / 20"; $("t-g").textContent = a[2] + " / 20";
+      $("essay").innerHTML = t.html.replace("{first}", first);
+      $("essay-meta").textContent = t.words + " words · 3 mistakes found";
+      $("corr").innerHTML = t.corr.map(function (c, k) { return '<li><span class="n">' + (k + 1) + '</span><div><s class="de">' + c[0] + '</s> → <ins class="de">' + c[1] + '</ins><div class="small muted">' + c[2] + "</div></div></li>"; }).join("");
+      var rub = $("rub"); while (rub.children.length > 3) rub.lastChild.remove();
+      RUB.forEach(function (r, k) {
+        rub.insertAdjacentHTML("beforeend", "<span>" + r[0] + ' <span class="muted small">(' + r[1] + ')</span></span><span class="ai-v num">' + t.ai[k] + ' / 5</span><input class="input sm score" type="number" min="0" max="5" value="' + t.ai[k] + '" data-ai="' + t.ai[k] + '" aria-label="' + r[0] + '">');
+      });
+      $("oral").querySelectorAll("input").forEach(function (x) { x.value = ""; });
+      $("o-note").value = "";
+      $("w-badge").className = "pill ai"; $("w-badge").textContent = "AI suggestion · pending until you approve";
+      $("w-approve").disabled = false; $("w-approve").textContent = "Approve writing";
+      $("paper").classList.remove("hidden"); $("done").classList.add("hidden");
+      renderQueue(); update();
+    }
+
+    $("rub").addEventListener("input", function (e) {
+      var v = +e.target.value; if (v > 5) e.target.value = 5; if (v < 0) e.target.value = 0;
+      if (wApproved) { wApproved = false; $("w-badge").className = "pill gold"; $("w-badge").textContent = "Changed by you · approve again"; $("w-approve").disabled = false; $("w-approve").textContent = "Approve writing"; }
+      update();
+    });
+    $("oral").addEventListener("input", function (e) { var v = +e.target.value; if (v > 5) e.target.value = 5; if (e.target.value !== "" && v < 0) e.target.value = 0; update(); });
+    $("w-reset").addEventListener("click", function () { $("rub").querySelectorAll("input").forEach(function (i) { i.value = i.dataset.ai; }); update(); });
+    $("w-approve").addEventListener("click", function () {
+      wApproved = true;
+      var edited = Array.prototype.some.call($("rub").querySelectorAll("input"), function (i) { return i.value !== i.dataset.ai; });
+      $("w-badge").className = "pill ok"; $("w-badge").textContent = edited ? "Approved by you · scores adjusted" : "Approved by you";
+      this.textContent = "Approved"; this.disabled = true;
+      DFAtoast("Writing approved: " + sumW() + " / 20", "ok");
+    });
+    $("send").addEventListener("click", function () {
+      var a = AUTO[cur % AUTO.length], o = oralVals();
+      var tot = a[0] + a[1] + a[2] + sumW() + o.reduce(function (s, v) { return s + v; }, 0);
+      var q = QUEUE[cur], first = q[0].split(" ")[0];
+      sent[cur] = true;
+      var left = renderQueue();
+      var nxt = -1; for (var k = 1; k <= QUEUE.length; k++) { var j = (cur + k) % QUEUE.length; if (!sent[j]) { nxt = j; break; } }
+      $("d-ring").style.setProperty("--p", tot); $("d-ring").style.setProperty("--c", tot >= 60 ? "var(--ok)" : "var(--red)");
+      $("d-total").textContent = tot;
+      $("d-title").textContent = q[0] + (tot >= 60 ? " passed" : " did not pass") + " the End of A2.1 exam";
+      $("d-sub").textContent = tot + " / 100 · visible in " + first + "'s account now, with your writing corrections" + ($("o-note").value ? " and oral note" : "") + ". An SMS was sent too.";
+      $("d-left").textContent = left;
+      if (nxt >= 0) { $("d-next").textContent = QUEUE[nxt][0]; $("next").dataset.i = nxt; $("next").classList.remove("hidden"); } else { $("next").classList.add("hidden"); }
+      $("paper").classList.add("hidden"); $("done").classList.remove("hidden");
+      DFAtoast("Result sent to " + q[0] + " · " + tot + " / 100", "ok");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+    $("next").addEventListener("click", function () { load(+this.dataset.i); });
+    $("queue").addEventListener("click", function (e) {
+      var b = e.target.closest("button[data-i]"); if (!b) return;
+      var i = +b.dataset.i;
+      if (sent[i]) { DFAtoast(QUEUE[i][0] + "'s result was already sent. You can still edit it from the student's page."); return; }
+      load(i);
+    });
+    $("q-groups").addEventListener("click", function (e) {
+      var b = e.target.closest("[data-g]"); if (!b) return;
+      filter = b.dataset.g;
+      $("q-groups").querySelectorAll("[data-g]").forEach(function (x) { x.classList.toggle("on", x === b); });
+      renderQueue();
+    });
+    load(0);
+  })();
+</script>
+</body>
+</html>

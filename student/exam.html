@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz 4 · Perfekt mit haben/sein · DFA demo</title>
+<link rel="icon" href="../assets/img/dfa-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/dfa.css">
+<style>
+  /* Exam player: minimal, distraction-free */
+  .xtop { position: sticky; top: var(--bar-h); z-index: 40; background: #fff; }
+  .xhead { border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 20px; padding: 10px 32px; }
+  .xhead .logo { height: 40px; width: auto; display: block; }
+  .xhead .ttl { border-inline-start: 1px solid var(--line); padding-inline-start: 20px; line-height: 1.35; }
+  .xhead .ttl b { display: block; font-size: 16px; font-weight: 600; }
+  .xhead .ttl span { font-size: 12.5px; color: var(--muted); }
+  .xhead .xr { margin-inline-start: auto; display: flex; align-items: center; gap: 18px; }
+  .saved { font-size: 12.5px; color: var(--muted); display: inline-flex; gap: 7px; align-items: center; white-space: nowrap; }
+  .saved::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--line); }
+  .saved.ok::before { background: var(--ok); }
+  .saved.busy::before { background: var(--gold); }
+  .timer { background: var(--ink); color: var(--gold); border-radius: 8px; padding: 4px 16px 6px; min-width: 112px; text-align: center; line-height: 1.15; }
+  .timer small { display: block; font-size: 10px; color: #b8b2a5; letter-spacing: .1em; font-weight: 500; text-transform: uppercase; }
+  .timer b { font-size: 24px; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: .04em; }
+  .timer.low { background: var(--red); }
+  .timer.low b, .timer.low small { color: #fff; }
+  .xprog { height: 4px; background: var(--soft); }
+  .xprog i { display: block; height: 100%; width: 0; background: var(--red); transition: width .25s ease; }
+
+  .xwrap { max-width: 1160px; margin: 0 auto; padding: 26px 32px 64px; }
+  .xgrid { display: grid; grid-template-columns: minmax(0, 1fr) 272px; gap: 20px; align-items: start; }
+  .xside { position: sticky; top: calc(var(--bar-h) + 84px); }
+  .qtop { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .qtop .qn { font-size: 13.5px; font-weight: 500; }
+  .qcard { padding: 28px 32px 30px; min-height: 420px; }
+  .qcard h2 { font-size: 20px; font-weight: 600; margin-bottom: 18px; }
+  .qprompt { font-size: 21px; margin: 4px 0 22px; }
+  .qprompt .blank { display: inline-block; min-width: 70px; border-bottom: 2px solid var(--ink); text-align: center; color: var(--muted); }
+  .opt { display: flex; align-items: center; gap: 14px; width: 100%; text-align: start; padding: 14px 18px; border: 1.5px solid var(--line); border-radius: 10px; background: #fff; font-size: 17px; margin-bottom: 10px; transition: border-color .12s ease; }
+  .opt .k { width: 30px; height: 30px; border-radius: 50%; border: 1.5px solid var(--line); display: grid; place-items: center; font-weight: 600; font-size: 13px; flex: none; }
+  .opt:hover { border-color: var(--ink); }
+  .opt.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .opt.on .k { background: var(--gold); color: var(--ink); border-color: var(--gold); }
+  .opt.sm { padding: 10px 14px; font-size: 15.5px; margin-bottom: 8px; }
+  .reading { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 16px 20px; font-size: 16px; line-height: 1.75; margin-bottom: 16px; }
+  .tf { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 16.5px; }
+  .tf:last-child { border-bottom: 0; }
+  .tf .n { width: 30px; height: 30px; border-radius: 50%; background: var(--soft); display: grid; place-items: center; font-size: 13px; font-weight: 600; }
+  .tf .seg button { padding: 8px 18px; font-size: 14px; }
+  .tf .seg button.on { background: var(--ink); color: #fff; }
+  .gaptext { font-size: 20px; line-height: 2.5; }
+  .gapin { width: 150px; border: 0; border-bottom: 2px solid var(--ink); background: var(--gold-bg); padding: 2px 8px; font-size: 19px; border-radius: 6px 6px 0 0; text-align: center; margin: 0 4px; }
+  .gapin:focus { outline: none; box-shadow: 0 0 0 3px rgba(242, 197, 0, .45); background: #fff; }
+  .ord { list-style: none; padding: 0; margin: 0; }
+  .ord li { display: flex; align-items: center; gap: 12px; padding: 10px 12px 10px 14px; border: 1.5px solid var(--line); border-radius: 10px; background: #fff; margin-bottom: 8px; font-size: 18px; cursor: grab; user-select: none; }
+  .ord li:hover { border-color: var(--ink); }
+  .ord li.drag { opacity: .35; }
+  .ord li.over { border-color: var(--red); border-style: dashed; }
+  .ord .grip { color: var(--muted); font-size: 16px; letter-spacing: -3px; }
+  .ord .pos { width: 26px; height: 26px; border-radius: 50%; background: var(--soft); display: grid; place-items: center; font-size: 12.5px; font-weight: 600; flex: none; }
+  .ord .mv { margin-inline-start: auto; display: flex; gap: 4px; }
+  .ord .mv button { width: 34px; height: 34px; border: 1px solid var(--line); background: #fff; border-radius: 7px; font-size: 15px; }
+  .ord .mv button:hover { background: var(--soft); }
+  .ord .mv button[disabled] { opacity: .3; cursor: default; }
+  .preview { background: var(--soft); border-radius: 10px; padding: 12px 16px; font-size: 17px; margin-top: 14px; }
+  .match { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 48px; }
+  .match .col-h { font-size: 12.5px; color: var(--muted); font-weight: 500; }
+  .mi { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 10px; background: #fff; font-size: 17px; width: 100%; text-align: start; }
+  .mi:hover { border-color: var(--ink); }
+  .mi.sel { border-color: var(--red); box-shadow: inset 0 0 0 1px var(--red); }
+  .mi.paired { border-color: var(--ink); }
+  .mi .tagn { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 600; background: var(--soft); color: var(--muted); flex: none; }
+  .mi.paired .tagn { background: var(--ink); color: var(--gold); }
+  .mi .end { margin-inline-start: auto; }
+  .toks { font-size: 22px; line-height: 2.3; margin-bottom: 18px; }
+  .tok { border: 0; background: none; padding: 2px 6px; border-radius: 6px; font-size: 22px; border-bottom: 2px dotted #cfc8b8; }
+  .tok:hover { background: var(--soft); }
+  .tok.on { background: var(--bad-bg); color: var(--bad); text-decoration: line-through; border-bottom-color: var(--bad); }
+  .aud { display: flex; align-items: center; gap: 16px; background: var(--ink); color: #fff; border-radius: 12px; padding: 16px 20px; margin-bottom: 20px; }
+  .aud .pbtn { width: 54px; height: 54px; border-radius: 50%; background: var(--gold); color: var(--ink); border: 0; display: grid; place-items: center; flex: none; }
+  .aud .pbtn[disabled] { opacity: .35; cursor: not-allowed; }
+  .aud .bar { background: rgba(255, 255, 255, .18); margin: 8px 0 6px; }
+  .aud .bar > i { background: var(--gold); transition: width .1s linear; }
+  .aud .cnt { font-size: 12.5px; color: #d9d4c8; }
+  .aud .cnt b { color: var(--gold); font-weight: 600; }
+  .subq + .subq { margin-top: 18px; }
+  .subq-t { font-size: 17px; margin-bottom: 10px; }
+  .subq .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px; }
+  textarea.input.wr { min-height: 240px; font-size: 16.5px; line-height: 1.7; }
+  .navq { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .navq button { height: 42px; border-radius: 8px; border: 1.5px solid var(--line); background: #fff; font-weight: 600; position: relative; font-variant-numeric: tabular-nums; }
+  .navq button:hover { border-color: var(--ink); }
+  .navq button.part { border-color: var(--ink); border-style: dashed; }
+  .navq button.ans { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .navq button.flag::after { content: ""; position: absolute; top: -5px; inset-inline-end: -5px; width: 13px; height: 13px; border-radius: 50%; background: var(--gold); border: 2px solid #fff; }
+  .navq button.cur { outline: 2.5px solid var(--red); outline-offset: 2px; }
+  .legend { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; font-size: 12px; color: var(--muted); margin-top: 14px; }
+  .legend span { display: flex; align-items: center; gap: 6px; }
+  .legend i { width: 14px; height: 14px; border-radius: 4px; border: 1.5px solid var(--line); background: #fff; flex: none; }
+  .legend i.a { background: var(--ink); border-color: var(--ink); }
+  .legend i.f { background: var(--gold); border-color: var(--gold); border-radius: 50%; }
+  .legend i.c { outline: 2px solid var(--red); outline-offset: 1px; }
+  .flagbtn.on { background: var(--gold-bg); border-color: var(--gold); color: #6b5600; }
+  .qfoot { display: flex; align-items: center; gap: 10px; margin-top: 16px; }
+  .rules { list-style: none; padding: 0; margin: 0; }
+  .rules li { display: flex; gap: 12px; padding: 9px 0; font-size: 14.5px; }
+  .rules li::before { content: "✓"; width: 22px; height: 22px; border-radius: 50%; background: var(--ink); color: var(--gold); display: grid; place-items: center; font-size: 12px; flex: none; margin-top: 1px; }
+  .sys li { display: flex; gap: 10px; align-items: center; padding: 7px 0; font-size: 13.5px; }
+  .sys li::before { content: "✓"; color: var(--ok); font-weight: 700; }
+  .done-ic { width: 64px; height: 64px; border-radius: 50%; background: var(--ok-bg); color: var(--ok); display: grid; place-items: center; font-size: 30px; font-weight: 700; margin: 0 auto 14px; }
+</style>
+</head>
+<body data-app="exam" data-page="exam" data-root="../">
+<main id="content">
+
+  <div class="xtop">
+    <header class="xhead">
+      <img class="logo" src="../assets/img/dfa-logo.png" alt="DFA">
+      <div class="ttl"><b lang="de">Quiz 4 · Perfekt mit haben/sein</b><span>A2.1 · Group G-131 · Youssef Ibrahim</span></div>
+      <div class="xr">
+        <span class="saved" id="saved">Not started</span>
+        <div class="timer" id="timer" role="timer" aria-label="Time left"><small>Time left</small><b id="tval">25:00</b></div>
+      </div>
+    </header>
+    <div class="xprog" aria-hidden="true"><i id="prog"></i></div>
+  </div>
+
+  <div class="xwrap">
+
+    <!-- Start -->
+    <section id="v-start" class="grid g-main">
+      <div class="card" style="padding:28px 32px">
+        <div class="row" style="gap:8px;margin-bottom:10px"><span class="pill ink">A2.1 · Lektion 7 – 9</span><span class="pill plain">8 questions</span><span class="pill plain">25 minutes</span><span class="pill plain">40 points + writing</span></div>
+        <h1 style="font-size:26px" lang="de">Quiz 4 · Perfekt mit haben/sein</h1>
+        <p class="muted" style="margin:6px 0 18px">Set by Mona Hassan · open until Thu 18 Dec 2026, 23:59</p>
+        <ul class="rules">
+          <li><div><b>One attempt.</b> When you press Start, the 25-minute timer begins and keeps running.</div></li>
+          <li><div><b>Your answers save automatically</b> after every change. If your internet drops, sign in again and continue where you stopped.</div></li>
+          <li><div><b>At the end of the time</b> your answers are submitted automatically, even if you are not finished.</div></li>
+          <li><div><b>Flag</b> any question you want to look at again. Before you submit, you see a review of unanswered and flagged questions.</div></li>
+          <li><div><b>Listening:</b> you can play the audio 2 times. It cannot be paused.</div></li>
+          <li><div><b>Writing</b> is graded by Mona Hassan within 3 days. All other parts are graded at once.</div></li>
+        </ul>
+        <div class="divider"></div>
+        <label class="check"><input type="checkbox" id="agree"> I have read the rules and I am ready.</label>
+        <div class="row" style="margin-top:16px">
+          <button class="btn red lg" id="start" disabled>Start quiz</button>
+          <a class="btn ghost lg" href="home.html">Not now</a>
+        </div>
+      </div>
+      <aside class="stack">
+        <div class="card">
+          <div class="card-h"><h3>System check</h3><span class="sp pill ok">Ready</span></div>
+          <ul class="list-plain sys">
+            <li>Secure connection (HTTPS)</li>
+            <li>Quiz window is open · group dates set by your teacher</li>
+            <li>Browser supports autosave</li>
+            <li>Sound works <button class="sp btn ghost sm" id="testsound" type="button">Test sound</button></li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-h"><h3>Parts</h3></div>
+          <dl class="dl">
+            <dt>Grammar</dt><dd>4 questions · 21 points</dd>
+            <dt>Reading</dt><dd>1 question · 6 points</dd>
+            <dt>Vocabulary</dt><dd>1 question · 5 points</dd>
+            <dt>Listening</dt><dd>1 question · 8 points</dd>
+            <dt>Writing</dt><dd>1 question · 10 points · teacher</dd>
+          </dl>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Question -->
+    <section id="v-q" class="xgrid hidden">
+      <div>
+        <div class="qtop">
+          <span class="qn" id="qnum">Question 1 of 8 · Grammar</span>
+          <span class="pill plain" id="qpts">4 points</span>
+          <button class="sp btn ghost sm flagbtn" id="flag" type="button" aria-pressed="false">⚑ Flag for review</button>
+        </div>
+        <div class="card qcard">
+          <h2 id="qtitle" lang="de"></h2>
+          <div id="qbody"></div>
+        </div>
+        <div class="qfoot">
+          <button class="btn ghost lg" id="prev" type="button">← Previous</button>
+          <span class="small muted" id="qhint"></span>
+          <button class="sp btn lg" id="next" type="button">Next →</button>
+        </div>
+      </div>
+      <aside class="xside card" aria-label="Question navigator">
+        <div class="card-h"><h3>Questions</h3><span class="sp small muted" id="ansCount">0 of 8 answered</span></div>
+        <div class="navq" id="navq"></div>
+        <div class="legend">
+          <span><i class="a"></i>Answered</span>
+          <span><i></i>Not answered</span>
+          <span><i class="f"></i>Flagged</span>
+          <span><i class="c"></i>Current</span>
+        </div>
+        <div class="divider"></div>
+        <button class="btn outline block" id="toReview" type="button">Review and submit</button>
+        <p class="small muted" style="margin-top:10px">Answers save after every change.</p>
+      </aside>
+    </section>
+
+    <!-- Review -->
+    <section id="v-review" class="hidden">
+      <div class="card" style="max-width:880px;margin:0 auto;padding:26px 30px">
+        <div class="card-h"><h3 style="font-size:20px">Review your answers</h3><span class="sp small muted">Nothing is submitted yet</span></div>
+        <div id="rev-alert"></div>
+        <div class="grid g3" style="margin:16px 0" id="rev-kpi"></div>
+        <div class="tbl-wrap">
+          <table class="tbl">
+            <thead><tr><th>#</th><th>Question</th><th>Skill</th><th>Status</th><th class="r"></th></tr></thead>
+            <tbody id="rev-rows"></tbody>
+          </table>
+        </div>
+        <div class="row" style="margin-top:20px">
+          <button class="btn ghost lg" id="backQ" type="button">← Back to questions</button>
+          <button class="sp btn red lg" id="submit" type="button">Submit quiz</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Done -->
+    <section id="v-done" class="hidden">
+      <div class="card" style="max-width:760px;margin:0 auto;padding:32px 34px;text-align:center">
+        <div class="done-ic" aria-hidden="true">✓</div>
+        <h1 style="font-size:26px" id="done-h">Submitted.</h1>
+        <p style="font-size:17px;margin-top:8px" id="done-p"></p>
+        <p class="small muted" style="margin-top:6px" id="done-meta"></p>
+        <div class="tbl-wrap" style="margin:22px 0 6px;text-align:start">
+          <table class="tbl">
+            <thead><tr><th>#</th><th>Question</th><th>Skill</th><th class="r">Points</th></tr></thead>
+            <tbody id="done-rows"></tbody>
+          </table>
+        </div>
+        <p class="small muted" style="margin:10px 0 22px">Correct answers are shown after the quiz closes on Thu 18 Dec, 23:59.</p>
+        <div class="row" style="justify-content:center">
+          <a class="btn lg" href="results.html">Back to Exams & results</a>
+          <a class="btn ghost lg" href="home.html">Home</a>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<!-- Submit confirmation -->
+<div class="overlay" id="confirm" role="dialog" aria-modal="true" aria-labelledby="confirm-h">
+  <div class="modal">
+    <div class="modal-h"><h3 id="confirm-h">Submit the quiz?</h3><button class="x" data-close aria-label="Close">×</button></div>
+    <div class="modal-b"><p id="confirm-p"></p><p class="small muted" style="margin-top:8px">After you submit, you cannot change your answers. This is your only attempt.</p></div>
+    <div class="modal-f"><button class="btn ghost" data-close>Go back</button><button class="btn red" id="confirm-yes">Yes, submit</button></div>
+  </div>
+</div>
+
+<script src="../assets/js/app.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- Questions (Quiz 4, A2.1) ---------- */
+  var QS = [
+    { type: "mc", label: "Multiple choice", skill: "Grammar", pts: 4,
+      title: "Wählen Sie das richtige Hilfsverb.",
+      prompt: "Gestern ___ ich mit dem Zug nach Alexandria gefahren.",
+      opts: ["habe", "bin", "hat", "ist"], ok: 1 },
+    { type: "tf", label: "Richtig / Falsch", skill: "Reading", pts: 6,
+      title: "Lesen Sie die E-Mail. Richtig oder falsch?",
+      text: "Hallo Nada,<br>am Wochenende war ich in Fayoum! Am Freitag bin ich früh aufgestanden und mit meinem Bruder Omar zum Wadi El Rayan gefahren. Dort haben wir gepicknickt und viele Fotos gemacht. Am Abend sind wir müde nach Hause gekommen. Am Samstag habe ich den ganzen Tag gelernt – am Sonntag schreiben wir einen Test.<br>Liebe Grüße, Mariam",
+      items: [["Mariam ist allein nach Fayoum gefahren.", false], ["Mariam und Omar haben im Wadi El Rayan gegessen.", true], ["Am Samstag hat Mariam Freunde besucht.", false]] },
+    { type: "gap", label: "Fill in the blanks", skill: "Grammar", pts: 8,
+      title: "Ergänzen Sie die Lücken: Hilfsverb und Partizip II.",
+      parts: ["Letzten Sommer ", " ich nach Berlin ", " (fliegen). Dort ", " ich viele Museen ", " (besuchen)."],
+      ok: [["bin"], ["geflogen"], ["habe"], ["besucht"]], hints: ["haben oder sein", "Partizip II von fliegen", "haben oder sein", "Partizip II von besuchen"] },
+    { type: "order", label: "Put in order", skill: "Grammar", pts: 5,
+      title: "Bringen Sie die Satzteile in die richtige Reihenfolge.",
+      chunks: ["Am Samstag", "sind", "wir", "mit dem Bus", "nach Hause", "gefahren"],
+      start: [3, 5, 2, 0, 4, 1], accept: [[0, 1, 2, 3, 4, 5]] },
+    { type: "match", label: "Match pairs", skill: "Vocabulary", pts: 5,
+      title: "Ordnen Sie zu: Infinitiv und Partizip II.",
+      left: ["fahren", "essen", "schreiben", "kommen", "trinken"],
+      right: ["getrunken", "gefahren", "gekommen", "gegessen", "geschrieben"], ok: [1, 3, 4, 2, 0] },
+    { type: "err", label: "Error correction", skill: "Grammar", pts: 4,
+      title: "Ein Wort ist falsch. Klicken Sie darauf und schreiben Sie es richtig.",
+      words: ["Heute", "Morgen", "habe", "ich", "um", "sechs", "Uhr", "aufgestanden."], wrong: 2, fix: ["bin"] },
+    { type: "listen", label: "Listening", skill: "Listening", pts: 8, dur: 24,
+      title: "Hören Sie die Nachricht und beantworten Sie die Fragen.",
+      clip: "Nachricht von Herrn Wagner",
+      transcript: "Hallo Frau Becker, hier ist Thomas Wagner. Ich bin gestern Abend aus Hamburg zurückgekommen. Am Wochenende habe ich meine Schwester besucht, und wir sind zusammen an die Ostsee gefahren. Leider habe ich mein Handy im Zug vergessen! Können Sie mich bitte morgen im Büro anrufen? Danke, tschüss!",
+      items: [
+        { q: "Wen hat Herr Wagner am Wochenende besucht?", opts: ["seine Mutter", "seine Schwester", "einen Kollegen", "Frau Becker"], ok: 1 },
+        { q: "Was ist im Zug passiert?", opts: ["Er hat seine Tasche verloren.", "Er hat sein Handy vergessen.", "Er hat einen Freund getroffen.", "Er hat lange geschlafen."], ok: 1 }
+      ] },
+    { type: "write", label: "Writing", skill: "Writing", pts: 10, teacher: true,
+      title: "Schreiben Sie eine E-Mail an Ihre Freundin Nada.",
+      prompt: "Was haben Sie letztes Wochenende gemacht? Schreiben Sie 60 – 80 Wörter.<br>• Wo waren Sie? • Mit wem? • Was haben Sie gegessen? • Wie war es?" }
+  ];
+  var N = QS.length, AUTO = 40, LETTERS = "ABCD";
+  var S = { cur: 0, ans: {}, flag: {}, remain: 25 * 60, elapsed: 0, done: false, tick: null, msel: null };
+  var AUD = { left: 2, playing: false, pos: 0, timer: null, safety: null, voice: false };
+  var BASE = 19 * 60 + 40; // simulated clock: quiz started at 19:40
+  var $ = function (id) { return document.getElementById(id); };
+  var qbody = $("qbody");
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function words(t) { return ((t || "").trim().match(/\S+/g) || []).length; }
+  function norm(s) { return (s || "").trim().toLowerCase().replace(/[.!?,]/g, ""); }
+  function clock() { var m = BASE + Math.floor(S.elapsed / 60); return String(Math.floor(m / 60) % 24).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0"); }
+  function mmss(s) { return Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0"); }
+  function cap(t) { return t.charAt(0).toUpperCase() + t.slice(1); }
+  function filled(arr) { return (arr || []).filter(function (x) { return x !== null && x !== undefined && x !== ""; }).length; }
+
+  /* ---------- Answer state ---------- */
+  function progress(i) {
+    var q = QS[i], a = S.ans[i];
+    switch (q.type) {
+      case "mc": return [a != null ? 1 : 0, 1];
+      case "tf": return [filled(a), q.items.length];
+      case "gap": return [(a || []).filter(function (x) { return x && x.trim(); }).length, q.ok.length];
+      case "order": return [a && a.touched ? 1 : 0, 1];
+      case "match": return [filled(a), q.left.length];
+      case "err": return [(a && a.w != null ? 1 : 0) + (a && a.fix && a.fix.trim() ? 1 : 0), 2];
+      case "listen": return [filled(a), q.items.length];
+      case "write": return [words(a) > 0 ? 1 : 0, 1];
+    }
+  }
+  function isDone(i) { var p = progress(i); return p[0] === p[1]; }
+  function isPart(i) { var p = progress(i); return p[0] > 0 && p[0] < p[1]; }
+  function score(i) {
+    var q = QS[i], a = S.ans[i], s = 0;
+    if (a == null) return 0;
+    switch (q.type) {
+      case "mc": return a === q.ok ? q.pts : 0;
+      case "tf": q.items.forEach(function (it, k) { if (a[k] === it[1]) s += 2; }); return s;
+      case "gap": q.ok.forEach(function (ok, k) { if (ok.indexOf(norm(a[k])) > -1) s += 2; }); return s;
+      case "order": return q.accept.some(function (x) { return x.join() === a.seq.join(); }) ? q.pts : 0;
+      case "match": q.ok.forEach(function (r, k) { if (a[k] === r) s += 1; }); return s;
+      case "err": return a.w === q.wrong ? 2 + (q.fix.indexOf(norm(a.fix)) > -1 ? 2 : 0) : 0;
+      case "listen": q.items.forEach(function (it, k) { if (a[k] === it.ok) s += 4; }); return s;
+      default: return 0;
+    }
+  }
+
+  /* ---------- Renderers ---------- */
+  var R = {
+    mc: function (q, a) {
+      return '<p class="qprompt" lang="de">' + esc(q.prompt).replace("___", '<span class="blank">?</span>') + "</p>" +
+        '<div role="radiogroup">' + q.opts.map(function (o, k) {
+          return '<button class="opt' + (a === k ? " on" : "") + '" data-mc="' + k + '" role="radio" aria-checked="' + (a === k) + '"><span class="k">' + LETTERS[k] + '</span><span lang="de">' + esc(o) + "</span></button>";
+        }).join("") + "</div>";
+    },
+    tf: function (q, a) {
+      a = a || [];
+      return '<div class="reading" lang="de">' + q.text + "</div>" + q.items.map(function (it, k) {
+        return '<div class="tf"><span class="n">' + (k + 1) + '</span><span lang="de">' + esc(it[0]) + '</span><div class="seg" role="group">' +
+          '<button data-tf="' + k + '" data-v="1" class="' + (a[k] === true ? "on" : "") + '" lang="de">Richtig</button>' +
+          '<button data-tf="' + k + '" data-v="0" class="' + (a[k] === false ? "on" : "") + '" lang="de">Falsch</button></div></div>';
+      }).join("");
+    },
+    gap: function (q, a) {
+      a = a || [];
+      var h = '<p class="gaptext" lang="de">';
+      q.parts.forEach(function (p, k) {
+        h += esc(p);
+        if (k < q.ok.length) h += '<input class="gapin" data-gap="' + k + '" value="' + esc(a[k] || "") + '" aria-label="Lücke ' + (k + 1) + ": " + q.hints[k] + '" placeholder="' + (k % 2 ? "Partizip" : "Hilfsverb") + '" autocomplete="off" spellcheck="false">';
+      });
+      return h + '</p><p class="small muted">Type one word in each gap. Capital letters do not matter.</p>';
+    },
+    order: function (q, a) {
+      var seq = a ? a.seq : q.start;
+      return '<ol class="ord">' + seq.map(function (c, p) {
+        return '<li draggable="true" data-pos="' + p + '"><span class="grip" aria-hidden="true">⋮⋮</span><span class="pos">' + (p + 1) + '</span><span lang="de">' + esc(q.chunks[c]) + "</span>" +
+          '<span class="mv"><button data-up="' + p + '" aria-label="Move up"' + (p === 0 ? " disabled" : "") + '>↑</button><button data-down="' + p + '" aria-label="Move down"' + (p === seq.length - 1 ? " disabled" : "") + ">↓</button></span></li>";
+      }).join("") + '</ol><div class="preview"><span class="small muted">Your sentence: </span><span lang="de">' + esc(cap(seq.map(function (c) { return q.chunks[c]; }).join(" "))) + ".</span></div>" +
+        '<p class="small muted" style="margin-top:8px">Drag the parts, or use the arrows.</p>';
+    },
+    match: function (q, a) {
+      a = a || q.left.map(function () { return null; });
+      var h = '<div class="match"><span class="col-h">Infinitiv · click one</span><span class="col-h">Partizip II · then click its pair</span>';
+      for (var k = 0; k < q.left.length; k++) {
+        var r = a.indexOf(k);
+        h += '<button class="mi' + (a[k] != null ? " paired" : "") + (S.msel === k ? " sel" : "") + '" data-l="' + k + '"><span class="tagn">' + (k + 1) + '</span><span lang="de">' + esc(q.left[k]) + "</span>" + (a[k] != null ? '<span class="end small muted">→ ' + esc(q.right[a[k]]) + "</span>" : "") + "</button>";
+        h += '<button class="mi' + (r > -1 ? " paired" : "") + '" data-r="' + k + '"><span lang="de">' + esc(q.right[k]) + '</span><span class="tagn end">' + (r > -1 ? r + 1 : "") + "</span></button>";
+      }
+      return h + '</div><div class="row" style="margin-top:14px"><span class="small muted">' + filled(a) + " of 5 pairs</span>" + (filled(a) ? '<button class="sp btn ghost sm" data-mclear>Clear pairs</button>' : "") + "</div>";
+    },
+    err: function (q, a) {
+      a = a || { w: null, fix: "" };
+      return '<p class="toks" lang="de">' + q.words.map(function (w, k) { return '<button class="tok' + (a.w === k ? " on" : "") + '" data-w="' + k + '">' + esc(w) + "</button>"; }).join(" ") + "</p>" +
+        (a.w != null
+          ? '<label class="field" style="max-width:360px"><span>Correct word instead of „' + esc(q.words[a.w]) + '“</span><input class="input" id="fix" data-fix value="' + esc(a.fix || "") + '" lang="de" autocomplete="off" spellcheck="false" style="font-size:18px"></label>'
+          : '<p class="small muted">Click the wrong word first.</p>');
+    },
+    listen: function (q, a) {
+      a = a || [];
+      return '<div class="aud"><button class="pbtn" id="aplay" aria-label="Play audio"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></button>' +
+        '<div style="flex:1"><div class="row" style="justify-content:space-between"><b lang="de">' + esc(q.clip) + '</b><span class="num small" id="atime"></span></div><div class="bar"><i id="abar"></i></div><div class="cnt" id="acnt"></div></div></div>' +
+        q.items.map(function (it, k) {
+          return '<div class="subq"><p class="subq-t" lang="de"><b>' + (k + 1) + ".</b> " + esc(it.q) + '</p><div class="opts">' + it.opts.map(function (o, m) {
+            return '<button class="opt sm' + (a[k] === m ? " on" : "") + '" data-li="' + k + '" data-o="' + m + '"><span class="k">' + LETTERS[m] + '</span><span lang="de">' + esc(o) + "</span></button>";
+          }).join("") + "</div></div>";
+        }).join("");
+    },
+    write: function (q, a) {
+      return '<div class="reading" lang="de">' + q.prompt + "</div>" +
+        '<textarea class="input wr" data-write lang="de" spellcheck="false" placeholder="Liebe Nada, …" aria-label="Your e-mail">' + esc(a || "") + "</textarea>" +
+        '<div class="row small" style="margin-top:8px"><b class="num" id="wc">' + words(a) + ' words</b><span class="muted">Aim for 60 – 80 words</span><span class="sp pill ai">Graded by Mona Hassan · AI suggests, teacher approves</span></div>';
+    }
+  };
+
+  /* ---------- Views ---------- */
+  function view(name) {
+    ["start", "q", "review", "done"].forEach(function (v) { $("v-" + v).classList.toggle("hidden", v !== name); });
+    window.scrollTo(0, 0);
+  }
+  function render(i) {
+    S.cur = i;
+    var q = QS[i];
+    $("qnum").textContent = "Question " + (i + 1) + " of " + N + " · " + q.skill;
+    $("qpts").textContent = q.pts + " points" + (q.teacher ? " · teacher" : "");
+    $("qtitle").textContent = q.title;
+    qbody.innerHTML = R[q.type](q, S.ans[i]);
+    $("prev").disabled = i === 0;
+    $("next").textContent = i === N - 1 ? "Review answers →" : "Next →";
+    $("qhint").textContent = q.label;
+    $("prog").style.width = ((i + 1) / N * 100) + "%";
+    var f = !!S.flag[i];
+    $("flag").classList.toggle("on", f);
+    $("flag").setAttribute("aria-pressed", f);
+    $("flag").textContent = f ? "⚑ Flagged" : "⚑ Flag for review";
+    nav();
+    audUI();
+  }
+  function rerender() { var y = window.scrollY; qbody.innerHTML = R[QS[S.cur].type](QS[S.cur], S.ans[S.cur]); window.scrollTo(0, y); audUI(); }
+  function nav() {
+    var n = 0;
+    $("navq").innerHTML = QS.map(function (q, i) {
+      var d = isDone(i); if (d) n++;
+      var c = (d ? "ans" : isPart(i) ? "part" : "") + (S.flag[i] ? " flag" : "") + (i === S.cur ? " cur" : "");
+      var st = d ? "answered" : isPart(i) ? "partly answered" : "not answered";
+      return '<button class="' + c + '" data-go="' + i + '" aria-label="Question ' + (i + 1) + ", " + st + (S.flag[i] ? ", flagged" : "") + '">' + (i + 1) + "</button>";
+    }).join("");
+    $("ansCount").textContent = n + " of " + N + " answered";
+  }
+  var saveT = null;
+  function changed() {
+    var s = $("saved");
+    s.className = "saved busy"; s.textContent = "Saving …";
+    clearTimeout(saveT);
+    saveT = setTimeout(function () { s.className = "saved ok"; s.textContent = "Saved · " + clock(); }, 450);
+    nav();
+  }
+
+  /* ---------- Timer ---------- */
+  function drawTimer() {
+    $("tval").textContent = String(Math.floor(S.remain / 60)).padStart(2, "0") + ":" + String(S.remain % 60).padStart(2, "0");
+    $("timer").classList.toggle("low", S.remain <= 300);
+  }
+  function tick() {
+    S.remain--; S.elapsed++;
+    drawTimer();
+    if (S.remain === 300) DFAtoast("5 minutes left. Your answers are saved.", "bad");
+    if (S.remain <= 0) finish(true);
+  }
+
+  /* ---------- Listening (simulated; uses a German browser voice if one exists) ---------- */
+  var LQ = QS.filter(function (q) { return q.type === "listen"; })[0];
+  function audUI() {
+    var b = $("aplay"); if (!b) return;
+    b.disabled = AUD.playing || AUD.left <= 0;
+    $("abar").style.width = Math.min(100, AUD.pos / LQ.dur * 100) + "%";
+    $("atime").textContent = mmss(AUD.pos) + " / " + mmss(LQ.dur);
+    $("acnt").innerHTML = AUD.playing ? "Playing … the audio cannot be paused"
+      : AUD.left === 2 ? "You can play this <b>2 times</b>"
+      : AUD.left === 1 ? "You can play this <b>1 more time</b>"
+      : "<b>No plays left</b> · answer from memory";
+  }
+  function endPlay() {
+    if (!AUD.playing) return;
+    clearInterval(AUD.timer); clearTimeout(AUD.safety);
+    AUD.playing = false; AUD.pos = LQ.dur;
+    audUI();
+  }
+  function play() {
+    if (AUD.playing || AUD.left <= 0) return;
+    AUD.left--; AUD.playing = true; AUD.pos = 0; AUD.voice = false;
+    try {
+      var vs = window.speechSynthesis ? speechSynthesis.getVoices().filter(function (v) { return /^de/i.test(v.lang); }) : [];
+      if (vs.length) {
+        var u = new SpeechSynthesisUtterance(LQ.transcript);
+        var t0 = Date.now();
+        // if the browser voice stops almost at once (blocked or unavailable), fall back to the simulated clip
+        var onDone = function () { if (Date.now() - t0 < 4000) { AUD.voice = false; clearTimeout(AUD.safety); } else endPlay(); };
+        u.lang = "de-DE"; u.voice = vs[0]; u.rate = .92; u.onend = onDone; u.onerror = onDone;
+        speechSynthesis.cancel(); speechSynthesis.speak(u);
+        AUD.voice = true;
+        AUD.safety = setTimeout(endPlay, (LQ.dur + 20) * 1000);
+      }
+    } catch (e) { AUD.voice = false; }
+    AUD.timer = setInterval(function () {
+      AUD.pos = Math.min(LQ.dur * (AUD.voice ? .98 : 1), AUD.pos + .1);
+      if (!AUD.voice && AUD.pos >= LQ.dur) endPlay(); else audUI();
+    }, 100);
+    audUI();
+  }
+  if (window.speechSynthesis) { speechSynthesis.getVoices(); }
+
+  /* ---------- Question interactions ---------- */
+  function ensure(def) { if (S.ans[S.cur] == null) S.ans[S.cur] = def; return S.ans[S.cur]; }
+  function move(from, to) {
+    var q = QS[S.cur], a = ensure({ seq: q.start.slice(), touched: false });
+    if (to < 0 || to >= a.seq.length || from === to) return;
+    a.seq.splice(to, 0, a.seq.splice(from, 1)[0]);
+    a.touched = true;
+    rerender(); changed();
+  }
+  qbody.addEventListener("click", function (e) {
+    var t = e.target.closest("button"); if (!t || S.done) return;
+    var q = QS[S.cur], d = t.dataset, a;
+    if (d.mc != null) { S.ans[S.cur] = +d.mc; rerender(); changed(); }
+    else if (d.tf != null) { a = ensure([]); a[+d.tf] = d.v === "1"; rerender(); changed(); }
+    else if (d.up != null) { move(+d.up, +d.up - 1); }
+    else if (d.down != null) { move(+d.down, +d.down + 1); }
+    else if (d.l != null) { S.msel = +d.l; rerender(); }
+    else if (d.r != null) {
+      if (S.msel == null) { DFAtoast("First click a word on the left."); return; }
+      a = ensure(q.left.map(function () { return null; }));
+      a.forEach(function (x, k) { if (x === +d.r) a[k] = null; });
+      a[S.msel] = +d.r;
+      var nx = a.indexOf(null); S.msel = nx > -1 ? nx : null;
+      rerender(); changed();
+    }
+    else if (t.hasAttribute("data-mclear")) { S.ans[S.cur] = null; S.msel = 0; rerender(); changed(); }
+    else if (d.w != null) { a = ensure({ w: null, fix: "" }); if (a.w !== +d.w) { a.w = +d.w; a.fix = ""; } rerender(); changed(); var f = $("fix"); if (f) f.focus(); }
+    else if (d.li != null) { a = ensure([]); a[+d.li] = +d.o; rerender(); changed(); }
+    else if (t.id === "aplay") { play(); }
+  });
+  qbody.addEventListener("input", function (e) {
+    var t = e.target, a;
+    if (t.dataset.gap != null) { a = ensure([]); a[+t.dataset.gap] = t.value; changed(); }
+    else if (t.hasAttribute("data-fix")) { S.ans[S.cur].fix = t.value; changed(); }
+    else if (t.hasAttribute("data-write")) { S.ans[S.cur] = t.value; var n = words(t.value); $("wc").textContent = n + (n === 1 ? " word" : " words"); changed(); }
+  });
+  // drag to reorder
+  var dragFrom = null;
+  qbody.addEventListener("dragstart", function (e) {
+    var li = e.target.closest(".ord li"); if (!li) return;
+    dragFrom = +li.dataset.pos; li.classList.add("drag");
+    e.dataTransfer.effectAllowed = "move"; e.dataTransfer.setData("text/plain", String(dragFrom));
+  });
+  qbody.addEventListener("dragover", function (e) {
+    var li = e.target.closest(".ord li"); if (!li || dragFrom == null) return;
+    e.preventDefault();
+    qbody.querySelectorAll(".ord li.over").forEach(function (x) { if (x !== li) x.classList.remove("over"); });
+    li.classList.add("over");
+  });
+  qbody.addEventListener("drop", function (e) {
+    var li = e.target.closest(".ord li"); if (!li || dragFrom == null) return;
+    e.preventDefault(); var f = dragFrom; dragFrom = null; move(f, +li.dataset.pos);
+  });
+  qbody.addEventListener("dragend", function () { dragFrom = null; qbody.querySelectorAll(".ord li").forEach(function (x) { x.classList.remove("drag", "over"); }); });
+
+  /* ---------- Navigation ---------- */
+  $("agree").addEventListener("change", function () { $("start").disabled = !this.checked; });
+  $("testsound").addEventListener("click", function () {
+    try { var u = new SpeechSynthesisUtterance("Test"); u.lang = "de-DE"; speechSynthesis.speak(u); } catch (e) {}
+    DFAtoast("Sound test played. If you heard it, you are ready.", "ok");
+  });
+  $("start").addEventListener("click", function () {
+    view("q"); render(0);
+    drawTimer();
+    S.tick = setInterval(tick, 1000);
+    $("saved").className = "saved ok"; $("saved").textContent = "Saved · " + clock();
+  });
+  $("prev").addEventListener("click", function () { if (S.cur > 0) render(S.cur - 1); });
+  $("next").addEventListener("click", function () { if (S.cur < N - 1) render(S.cur + 1); else review(); });
+  $("flag").addEventListener("click", function () { S.flag[S.cur] = !S.flag[S.cur]; render(S.cur); changed(); });
+  $("navq").addEventListener("click", function (e) { var b = e.target.closest("[data-go]"); if (b) render(+b.dataset.go); });
+  $("toReview").addEventListener("click", review);
+  $("backQ").addEventListener("click", function () { view("q"); render(S.cur); });
+
+  function review() {
+    var un = [], fl = [], n = 0;
+    $("rev-rows").innerHTML = QS.map(function (q, i) {
+      var d = isDone(i), p = progress(i), st;
+      if (d) { n++; st = '<span class="pill ok">Answered</span>'; }
+      else if (p[0]) { un.push(i + 1); st = '<span class="pill warn">Partly · ' + p[0] + " of " + p[1] + "</span>"; }
+      else { un.push(i + 1); st = '<span class="pill bad">Not answered</span>'; }
+      if (S.flag[i]) { fl.push(i + 1); st += ' <span class="pill gold">Flagged</span>'; }
+      return "<tr" + (!d || S.flag[i] ? ' class="sel"' : "") + '><td class="num">' + (i + 1) + '</td><td class="wrap"><span lang="de">' + esc(q.title) + '</span><div class="small muted">' + q.label + "</div></td><td>" + q.skill + "</td><td>" + st + '</td><td class="r"><button class="btn ghost sm" data-go="' + i + '">Open</button></td></tr>';
+    }).join("");
+    $("rev-kpi").innerHTML =
+      '<div class="kpi"><small>Answered</small><b>' + n + " of " + N + "</b></div>" +
+      '<div class="kpi' + (un.length ? " danger" : "") + '"><small>Not answered or partly</small><b>' + un.length + "</b></div>" +
+      '<div class="kpi"><small>Flagged</small><b>' + fl.length + "</b></div>";
+    $("rev-alert").innerHTML = un.length || fl.length
+      ? '<div class="alert warn"><span>⚠</span><div>' + (un.length ? "<b>Not finished:</b> question " + un.join(", ") + ". " : "") + (fl.length ? "<b>Flagged:</b> question " + fl.join(", ") + ". " : "") + "You still have " + Math.ceil(S.remain / 60) + " minutes.</div></div>"
+      : '<div class="alert ok"><div><b>All 8 questions answered.</b> Check anything you like, then submit.</div></div>';
+    view("review");
+    $("prog").style.width = "100%";
+  }
+  $("rev-rows").addEventListener("click", function (e) { var b = e.target.closest("[data-go]"); if (b) { view("q"); render(+b.dataset.go); } });
+  $("submit").addEventListener("click", function () {
+    var n = QS.filter(function (q, i) { return isDone(i); }).length, f = Object.keys(S.flag).filter(function (k) { return S.flag[k]; }).length;
+    $("confirm-p").innerHTML = "You answered <b>" + n + " of " + N + "</b> questions" + (N - n ? ", <b>" + (N - n) + " not finished</b>" : "") + (f ? " and " + f + " flagged" : "") + ".";
+    DFAopen("confirm");
+  });
+  $("confirm-yes").addEventListener("click", function () { finish(false); });
+
+  function finish(auto) {
+    if (S.done) return;
+    S.done = true;
+    clearInterval(S.tick); clearTimeout(saveT);
+    endPlay(); try { speechSynthesis.cancel(); } catch (e) {}
+    DFAclose();
+    var total = 0;
+    $("done-rows").innerHTML = QS.map(function (q, i) {
+      var s = score(i); if (!q.teacher) total += s;
+      return '<tr><td class="num">' + (i + 1) + "</td><td>" + q.label + "</td><td>" + q.skill + '</td><td class="r num">' + (q.teacher ? '<span class="pill warn">' + (isDone(i) ? "With your teacher" : "Not answered") + "</span>" : s + " / " + q.pts) + "</td></tr>";
+    }).join("") + '<tr><td></td><td><b>Auto-graded total</b></td><td></td><td class="r num"><b>' + total + " / " + AUTO + "</b></td></tr>";
+    $("done-h").textContent = auto ? "Time is up. Submitted automatically." : "Submitted.";
+    $("done-p").innerHTML = "Auto-graded parts: <b>" + total + " / " + AUTO + "</b>. Writing goes to your teacher.";
+    $("done-meta").textContent = "Submitted " + clock() + " · Wed 17 Dec 2026 · receipt Q4-G131-0817 · Mona Hassan grades the writing by Sat 20 Dec";
+    $("saved").className = "saved ok"; $("saved").textContent = "Submitted · " + clock();
+    $("tval").textContent = "Done"; $("timer").classList.remove("low");
+    $("prog").style.width = "100%";
+    view("done");
+    DFAtoast("Quiz submitted · " + total + " / " + AUTO + " auto-graded", "ok");
+  }
+
+  drawTimer();
+})();
+</script>
+</body>
+</html>

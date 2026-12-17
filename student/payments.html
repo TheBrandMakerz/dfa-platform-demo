@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Payments · DFA demo</title>
+<link rel="icon" href="../assets/img/dfa-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/dfa.css">
+<style>
+  .pm { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  .pm label { border: 1.5px solid var(--line); border-radius: 10px; padding: 12px; cursor: pointer; display: flex; flex-direction: column; gap: 2px; position: relative; }
+  .pm label:has(input:checked) { border-color: var(--ink); background: #fcfbf8; box-shadow: inset 0 0 0 1px var(--ink); }
+  .pm input { position: absolute; opacity: 0; }
+  .pm b { font-size: 14px; }
+  .pm .tag { width: 34px; height: 24px; border-radius: 5px; display: grid; place-items: center; font-size: 10px; font-weight: 700; margin-bottom: 6px; }
+  .pm-detail { margin-top: 14px; }
+  .amt label { display: flex; gap: 10px; align-items: center; border: 1.5px solid var(--line); border-radius: 10px; padding: 10px 12px; cursor: pointer; }
+  .amt label + label { margin-top: 8px; }
+  .amt label:has(input:checked) { border-color: var(--ink); }
+  .amt input { accent-color: var(--ink); }
+  .tbl.tight th, .tbl.tight td { padding-inline: 10px; }
+  .ref { font-family: ui-monospace, Menlo, monospace; font-size: 20px; letter-spacing: .08em; background: var(--soft); border-radius: 8px; padding: 10px 14px; display: inline-block; }
+</style>
+</head>
+<body data-app="student" data-page="payments" data-root="../">
+<main id="content">
+
+  <div class="phead">
+    <div>
+      <div class="muted small">Youssef Ibrahim · student no. DFA-26-08412</div>
+      <h1>Payments</h1>
+    </div>
+    <button class="sp btn red" data-open="pay-modal">Pay EGP 1,200 now</button>
+  </div>
+
+  <section class="grid g4" aria-label="Balance">
+    <div class="kpi"><small>A2.1 Online · course fee</small><b>EGP 4,200</b><span class="delta">3 instalments · G-131</span></div>
+    <div class="kpi"><small>Paid so far</small><b id="k-paid">EGP 1,800</b><span class="delta up" id="k-paid-d">incl. EGP 300 placement-test credit</span></div>
+    <div class="kpi danger" id="k-bal-tile"><small>Balance</small><b id="k-bal">EGP 2,400</b><span class="delta down" id="k-bal-d">2 instalments left</span></div>
+    <div class="kpi"><small>Next due</small><b id="k-next">21 Dec</b><span class="delta" id="k-next-d">EGP 1,200 · in 4 days</span></div>
+  </section>
+
+  <section class="grid g-main">
+    <div class="stack">
+      <div class="card flush">
+        <div class="card-h"><h3>Instalment schedule</h3><span class="pill plain">A2.1 · 19 Nov 2026 – 14 Jan 2027</span></div>
+        <div class="tbl-wrap" style="margin-top:12px">
+          <table class="tbl">
+            <thead><tr><th>#</th><th>Due date</th><th>Amount</th><th>Status</th><th>Paid with</th><th class="r"></th></tr></thead>
+            <tbody>
+              <tr><td>1 of 3</td><td>Thu 13 Nov 2026</td><td class="num">EGP 1,800</td><td><span class="pill ok">Paid</span></td><td>Card + credit</td><td class="r"><button class="btn ghost sm" data-toast="Downloading receipt INV-2026-04977.pdf">Receipt</button></td></tr>
+              <tr id="inst-2"><td>2 of 3</td><td>Sun 21 Dec 2026</td><td class="num">EGP 1,200</td><td class="st"><span class="pill warn">Due in 4 days</span></td><td class="pw muted">–</td><td class="r act"><button class="btn sm" data-open="pay-modal">Pay now</button></td></tr>
+              <tr id="inst-3"><td>3 of 3</td><td>Wed 7 Jan 2027</td><td class="num">EGP 1,200</td><td class="st"><span class="pill plain">Upcoming</span></td><td class="pw muted">–</td><td class="r act"><button class="btn ghost sm" data-open="pay-modal" data-amt="all">Pay early</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card-f small muted">Reminders by SMS and WhatsApp 3 days before each due date. Late instalments do not block your recordings, quizzes or results.</div>
+      </div>
+
+      <div class="card flush">
+        <div class="card-h"><h3>Invoices</h3><button class="sp btn ghost sm" data-toast="Downloading all invoices as one PDF">Download all</button></div>
+        <div class="tbl-wrap" style="margin-top:12px">
+          <table class="tbl tight" id="inv-tbl">
+            <thead><tr><th>Invoice</th><th>For</th><th>Date · method</th><th>Amount</th><th>Status</th><th class="r"></th></tr></thead>
+            <tbody>
+              <tr><td class="num">INV-2026-04978</td><td class="wrap">Menschen A2.1 · Kursbuch + Arbeitsbuch</td><td>13 Nov 2026<div class="small muted">Vodafone Cash</div></td><td class="num">EGP 650</td><td><span class="pill ok">Paid</span></td><td class="r"><button class="btn ghost sm" data-toast="Downloading INV-2026-04978.pdf">Download</button></td></tr>
+              <tr><td class="num">INV-2026-04977</td><td class="wrap">A2.1 Online · instalment 1 of 3<div class="small muted">EGP 1,800 − EGP 300 placement-test credit</div></td><td>13 Nov 2026<div class="small muted">Card · Visa ••42</div></td><td class="num">EGP 1,500</td><td><span class="pill ok">Paid</span></td><td class="r"><button class="btn ghost sm" data-toast="Downloading INV-2026-04977.pdf">Download</button></td></tr>
+              <tr><td class="num">INV-2026-04812</td><td class="wrap">Placement test · Giza</td><td>10 Nov 2026<div class="small muted">Fawry</div></td><td class="num">EGP 300</td><td><span class="pill ok">Credited</span></td><td class="r"><button class="btn ghost sm" data-toast="Downloading INV-2026-04812.pdf">Download</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <aside class="stack" aria-label="Pay and help">
+      <div class="card dark">
+        <div class="small muted">Next instalment</div>
+        <div class="num" style="font-size:30px;font-weight:600" id="side-amt">EGP 1,200</div>
+        <div class="small muted" id="side-due">Instalment 2 of 3 · due Sun 21 Dec 2026</div>
+        <button class="btn gold block" style="margin-top:14px" data-open="pay-modal" id="side-btn">Pay now</button>
+        <div class="row small muted" style="margin-top:12px;gap:6px"><span class="pill plain" style="background:#26262a;color:#d9d4c8">Card</span><span class="pill plain" style="background:#26262a;color:#d9d4c8">Vodafone Cash</span><span class="pill plain" style="background:#26262a;color:#d9d4c8">InstaPay</span><span class="pill plain" style="background:#26262a;color:#d9d4c8">Fawry</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-h"><h3>Payment history</h3></div>
+        <div class="bar gold" style="margin-bottom:6px"><i id="pbar" style="width:43%"></i></div>
+        <div class="small muted" id="ptext">EGP 1,800 of 4,200 paid · 43%</div>
+        <div class="divider"></div>
+        <dl class="dl">
+          <dt>Total paid to DFA</dt><dd class="num" id="tot">EGP 2,450</dd>
+          <dt>Credit</dt><dd>Placement test EGP 300</dd>
+          <dt>Next level A2.2</dt><dd>EGP 4,200 online · from 18 Jan</dd>
+        </dl>
+      </div>
+
+      <div class="card">
+        <div class="card-h"><h3>Need help?</h3></div>
+        <ul class="list-plain">
+          <li><div><b>Need more time to pay?</b><div class="small muted">Ask for a new due date</div></div><a class="sp btn ghost sm" href="requests.html">Request</a></li>
+          <li><div><b>Paid at the branch?</b><div class="small muted">Reception adds it here the same day</div></div></li>
+          <li><div><b>Tax invoice</b><div class="small muted">For your employer, with company name</div></div><button class="sp btn ghost sm" data-toast="Request sent to accounts · ready within 2 working days">Ask</button></li>
+        </ul>
+      </div>
+    </aside>
+  </section>
+
+</main>
+
+<!-- Pay modal -->
+<div class="overlay" id="pay-modal" role="dialog" aria-modal="true" aria-labelledby="pay-title">
+  <div class="modal wide">
+    <div class="modal-h"><h3 id="pay-title">Pay now</h3><span class="pill plain">Demo · no real payment</span><button class="x" data-close aria-label="Close">×</button></div>
+    <div class="modal-b">
+      <span class="lbl">Amount</span>
+      <div class="amt" id="amt">
+        <label><input type="radio" name="amt" value="next" checked><div><b>Instalment 2 of 3 · EGP 1,200</b><div class="small muted">Due Sun 21 Dec 2026</div></div></label>
+        <label><input type="radio" name="amt" value="all"><div><b>Pay the full balance · EGP 2,400</b><div class="small muted">Instalments 2 and 3 · nothing more to pay for A2.1</div></div></label>
+      </div>
+
+      <span class="lbl" style="margin-top:18px">Payment method</span>
+      <div class="pm" id="pm">
+        <label><input type="radio" name="pm" value="card" checked><span class="tag" style="background:var(--ink);color:var(--gold)">CARD</span><b>Card</b><span class="small muted">Visa, Mastercard, Meeza</span></label>
+        <label><input type="radio" name="pm" value="vf"><span class="tag" style="background:var(--bad-bg);color:var(--bad)">VF</span><b>Vodafone Cash</b><span class="small muted">Mobile wallet</span></label>
+        <label><input type="radio" name="pm" value="ip"><span class="tag" style="background:#e6eefc;color:#1f4fa8">IPN</span><b>InstaPay</b><span class="small muted">Bank transfer, instant</span></label>
+        <label><input type="radio" name="pm" value="fawry"><span class="tag" style="background:var(--gold-bg);color:#6b5600">FWY</span><b>Fawry</b><span class="small muted">Pay at any outlet</span></label>
+      </div>
+
+      <div class="pm-detail" data-pm="card"><div class="alert info"><div>You continue on the bank's secure payment page. DFA never sees or stores your card number. The saved card <b>Visa ••42</b> can be used again.</div></div></div>
+      <div class="pm-detail hidden" data-pm="vf">
+        <label class="field" style="max-width:320px"><span>Vodafone Cash wallet number</span><input class="input num" value="010 2345 6781" inputmode="tel"></label>
+        <p class="small muted">You will get a request on your phone. Confirm it with your wallet PIN.</p>
+      </div>
+      <div class="pm-detail hidden" data-pm="ip">
+        <p class="small muted" style="margin-bottom:6px">Send the amount in the InstaPay app to:</p>
+        <div class="row"><span class="ref">dfa.academy@instapay</span><button class="btn ghost sm" data-toast="Copied">Copy</button></div>
+        <p class="small muted" style="margin-top:8px">Reference <b class="num">G131-YI-1200</b> · confirmed automatically within minutes.</p>
+      </div>
+      <div class="pm-detail hidden" data-pm="fawry">
+        <p class="small muted" style="margin-bottom:6px">Your Fawry reference code</p>
+        <div class="row"><span class="ref num">7739 2210 48</span><button class="btn ghost sm" data-toast="Copied">Copy</button></div>
+        <p class="small muted" style="margin-top:8px">Pay at any Fawry outlet or in the myFawry app within 48 hours. Service fee EGP 5.</p>
+      </div>
+    </div>
+    <div class="modal-f">
+      <span class="small muted" style="margin-inline-end:auto">Receipt goes to your account and to WhatsApp 010 2345 6781</span>
+      <button class="btn ghost" data-close>Cancel</button>
+      <button class="btn red" id="pay-go">Pay EGP 1,200</button>
+    </div>
+  </div>
+</div>
+
+<script src="../assets/js/app.js"></script>
+<script>
+(function () {
+  var modal = document.getElementById("pay-modal"), go = document.getElementById("pay-go");
+  var left = [2, 3]; // open instalments (EGP 1,200 each)
+  var optNext = modal.querySelector('input[value="next"]'), optAll = modal.querySelector('input[value="all"]');
+  function fmt(n) { return "EGP " + n.toLocaleString("en-US"); }
+  function amount() { return optAll.checked ? left.length * 1200 : 1200; }
+  function sync() {
+    var pm = modal.querySelector('input[name="pm"]:checked').value;
+    modal.querySelectorAll("[data-pm]").forEach(function (d) { d.classList.toggle("hidden", d.dataset.pm !== pm); });
+    go.textContent = (pm === "fawry" ? "Confirm and pay " : "Pay ") + fmt(amount());
+  }
+  modal.addEventListener("change", sync);
+  // "Pay early" preselects the full balance
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest('[data-open="pay-modal"]');
+    if (!b) return;
+    (b.dataset.amt === "all" || left.length === 1 ? optAll : optNext).checked = true;
+    go.disabled = false; sync();
+  }, true);
+
+  function markPaid(n, method) {
+    var row = document.getElementById("inst-" + n);
+    row.querySelector(".st").innerHTML = '<span class="pill ok">Paid</span>';
+    row.querySelector(".pw").textContent = method;
+    row.querySelector(".pw").classList.remove("muted");
+    row.querySelector(".act").innerHTML = '<button class="btn ghost sm" data-toast="Downloading receipt">Receipt</button>';
+  }
+  go.addEventListener("click", function () {
+    var a = amount(), n = optAll.checked ? left.length : 1;
+    var method = modal.querySelector('input[name="pm"]:checked').closest("label").querySelector("b").textContent;
+    go.disabled = true; go.textContent = "Processing …";
+    setTimeout(function () {
+      DFAclose();
+      var paidNow = left.splice(0, n);
+      paidNow.forEach(function (i) { markPaid(i, method); });
+      var inv = "INV-2026-0" + (5390 + paidNow[0]);
+      DFAtoast("Payment received · " + fmt(a) + " by " + method + " · receipt " + inv, "ok");
+      var paid = 4200 - left.length * 1200, bal = left.length * 1200, pct = Math.round(paid / 42);
+      document.getElementById("k-paid").textContent = fmt(paid);
+      document.getElementById("k-bal").textContent = fmt(bal);
+      document.getElementById("k-bal-d").textContent = bal ? "1 instalment left" : "Nothing left for A2.1";
+      document.getElementById("k-bal-d").className = "delta " + (bal ? "down" : "up");
+      document.getElementById("k-bal-tile").classList.toggle("danger", !!bal);
+      document.getElementById("k-next").textContent = bal ? "7 Jan" : "–";
+      document.getElementById("k-next-d").textContent = bal ? "EGP 1,200 · instalment 3" : "All paid";
+      document.getElementById("side-amt").textContent = bal ? "EGP 1,200" : "All paid";
+      document.getElementById("side-due").textContent = bal ? "Instalment 3 of 3 · due Wed 7 Jan 2027" : "A2.1 is fully paid. Thank you!";
+      var sb = document.getElementById("side-btn"); if (sb && !bal) sb.remove();
+      document.getElementById("pbar").style.width = pct + "%";
+      document.getElementById("ptext").textContent = fmt(paid) + " of 4,200 paid · " + pct + "%";
+      document.getElementById("tot").textContent = fmt(paid + 650);
+      var tr = document.createElement("tr");
+      tr.innerHTML = '<td class="num">' + inv + "</td><td class=\"wrap\">A2.1 Online · " + (n === 2 ? "instalments 2 and 3" : "instalment " + paidNow[0] + " of 3") + '</td><td>17 Dec 2026<div class="small muted">' + method + '</div></td><td class="num">' + fmt(a) + '</td><td><span class="pill ok">Paid</span></td><td class="r"><button class="btn ghost sm" data-toast="Downloading ' + inv + '.pdf">Download</button></td>';
+      document.querySelector("#inv-tbl tbody").prepend(tr);
+      var head = document.querySelector(".phead .btn");
+      head.className = "sp btn ghost";
+      if (bal) {
+        head.textContent = "Pay instalment 3 early"; head.dataset.amt = "all";
+        document.querySelector("#inst-3 .act").innerHTML = '<button class="btn sm" data-open="pay-modal" data-amt="all">Pay now</button>';
+        optNext.closest("label").classList.add("hidden");
+        optAll.closest("label").querySelector("b").textContent = "Instalment 3 of 3 · EGP 1,200";
+        optAll.closest("label").querySelector(".small").textContent = "Due Wed 7 Jan 2027 · nothing more to pay for A2.1";
+      } else { head.textContent = "A2.1 fully paid"; head.removeAttribute("data-open"); head.disabled = true; }
+    }, 1100);
+  });
+  sync();
+})();
+</script>
+</body>
+</html>

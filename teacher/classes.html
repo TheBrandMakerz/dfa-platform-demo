@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My classes · DFA demo</title>
+<link rel="icon" href="../assets/img/dfa-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/dfa.css">
+<style>
+  .agenda { display: grid; grid-template-columns: 200px repeat(3, minmax(0, 1fr)) 220px; gap: 0; padding: 0; overflow: hidden; }
+  .agenda > div { padding: 14px 18px; border-inline-start: 1px solid var(--line); }
+  .agenda > div:first-child { border-inline-start: 0; background: var(--ink); color: #fff; }
+  .agenda .t { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .agenda .now-slot { background: var(--gold-bg); }
+  .agenda b { display: block; font-weight: 600; }
+  .live-card { transition: border-color .2s; scroll-margin-top: 56px; }
+  .live-card.is-live { border: 2px solid var(--ok); }
+  .live-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--ok); display: inline-block; box-shadow: 0 0 0 4px var(--ok-bg); }
+  .att-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; }
+  .att-list label { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+  .att-list .src { margin-inline-start: auto; font-size: 11.5px; color: var(--muted); }
+  .check-row { display: flex; gap: 10px; align-items: flex-start; padding: 7px 0; font-size: 13.5px; }
+  .check-row .ok-ic { color: var(--ok); font-weight: 700; }
+  .check-row .no-ic { color: var(--warn); font-weight: 700; }
+</style>
+</head>
+<body data-app="teacher" data-page="classes" data-root="../" data-title="My classes">
+
+<main id="content">
+
+  <div class="phead">
+    <div>
+      <div class="muted small">Wednesday 17 December 2026</div>
+      <h1>Good evening, Mona</h1>
+    </div>
+    <div class="sp row">
+      <a class="btn ghost" href="schedule.html">My schedule</a>
+      <a class="btn" href="grading.html">Papers to grade <span class="badge-num">20</span></a>
+    </div>
+  </div>
+
+  <!-- Today's agenda -->
+  <section class="card agenda" aria-label="Today's agenda">
+    <div>
+      <div class="small" style="color:#b8b2a5">Today</div>
+      <b style="font-size:18px">2 classes · 1 exam</b>
+      <div class="small" style="color:#b8b2a5">6 teaching hours</div>
+    </div>
+    <div>
+      <div class="t">10:00 – 13:00 · Giza, Kassel</div>
+      <b>A1.1 · G-118</b>
+      <div class="small muted">Lektion 5: Mein Tag</div>
+      <span class="pill ok" style="margin-top:6px">Done · 11 / 12 present</span>
+    </div>
+    <div>
+      <div class="t">17:00 – 18:45 · Giza, Hamburg</div>
+      <b>End of A2.1 exam · G-112</b>
+      <div class="small muted">Second marker for Ahmed Nabil · orals</div>
+      <span class="pill ok" style="margin-top:6px">Done · 11 papers in</span>
+    </div>
+    <div class="now-slot">
+      <div class="t">19:00 – 22:00 · Online</div>
+      <b>A2.1 · G-131</b>
+      <div class="small muted">Lektion 9: Das Perfekt</div>
+      <span class="pill gold" style="margin-top:6px" id="agenda-g131">Starts in 10 min</span>
+    </div>
+    <div>
+      <div class="t">To do</div>
+      <a href="grading.html" style="display:block;text-decoration:none"><b>20 papers to grade</b></a>
+      <div class="small muted">End of A2.1 · G-112 and G-131</div>
+      <div class="small muted">Upload Lektion 8 recording</div>
+    </div>
+  </section>
+
+  <!-- KPIs -->
+  <section class="grid g4" aria-label="My figures">
+    <div class="kpi"><small>My students</small><b>45</b><span class="delta">4 groups · 1 online</span></div>
+    <div class="kpi"><small>Attendance this month</small><b>91%</b><span class="delta up">▲ 3 pts vs November</span></div>
+    <div class="kpi"><small>Pass rate (last 3 levels)</small><b>88%</b><span class="delta">Academy average 81%</span></div>
+    <div class="kpi"><small>Student rating</small><b>4.8 / 5</b><span class="delta">From 37 surveys</span></div>
+  </section>
+
+  <!-- Classes table -->
+  <section class="card flush" aria-label="My classes">
+    <div class="card-h">
+      <h3>My classes</h3><span class="pill plain">Winter term 2026</span>
+      <div class="sp seg" data-tabs>
+        <button class="on" data-tab="cls-active">Active · 4</button>
+        <button data-tab="cls-done">Finished · 6</button>
+      </div>
+    </div>
+    <div class="tbl-wrap" style="margin-top:12px" data-pane="cls-active">
+      <table class="tbl">
+        <thead><tr><th>Class</th><th>Location</th><th>Days</th><th>Time</th><th>Students</th><th>Lessons</th><th>End-of-level exam</th><th class="r">Action</th></tr></thead>
+        <tbody>
+          <tr class="sel">
+            <td><div class="person"><span class="avatar gold">A2</span><div><a href="class.html"><b>A2.1 · G-131</b></a><div class="small muted">Today: Lektion 9 · Das Perfekt</div></div></div></td>
+            <td><span class="pill online">Online</span><div class="small muted">Zoom · DFA-Online-3</div></td>
+            <td>Sun / Wed</td><td class="num">19:00 – 22:00</td>
+            <td class="num">11 / 14</td>
+            <td><div class="row" style="gap:8px"><div class="bar" style="width:80px"><i style="width:50%"></i></div><span class="num small">8 / 16</span></div></td>
+            <td><span class="pill plain">Planned · 14 Jan</span></td>
+            <td class="r"><button class="btn red sm" data-start>Start online class</button></td>
+          </tr>
+          <tr>
+            <td><div class="person"><span class="avatar gold">A2</span><div><b>A2.1 · G-121</b><div class="small muted">Next: Lektion 10 · Sat 20 Dec</div></div></div></td>
+            <td>Giza<div class="small muted">Room Bremen</div></td>
+            <td>Sat / Tue</td><td class="num">10:00 – 13:00</td>
+            <td class="num">9 / 12</td>
+            <td><div class="row" style="gap:8px"><div class="bar" style="width:80px"><i style="width:56%"></i></div><span class="num small">9 / 16</span></div></td>
+            <td><span class="pill plain">Planned · 13 Jan</span></td>
+            <td class="r"><a class="btn ghost sm" href="#" data-toast="G-121 attendance and grades: in this demo the full class page is filled in for G-131">Attendance</a></td>
+          </tr>
+          <tr>
+            <td><div class="person"><span class="avatar ink">A1</span><div><b>A1.1 · G-118</b><div class="small muted">Today: Lektion 5 · Mein Tag</div></div></div></td>
+            <td>Giza<div class="small muted">Room Kassel</div></td>
+            <td>Sun / Wed</td><td class="num">10:00 – 13:00</td>
+            <td class="num">12 / 14</td>
+            <td><div class="row" style="gap:8px"><div class="bar" style="width:80px"><i style="width:31%"></i></div><span class="num small">5 / 16</span></div></td>
+            <td><span class="pill plain">Planned · 28 Jan</span></td>
+            <td class="r"><a class="btn ghost sm" href="#" data-toast="Attendance for G-118 saved this morning: 11 of 12 present">Attendance</a></td>
+          </tr>
+          <tr>
+            <td><div class="person"><span class="avatar red">B1</span><div><b>B1.2 · G-122</b><div class="small muted">Next: Lektion 13 · Thu 18 Dec</div></div></div></td>
+            <td>Giza<div class="small muted">Room Kassel</div></td>
+            <td>Mon / Thu</td><td class="num">17:00 – 20:00</td>
+            <td class="num">13 / 14</td>
+            <td><div class="row" style="gap:8px"><div class="bar" style="width:80px"><i style="width:75%"></i></div><span class="num small">12 / 16</span></div></td>
+            <td><span class="pill ok">Ready · 5 Jan</span></td>
+            <td class="r"><a class="btn ghost sm" href="#" data-toast="End of B1.2 exam for G-122 is ready: dates set, 30 questions chosen. It opens on Mon 5 Jan, 17:00.">Exam</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="tbl-wrap hidden" style="margin-top:12px" data-pane="cls-done">
+      <table class="tbl">
+        <thead><tr><th>Class</th><th>Location</th><th>Finished</th><th>Students</th><th>Pass rate</th><th>Average</th><th class="r">Results</th></tr></thead>
+        <tbody>
+          <tr><td><b>A2.2 · G-104</b></td><td>Giza · Bremen</td><td>29 Nov 2026</td><td class="num">11</td><td class="num">91%</td><td class="num">78 / 100</td><td class="r"><span class="pill ok">Sent to students</span></td></tr>
+          <tr><td><b>B1.2 · G-099</b></td><td><span class="pill online">Online</span></td><td>15 Nov 2026</td><td class="num">13</td><td class="num">85%</td><td class="num">74 / 100</td><td class="r"><span class="pill ok">Sent to students</span></td></tr>
+          <tr><td><b>A2.1 · G-097</b></td><td>Giza · Kassel</td><td>25 Oct 2026</td><td class="num">14</td><td class="num">86%</td><td class="num">76 / 100</td><td class="r"><span class="pill ok">Sent to students</span></td></tr>
+          <tr><td><b>A1.2 · G-093</b></td><td>Giza · Leipzig</td><td>4 Oct 2026</td><td class="num">10</td><td class="num">90%</td><td class="num">81 / 100</td><td class="r"><span class="pill ok">Sent to students</span></td></tr>
+          <tr><td><b>B1.1 · G-088</b></td><td><span class="pill online">Online</span></td><td>13 Sep 2026</td><td class="num">12</td><td class="num">83%</td><td class="num">72 / 100</td><td class="r"><span class="pill ok">Sent to students</span></td></tr>
+          <tr><td><b>A2.2 · G-081</b></td><td>Giza · Bremen</td><td>16 Aug 2026</td><td class="num">12</td><td class="num">92%</td><td class="num">80 / 100</td><td class="r"><span class="pill ok">Sent to students</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Opened class -->
+  <section class="grid g-side" style="align-items:start">
+    <div class="card live-card" id="live-card">
+      <div class="card-h">
+        <span class="live-dot hidden" id="live-dot"></span>
+        <h3 id="live-title">Online class · Starts at 19:00</h3>
+        <span class="pill online">Zoom · DFA-Online-3</span>
+        <span class="small muted num" id="live-timer"></span>
+        <div class="sp row" style="gap:8px">
+          <button class="btn ghost sm" data-toast="Zoom link copied: zoom.us/j/8410 2231 907">Copy link</button>
+          <button class="btn red" id="live-btn" data-start>Start online class</button>
+        </div>
+      </div>
+
+      <div class="row" style="gap:28px;margin-bottom:16px">
+        <div><div class="lbl">Class</div><b>A2.1 · G-131</b></div>
+        <div><div class="lbl">Today's lesson</div><b class="de">Lektion 9: Das Perfekt</b></div>
+        <div><div class="lbl">Session</div><b class="num">9 of 16</b></div>
+        <div><div class="lbl">Recording</div><b id="rec-state">Starts with the class</b></div>
+      </div>
+
+      <div class="alert info" id="live-hint" style="margin-bottom:14px"><div>When you start the class, the Zoom room opens and students who join are ticked automatically. You can still change any tick before saving.</div></div>
+
+      <div class="row" style="margin-bottom:4px">
+        <h4 style="font-size:14px">Attendance</h4>
+        <span class="small muted" id="att-count">0 of 11 present</span>
+        <div class="sp row" style="gap:6px">
+          <button class="btn ghost sm" id="att-all">Mark all present</button>
+        </div>
+      </div>
+      <div class="att-list" id="att-list">
+        <label><input type="checkbox"> Youssef Ibrahim <span class="src"></span></label>
+        <label><input type="checkbox"> Mariam Adel <span class="src"></span></label>
+        <label><input type="checkbox"> Omar Khaled <span class="src"></span></label>
+        <label><input type="checkbox"> Nada Sherif <span class="src"></span></label>
+        <label><input type="checkbox"> Ahmed Samy <span class="src"></span></label>
+        <label><input type="checkbox"> Salma Hany <span class="src"></span></label>
+        <label><input type="checkbox"> Mostafa Reda <span class="src"></span></label>
+        <label><input type="checkbox"> Habiba Wael <span class="src"></span></label>
+        <label><input type="checkbox"> Farah Essam <span class="src"></span></label>
+        <label><input type="checkbox"> Kareem Ashraf <span class="src"></span></label>
+        <label><input type="checkbox"> Rana Magdy <span class="src">3 absences</span></label>
+      </div>
+      <div class="row" style="margin-top:16px">
+        <button class="btn" id="att-save">Save attendance</button>
+        <span class="small muted">Absent students' parents get an SMS. Attendance counts toward the final grade (10 points).</span>
+      </div>
+    </div>
+
+    <aside class="stack" aria-label="Exam and lesson tools">
+      <div class="card">
+        <div class="card-h"><h3>End-of-level exam</h3><span class="sp pill plain">G-131</span></div>
+        <b class="de">End of A2.1 exam</b>
+        <div class="small muted" style="margin-bottom:8px">Planned Wed 14 Jan 2027 · 19:00 · online, 90 minutes</div>
+        <div class="check-row"><span class="ok-ic">✓</span><span>Group dates set (19 Nov 2026 – 11 Jan 2027)</span></div>
+        <div class="check-row"><span class="ok-ic">✓</span><span>Question set ready · 25 questions from the A2.1 bank</span></div>
+        <div class="check-row"><span class="ok-ic">✓</span><span>Writing and oral parts assigned to you</span></div>
+        <div class="check-row"><span class="no-ic">!</span><span>Rana Magdy has 3 absences; reception will confirm her eligibility</span></div>
+        <button class="btn red block" style="margin-top:12px" data-open="exam-modal">Open the exam for this group</button>
+        <p class="small muted" style="margin-top:8px">Nothing is sent to students until you open it. Results reach them only after you approve them.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-h"><h3>Quick quiz</h3><span class="sp pill ai">AI suggests · you approve</span></div>
+        <b class="de">Perfekt mit haben oder sein?</b>
+        <div class="small muted" style="margin-bottom:10px">10 questions · 8 minutes · built from Lektion 9</div>
+        <div class="row" style="gap:6px">
+          <button class="btn sm" data-toast="Quiz launched in G-131. Students see it now, even late joiners." data-toast-type="ok">Launch quiz</button>
+          <button class="btn ghost sm" data-toast="Quiz preview: 10 questions, you can edit any of them">Preview</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-h"><h3>Lesson materials</h3><a class="sp btn ghost sm" href="class.html">All</a></div>
+        <ul class="list-plain small">
+          <li><span class="pill plain">PDF</span><span class="de">Lektion 9 – Arbeitsblatt Perfekt</span></li>
+          <li><span class="pill plain">Audio</span><span class="de">Hörtext: Mein Wochenende</span></li>
+          <li><span class="pill warn">Missing</span><span>Recording of Lektion 8 (Sun 14 Dec)</span></li>
+        </ul>
+      </div>
+    </aside>
+  </section>
+
+</main>
+
+<!-- Open exam modal -->
+<div class="overlay" id="exam-modal" role="dialog" aria-modal="true" aria-labelledby="exam-modal-h">
+  <div class="modal">
+    <div class="modal-h"><h3 id="exam-modal-h">Open the exam for G-131</h3><button class="x" data-close aria-label="Close">×</button></div>
+    <div class="modal-b">
+      <div class="grid g2" style="gap:12px">
+        <label class="field"><span>Exam</span><select class="input"><option>End of A2.1 exam</option><option>Mid-level quiz A2.1</option></select></label>
+        <label class="field"><span>Mode</span><select class="input"><option>Online · Zoom DFA-Online-3</option><option>In branch · Giza, Hamburg</option></select></label>
+        <label class="field"><span>Opens</span><input class="input" value="Wed 14 Jan 2027 · 19:00"></label>
+        <label class="field"><span>Duration</span><input class="input" value="90 minutes"></label>
+      </div>
+      <label class="check small" style="margin-bottom:8px"><input type="checkbox" checked> Students review their answers before submitting</label><br>
+      <label class="check small"><input type="checkbox" checked> Notify students by SMS and in their account</label>
+      <div class="alert ok" style="margin-top:14px"><span>✓</span><div>All checks passed. 11 students will see the exam in their account at the opening time.</div></div>
+    </div>
+    <div class="modal-f">
+      <button class="btn ghost" data-close>Cancel</button>
+      <button class="btn red" data-toast="Exam scheduled for G-131 · 11 students notified" data-toast-type="ok" data-close-after>Open exam</button>
+    </div>
+  </div>
+</div>
+
+<script src="../assets/js/app.js"></script>
+<script>
+  (function () {
+    var card = document.getElementById("live-card");
+    var list = document.getElementById("att-list");
+    var boxes = list.querySelectorAll("input");
+    var live = false, timer = null, secs = 0;
+    var joined = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
+
+    function count() {
+      var n = 0;
+      boxes.forEach(function (b) { if (b.checked) n++; });
+      document.getElementById("att-count").textContent = n + " of " + boxes.length + " present";
+    }
+    function fmt(s) { var m = Math.floor(s / 60); return "Live " + m + ":" + String(s % 60).padStart(2, "0"); }
+
+    function start() {
+      if (live) return;
+      live = true;
+      card.classList.add("is-live");
+      document.getElementById("live-dot").classList.remove("hidden");
+      document.getElementById("live-title").textContent = "Online class · Live now";
+      document.getElementById("rec-state").textContent = "Recording";
+      document.getElementById("live-hint").className = "alert ok";
+      document.getElementById("live-hint").innerHTML = "<span>✓</span><div>Zoom room DFA-Online-3 is open. 10 of 11 students joined and were ticked from Zoom.</div>";
+      document.getElementById("agenda-g131").className = "pill ok";
+      document.getElementById("agenda-g131").textContent = "Live now";
+      var b = document.getElementById("live-btn");
+      b.textContent = "End class";
+      b.className = "btn";
+      b.removeAttribute("data-start");
+      document.querySelectorAll("button[data-start]").forEach(function (x) { x.textContent = "Live now"; x.className = "btn ok sm"; x.disabled = true; });
+      joined.forEach(function (i, k) {
+        setTimeout(function () {
+          boxes[i].checked = true;
+          boxes[i].parentNode.querySelector(".src").textContent = "joined 19:" + String(k).padStart(2, "0");
+          count();
+        }, 120 * k);
+      });
+      secs = 0;
+      timer = setInterval(function () { secs++; document.getElementById("live-timer").textContent = fmt(secs); }, 1000);
+      DFAtoast("Online class started · Zoom DFA-Online-3 is open", "ok");
+      card.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    function end() {
+      clearInterval(timer);
+      live = false;
+      card.classList.remove("is-live");
+      document.getElementById("live-dot").classList.add("hidden");
+      document.getElementById("live-title").textContent = "Online class · Ended";
+      document.getElementById("rec-state").textContent = "Uploading to materials";
+      document.getElementById("agenda-g131").className = "pill ok";
+      document.getElementById("agenda-g131").textContent = "Done";
+      var b = document.getElementById("live-btn");
+      b.textContent = "Class ended";
+      b.disabled = true;
+      DFAtoast("Class ended. The recording will appear in G-131 materials in a few minutes.");
+    }
+
+    document.addEventListener("click", function (e) {
+      if (e.target.closest("[data-start]")) { e.preventDefault(); start(); return; }
+      if (e.target.id === "live-btn" && live) end();
+    });
+    document.getElementById("att-all").addEventListener("click", function () { boxes.forEach(function (b) { b.checked = true; }); count(); });
+    list.addEventListener("change", count);
+    document.getElementById("att-save").addEventListener("click", function () {
+      var absent = [];
+      boxes.forEach(function (b) { if (!b.checked) absent.push(b.parentNode.childNodes[1].textContent.trim()); });
+      DFAtoast(absent.length ? "Attendance saved · " + (boxes.length - absent.length) + " present. SMS sent for: " + absent.join(", ") : "Attendance saved · all " + boxes.length + " present", "ok");
+    });
+    count();
+  })();
+</script>
+</body>
+</html>

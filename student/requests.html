@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Requests · DFA demo</title>
+<link rel="icon" href="../assets/img/dfa-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/dfa.css">
+<style>
+  .rq { border: 1px solid var(--line); border-radius: var(--r-card); background: #fff; padding: 16px 18px; }
+  .rq-h { display: flex; gap: 10px; align-items: flex-start; flex-wrap: wrap; }
+  .rq-h .id { font-size: 12px; color: var(--muted); }
+  .rq-h h3 { font-size: 15.5px; }
+  .rq .steps { margin: 16px 0 6px; }
+  .rq .steps li { font-size: 12.5px; flex-direction: row; }
+  .rq .steps li small { display: block; font-weight: 400; color: var(--muted); font-size: 11.5px; }
+  .rq .reply { background: var(--soft); border-radius: 10px; padding: 10px 12px; font-size: 13.5px; margin-top: 10px; }
+  .types { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px; }
+  .types label { border: 1.5px solid var(--line); border-radius: 10px; padding: 10px 12px; cursor: pointer; position: relative; }
+  .types label:has(input:checked) { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); background: #fcfbf8; }
+  .types input { position: absolute; opacity: 0; }
+  .types b { display: block; font-size: 14px; font-weight: 500; }
+  .types span { font-size: 12px; color: var(--muted); }
+  .new-form { position: sticky; top: calc(var(--bar-h) + 16px); }
+  @keyframes flash { from { background: var(--gold-bg); } }
+  .rq.fresh { animation: flash 1.6s ease; }
+</style>
+</head>
+<body data-app="student" data-page="requests" data-root="../">
+<main id="content">
+
+  <div class="phead">
+    <div>
+      <div class="muted small">Answered by reception and your branch manager · usually within 1 – 2 working days</div>
+      <h1>Requests</h1>
+    </div>
+    <div class="sp row small muted" style="gap:16px"><span><b style="color:var(--ink)" id="n-open">1</b> open</span><span><b style="color:var(--ink)">2</b> closed</span><span><b style="color:var(--ink)">1.2 days</b> average answer time</span></div>
+  </div>
+
+  <section class="grid g-side" style="align-items:start">
+    <div class="stack">
+      <h2 class="lbl" style="margin:0">Open</h2>
+      <div class="stack" id="req-list">
+
+      <article class="rq">
+        <div class="rq-h">
+          <div>
+            <div class="id">REQ-26-3402 · submitted Mon 15 Dec, 11:20</div>
+            <h3>Certificate · enrolment confirmation for the German embassy</h3>
+            <div class="small muted">German · A2.1, G-131, 19 Nov 2026 – 14 Jan 2027 · pick up at Giza or PDF</div>
+          </div>
+          <span class="sp pill warn">In progress</span>
+        </div>
+        <ol class="steps">
+          <li class="done"><div>Submitted<small>15 Dec · you</small></div></li>
+          <li class="done"><div>Prepared<small>16 Dec · Mai Khaled</small></div></li>
+          <li class="now"><div>Signed<small>Nourhan Adel</small></div></li>
+          <li><div>Ready<small>expected Thu 18 Dec</small></div></li>
+        </ol>
+        <div class="row" style="margin-top:10px;gap:8px">
+          <button class="btn ghost sm" data-toast="Message sent to reception · Giza">Message reception</button>
+          <button class="btn ghost sm" data-toast="Request REQ-26-3402 cancelled" data-toast-type="bad">Cancel request</button>
+        </div>
+      </article>
+      </div>
+
+      <h2 class="lbl" style="margin:8px 0 0">Closed</h2>
+      <article class="rq">
+        <div class="rq-h">
+          <div>
+            <div class="id">REQ-26-3368 · submitted Wed 10 Dec, 22:41</div>
+            <h3>Payment date · move instalment 2</h3>
+            <div class="small muted">From Sun 14 Dec to Sun 21 Dec · salary on the 20th</div>
+          </div>
+          <span class="sp pill ok">Approved</span>
+        </div>
+        <ol class="steps">
+          <li class="done"><div>Submitted<small>10 Dec · you</small></div></li>
+          <li class="done"><div>Reviewed<small>11 Dec · Mai Khaled</small></div></li>
+          <li class="done"><div>Approved<small>11 Dec · Nourhan Adel</small></div></li>
+          <li class="done"><div>Done<small>schedule updated</small></div></li>
+        </ol>
+        <div class="reply"><b>Nourhan Adel:</b> Approved. Your second instalment is now due on 21 December. No late fee.</div>
+      </article>
+
+      <article class="rq">
+        <div class="rq-h">
+          <div>
+            <div class="id">REQ-26-3351 · submitted Sun 7 Dec, 21:05</div>
+            <h3>Complaint · sound dropped in the online class</h3>
+            <div class="small muted">Lektion 6 · Zoom room DFA-Online-3 · about 20 minutes lost</div>
+          </div>
+          <span class="sp pill ok">Resolved</span>
+        </div>
+        <ol class="steps">
+          <li class="done"><div>Submitted<small>7 Dec · you</small></div></li>
+          <li class="done"><div>Assigned<small>8 Dec · Online team</small></div></li>
+          <li class="done"><div>Answered<small>8 Dec · Nourhan Adel</small></div></li>
+          <li class="done"><div>Closed<small>you rated 5 / 5</small></div></li>
+        </ol>
+        <div class="reply"><b>Nourhan Adel:</b> Sorry about this. The Zoom licence of DFA-Online-3 was renewed, and Mona Hassan added the missing 20 minutes to Lektion 7. The full recording of Lektion 6 is in your materials.</div>
+      </article>
+
+      <div class="card">
+        <div class="card-h"><h3>What you can ask for here</h3></div>
+        <div class="grid g2 small">
+          <div><b>Group change</b><div class="muted">Another time, branch or online. Free once per level.</div></div>
+          <div><b>Freeze</b><div class="muted">Pause up to 2 months. Paid lessons are kept for you.</div></div>
+          <div><b>Certificate</b><div class="muted">Enrolment, attendance or level certificate, in German, English or Arabic.</div></div>
+          <div><b>Complaint</b><div class="muted">Goes straight to the branch manager. Answer within 2 working days.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- New request -->
+    <aside class="card new-form" aria-label="New request">
+      <div class="card-h"><h3>New request</h3></div>
+      <form id="req-form">
+        <div class="types" role="radiogroup" aria-label="Request type">
+          <label><input type="radio" name="type" value="group" checked><b>Group change</b><span>Time, branch, online</span></label>
+          <label><input type="radio" name="type" value="freeze"><b>Freeze</b><span>Pause my course</span></label>
+          <label><input type="radio" name="type" value="cert"><b>Certificate</b><span>Enrolment, level</span></label>
+          <label><input type="radio" name="type" value="complaint"><b>Complaint</b><span>To the manager</span></label>
+        </div>
+
+        <div data-f="group">
+          <label class="field"><span>Current group</span><input class="input" value="G-131 · A2.1 · Online · Sun / Wed 19:00" readonly></label>
+          <label class="field"><span>Move me to</span>
+            <select class="input" name="to">
+              <option>G-121 · A2.1 · Giza, Bremen · Sat / Tue 10:00 · Mona Hassan · 3 seats</option>
+              <option>G-127 · A2.1 · Giza, Bremen · Mon / Thu 13:30 · full · waiting list</option>
+              <option>G-112 · A2.1 · Ahmed Nabil · ends this week · not possible</option>
+            </select></label>
+          <label class="field"><span>From</span><select class="input"><option>Next class · Sun 21 Dec</option><option>After the winter break · Sun 4 Jan</option></select></label>
+        </div>
+
+        <div data-f="freeze" class="hidden">
+          <label class="field"><span>Pause from</span><select class="input"><option>Sun 21 Dec 2026 (after Lektion 9)</option><option>Sun 4 Jan 2027 (after Lektion 13)</option></select></label>
+          <label class="field"><span>For</span><select class="input" name="len"><option>2 weeks</option><option selected>1 month</option><option>2 months (maximum)</option></select></label>
+          <div class="alert info" style="margin-bottom:14px"><div>You keep your 7 paid lessons and join an A2.1 group at Lektion 10 when you come back.</div></div>
+        </div>
+
+        <div data-f="cert" class="hidden">
+          <label class="field"><span>Certificate</span><select class="input" name="cert"><option>Enrolment confirmation (Anmeldebestätigung)</option><option>Attendance confirmation (Teilnahmebestätigung)</option><option>Placement test result letter</option></select></label>
+          <div class="grid g2" style="gap:10px">
+            <label class="field"><span>Language</span><select class="input"><option>German</option><option>English</option><option>Arabic</option></select></label>
+            <label class="field"><span>Delivery</span><select class="input"><option>PDF in my account</option><option>Pick up · Giza</option><option>Courier · EGP 60</option></select></label>
+          </div>
+        </div>
+
+        <div data-f="complaint" class="hidden">
+          <label class="field"><span>About</span><select class="input" name="about"><option>Online class / technical</option><option>Teacher or lesson</option><option>Payments</option><option>Branch, room or staff</option><option>Something else</option></select></label>
+        </div>
+
+        <label class="field"><span id="details-lbl">Reason (optional)</span><textarea class="input" name="details" placeholder="Morning classes fit my new work schedule better."></textarea></label>
+        <button class="btn block" type="submit">Send request</button>
+        <p class="small muted" style="margin-top:10px">You get a WhatsApp message at every step. Every request is saved in your student record.</p>
+      </form>
+    </aside>
+  </section>
+
+</main>
+
+<script src="../assets/js/app.js"></script>
+<script>
+(function () {
+  var form = document.getElementById("req-form");
+  var LABEL = { group: "Group change", freeze: "Freeze", cert: "Certificate", complaint: "Complaint" };
+  var HINT = {
+    group: ["Reason (optional)", "Morning classes fit my new work schedule better."],
+    freeze: ["Reason (optional)", "Travelling with my family in January."],
+    cert: ["What is it for? (optional)", "Visa appointment at the German embassy on 12 January."],
+    complaint: ["What happened?", "Describe what happened, when, and in which class."]
+  };
+  var seq = 3410;
+  function type() { return form.querySelector('input[name="type"]:checked').value; }
+  form.addEventListener("change", function (e) {
+    if (e.target.name !== "type") return;
+    var t = type();
+    form.querySelectorAll("[data-f]").forEach(function (d) { d.classList.toggle("hidden", d.dataset.f !== t); });
+    document.getElementById("details-lbl").textContent = HINT[t][0];
+    form.details.placeholder = HINT[t][1];
+  });
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var t = type(), sub = "";
+    if (t === "group") sub = "G-131 → " + form.to.value.split(" · ").slice(0, 3).join(" · ");
+    if (t === "freeze") sub = "Pause for " + form.len.value;
+    if (t === "cert") sub = form.cert.value;
+    if (t === "complaint") sub = form.about.value;
+    var details = form.details.value.trim();
+    var el = document.createElement("article");
+    el.className = "rq fresh";
+    el.innerHTML =
+      '<div class="rq-h"><div><div class="id">REQ-26-' + (seq++) + ' · submitted just now</div><h3>' + LABEL[t] + " · " + sub + "</h3>" +
+      (details ? '<div class="small muted"></div>' : "") + '</div><span class="sp pill plain">Submitted</span></div>' +
+      '<ol class="steps"><li class="done"><div>Submitted<small>today · you</small></div></li><li class="now"><div>Review<small>reception · Giza</small></div></li><li><div>Decision<small>branch manager</small></div></li><li><div>Done<small>you get WhatsApp</small></div></li></ol>';
+    if (details) el.querySelector(".small.muted").textContent = details;
+    document.getElementById("req-list").prepend(el);
+    document.getElementById("n-open").textContent = document.querySelectorAll("#req-list .rq").length;
+    el.scrollIntoView({ behavior: "smooth", block: "center" });
+    form.details.value = "";
+    DFAtoast(LABEL[t] + " request sent · reception will reply within 1 – 2 working days", "ok");
+  });
+})();
+</script>
+</body>
+</html>

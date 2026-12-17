@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exam builder · DFA demo</title>
+<link rel="icon" href="../assets/img/dfa-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/dfa.css">
+<style>
+  .eb-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .eb-head h2 { font-size: 20px; }
+  .eb-tabs { margin: 14px 0 0; border-bottom: 0; }
+  .eb-tabs button { display: inline-flex; align-items: center; gap: 8px; }
+  .eb-tabs .n { width: 22px; height: 22px; border-radius: 50%; display: inline-grid; place-items: center; font-size: 11.5px; font-weight: 600; background: var(--soft); color: var(--muted); }
+  .eb-tabs .done .n, .eb-tabs button.d .n { background: var(--ok); color: #fff; }
+  .eb-tabs .on .n { background: var(--ink); color: var(--gold); }
+  .split { display: flex; height: 12px; border-radius: 99px; overflow: hidden; gap: 2px; }
+  .split i { display: block; height: 100%; }
+  .sw { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-inline-end: 6px; vertical-align: 0; }
+  .pick { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto auto; gap: 4px 12px; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 13.5px; }
+  .pick:last-child { border-bottom: 0; }
+  .pick small { display: block; color: var(--muted); font-size: 12px; }
+  .rule { display: flex; gap: 12px; align-items: flex-start; padding: 11px 0; border-bottom: 1px solid var(--line); }
+  .rule:last-child { border-bottom: 0; }
+  .rule input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--ink); flex: none; }
+  .rule b { font-weight: 500; display: block; font-size: 14px; }
+  .rule small { color: var(--muted); font-size: 12.5px; }
+  .gb-tbl th, .gb-tbl td { padding: 10px 10px; }
+  .gb-tbl td small { display: block; color: var(--muted); font-size: 12px; }
+</style>
+</head>
+<body data-app="admin" data-page="exams" data-root="../" data-title="New exam" data-crumbs="Exams · Exams &amp; quizzes">
+
+<template id="top-actions">
+  <a class="btn ghost sm" href="exams.html">Back to exams</a>
+  <button class="btn ghost sm" data-toast="Preview opens the exam player as a student would see it">Preview as student</button>
+</template>
+
+<main id="content">
+
+  <section class="card">
+    <div class="eb-head">
+      <h2>End of A2.1 exam</h2>
+      <span class="pill plain" style="background:#fff;border:1px solid var(--line)">Draft</span>
+      <span class="small muted">Saved automatically 2 min ago · Nourhan Adel</span>
+      <div class="sp row" style="gap:8px">
+        <button class="btn ghost sm" data-toast="Draft saved" data-toast-type="ok">Save draft</button>
+      </div>
+    </div>
+    <div class="tabs eb-tabs" data-tabs="eb-panes" role="tablist">
+      <button class="d" data-tab="details"><span class="n">✓</span>Details</button>
+      <button class="on" data-tab="sections"><span class="n">2</span>Sections &amp; questions</button>
+      <button data-tab="groups"><span class="n">3</span>Groups &amp; window</button>
+      <button data-tab="rules"><span class="n">4</span>Rules</button>
+      <button data-tab="review"><span class="n">5</span>Review</button>
+    </div>
+  </section>
+
+  <section class="grid g-side" style="align-items:start">
+    <div id="eb-panes">
+
+      <!-- 1 Details -->
+      <div class="card hidden" data-pane="details">
+        <div class="card-h"><h3>Details</h3></div>
+        <div class="grid g3" style="gap:14px">
+          <label class="field"><span>Exam name</span><input class="input" value="End of A2.1 exam"></label>
+          <label class="field"><span>Type</span><select class="input"><option>Placement test</option><option>Quiz</option><option selected>End-of-level exam</option><option>Goethe mock</option></select></label>
+          <label class="field"><span>Level</span><select class="input"><option>A1.2</option><option selected>A2.1</option><option>A2.2</option></select></label>
+          <label class="field"><span>Duration</span><select class="input"><option>75 min</option><option selected>90 min</option><option>120 min</option></select></label>
+          <label class="field"><span>Pass mark</span><input class="input" value="60 of 100"></label>
+          <label class="field"><span>Where</span><select class="input"><option>Group's own room or Zoom link</option><option>Hamburg test room</option></select></label>
+        </div>
+        <label class="field"><span>Instructions for students (German)</span><textarea class="input">Sie haben 90 Minuten Zeit. Die Prüfung hat fünf Teile: Lesen, Hören, Grammatik, Schreiben und die mündliche Prüfung. Die Hörtexte können Sie zweimal hören. Vor dem Abgeben sehen Sie eine Übersicht aller Antworten.</textarea></label>
+        <div class="row"><button class="btn sm" data-tab="sections" data-toast="Step 2 · Sections & questions">Next: Sections</button></div>
+      </div>
+
+      <!-- 2 Sections -->
+      <div class="stack" data-pane="sections">
+        <div class="card flush">
+          <div class="card-h"><h3>Sections</h3><span class="pill ok">25 questions · 100 points</span><button class="sp btn ghost sm" data-toast="Section added · set points so the total stays 100">+ Add section</button></div>
+          <div style="padding:12px 18px 0">
+            <div class="split" aria-label="Points per section">
+              <i style="width:20%;background:var(--ink)"></i><i style="width:20%;background:var(--red)"></i><i style="width:20%;background:var(--gold)"></i><i style="width:20%;background:#4a4740"></i><i style="width:20%;background:var(--ok)"></i>
+            </div>
+          </div>
+          <div class="tbl-wrap" style="margin-top:12px">
+            <table class="tbl">
+              <thead><tr><th>Section</th><th class="r">Questions</th><th class="r">Points</th><th>Source</th><th>Graded by</th></tr></thead>
+              <tbody>
+                <tr><td><span class="sw" style="background:var(--ink)"></span><b style="font-weight:500">Lesen · Reading</b></td><td class="r num">6</td><td class="r num">20</td><td>Picked from bank</td><td><span class="pill ok">Auto</span></td></tr>
+                <tr><td><span class="sw" style="background:var(--red)"></span><b style="font-weight:500">Hören · Listening</b></td><td class="r num">6</td><td class="r num">20</td><td>Picked from bank · max 2 plays</td><td><span class="pill ok">Auto</span></td></tr>
+                <tr class="sel"><td><span class="sw" style="background:var(--gold)"></span><b style="font-weight:500">Grammatik · Grammar</b></td><td class="r num" id="g-count-cell">10</td><td class="r num">20</td><td>Picked from bank</td><td><span class="pill ok">Auto</span> <span class="pill gold">Editing below</span></td></tr>
+                <tr><td><span class="sw" style="background:#4a4740"></span><b style="font-weight:500">Schreiben · Writing</b></td><td class="r num">2</td><td class="r num">20</td><td>Q-2234 (8) · Q-2235 (12)</td><td><span class="pill ai">AI suggests · you approve</span></td></tr>
+                <tr><td><span class="sw" style="background:var(--ok)"></span><b style="font-weight:500">Mündlich · Oral</b></td><td class="r num">1</td><td class="r num">20</td><td>Interview · 4 rubric rows</td><td><span class="pill warn">Teacher only</span></td></tr>
+              </tbody>
+              <tfoot><tr><td><b>Total</b></td><td class="r num"><b>25</b></td><td class="r num"><b>100</b></td><td colspan="2" class="muted small">Total must be 100 to schedule</td></tr></tfoot>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-h">
+            <h3>Grammar · pick questions</h3>
+            <span class="pill plain" id="g-count">10 selected · 20 points</span>
+            <div class="sp row" style="gap:8px">
+              <select class="input sm" style="width:auto" aria-label="Tag filter"><option>All A2.1 Grammar · 96</option><option>Perfekt · 31</option><option>Dativ · 18</option><option>Nebensätze · 22</option></select>
+              <button class="btn red sm" id="rand10">Random 10 from A2.1 Grammar</button>
+            </div>
+          </div>
+          <div class="alert info small" style="margin-bottom:6px"><span>ⓘ</span><div>With “random”, every student gets a different set of 10 from the same pool — each worth 2 points, so papers stay comparable.</div></div>
+          <div id="pick-list">
+            <label class="pick"><input type="checkbox" checked><div><span class="de">Gestern ___ ich mit meiner Schwester ins Kino gegangen.</span><small>Q-2041 · Multiple choice · Perfekt</small></div><span class="small muted">used 14×</span><span class="num">2 pts</span></label>
+            <label class="pick"><input type="checkbox" checked><div><span class="de">Wir ___ letzten Sommer nach Hamburg ___ . (fahren)</span><small>Q-2042 · Fill in the blanks · Perfekt</small></div><span class="small muted">used 11×</span><span class="num">2 pts</span></label>
+            <label class="pick"><input type="checkbox" checked><div><span class="de">Ordnen Sie: ich · bin · gestern · nicht · gekommen · , weil · ich · krank · war</span><small>Q-2110 · Put in order · weil-Satz</small></div><span class="small muted">used 6×</span><span class="num">2 pts</span></label>
+            <label class="pick"><input type="checkbox" checked><div><span class="de">Finden Sie den Fehler: Am Wochenende ich habe meine Großeltern besucht.</span><small>Q-2203 · Error correction · Wortstellung</small></div><span class="small muted">used 8×</span><span class="num">2 pts</span></label>
+            <label class="pick"><input type="checkbox" checked><div><span class="de">Ergänzen Sie: Ich ___ heute früh ___ . (aufstehen)</span><small>Q-2071 · Fill in the blanks · trennbare Verben</small></div><span class="small muted">used 15×</span><span class="num">2 pts</span></label>
+            <label class="pick"><input type="checkbox" checked><div><span class="de">Ordnen Sie zu: Infinitiv → Partizip II (gehen, essen, schreiben, kaufen)</span><small>Q-1994 · Match pairs · Perfekt</small></div><span class="small muted">used 13×</span><span class="num">2 pts</span></label>
+            <label class="pick"><input type="checkbox" checked><div><span class="de">Ich helfe ___ Mutter in der Küche. (mein-)</span><small>Q-2087 · Multiple choice · Dativ</small></div><span class="small muted">used 9×</span><span class="num">2 pts</span></label>
+            <label class="pick"><input type="checkbox" checked><div><span class="de">Kannst du mir sagen, wann der Kurs ___ ?</span><small>Q-2129 · Multiple choice · indirekte Fragen</small></div><span class="small muted">used 4×</span><span class="num">2 pts</span></label>
+            <label class="pick"><input type="checkbox" checked><div><span class="de">Das Buch gehört ___ . (ich → Dativ)</span><small>Q-2093 · Fill in the blanks · Dativ</small></div><span class="small muted">used 7×</span><span class="num">2 pts</span></label>
+            <label class="pick"><input type="checkbox" checked><div><span class="de">Ich bleibe heute zu Hause, ___ ich erkältet bin. (weil / denn / deshalb)</span><small>Q-2140 · Multiple choice · Konnektoren</small></div><span class="small muted">used 10×</span><span class="num">2 pts</span></label>
+            <label class="pick"><input type="checkbox"><div><span class="de">Gestern hat es den ganzen Tag ___ . (regnen)</span><small>Q-2211 · Fill in the blanks · Perfekt · waiting for review</small></div><span class="small muted">new</span><span class="num">1 pt</span></label>
+            <label class="pick"><input type="checkbox"><div><span class="de">Wem schenkst du die Blumen? — ___ Freundin.</span><small>Q-2095 · Multiple choice · Dativ</small></div><span class="small muted">used 12×</span><span class="num">2 pts</span></label>
+            <label class="pick"><input type="checkbox"><div><span class="de">Ordnen Sie: dass · ich · weiß · du · morgen · kommst</span><small>Q-2133 · Put in order · dass-Satz</small></div><span class="small muted">used 3×</span><span class="num">2 pts</span></label>
+            <label class="pick"><input type="checkbox"><div><span class="de">Finden Sie den Fehler: Er hat nach Berlin gefahren.</span><small>Q-2207 · Error correction · haben / sein</small></div><span class="small muted">used 9×</span><span class="num">2 pts</span></label>
+          </div>
+          <div class="card-f" style="margin:12px -18px -18px"><span class="small muted">Showing 14 of 96 · A2.1 Grammar</span><a class="sp btn ghost sm" href="question-bank.html">Open question bank</a><button class="btn sm" data-tab="groups" data-toast="Step 3 · Groups & window">Next: Groups</button></div>
+        </div>
+      </div>
+
+      <!-- 3 Groups & window -->
+      <div class="card flush hidden" data-pane="groups">
+        <div class="card-h"><h3>Groups &amp; window</h3><span class="pill plain">3 groups selected</span></div>
+        <div style="padding:12px 18px 0">
+          <div class="alert info"><span>ⓘ</span><div>The window is <b>computed from each group's dates</b>: the exam opens at the start of lesson 16 and closes 90 minutes later. If a group's dates change, its exam moves with it. A group without a start date cannot be selected.</div></div>
+        </div>
+        <div class="tbl-wrap" style="margin-top:12px">
+          <table class="tbl gb-tbl">
+            <thead><tr><th></th><th>Group</th><th>Branch · room · teacher</th><th>Now at</th><th>Exam window · lesson 16</th></tr></thead>
+            <tbody>
+              <tr><td><input type="checkbox" checked aria-label="G-121"></td><td><b style="font-weight:500">G-121</b><small>Sat / Tue 10:00 · 9 students</small></td><td>Giza · Bremen<small>Mona Hassan</small></td><td>Lektion 12</td><td><b style="font-weight:500">30 Dec · 10:00 – 11:30</b><small>oral 11:45 – 13:00</small></td></tr>
+              <tr><td><input type="checkbox" checked aria-label="G-131"></td><td><b style="font-weight:500">G-131</b><small>Sun / Wed 19:00 · 12 students</small></td><td><span class="pill online">Online</span> DFA-Online-3<small>Mona Hassan</small></td><td>Lektion 9</td><td><b style="font-weight:500">11 Jan · 19:00 – 20:30</b><small>oral on Zoom 20:40 – 22:00</small></td></tr>
+              <tr><td><input type="checkbox" checked aria-label="G-127"></td><td><b style="font-weight:500">G-127</b><small>Mon / Thu 13:30 · 12 students</small></td><td>Giza · Bremen<small>Ahmed Nabil</small></td><td>Starts 18 Dec</td><td><b style="font-weight:500">9 Feb · 13:30 – 15:00</b><small>oral 15:10 – 16:30</small></td></tr>
+              <tr><td><input type="checkbox" disabled aria-label="G-112"></td><td><b style="font-weight:500">G-112</b><small>11 students</small></td><td>Giza · Hamburg<small>Ahmed Nabil</small></td><td>Lektion 16</td><td class="muted wrap">Already has an A2.1 exam today 17:00</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card-f"><span class="small muted">Also eligible: G-133 (Nasr City) and G-136 (Heliopolis) — switch branch to see them.</span><button class="sp btn sm" data-tab="rules" data-toast="Step 4 · Rules">Next: Rules</button></div>
+      </div>
+
+      <!-- 4 Rules -->
+      <div class="grid g2 hidden" data-pane="rules" style="align-items:start">
+        <div class="card">
+          <div class="card-h"><h3>During the exam</h3></div>
+          <label class="rule"><input type="checkbox" checked><div><b>Shuffle questions and answer options</b><small>Each student sees a different order inside every section.</small></div></label>
+          <label class="rule"><input type="checkbox" checked><div><b>One attempt only</b><small>A second attempt needs the branch manager's approval and is logged.</small></div></label>
+          <label class="rule"><input type="checkbox" checked><div><b>Audio plays at most 2 times</b><small>Set per question in the bank; this is the default.</small></div></label>
+          <label class="rule"><input type="checkbox" checked><div><b>Auto-submit when time ends</b><small>Answers are saved every 10 seconds, so nothing is lost if the connection drops.</small></div></label>
+          <label class="rule"><input type="checkbox"><div><b>Allow late start up to 15 minutes</b><small>Late students get the remaining time only.</small></div></label>
+        </div>
+        <div class="card">
+          <div class="card-h"><h3>Submitting &amp; results</h3></div>
+          <label class="rule"><input type="checkbox" checked><div><b>Show a review page before submit</b><small>Students see answered, unanswered and flagged questions and can go back. <span class="pill gold" style="font-size:11px">New</span></small></div></label>
+          <label class="rule"><input type="checkbox" checked><div><b>Results released after teacher approval</b><small>Auto-graded parts wait until Writing and Oral are approved, then go out together.</small></div></label>
+          <label class="rule"><input type="checkbox" checked><div><b>Teacher can correct grades after release</b><small>Every change keeps the old value, the reason and who made it.</small></div></label>
+          <label class="rule"><input type="checkbox"><div><b>Show correct answers to students</b><small>Off for end-of-level exams so the questions stay in the bank.</small></div></label>
+          <label class="rule"><input type="checkbox" checked><div><b>Notify students by WhatsApp when results are out</b><small>Uses the “Result released” template.</small></div></label>
+        </div>
+      </div>
+
+      <!-- 5 Review -->
+      <div class="card hidden" data-pane="review">
+        <div class="card-h"><h3>Review</h3><span class="pill ok">Ready to schedule</span></div>
+        <div class="grid g2">
+          <dl class="dl">
+            <dt>Exam</dt><dd>End of A2.1 exam · End-of-level</dd>
+            <dt>Questions</dt><dd>25 in 5 sections · 100 points</dd>
+            <dt>Duration</dt><dd>90 min + oral interview</dd>
+            <dt>Pass mark</dt><dd>60 / 100</dd>
+            <dt>Groups</dt><dd>G-121, G-131, G-127 · 33 students</dd>
+            <dt>First window</dt><dd>30 Dec 2026 · 10:00 · G-121</dd>
+          </dl>
+          <div>
+            <div class="alert ok" style="margin-bottom:8px"><span>✓</span><div>All groups have dates, rooms and a grading teacher.</div></div>
+            <div class="alert ok" style="margin-bottom:8px"><span>✓</span><div>Points total 100. Audio files checked: 6 of 6 play.</div></div>
+            <div class="alert warn"><span>⚠</span><div>3 students in G-127 have an unpaid second instalment. They can still sit the exam; results wait for payment.</div></div>
+          </div>
+        </div>
+        <div class="divider"></div>
+        <div class="row"><button class="btn ghost" data-tab="rules">Back</button><a class="btn red sp" href="exams.html">Schedule exam for 3 groups</a></div>
+      </div>
+    </div>
+
+    <!-- Summary -->
+    <aside class="stack">
+      <div class="card hl">
+        <div class="card-h"><h3>Summary</h3><span class="sp pill ok">100 / 100</span></div>
+        <ul class="list-plain small">
+          <li><span class="sw" style="background:var(--ink)"></span>Reading<span class="sp num">6 q · 20</span></li>
+          <li><span class="sw" style="background:var(--red)"></span>Listening<span class="sp num">6 q · 20</span></li>
+          <li><span class="sw" style="background:var(--gold)"></span>Grammar<span class="sp num" id="g-count-side">10 q · 20</span></li>
+          <li><span class="sw" style="background:#4a4740"></span>Writing<span class="sp num">2 q · 20</span></li>
+          <li><span class="sw" style="background:var(--ok)"></span>Oral<span class="sp num">1 q · 20</span></li>
+        </ul>
+        <div class="divider"></div>
+        <dl class="dl">
+          <dt>Duration</dt><dd>90 min</dd>
+          <dt>Pass mark</dt><dd>60%</dd>
+          <dt>Groups</dt><dd>3 · 33 students</dd>
+          <dt>Windows</dt><dd>30 Dec · 11 Jan · 9 Feb</dd>
+        </dl>
+      </div>
+      <div class="card">
+        <div class="card-h"><h3>Checks</h3></div>
+        <ul class="list-plain small">
+          <li><span class="pill ok">OK</span>Points add up to 100</li>
+          <li><span class="pill ok">OK</span>Every section has questions</li>
+          <li><span class="pill ok">OK</span>All selected groups have dates</li>
+          <li><span class="pill ok">OK</span>Review page before submit is on</li>
+          <li><span class="pill warn">Note</span>Oral slots: book Bremen on 30 Dec</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="lbl">Who grades</span>
+        <ul class="list-plain small">
+          <li><span class="avatar red">MH</span><div>Mona Hassan<div class="muted">G-121, G-131 · writing + oral</div></div></li>
+          <li><span class="avatar">AN</span><div>Ahmed Nabil<div class="muted">G-127 · writing + oral</div></div></li>
+        </ul>
+        <button class="btn red block" style="margin-top:10px" data-tab="review" data-toast="Step 5 · Review">Continue to review</button>
+      </div>
+    </aside>
+  </section>
+
+</main>
+
+<script src="../assets/js/app.js"></script>
+<script>
+(function () {
+  // Footer "Next" buttons outside the tab bar: forward to the matching tab
+  document.querySelectorAll("#content [data-tab]").forEach((b) => {
+    if (b.closest("[data-tabs]")) return;
+    b.addEventListener("click", () => {
+      const t = document.querySelector('.eb-tabs [data-tab="' + b.dataset.tab + '"]');
+      if (t) { t.click(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+    });
+  });
+  const boxes = document.querySelectorAll("#pick-list input[type=checkbox]");
+  function count() {
+    const n = [...boxes].filter((b) => b.checked).length;
+    document.getElementById("g-count").textContent = n + " selected · " + n * 2 + " points";
+    document.getElementById("g-count-cell").textContent = n;
+    document.getElementById("g-count-side").textContent = n + " q · " + n * 2;
+  }
+  boxes.forEach((b) => b.addEventListener("change", count));
+  document.getElementById("rand10").addEventListener("click", () => {
+    const pool = [...boxes];
+    pool.forEach((b) => (b.checked = false));
+    pool.sort(() => Math.random() - 0.5).filter((b) => !b.closest(".pick").textContent.includes("waiting")).slice(0, 10).forEach((b) => (b.checked = true));
+    count();
+    DFAtoast("Random 10 from A2.1 Grammar · each student gets their own set", "ok");
+  });
+})();
+</script>
+</body>
+</html>

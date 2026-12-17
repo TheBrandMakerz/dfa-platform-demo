@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Requests · DFA demo</title>
+<link rel="icon" href="../assets/img/dfa-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/dfa.css">
+<style>
+  .inbox { display: grid; grid-template-columns: 380px minmax(0, 1fr); gap: 16px; align-items: start; }
+  .rq-list { padding: 0; overflow: hidden; }
+  .rq { display: block; width: 100%; text-align: start; background: #fff; border: 0; border-bottom: 1px solid var(--line); padding: 13px 16px; font: inherit; color: inherit; border-inline-start: 4px solid transparent; }
+  .rq:hover { background: #fcfbf8; }
+  .rq.on { background: var(--gold-bg); border-inline-start-color: var(--gold); }
+  .rq .top { display: flex; gap: 8px; align-items: center; }
+  .rq .who { font-weight: 500; font-size: 14px; }
+  .rq p { font-size: 13px; color: var(--muted); margin: 3px 0 7px; line-height: 1.45; }
+  .rq .meta { display: flex; gap: 8px; align-items: center; font-size: 12px; color: var(--muted); }
+  .sla { font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .sla.ok { color: var(--ok); } .sla.warn { color: var(--warn); } .sla.bad { color: var(--bad); }
+  .det-grid { display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 16px; }
+  .msg { display: flex; gap: 10px; margin-bottom: 14px; }
+  .msg .bub { background: var(--soft); border-radius: 4px 12px 12px 12px; padding: 10px 13px; font-size: 13.5px; line-height: 1.55; }
+  .msg.staff { flex-direction: row-reverse; }
+  .msg.staff .bub { background: var(--ink); color: #fff; border-radius: 12px 4px 12px 12px; }
+  .msg.note .bub { background: var(--gold-bg); border: 1px dashed #d8b800; }
+  .msg small { display: block; color: var(--muted); font-size: 11.5px; margin-top: 4px; }
+  .msg.staff small { text-align: end; }
+  .sys { text-align: center; font-size: 12px; color: var(--muted); margin: 6px 0 14px; }
+  .chk li { font-size: 13px; align-items: flex-start; }
+  .chk .t { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; flex: none; background: var(--ok-bg); color: var(--ok); font-weight: 700; }
+  .chk .t.w { background: var(--warn-bg); color: var(--warn); }
+</style>
+</head>
+<body data-app="admin" data-page="requests" data-root="../" data-title="Requests &amp; complaints" data-crumbs="Management">
+
+<template id="top-actions">
+  <button class="btn ghost sm" data-toast="Exported requests-december-2026.xlsx">Export</button>
+  <button class="btn red sm" data-toast="New request form: choose a student first">+ New request</button>
+</template>
+
+<main id="content">
+
+  <section class="grid g4" aria-label="Request figures">
+    <div class="kpi"><small>Open requests</small><b>7</b><span class="delta">4 Giza · 2 Online · 1 Nasr City</span></div>
+    <div class="kpi danger"><small>Past SLA</small><b>1</b><span class="delta down">Refund · Dalia Fekry</span></div>
+    <div class="kpi"><small>Average first reply</small><b>1 h 48 m</b><span class="delta up">▼ 2 h faster than November</span></div>
+    <div class="kpi"><small>Closed this week</small><b>23</b><span class="delta">91% within SLA · 4.6 / 5 satisfaction</span></div>
+  </section>
+
+  <section class="inbox">
+    <div class="card rq-list">
+      <div class="card-h" style="padding:14px 16px 0;margin-bottom:10px">
+        <div class="seg"><button class="on">Open · 7</button><button data-toast="23 closed this week">Closed</button><button data-toast="3 assigned to you">Mine</button></div>
+        <select class="input sm sp" style="width:auto" aria-label="Type"><option>All types</option><option>Group change</option><option>Refund</option><option>Certificate</option><option>Freeze</option><option>Complaint</option></select>
+      </div>
+      <div data-tabs="rq-detail" style="border-top:1px solid var(--line)">
+        <button class="rq on" data-tab="rq1"><div class="top"><span class="pill gold">Group change</span><span class="sla warn sp">5 h 20 m left</span></div><div class="who" style="margin-top:6px">Youssef Ibrahim</div><p>Move from G-131 (Online) to G-121 (Giza, Sat / Tue 10:00) from January.</p><div class="meta"><span class="avatar" style="width:20px;height:20px;font-size:9px">MK</span>Mai Khaled<span class="sp" id="st-rq1"><span class="pill plain">New</span></span></div></button>
+        <button class="rq" data-tab="rq2"><div class="top"><span class="pill bad">Refund</span><span class="sla bad sp">Overdue 1 h 10 m</span></div><div class="who" style="margin-top:6px">Dalia Fekry</div><p>Refund for Konversation — travelling to Germany on 5 Jan.</p><div class="meta"><span class="avatar ink" style="width:20px;height:20px;font-size:9px">NA</span>Nourhan Adel<span class="sp" id="st-rq2"><span class="pill warn">Needs approval</span></span></div></button>
+        <button class="rq" data-tab="rq3"><div class="top"><span class="pill ink">Complaint</span><span class="sla warn sp">2 h left</span></div><div class="who" style="margin-top:6px">Youmna Khaled</div><p>Air conditioning in Leipzig not working during the B2.1 class.</p><div class="meta"><span class="avatar ink" style="width:20px;height:20px;font-size:9px">NA</span>Nourhan Adel<span class="sp"><span class="pill warn">In progress</span></span></div></button>
+        <button class="rq" data-tab="rq4"><div class="top"><span class="pill ok">Certificate</span><span class="sla ok sp">1 day left</span></div><div class="who" style="margin-top:6px">Nada Sherif</div><p>A2 certificate needed for a visa appointment on 5 Jan.</p><div class="meta"><span class="avatar" style="width:20px;height:20px;font-size:9px">MK</span>Mai Khaled<span class="sp"><span class="pill plain">New</span></span></div></button>
+        <button class="rq" data-tab="rq5"><div class="top"><span class="pill online">Freeze</span><span class="sla ok sp">1 day 4 h left</span></div><div class="who" style="margin-top:6px">Bassel Nader</div><p>Freeze for one month — university exams in January.</p><div class="meta"><span class="avatar" style="width:20px;height:20px;font-size:9px">MK</span>Mai Khaled<span class="sp"><span class="pill plain">New</span></span></div></button>
+        <button class="rq" data-tab="rq6"><div class="top"><span class="pill gold">Group change</span><span class="sla ok sp">9 h left</span></div><div class="who" style="margin-top:6px">Farah Essam</div><p>Switch Prüfungsvorbereitung from morning to evening.</p><div class="meta"><span class="avatar" style="width:20px;height:20px;font-size:9px">DA</span>Dina Ashraf<span class="sp"><span class="pill warn">Waiting for student</span></span></div></button>
+        <button class="rq" data-tab="rq7"><div class="top"><span class="pill ink">Complaint</span><span class="sla ok sp">6 h left</span></div><div class="who" style="margin-top:6px">Habiba Wael</div><p>Recording of the 15 Dec class is not in her account.</p><div class="meta"><span class="avatar red" style="width:20px;height:20px;font-size:9px">MH</span>Mona Hassan<span class="sp"><span class="pill warn">In progress</span></span></div></button>
+      </div>
+    </div>
+
+    <div id="rq-detail">
+
+      <!-- Youssef: group change -->
+      <div class="card" data-pane="rq1">
+        <div class="card-h">
+          <span class="avatar gold">YI</span>
+          <div><h3>Youssef Ibrahim · group change</h3><div class="small muted">REQ-2026-0412 · from the student account · 17 Dec 2026, 08:40 · 010 2345 6781</div></div>
+          <div class="sp row" style="gap:8px">
+            <span class="sla warn">SLA 5 h 20 m left</span>
+            <select class="input sm" style="width:auto" aria-label="Assigned to"><option>Mai Khaled</option><option>Nourhan Adel</option></select>
+          </div>
+        </div>
+        <div class="det-grid">
+          <div>
+            <div class="msg"><span class="avatar gold">YI</span><div><div class="bub">Hallo! My work shifts change in January and I can't attend Sunday / Wednesday evenings anymore. Can I move to a Saturday morning group in Giza? I'd like to stay with Mona Hassan if possible.</div><small>Youssef · 08:40 · student account</small></div></div>
+            <div class="sys">System attached: placement A2 · attendance 8 / 9 · lesson 9 of 16 · balance EGP 1,200 due 21 Dec</div>
+            <div class="msg staff"><span class="avatar">MK</span><div><div class="bub">Good morning Youssef! G-121 on Sat / Tue 10:00 in Giza is also with Mona Hassan. It is 3 lessons ahead of your group — you can watch the recordings of Lektion 10 – 12 to catch up. In-branch is EGP 600 more than online. Is that OK for you?</div><small>Mai Khaled · 09:15 · WhatsApp + account</small></div></div>
+            <div class="msg"><span class="avatar gold">YI</span><div><div class="bub">Yes, that works. I can pay the difference with my last instalment on the 21st.</div><small>Youssef · 09:32</small></div></div>
+            <div class="msg note"><span class="avatar ink">NA</span><div><div class="bub">Internal note: fine for me. Move from 20 Dec so he doesn't miss a lesson.</div><small>Nourhan Adel · 10:05 · visible to staff only</small></div></div>
+            <label class="field" style="margin-top:6px"><span>Reply</span><textarea class="input" style="min-height:70px" placeholder="Write to Youssef — sent to his account and WhatsApp"></textarea></label>
+            <div class="row"><button class="btn ghost sm" data-toast="Internal note saved">Add internal note</button><button class="btn sm sp" data-toast="Reply sent to Youssef on WhatsApp and in his account" data-toast-type="ok">Send reply</button></div>
+          </div>
+          <div class="stack">
+            <div class="card" style="background:var(--paper)">
+              <span class="lbl">Move</span>
+              <dl class="dl small">
+                <dt>From</dt><dd>G-131 · A2.1 · Online<br><span class="muted">Sun / Wed 19:00 · Lektion 9</span></dd>
+                <dt>To</dt><dd>G-121 · A2.1 · Giza<br><span class="muted">Sat / Tue 10:00 · Bremen · Lektion 12</span></dd>
+                <dt>From date</dt><dd>Sat 20 Dec 2026</dd>
+              </dl>
+            </div>
+            <ul class="list-plain chk">
+              <li><span class="t">✓</span><div>Same level A2.1 and same teacher</div></li>
+              <li><span class="t">✓</span><div>Seat free · 9 / 12 → 10 / 12</div></li>
+              <li><span class="t w">!</span><div>3 lessons ahead · recordings of Lektion 10 – 12 unlocked</div></li>
+              <li><span class="t w">!</span><div>Price difference EGP 600 · added to the 21 Dec instalment (EGP 1,800)</div></li>
+              <li><span class="t">✓</span><div>End of A2.1 exam moves to G-121's window: 30 Dec</div></li>
+            </ul>
+          </div>
+        </div>
+        <div class="card-f" style="margin:16px -18px -18px">
+          <a class="btn ghost sm" href="students.html">Open student record</a>
+          <div class="sp row" style="gap:8px">
+            <button class="btn outline" data-req="rq1" data-res="Rejected">Reject</button>
+            <button class="btn red" data-req="rq1" data-res="Approved">Approve move</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Rana: refund -->
+      <div class="card hidden" data-pane="rq2">
+        <div class="card-h">
+          <span class="avatar">DF</span>
+          <div><h3>Dalia Fekry · refund</h3><div class="small muted">REQ-2026-0409 · at reception, Nasr City · 16 Dec 2026, 11:20</div></div>
+          <span class="sp sla bad">Overdue 1 h 10 m</span>
+        </div>
+        <div class="det-grid">
+          <div>
+            <div class="msg"><span class="avatar">DF</span><div><div class="bub">I got my visa and I travel to Germany on 5 January, so I can't finish the Konversation course. Can I get a refund for the sessions I won't attend?</div><small>Dalia · 16 Dec, 11:20 · reception form</small></div></div>
+            <div class="msg staff"><span class="avatar">MK</span><div><div class="bub">Congratulations Dalia! I've sent your request to the branch manager. You've attended 2 of 8 sessions; we will confirm the amount today.</div><small>Mai Khaled · 16 Dec, 11:34</small></div></div>
+            <label class="field"><span>Reply</span><textarea class="input" style="min-height:70px" placeholder="Write to Dalia"></textarea></label>
+          </div>
+          <div class="stack">
+            <dl class="dl small" style="background:var(--paper);border-radius:10px;padding:12px">
+              <dt>Invoice</dt><dd>INV-2026-1862</dd>
+              <dt>Paid</dt><dd>EGP 2,200 · Card</dd>
+              <dt>Attended</dt><dd>2 of 8 sessions</dd>
+              <dt>Policy</dt><dd>Unused sessions − 10% fee</dd>
+              <dt>Refund</dt><dd><b>EGP 1,485</b></dd>
+            </dl>
+            <div class="alert info small"><span>ⓘ</span><div>Refund goes back to the same card. The invoice is marked “Refunded” automatically.</div></div>
+          </div>
+        </div>
+        <div class="card-f" style="margin:16px -18px -18px"><div class="sp row" style="gap:8px"><button class="btn outline" data-req="rq2" data-res="Rejected">Reject</button><button class="btn red" data-req="rq2" data-res="Approved">Approve refund EGP 1,485</button></div></div>
+      </div>
+
+      <!-- Youmna: complaint -->
+      <div class="card hidden" data-pane="rq3">
+        <div class="card-h"><span class="avatar">YK</span><div><h3>Youmna Khaled · complaint</h3><div class="small muted">REQ-2026-0411 · student account · 16 Dec 2026, 21:05 · G-102</div></div><span class="sp sla warn">2 h left</span></div>
+        <div class="msg"><span class="avatar">YK</span><div><div class="bub">The air conditioning in Leipzig didn't work again yesterday. It was very hot for three hours and hard to concentrate. This is the second time this month.</div><small>Youmna · 16 Dec, 21:05</small></div></div>
+        <div class="msg staff"><span class="avatar ink">NA</span><div><div class="bub">I'm sorry, Youmna. The technician comes today at 12:00. If it isn't fixed, G-102 moves to Kassel tomorrow — you'll get a message before class.</div><small>Nourhan Adel · 09:10</small></div></div>
+        <div class="alert warn small"><span>⚠</span><div>2 complaints about Leipzig this month. Task created for maintenance: “Leipzig AC”, due today.</div></div>
+        <div class="card-f" style="margin:16px -18px -18px"><button class="btn ghost sm" data-toast="G-102 moved to Kassel for 18 Dec · students notified">Move class to Kassel</button><div class="sp row" style="gap:8px"><button class="btn red" data-req="rq3" data-res="Resolved">Mark resolved</button></div></div>
+      </div>
+
+      <!-- Nada: certificate -->
+      <div class="card hidden" data-pane="rq4">
+        <div class="card-h"><span class="avatar gold">NS</span><div><h3>Nada Sherif · certificate</h3><div class="small muted">REQ-2026-0413 · student account · 17 Dec 2026, 09:58</div></div><span class="sp sla ok">1 day left</span></div>
+        <div class="msg"><span class="avatar gold">NS</span><div><div class="bub">I need my A2 certificate in English and German for my visa appointment on 5 January. Can I pick it up in Giza?</div><small>Nada · 09:58</small></div></div>
+        <ul class="list-plain chk">
+          <li><span class="t">✓</span><div>End of A2.2 exam: 90 / 100, approved by Ahmed Nabil</div></li>
+          <li><span class="t w">!</span><div>Result not released yet — release it on the Results page first</div></li>
+          <li><span class="t">✓</span><div>No open balance</div></li>
+        </ul>
+        <div class="card-f" style="margin:16px -18px -18px"><a class="btn ghost sm" href="results.html">Go to results</a><div class="sp row" style="gap:8px"><button class="btn red" data-req="rq4" data-res="Approved">Approve · print on 18 Dec</button></div></div>
+      </div>
+
+      <!-- Mostafa: freeze -->
+      <div class="card hidden" data-pane="rq5">
+        <div class="card-h"><span class="avatar">BN</span><div><h3>Bassel Nader · freeze</h3><div class="small muted">REQ-2026-0410 · WhatsApp → linked to student · 16 Dec 2026, 18:12</div></div><span class="sp sla ok">1 day 4 h left</span></div>
+        <div class="msg"><span class="avatar">BN</span><div><div class="bub">I have university exams from 3 to 28 January. Can I freeze my course and continue in February?</div><small>Bassel · 16 Dec, 18:12 · WhatsApp</small></div></div>
+        <dl class="dl small" style="background:var(--paper);border-radius:10px;padding:12px;margin-bottom:10px">
+          <dt>Group</dt><dd>G-121 · A2.1 · Lektion 12 of 16</dd>
+          <dt>Freeze</dt><dd>3 Jan – 31 Jan 2027 (1 of 2 allowed this year)</dd>
+          <dt>Return</dt><dd>Join an A2.1 group at Lektion 13 in February · 2 options</dd>
+          <dt>Balance</dt><dd>EGP 2,400 due 20 Dec · moves to the return date</dd>
+        </dl>
+        <div class="card-f" style="margin:16px -18px -18px"><div class="sp row" style="gap:8px"><button class="btn outline" data-req="rq5" data-res="Rejected">Reject</button><button class="btn red" data-req="rq5" data-res="Approved">Approve freeze</button></div></div>
+      </div>
+
+      <!-- Farah: group change -->
+      <div class="card hidden" data-pane="rq6">
+        <div class="card-h"><span class="avatar">FE</span><div><h3>Farah Essam · group change</h3><div class="small muted">REQ-2026-0407 · Heliopolis · 15 Dec 2026</div></div><span class="sp sla ok">9 h left</span></div>
+        <div class="msg"><span class="avatar">FE</span><div><div class="bub">Can I switch Prüfungsvorbereitung B1 to the evening group? I started a new job.</div><small>Farah · 15 Dec</small></div></div>
+        <div class="msg staff"><span class="avatar">DA</span><div><div class="bub">The evening group (Mon / Thu 19:00) has 1 seat. Shall I hold it for you until tomorrow?</div><small>Dina Ashraf · 15 Dec</small></div></div>
+        <p class="small muted">Waiting for Farah's answer. SLA is paused while waiting for the student.</p>
+        <div class="card-f" style="margin:16px -18px -18px"><div class="sp row" style="gap:8px"><button class="btn ghost" data-toast="Reminder sent to Farah on WhatsApp">Remind student</button><button class="btn red" data-req="rq6" data-res="Approved">Approve move</button></div></div>
+      </div>
+
+      <!-- Habiba: recording -->
+      <div class="card hidden" data-pane="rq7">
+        <div class="card-h"><span class="avatar red">HW</span><div><h3>Habiba Wael · complaint</h3><div class="small muted">REQ-2026-0414 · student account · 17 Dec 2026, 10:22</div></div><span class="sp sla ok">6 h left</span></div>
+        <div class="msg"><span class="avatar red">HW</span><div><div class="bub">The recording of Monday's class isn't in my account. I missed the class and need it for the quiz.</div><small>Habiba · 10:22</small></div></div>
+        <div class="alert info small"><span>ⓘ</span><div>Zoom finished processing the recording at 10:40. It is now in Recordings &amp; materials with her watermark.</div></div>
+        <div class="card-f" style="margin:16px -18px -18px"><div class="sp row" style="gap:8px"><button class="btn red" data-req="rq7" data-res="Resolved">Reply and resolve</button></div></div>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<script src="../assets/js/app.js"></script>
+<script>
+(function () {
+  const msgs = {
+    rq1: { Approved: "Youssef moved to G-121 from 20 Dec · invoice adjusted +EGP 600 · WhatsApp sent", Rejected: "Request rejected · Youssef notified with the reason" },
+    rq2: { Approved: "Refund EGP 1,485 approved · card refund started · INV-2026-1862 marked Refunded", Rejected: "Refund rejected · Dalia notified" },
+  };
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-req]");
+    if (!b) return;
+    const id = b.dataset.req, res = b.dataset.res;
+    const item = document.querySelector('.rq[data-tab="' + id + '"]');
+    const pill = item && item.querySelector(".meta .sp");
+    if (pill) pill.innerHTML = '<span class="pill ' + (res === "Rejected" ? "bad" : "ok") + '">' + res + "</span>";
+    const sla = item && item.querySelector(".sla");
+    if (sla) { sla.className = "sla ok sp"; sla.textContent = "Closed"; }
+    b.parentElement.innerHTML = '<span class="pill ' + (res === "Rejected" ? "bad" : "ok") + '">' + res + " by Nourhan Adel</span>";
+    DFAtoast((msgs[id] && msgs[id][res]) || res + " · student notified", res === "Rejected" ? "" : "ok");
+  });
+})();
+</script>
+</body>
+</html>

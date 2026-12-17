@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Attendance · DFA demo</title>
+<link rel="icon" href="../assets/img/dfa-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/dfa.css">
+<style>
+  .rate { display: grid; grid-template-columns: 150px 1fr 46px; gap: 12px; align-items: center; font-size: 13.5px; }
+  .rate + .rate { margin-top: 9px; }
+  .rate a { text-decoration: none; }
+  .abs td:nth-child(6), .abs td:nth-child(7) { white-space: normal; min-width: 130px; }
+  .wa { background: #e7f6ec; border-radius: 12px 12px 12px 2px; padding: 12px 14px; font-size: 13.5px; max-width: 420px; }
+</style>
+</head>
+<body data-app="admin" data-page="attendance" data-root="../" data-title="Attendance" data-crumbs="Teaching · Wednesday 17 December 2026 · 14:10">
+
+<template id="top-actions">
+  <button class="btn ghost sm" data-toast="Attendance report for this week exported to Excel">Export week</button>
+</template>
+
+<main id="content">
+
+  <section class="grid g4" aria-label="Attendance figures">
+    <div class="kpi"><small>Sessions today</small><b>11</b><span class="delta">4 done · 2 running · 5 later today</span></div>
+    <div class="kpi danger"><small>Attendance not taken</small><b>2</b><span class="delta down">G-104 (ended 13:00) · G-114</span></div>
+    <div class="kpi"><small>Present today so far</small><b>94%</b><span class="delta up">29 of 31 students</span></div>
+    <div class="kpi"><small>This week</small><b>86%</b><span class="delta up">▲ 2 pts vs last week</span></div>
+  </section>
+
+  <section class="card flush">
+      <div class="card-h">
+        <h3>Today's sessions</h3>
+        <div class="sp seg" data-tabs="sess-panes">
+          <button class="on" data-tab="s-all">All branches</button>
+          <button data-tab="s-missing">Missing only</button>
+        </div>
+      </div>
+      <div id="sess-panes" style="margin-top:12px">
+        <div data-pane="s-all" class="tbl-wrap">
+          <table class="tbl">
+            <thead><tr><th>Time</th><th>Group</th><th>Branch · room</th><th>Teacher</th><th>Lesson</th><th>Present</th><th>Attendance</th><th></th></tr></thead>
+            <tbody>
+              <tr><td class="num">10:00</td><td><a href="group.html"><b>A1.1 · G-118</b></a></td><td>Giza · Kassel</td><td>Mona Hassan</td><td>6 of 16</td><td class="num">11 / 12</td><td><span class="pill ok">Taken 10:06</span></td><td><button class="btn ghost sm" data-open="m-sheet">View</button></td></tr>
+              <tr><td class="num">10:00</td><td><a href="group.html"><b>A1.2 · G-115</b></a></td><td>Nasr City · Köln</td><td>Omar Tarek</td><td>11 of 16</td><td class="num">9 / 10</td><td><span class="pill ok">Taken 10:12</span></td><td><button class="btn ghost sm" data-open="m-sheet">View</button></td></tr>
+              <tr><td class="num">10:00</td><td><a href="group.html"><b>B1.2 · G-104</b></a></td><td>Heliopolis · Frankfurt</td><td>Dina Ashraf</td><td>8 of 16</td><td class="muted">None</td><td><span class="pill bad">Missing</span></td><td><button class="btn sm" data-toast="Reminder sent to Dina Ashraf in the teacher app" data-toast-type="ok">Remind</button></td></tr>
+              <tr><td class="num">10:00</td><td><b>Placement tests</b></td><td>Giza · Hamburg</td><td>Ahmed Nabil</td><td class="muted">Test</td><td class="num">2 / 2</td><td><span class="pill ok">Checked in</span></td><td><a class="btn ghost sm" href="reception.html">Open</a></td></tr>
+              <tr><td class="num">13:30</td><td><a href="group.html"><b>A2.2 · G-114</b></a></td><td>Giza · Bremen</td><td>Ahmed Nabil</td><td>8 of 16</td><td class="muted">None</td><td><span class="pill warn">Not taken yet · 40 min in</span></td><td><button class="btn sm" data-toast="Reminder sent to Ahmed Nabil" data-toast-type="ok">Remind</button></td></tr>
+              <tr><td class="num">13:30</td><td><a href="group.html"><b>B2.1 · G-102</b></a></td><td>Giza · Leipzig</td><td>Hany Gamal</td><td>15 of 16</td><td class="num">7 / 7</td><td><span class="pill ok">Taken 13:34</span></td><td><button class="btn ghost sm" data-open="m-sheet">View</button></td></tr>
+              <tr><td class="num">17:00</td><td><a href="group.html"><b>B1.1 · G-109</b></a></td><td>Giza · Kassel</td><td>Karim Fawzy</td><td>12 of 16</td><td class="muted">13 expected</td><td><span class="pill plain">Later</span></td><td></td></tr>
+              <tr><td class="num">17:00</td><td><a href="group.html"><b>A1.2 · G-117</b></a></td><td>Giza · Bremen</td><td>Sara Mostafa</td><td>7 of 16</td><td class="muted">10 expected</td><td><span class="pill plain">Later</span></td><td></td></tr>
+              <tr><td class="num">17:00</td><td><b>End of A2.1 exam · G-112</b></td><td>Giza · Hamburg</td><td>Ahmed Nabil</td><td class="muted">Exam</td><td class="muted">11 expected</td><td><span class="pill gold">Exam check-in</span></td><td><a class="btn ghost sm" href="exams.html">Exam</a></td></tr>
+              <tr><td class="num">19:00</td><td><a href="group.html"><b>A2.1 · G-131</b></a></td><td><span class="pill online">Online</span> DFA-Online-3</td><td>Mona Hassan</td><td>9 of 16</td><td class="muted">11 expected</td><td><span class="pill plain">Auto from Zoom</span></td><td></td></tr>
+              <tr><td class="num">20:00</td><td><a href="group.html"><b>Konversation · G-123</b></a></td><td>Giza · Kassel</td><td>Laila Samir</td><td>5 of 12</td><td class="muted">8 expected</td><td><span class="pill plain">Later</span></td><td></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div data-pane="s-missing" class="tbl-wrap hidden">
+          <table class="tbl">
+            <thead><tr><th>Time</th><th>Group</th><th>Teacher</th><th>Status</th><th></th></tr></thead>
+            <tbody>
+              <tr><td class="num">10:00</td><td><b>B1.2 · G-104</b> · Heliopolis</td><td>Dina Ashraf</td><td><span class="pill bad">Class ended 13:00, no attendance</span></td><td><button class="btn sm" data-open="m-sheet">Take it now</button></td></tr>
+              <tr><td class="num">13:30</td><td><b>A2.2 · G-114</b> · Giza</td><td>Ahmed Nabil</td><td><span class="pill warn">40 min in</span></td><td><button class="btn sm" data-toast="Reminder sent to Ahmed Nabil" data-toast-type="ok">Remind</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+  </section>
+
+  <section class="card flush">
+    <div class="card-h">
+      <h3>Absence alerts</h3><span class="pill bad">23 students with 3+ absences</span>
+      <span class="small muted">A WhatsApp reminder goes out automatically after the 2nd absence; you decide on the 3rd.</span>
+      <div class="sp row" style="gap:6px"><button class="btn red sm" data-open="m-wa">Send WhatsApp reminder to all 6</button></div>
+    </div>
+    <div class="tbl-wrap" style="margin-top:12px">
+      <table class="tbl abs">
+        <thead><tr><th>Student</th><th>Group</th><th>Absences</th><th>Last attended</th><th>Attendance</th><th>Balance</th><th>Already done</th><th></th></tr></thead>
+        <tbody>
+          <tr><td><div class="person"><span class="avatar red">NS</span><b>Nada Sherif</b></div></td><td>A2.1 · G-121</td><td><span class="pill bad">4 · 3 in a row</span></td><td>Sat 6 Dec</td><td class="num">56%</td><td class="num" style="color:var(--bad)">EGP 2,400 overdue</td><td class="small">WhatsApp 16 Dec · no reply</td><td><button class="btn sm" data-open="m-wa">Send WhatsApp reminder</button></td></tr>
+          <tr><td><div class="person"><span class="avatar">AM</span><b>Ali Mahmoud</b></div></td><td>A1.1 · G-118</td><td><span class="pill bad">3</span></td><td>Sun 14 Dec</td><td class="num">63%</td><td class="num">EGP 0</td><td class="small">WhatsApp 10 Dec · “work trip”</td><td><button class="btn sm" data-open="m-wa">Send WhatsApp reminder</button></td></tr>
+          <tr><td><div class="person"><span class="avatar">DF</span><b>Dalia Fouad</b></div></td><td>A2.2 · G-114</td><td><span class="pill bad">4</span></td><td>Sun 7 Dec</td><td class="num">50%</td><td class="num">EGP 0</td><td class="small">Called 11 Dec · no answer</td><td><button class="btn sm" data-open="m-wa">Send WhatsApp reminder</button></td></tr>
+          <tr><td><div class="person"><span class="avatar">AS</span><b>Amr Shawky</b></div></td><td>A1.2 · G-115</td><td><span class="pill bad">3</span></td><td>Sun 14 Dec</td><td class="num">70%</td><td class="num" style="color:var(--warn)">EGP 2,400 due 3 Jan</td><td class="small">Auto WhatsApp 7 Dec</td><td><button class="btn sm" data-open="m-wa">Send WhatsApp reminder</button></td></tr>
+          <tr><td><div class="person"><span class="avatar">MH</span><b>Mohamed Hegazy</b></div></td><td>B1.1 · G-109</td><td><span class="pill bad">3</span></td><td>Wed 10 Dec</td><td class="num">73%</td><td class="num">EGP 0</td><td class="small">Teacher note: exam stress</td><td><button class="btn sm" data-open="m-wa">Send WhatsApp reminder</button></td></tr>
+          <tr><td><div class="person"><span class="avatar">RS</span><b>Reem Salah</b></div></td><td>B1.1 · G-103</td><td><span class="pill bad">3</span></td><td>Tue 9 Dec</td><td class="num">77%</td><td class="num">EGP 0</td><td class="small">None</td><td><button class="btn sm" data-open="m-wa">Send WhatsApp reminder</button></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card-f"><span class="small muted">Showing 6 of 23 · Giza, Nasr City, Heliopolis</span><a class="sp btn ghost sm" href="students.html">All at-risk students</a></div>
+  </section>
+
+  <section class="grid g-main">
+    <div class="card">
+      <div class="card-h"><h3>Attendance rate by group</h3><span class="small muted">Since each group started · branch target 85%</span><span class="sp pill warn">3 groups below target</span></div>
+      <div class="grid g2" style="gap:9px 28px">
+        <div>
+          <div class="rate"><a href="group.html">G-102 · B2.1</a><div class="bar ok"><i style="width:93%"></i></div><b class="num">93%</b></div>
+          <div class="rate"><a href="group.html">G-122 · B1.2</a><div class="bar ok"><i style="width:92%"></i></div><b class="num">92%</b></div>
+          <div class="rate"><a href="group.html">G-131 · A2.1</a><div class="bar ok"><i style="width:91%"></i></div><b class="num">91%</b></div>
+          <div class="rate"><a href="group.html">G-112 · A2.1</a><div class="bar"><i style="width:90%"></i></div><b class="num">90%</b></div>
+          <div class="rate"><a href="group.html">G-109 · B1.1</a><div class="bar"><i style="width:88%"></i></div><b class="num">88%</b></div>
+          <div class="rate"><a href="group.html">G-099 · C1.1</a><div class="bar"><i style="width:87%"></i></div><b class="num">87%</b></div>
+        </div>
+        <div>
+          <div class="rate"><a href="group.html">G-121 · A2.1</a><div class="bar"><i style="width:86%"></i></div><b class="num">86%</b></div>
+          <div class="rate"><a href="group.html">G-117 · A1.2</a><div class="bar"><i style="width:85%"></i></div><b class="num">85%</b></div>
+          <div class="rate"><a href="group.html">G-118 · A1.1</a><div class="bar"><i style="width:84%"></i></div><b class="num">84%</b></div>
+          <div class="rate"><a href="group.html">G-115 · A1.2</a><div class="bar"><i style="width:82%"></i></div><b class="num">82%</b></div>
+          <div class="rate"><a href="group.html">G-103 · B1.1</a><div class="bar gold"><i style="width:80%"></i></div><b class="num">80%</b></div>
+          <div class="rate"><a href="group.html">G-114 · A2.2</a><div class="bar red"><i style="width:76%"></i></div><b class="num">76%</b></div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-h"><h3>By branch · this week</h3></div>
+      <div class="rate"><span>Giza</span><div class="bar"><i style="width:87%"></i></div><b class="num">87%</b></div>
+      <div class="rate"><span>Nasr City</span><div class="bar"><i style="width:84%"></i></div><b class="num">84%</b></div>
+      <div class="rate"><span>Heliopolis</span><div class="bar gold"><i style="width:81%"></i></div><b class="num">81%</b></div>
+      <div class="rate"><span>Online</span><div class="bar ok"><i style="width:90%"></i></div><b class="num">90%</b></div>
+      <div class="divider"></div>
+      <p class="small muted">Online attendance is taken from Zoom join times; in-branch attendance by the teacher on the class tablet.</p>
+    </div>
+  </section>
+
+</main>
+
+<!-- WhatsApp reminder -->
+<div class="overlay" id="m-wa" role="dialog" aria-modal="true" aria-labelledby="m-wa-t">
+  <div class="modal">
+    <div class="modal-h"><h3 id="m-wa-t">Send WhatsApp reminder</h3><button class="x" data-close aria-label="Close">×</button></div>
+    <div class="modal-b">
+      <label class="field"><span>Template</span><select class="input"><option>Missed classes · friendly (EN + AR)</option><option>Missed classes · recording available</option><option>Missed classes · offer to freeze</option></select></label>
+      <div class="lbl">Preview</div>
+      <div class="wa" style="margin-bottom:12px">Hi Nada, we missed you in A2.1 (G-121) on 9, 13 and 16 Dec. The recordings are in your DFA account. Your next class is <b>Sat 20 Dec at 10:00</b>, room Bremen. Reply 1 if you'll come, or 2 if you need help. · Mai, DFA Giza</div>
+      <label class="check"><input type="checkbox" checked> Create a call task if there is no reply in 24 h</label>
+    </div>
+    <div class="modal-f"><button class="btn ghost" data-close>Cancel</button><button class="btn" data-toast="WhatsApp reminder sent · logged on the student's timeline" data-toast-type="ok" data-close-after>Send</button></div>
+  </div>
+</div>
+
+<!-- Attendance sheet -->
+<div class="overlay" id="m-sheet" role="dialog" aria-modal="true" aria-labelledby="m-sheet-t">
+  <div class="modal">
+    <div class="modal-h"><h3 id="m-sheet-t">Attendance · B1.2 · G-104 · today 10:00</h3><button class="x" data-close aria-label="Close">×</button></div>
+    <div class="modal-b">
+      <ul class="list-plain">
+        <li><label class="check"><input type="checkbox" checked> Reem Ashour</label><span class="sp small muted">96%</span></li>
+        <li><label class="check"><input type="checkbox" checked> Mahmoud Sobhy</label><span class="sp small muted">91%</span></li>
+        <li><label class="check"><input type="checkbox"> Nadine Gaber</label><span class="sp small muted">78%</span></li>
+        <li><label class="check"><input type="checkbox" checked> Omar Raafat</label><span class="sp small muted">88%</span></li>
+        <li><label class="check"><input type="checkbox" checked> Sherine Khalil</label><span class="sp small muted">100%</span></li>
+        <li><label class="check"><input type="checkbox" checked> Youssef Atef</label><span class="sp small muted">84%</span></li>
+      </ul>
+      <p class="small muted" style="margin-top:8px">Late entries are marked with the staff name and time.</p>
+    </div>
+    <div class="modal-f"><button class="btn ghost" data-close>Cancel</button><button class="btn" data-toast="Attendance saved for G-104 · 5 of 6 present" data-toast-type="ok" data-close-after>Save attendance</button></div>
+  </div>
+</div>
+
+<script src="../assets/js/app.js"></script>
+</body>
+</html>

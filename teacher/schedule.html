@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My schedule · DFA demo</title>
+<link rel="icon" href="../assets/img/dfa-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/dfa.css">
+<style>
+  .tt .today-h { background: var(--gold); color: var(--ink); font-weight: 600; }
+  .tt .today { background: #fffdf2; }
+  .av .blk { cursor: pointer; display: flex; flex-direction: column; justify-content: center; border: 0; width: 100%; text-align: start; font: inherit; font-size: 12px; }
+  .av .blk.avail { background: var(--ok-bg); color: var(--ok); }
+  .av .blk.off { background: var(--soft); color: var(--muted); }
+  .av .blk.lock { cursor: default; }
+  .legend { display: flex; gap: 14px; font-size: 12px; color: var(--muted); align-items: center; flex-wrap: wrap; }
+  .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -2px; margin-inline-end: 5px; }
+</style>
+</head>
+<body data-app="teacher" data-page="schedule" data-root="../" data-title="My schedule">
+
+<main id="content">
+
+  <div class="phead">
+    <div>
+      <div class="muted small">Week of Saturday 13 – Thursday 18 December 2026</div>
+      <h1>My schedule</h1>
+    </div>
+    <div class="sp row">
+      <div class="seg">
+        <button data-toast="Week of 6 – 11 December: 7 classes, 21 hours">‹ Previous</button>
+        <button class="on">This week</button>
+        <button data-toast="Week of 20 – 25 December: 7 classes, no exams">Next ›</button>
+      </div>
+      <button class="btn ghost" data-toast="Calendar link copied. Add it to Google Calendar or Outlook.">Sync to my calendar</button>
+    </div>
+  </div>
+
+  <section class="grid g4" aria-label="Week figures">
+    <div class="kpi"><small>Teaching hours this week</small><b>23</b><span class="delta">7 classes · 1 exam duty</span></div>
+    <div class="kpi"><small>Online / in branch</small><b>2 / 5</b><span class="delta">Giza: Kassel, Bremen, Hamburg</span></div>
+    <div class="kpi"><small>Exams in the next 30 days</small><b>4</b><span class="delta">Next: G-122, Mon 5 Jan</span></div>
+    <div class="kpi"><small>Leave balance</small><b>9 days</b><span class="delta">of 21 for 2026</span></div>
+  </section>
+
+  <!-- Weekly timetable -->
+  <section class="card">
+    <div class="card-h">
+      <h3>This week</h3>
+      <div class="legend"><span><i style="background:var(--ink)"></i>In branch</span><span><i style="background:var(--red)"></i>Online</span><span><i style="background:#4a4740"></i>Exam duty</span><span><i style="border:2px dashed var(--red)"></i>Cover request</span></div>
+      <span class="sp small muted">Times in Cairo time</span>
+    </div>
+    <div class="tbl-wrap">
+      <div class="tt" style="grid-template-columns:120px repeat(6,minmax(140px,1fr))">
+        <div class="h rh">Time</div>
+        <div class="h">Sat 13 Dec</div>
+        <div class="h">Sun 14 Dec</div>
+        <div class="h">Mon 15 Dec</div>
+        <div class="h">Tue 16 Dec</div>
+        <div class="h today-h">Wed 17 Dec · today</div>
+        <div class="h">Thu 18 Dec</div>
+
+        <div class="rh">10:00 – 13:00<small>Morning</small></div>
+        <div><div class="blk"><b>A2.1 · G-121</b><span>Giza · Bremen · L. 8</span></div></div>
+        <div><div class="blk"><b>A1.1 · G-118</b><span>Giza · Kassel · L. 4</span></div></div>
+        <div><div class="blk free">Free</div></div>
+        <div><div class="blk"><b>A2.1 · G-121</b><span>Giza · Bremen · L. 9</span></div></div>
+        <div class="today"><div class="blk"><b>A1.1 · G-118</b><span>Giza · Kassel · L. 5</span></div></div>
+        <div><div class="blk sugg"><b>Cover? A2.2 · G-114</b><span>Bremen · Ahmed Nabil asked</span></div></div>
+
+        <div class="rh">17:00 – 20:00<small>Early evening</small></div>
+        <div><div class="blk free">Free</div></div>
+        <div><div class="blk free">Free</div></div>
+        <div><div class="blk"><b>B1.2 · G-122</b><span>Giza · Kassel · L. 12</span></div></div>
+        <div><div class="blk free">Free</div></div>
+        <div class="today"><div class="blk grey"><b>End of A2.1 exam · G-112</b><span>Hamburg · 17:00 – 18:45 · 2nd marker</span></div></div>
+        <div><div class="blk"><b>B1.2 · G-122</b><span>Giza · Kassel · L. 13</span></div></div>
+
+        <div class="rh">19:00 – 22:00<small>Evening</small></div>
+        <div><div class="blk free">Free</div></div>
+        <div><div class="blk red"><b>A2.1 · G-131</b><span>Online · DFA-Online-3 · L. 8</span></div></div>
+        <div><div class="blk free">Free</div></div>
+        <div><div class="blk free">Free</div></div>
+        <div class="today"><div class="blk red"><b>A2.1 · G-131</b><span>Online · DFA-Online-3 · L. 9</span></div></div>
+        <div><div class="blk free">Free</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid g-side">
+    <div class="stack">
+    <!-- Availability -->
+    <div class="card">
+      <div class="card-h">
+        <h3>My availability</h3>
+        <span class="pill plain">From January 2027</span>
+        <div class="sp row" style="gap:8px">
+          <button class="btn ghost sm" id="av-reset">Reset</button>
+          <button class="btn sm" id="av-save">Send to scheduling</button>
+        </div>
+      </div>
+      <p class="small muted" style="margin-bottom:12px">Click a slot to switch it between available and not available. Scheduling only suggests new groups in slots you mark as available, so no more phone calls to check.</p>
+      <div class="tbl-wrap">
+        <div class="tt av" id="av" style="grid-template-columns:120px repeat(6,minmax(96px,1fr))">
+          <div class="h rh">Slot</div><div class="h">Sat</div><div class="h">Sun</div><div class="h">Mon</div><div class="h">Tue</div><div class="h">Wed</div><div class="h">Thu</div>
+          <div class="rh">Morning<small>10:00 – 13:00</small></div>
+          <div><div class="blk lock"><b>G-121</b><span>Teaching</span></div></div>
+          <div><div class="blk lock"><b>G-118</b><span>Teaching</span></div></div>
+          <div><button class="blk avail">Available</button></div>
+          <div><div class="blk lock"><b>G-121</b><span>Teaching</span></div></div>
+          <div><div class="blk lock"><b>G-118</b><span>Teaching</span></div></div>
+          <div><button class="blk avail">Available</button></div>
+          <div class="rh">Afternoon<small>14:00 – 17:00</small></div>
+          <div><button class="blk off">Not available</button></div>
+          <div><button class="blk avail">Available</button></div>
+          <div><button class="blk avail">Available</button></div>
+          <div><button class="blk avail">Available</button></div>
+          <div><button class="blk off">Not available</button></div>
+          <div><button class="blk off">Not available</button></div>
+          <div class="rh">Early evening<small>17:00 – 20:00</small></div>
+          <div><button class="blk off">Not available</button></div>
+          <div><button class="blk off">Not available</button></div>
+          <div><div class="blk lock"><b>G-122</b><span>Teaching</span></div></div>
+          <div><button class="blk avail">Available</button></div>
+          <div><button class="blk off">Not available</button></div>
+          <div><div class="blk lock"><b>G-122</b><span>Teaching</span></div></div>
+          <div class="rh">Evening<small>19:00 – 22:00</small></div>
+          <div><button class="blk off">Not available</button></div>
+          <div><div class="blk lock red"><b>G-131</b><span>Teaching</span></div></div>
+          <div><button class="blk off">Not available</button></div>
+          <div><button class="blk off">Not available</button></div>
+          <div><div class="blk lock red"><b>G-131</b><span>Teaching</span></div></div>
+          <div><button class="blk off">Not available</button></div>
+        </div>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <span class="small" id="av-sum"></span>
+        <span class="sp small muted">Mode: <label class="check" style="margin-inline-start:6px"><input type="checkbox" checked> Online</label> <label class="check" style="margin-inline-start:10px"><input type="checkbox" checked> Giza branch</label></span>
+      </div>
+      <div class="sug" style="margin-top:14px">
+        <span class="pill ai">AI suggests · you approve</span>
+        <p style="margin-top:8px">Take a new A2.1 group (G-133) on Mon / Thu 10:00 in Kassel from 11 January?</p>
+        <small>14 students are on the A2.1 waiting list at Giza. Kassel is free on Mon / Thu mornings and you marked both slots available.</small>
+        <div class="acts row" style="gap:6px"><button class="btn sm" data-approve="Accepted. Nourhan Adel will confirm G-133.">Accept</button><button class="btn ghost sm" data-dismiss="Declined. Scheduling will offer G-133 to another teacher.">Decline</button></div>
+      </div>
+    </div>
+
+    <!-- Cover requests -->
+    <div class="card flush">
+      <div class="card-h"><h3>Cover requests from colleagues</h3><span class="sp pill gold">2 open</span></div>
+      <div class="tbl-wrap" style="margin-top:12px">
+        <table class="tbl">
+          <thead><tr><th>From</th><th>Class</th><th>When</th><th>Why</th><th class="r"></th></tr></thead>
+          <tbody>
+            <tr data-card><td><div class="person"><span class="avatar">AN</span>Ahmed Nabil</div></td><td>A2.2 · G-114<div class="small muted">Giza · Bremen</div></td><td>Thu 18 Dec<div class="small muted">10:00 – 13:00</div></td><td class="wrap small">Goethe examiner training in Dokki</td><td class="r"><span class="acts row" style="gap:6px;justify-content:flex-end;flex-wrap:nowrap"><button class="btn sm" data-approve="You cover G-114 on Thu 18 Dec. It is in your timetable now.">Accept</button><button class="btn ghost sm" data-dismiss="Declined. Ahmed Nabil was told.">Decline</button></span></td></tr>
+            <tr data-card><td><div class="person"><span class="avatar">LS</span>Laila Samir</div></td><td>Konversation · G-120<div class="small muted">Online</div></td><td>Sat 20 Dec<div class="small muted">19:00 – 21:00</div></td><td class="wrap small">Sick leave, approved by Nourhan Adel</td><td class="r"><span class="acts row" style="gap:6px;justify-content:flex-end;flex-wrap:nowrap"><button class="btn sm" data-approve="You cover G-120 on Sat 20 Dec. It is in your timetable now.">Accept</button><button class="btn ghost sm" data-dismiss="Declined. Laila Samir was told.">Decline</button></span></td></tr>
+            <tr><td><div class="person"><span class="avatar">AN</span>Ahmed Nabil</div></td><td>End of A2.1 exam · G-112<div class="small muted">Giza · Hamburg</div></td><td>Wed 17 Dec<div class="small muted">17:00 – 18:45</div></td><td class="wrap small">Second marker and orals</td><td class="r"><span class="pill ok">Accepted</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    </div>
+
+    <aside class="stack">
+      <!-- Upcoming exams -->
+      <div class="card">
+        <div class="card-h"><h3>Upcoming exams</h3><a class="sp btn ghost sm" href="grading.html">Grading</a></div>
+        <ul class="list-plain">
+          <li><div><b class="de">End of A2.1 exam · G-112</b><div class="small muted">Today · 17:00 · Hamburg · second marker, 11 papers</div></div><span class="sp pill gold">Today</span></li>
+          <li><div><b class="de">End of B1.2 exam · G-122</b><div class="small muted">Mon 5 Jan 2027 · 17:00 · Kassel · 13 students</div></div><span class="sp pill ok">Ready</span></li>
+          <li><div><b class="de">End of A2.1 exam · G-121</b><div class="small muted">Tue 13 Jan 2027 · 10:00 · Bremen · 9 students</div></div><span class="sp pill plain">Planned</span></li>
+          <li><div><b class="de">End of A2.1 exam · G-131</b><div class="small muted">Wed 14 Jan 2027 · 19:00 · Online · 11 students</div></div><span class="sp pill plain">Planned</span></li>
+        </ul>
+      </div>
+
+      <!-- Leave request -->
+      <div class="card">
+        <div class="card-h"><h3>Request leave</h3><span class="sp small muted">Goes to Nourhan Adel</span></div>
+        <form id="leave">
+          <label class="field"><span>Type</span>
+            <select class="input" id="lv-type"><option>Annual leave</option><option>Sick leave</option><option>Swap a class with another teacher</option></select>
+          </label>
+          <div class="grid g2" style="gap:10px">
+            <label class="field"><span>From</span><input class="input" type="date" id="lv-from" value="2026-12-27"></label>
+            <label class="field"><span>To</span><input class="input" type="date" id="lv-to" value="2026-12-28"></label>
+          </div>
+          <div class="alert warn" style="margin-bottom:12px"><span>⚠</span><div><b>3 classes affected:</b> G-121 Sat 27 Dec 10:00, G-118 Sun 28 Dec 10:00, G-131 Sun 28 Dec 19:00.</div></div>
+          <div class="small" style="margin-bottom:12px"><span class="pill ai">AI suggests · you approve</span><div style="margin-top:6px">Substitutes: <b>Ahmed Nabil</b> for G-121 and G-131 (A2), <b>Sara Mostafa</b> for G-118 (A1). All slots are free.</div></div>
+          <label class="field"><span>Reason</span><textarea class="input" id="lv-reason" style="min-height:64px">Family wedding in Alexandria.</textarea></label>
+          <button class="btn block" type="submit">Send request</button>
+        </form>
+        <div class="divider"></div>
+        <div class="lbl">My requests</div>
+        <ul class="list-plain small" id="lv-list">
+          <li><span>Sick leave · 2 Nov 2026</span><span class="sp pill ok">Approved</span></li>
+          <li><span>Swap G-118 · 12 Oct 2026</span><span class="sp pill ok">Approved</span></li>
+        </ul>
+      </div>
+    </aside>
+  </section>
+
+</main>
+
+<script src="../assets/js/app.js"></script>
+<script>
+  (function () {
+    var av = document.getElementById("av");
+    var init = Array.prototype.map.call(av.querySelectorAll("button.blk"), function (b) { return b.className; });
+    function sum() {
+      var n = av.querySelectorAll("button.avail").length, h = n * 3;
+      document.getElementById("av-sum").innerHTML = "<b>" + n + " free slots</b> marked available · up to " + h + " extra hours a week";
+    }
+    av.addEventListener("click", function (e) {
+      var b = e.target.closest("button.blk"); if (!b) return;
+      var on = b.classList.toggle("avail"); b.classList.toggle("off", !on);
+      b.textContent = on ? "Available" : "Not available";
+      sum();
+    });
+    document.getElementById("av-reset").addEventListener("click", function () {
+      av.querySelectorAll("button.blk").forEach(function (b, i) { b.className = init[i]; b.textContent = b.classList.contains("avail") ? "Available" : "Not available"; });
+      sum();
+    });
+    document.getElementById("av-save").addEventListener("click", function () {
+      DFAtoast("Availability sent. New groups will only be suggested in your " + av.querySelectorAll("button.avail").length + " available slots.", "ok");
+    });
+    sum();
+
+    document.getElementById("leave").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var t = document.getElementById("lv-type").value;
+      var f = new Date(document.getElementById("lv-from").value), to = new Date(document.getElementById("lv-to").value);
+      var fmt = function (d) { return d.getDate() + " " + ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][d.getMonth()]; };
+      var li = document.createElement("li");
+      li.innerHTML = "<span>" + t + " · " + fmt(f) + (to > f ? " – " + fmt(to) : "") + " 2026</span><span class=\"sp pill warn\">Pending</span>";
+      document.getElementById("lv-list").prepend(li);
+      DFAtoast("Request sent to Nourhan Adel with the substitute suggestion", "ok");
+    });
+  })();
+</script>
+</body>
+</html>

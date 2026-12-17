@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overdue · DFA demo</title>
+<link rel="icon" href="../assets/img/dfa-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/dfa.css">
+<style>
+  .bucket { cursor: pointer; text-align: start; font: inherit; color: inherit; width: 100%; }
+  .bucket.on { outline: 2px solid var(--ink); outline-offset: -2px; }
+  .bucket .bar { margin-top: 10px; }
+  .od th, .od td { padding: 9px 11px; }
+  .od td small { display: block; color: var(--muted); font-size: 11.5px; }
+  .late { font-weight: 600; font-variant-numeric: tabular-nums; }
+  .late.l1 { color: var(--warn); }
+  .late.l2 { color: var(--red); }
+  .late.l3 { color: #fff; background: var(--red); border-radius: 6px; padding: 1px 8px; }
+  .bulk { display: flex; gap: 10px; align-items: center; background: var(--ink); color: #fff; border-radius: 10px; padding: 10px 14px; margin: 12px 18px 0; }
+  .bulk .btn.ghost { color: #fff; border-color: #44413c; }
+  .bulk .btn.ghost:hover { background: #26262a; }
+  .wa { background: #e9f6ee; border-radius: 12px; padding: 14px; font-size: 13.5px; line-height: 1.6; border: 1px solid #cfe9d9; }
+</style>
+</head>
+<body data-app="admin" data-page="overdue" data-root="../" data-title="Overdue instalments" data-crumbs="Management">
+
+<template id="top-actions">
+  <button class="btn ghost sm" data-toast="Exported overdue-17-dec-2026.xlsx · 54 rows">Export</button>
+  <button class="btn red sm" data-open="bulk-wa">Remind all 54</button>
+</template>
+
+<main id="content">
+
+  <section class="grid g4" aria-label="Overdue by age">
+    <div class="kpi danger"><small>Overdue instalments</small><b>54</b><span class="delta down">EGP 96,400 outstanding</span></div>
+    <button class="kpi bucket" data-b="b1"><small>1 – 7 days late</small><b>23</b><span class="delta">EGP 38,400 · mostly forgot</span><div class="bar gold"><i style="width:43%"></i></div></button>
+    <button class="kpi bucket" data-b="b2"><small>8 – 30 days late</small><b>19</b><span class="delta">EGP 34,800 · call needed</span><div class="bar red"><i style="width:35%"></i></div></button>
+    <button class="kpi bucket" data-b="b3"><small>30+ days late</small><b>12</b><span class="delta down">EGP 23,200 · manager follow-up</span><div class="bar red"><i style="width:22%"></i></div></button>
+  </section>
+
+  <section class="card flush">
+    <div class="card-h">
+      <h3>Overdue list</h3>
+      <span class="pill plain" id="flt-lbl">All ages</span>
+      <select class="input sm" style="width:auto" aria-label="Branch"><option>All branches</option><option>Giza</option><option>Nasr City</option><option>Heliopolis</option><option>Online</option></select>
+      <select class="input sm" style="width:auto" aria-label="Level"><option>All levels</option><option>A1</option><option>A2</option><option>B1</option><option>B2 / C1</option></select>
+      <label class="search sp"><input data-filter="od-tbl" placeholder="Student, group or mobile" aria-label="Search"></label>
+    </div>
+    <div class="bulk" id="bulk">
+      <label class="check"><input type="checkbox" id="sel-all" aria-label="Select all shown"> <span id="sel-n">0 selected</span></label>
+      <button class="btn gold sm sp" data-open="bulk-wa">Send WhatsApp reminder to selected</button>
+      <button class="btn ghost sm" data-toast="Call list created for Mai Khaled · sorted by days late">Add to call list</button>
+    </div>
+    <div class="tbl-wrap" style="margin-top:12px">
+      <table class="tbl od" id="od-tbl">
+        <thead><tr><th></th><th>Student</th><th>Group</th><th>Instalment</th><th class="r">Amount</th><th>Due</th><th class="r">Days late</th><th>Last reminder</th><th>Actions</th></tr></thead>
+        <tbody>
+          <tr data-b="b1"><td><input type="checkbox" aria-label="Select Tarek Hamdy"></td><td>Tarek Hamdy<small>010 9134 5520</small></td><td>G-133 · A2.1<small>Nasr City</small></td><td>2 of 2</td><td class="r num">2,400</td><td>16 Dec</td><td class="r"><span class="late l1">1</span></td><td class="muted">Auto reminder tomorrow</td><td><div class="row" style="gap:4px"><button class="btn ghost sm" data-toast="WhatsApp reminder sent to Tarek Hamdy" data-toast-type="ok">WhatsApp</button><button class="btn ghost sm" data-toast="Calling Tarek Hamdy · 010 9134 5520">Call</button><button class="btn ghost sm" data-open="plan">Payment plan</button></div></td></tr>
+          <tr data-b="b1"><td><input type="checkbox" aria-label="Select Hossam Saber"></td><td>Hossam Saber<small>011 2290 4471</small></td><td>G-121 · A2.1<small>Giza</small></td><td>2 of 2</td><td class="r num">2,400</td><td>14 Dec</td><td class="r"><span class="late l1">3</span></td><td>WhatsApp · 14 Dec<small>delivered</small></td><td><div class="row" style="gap:4px"><button class="btn ghost sm" data-toast="WhatsApp reminder sent to Hossam Saber" data-toast-type="ok">WhatsApp</button><button class="btn ghost sm" data-toast="Calling Hossam Saber · 011 2290 4471">Call</button><button class="btn ghost sm" data-open="plan">Payment plan</button></div></td></tr>
+          <tr data-b="b1"><td><input type="checkbox" aria-label="Select Mazen Fouad"></td><td>Mazen Fouad<small>012 7781 0093</small></td><td>G-126 · B1.1<small>Online</small></td><td>2 of 2</td><td class="r num">2,100</td><td>12 Dec</td><td class="r"><span class="late l1">5</span></td><td>WhatsApp · 15 Dec<small>read</small></td><td><div class="row" style="gap:4px"><button class="btn ghost sm" data-toast="WhatsApp reminder sent to Mazen Fouad" data-toast-type="ok">WhatsApp</button><button class="btn ghost sm" data-toast="Calling Mazen Fouad · 012 7781 0093">Call</button><button class="btn ghost sm" data-open="plan">Payment plan</button></div></td></tr>
+          <tr data-b="b1"><td><input type="checkbox" aria-label="Select Menna Hossam"></td><td>Menna Hossam<small>010 6612 3348</small></td><td>G-117 · A1.2<small>Giza</small></td><td>2 of 2</td><td class="r num">2,400</td><td>11 Dec</td><td class="r"><span class="late l1">6</span></td><td>WhatsApp · 14 Dec<small>read</small></td><td><div class="row" style="gap:4px"><button class="btn ghost sm" data-toast="WhatsApp reminder sent to Menna Hossam" data-toast-type="ok">WhatsApp</button><button class="btn ghost sm" data-toast="Calling Menna Hossam · 010 6612 3348">Call</button><button class="btn ghost sm" data-open="plan">Payment plan</button></div></td></tr>
+          <tr data-b="b1"><td><input type="checkbox" aria-label="Select Aya Sobhy"></td><td>Aya Sobhy<small>015 5508 2216</small></td><td>G-109 · B1.1<small>Giza</small></td><td>2 of 2</td><td class="r num">2,400</td><td>10 Dec</td><td class="r"><span class="late l1">7</span></td><td>Call · 16 Dec<small>“will pay on Saturday”</small></td><td><div class="row" style="gap:4px"><button class="btn ghost sm" data-toast="WhatsApp reminder sent to Aya Sobhy" data-toast-type="ok">WhatsApp</button><button class="btn ghost sm" data-toast="Calling Aya Sobhy · 015 5508 2216">Call</button><button class="btn ghost sm" data-open="plan">Payment plan</button></div></td></tr>
+          <tr data-b="b2"><td><input type="checkbox" aria-label="Select Ali Mahmoud"></td><td>Ali Mahmoud<small>011 4093 7712</small></td><td>G-114 · A2.2<small>Giza</small></td><td>2 of 2</td><td class="r num">2,400</td><td>8 Dec</td><td class="r"><span class="late l2">9</span></td><td>WhatsApp · 15 Dec<small>read</small></td><td><div class="row" style="gap:4px"><button class="btn ghost sm" data-toast="WhatsApp reminder sent to Ali Mahmoud" data-toast-type="ok">WhatsApp</button><button class="btn ghost sm" data-toast="Calling Ali Mahmoud · 011 4093 7712">Call</button><button class="btn ghost sm" data-open="plan">Payment plan</button></div></td></tr>
+          <tr data-b="b2"><td><input type="checkbox" aria-label="Select Seif Amr"></td><td>Seif Amr<small>010 3378 9054</small></td><td>G-116 · A2.2<small>Online</small></td><td>2 of 2</td><td class="r num">2,100</td><td>2 Dec</td><td class="r"><span class="late l2">15</span></td><td>Call · 10 Dec<small>promised 18 Dec</small></td><td><div class="row" style="gap:4px"><button class="btn ghost sm" data-toast="WhatsApp reminder sent to Seif Amr" data-toast-type="ok">WhatsApp</button><button class="btn ghost sm" data-toast="Calling Seif Amr · 010 3378 9054">Call</button><button class="btn ghost sm" data-open="plan">Payment plan</button></div></td></tr>
+          <tr data-b="b2"><td><input type="checkbox" aria-label="Select Rawan Ehab"></td><td>Rawan Ehab<small>012 2045 6619</small></td><td>G-130 · A1.2<small>Nasr City</small></td><td>3 of 3</td><td class="r num">1,200</td><td>1 Dec</td><td class="r"><span class="late l2">16</span></td><td>WhatsApp · 8 Dec<small>no reply</small></td><td><div class="row" style="gap:4px"><button class="btn ghost sm" data-toast="WhatsApp reminder sent to Rawan Ehab" data-toast-type="ok">WhatsApp</button><button class="btn ghost sm" data-toast="Calling Rawan Ehab · 012 2045 6619">Call</button><button class="btn ghost sm" data-open="plan">Payment plan</button></div></td></tr>
+          <tr data-b="b2"><td><input type="checkbox" aria-label="Select Youmna Khaled"></td><td>Youmna Khaled<small>010 8826 4407</small></td><td>G-102 · B2.1<small>Giza</small></td><td>2 of 2</td><td class="r num">2,400</td><td>27 Nov</td><td class="r"><span class="late l2">20</span></td><td>WhatsApp · 10 Dec<small>no reply</small></td><td><div class="row" style="gap:4px"><button class="btn ghost sm" data-toast="WhatsApp reminder sent to Youmna Khaled" data-toast-type="ok">WhatsApp</button><button class="btn ghost sm" data-toast="Calling Youmna Khaled · 010 8826 4407">Call</button><button class="btn ghost sm" data-open="plan">Payment plan</button></div></td></tr>
+          <tr data-b="b2"><td><input type="checkbox" aria-label="Select Mahmoud Gamal"></td><td>Mahmoud Gamal<small>011 7765 3021</small></td><td>G-136 · A2.2<small>Heliopolis</small></td><td>2 of 2</td><td class="r num">2,400</td><td>22 Nov</td><td class="r"><span class="late l2">25</span></td><td>Call · 12 Dec<small>no answer</small></td><td><div class="row" style="gap:4px"><button class="btn ghost sm" data-toast="WhatsApp reminder sent to Mahmoud Gamal" data-toast-type="ok">WhatsApp</button><button class="btn ghost sm" data-toast="Calling Mahmoud Gamal · 011 7765 3021">Call</button><button class="btn ghost sm" data-open="plan">Payment plan</button></div></td></tr>
+          <tr data-b="b3"><td><input type="checkbox" aria-label="Select Abdelrahman Saeed"></td><td>Abdelrahman Saeed<small>010 1457 8830</small></td><td>G-105 · B1.2<small>Giza</small></td><td>2 of 2</td><td class="r num">2,400</td><td>9 Nov</td><td class="r"><span class="late l3">38</span></td><td>Call · 1 Dec<small>asked for a plan</small></td><td><div class="row" style="gap:4px"><button class="btn ghost sm" data-toast="WhatsApp reminder sent to Abdelrahman Saeed" data-toast-type="ok">WhatsApp</button><button class="btn ghost sm" data-toast="Calling Abdelrahman Saeed · 010 1457 8830">Call</button><button class="btn sm" data-open="plan">Payment plan</button></div></td></tr>
+          <tr data-b="b3"><td><input type="checkbox" aria-label="Select Hana Mostafa"></td><td>Hana Mostafa<small>012 9930 1184</small></td><td>G-099 · A2.2<small>Online · finished</small></td><td>2 of 2</td><td class="r num">2,100</td><td>2 Nov</td><td class="r"><span class="late l3">45</span></td><td>WhatsApp · 1 Dec<small>certificate on hold</small></td><td><div class="row" style="gap:4px"><button class="btn ghost sm" data-toast="WhatsApp reminder sent to Hana Mostafa" data-toast-type="ok">WhatsApp</button><button class="btn ghost sm" data-toast="Calling Hana Mostafa · 012 9930 1184">Call</button><button class="btn ghost sm" data-open="plan">Payment plan</button></div></td></tr>
+          <tr data-b="b3"><td><input type="checkbox" aria-label="Select Khaled Yasser"></td><td>Khaled Yasser<small>011 3302 7745</small></td><td>G-101 · A1.2<small>Nasr City</small></td><td>2 of 2</td><td class="r num">2,400</td><td>20 Oct</td><td class="r"><span class="late l3">58</span></td><td>Manager call · 30 Nov<small>escalated</small></td><td><div class="row" style="gap:4px"><button class="btn ghost sm" data-toast="WhatsApp reminder sent to Khaled Yasser" data-toast-type="ok">WhatsApp</button><button class="btn ghost sm" data-toast="Calling Khaled Yasser · 011 3302 7745">Call</button><button class="btn ghost sm" data-open="plan">Payment plan</button></div></td></tr>
+          <tr data-b="b3"><td><input type="checkbox" aria-label="Select Nour Sami"></td><td>Nour Sami<small>010 5521 0968</small></td><td>Konversation<small>Heliopolis</small></td><td>2 of 2</td><td class="r num">1,100</td><td>15 Oct</td><td class="r"><span class="late l3">63</span></td><td>WhatsApp · 20 Nov<small>blocked number</small></td><td><div class="row" style="gap:4px"><button class="btn ghost sm" data-toast="WhatsApp failed last time · try SMS" data-toast-type="bad">WhatsApp</button><button class="btn ghost sm" data-toast="Calling Nour Sami · 010 5521 0968">Call</button><button class="btn ghost sm" data-open="plan">Payment plan</button></div></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card-f"><span class="small muted">Showing 14 of 54 · sorted by days late · amounts in EGP</span><button class="sp btn ghost sm" data-toast="Page 2 of 4">Next page</button></div>
+  </section>
+
+  <section class="grid g3" style="align-items:start">
+    <div class="card">
+      <div class="card-h"><h3>Automatic reminders</h3><span class="sp pill ok">On</span></div>
+      <ul class="list-plain small">
+        <li><span class="pill plain">−3 days</span>WhatsApp “Your instalment is due on …”</li>
+        <li><span class="pill plain">Due day</span>WhatsApp with InstaPay and Vodafone Cash details</li>
+        <li><span class="pill warn">+7 days</span>WhatsApp + task for reception to call</li>
+        <li><span class="pill bad">+30 days</span>Task for the branch manager · certificate on hold</li>
+      </ul>
+      <a class="btn ghost sm" style="margin-top:10px" href="settings.html">Edit templates</a>
+    </div>
+    <div class="card">
+      <div class="card-h"><h3>Reminders work</h3><span class="sp small muted">December</span></div>
+      <dl class="dl">
+        <dt>Reminders sent</dt><dd class="num">212</dd>
+        <dt>Paid within 3 days</dt><dd class="num">31 students · EGP 52,800</dd>
+        <dt>Average days late</dt><dd class="num">11 <span class="small muted">(was 19 in Sept)</span></dd>
+        <dt>Payment plans agreed</dt><dd class="num">6</dd>
+      </dl>
+      <div class="bar ok" style="margin-top:12px"><i style="width:62%"></i></div>
+      <p class="small muted" style="margin-top:6px">62% of reminded students paid within a week.</p>
+    </div>
+    <div class="card">
+      <div class="card-h"><h3>Policy</h3></div>
+      <p class="small" style="margin-bottom:8px">Students keep coming to class while they pay. After 30 days late:</p>
+      <ul class="list-plain small">
+        <li>✓ Results are shown, certificate waits for payment</li>
+        <li>✓ No enrolment in the next level until settled</li>
+        <li>✓ Any staff member can offer a plan; the branch manager approves</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<!-- Bulk WhatsApp modal -->
+<div class="overlay" id="bulk-wa" role="dialog" aria-modal="true" aria-labelledby="bw-h">
+  <div class="modal">
+    <div class="modal-h"><h3 id="bw-h">Send WhatsApp reminder</h3><span class="pill plain" id="bw-n">54 students</span><button class="x" data-close aria-label="Close">×</button></div>
+    <div class="modal-b">
+      <label class="field"><span>Template</span><select class="input"><option>Instalment overdue · friendly</option><option>Instalment overdue · second notice</option><option>Instalment overdue · last notice before hold</option></select></label>
+      <span class="lbl">Preview · Hossam Saber</span>
+      <div class="wa">Hello Hossam, this is DFA Giza. Your 2nd instalment for A2.1 (G-121), <b>EGP 2,400</b>, was due on 14 Dec. You can pay at reception, by InstaPay or Vodafone Cash — the details are in your student account under Payments. Need a different plan? Just reply to this message.</div>
+      <div class="row small muted" style="margin-top:10px"><span>Variables: student name, level, group, amount, due date</span></div>
+      <div class="divider"></div>
+      <label class="check small"><input type="checkbox" checked> Skip students reminded in the last 48 hours (9)</label><br>
+      <label class="check small"><input type="checkbox" checked> Send SMS if WhatsApp fails</label>
+    </div>
+    <div class="modal-f"><button class="btn ghost" data-close>Cancel</button><button class="btn red" data-toast="45 reminders queued · 9 skipped (reminded in the last 48 hours)" data-toast-type="ok" data-close-after>Send reminders</button></div>
+  </div>
+</div>
+
+<!-- Payment plan modal -->
+<div class="overlay" id="plan" role="dialog" aria-modal="true" aria-labelledby="pp-h">
+  <div class="modal">
+    <div class="modal-h"><h3 id="pp-h">Payment plan · Abdelrahman Saeed</h3><button class="x" data-close aria-label="Close">×</button></div>
+    <div class="modal-b">
+      <div class="alert warn" style="margin-bottom:14px"><span>⚠</span><div><b>EGP 2,400</b> overdue since 9 Nov · G-105 · B1.2. He asked to split it on 1 Dec.</div></div>
+      <div class="grid g2" style="gap:12px">
+        <label class="field"><span>Split into</span><select class="input"><option>2 payments</option><option selected>3 payments</option><option>4 payments</option></select></label>
+        <label class="field"><span>Every</span><select class="input"><option>Week</option><option selected>2 weeks</option><option>Month</option></select></label>
+      </div>
+      <table class="tbl">
+        <thead><tr><th>#</th><th>Due</th><th class="r">Amount</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Today · 17 Dec 2026</td><td class="r num">EGP 800</td></tr>
+          <tr><td>2</td><td>31 Dec 2026</td><td class="r num">EGP 800</td></tr>
+          <tr><td>3</td><td>14 Jan 2027</td><td class="r num">EGP 800</td></tr>
+        </tbody>
+      </table>
+      <label class="check small" style="margin-top:12px"><input type="checkbox" checked> Release the certificate hold once payment 1 is made</label>
+    </div>
+    <div class="modal-f"><button class="btn ghost" data-close>Cancel</button><button class="btn red" data-toast="Plan approved by Nourhan Adel · schedule sent on WhatsApp" data-toast-type="ok" data-close-after>Approve plan</button></div>
+  </div>
+</div>
+
+<script src="../assets/js/app.js"></script>
+<script>
+(function () {
+  const rows = () => [...document.querySelectorAll("#od-tbl tbody tr")];
+  const boxes = () => rows().filter((r) => !r.hidden).map((r) => r.querySelector("input"));
+  function upd() {
+    const n = rows().filter((r) => r.querySelector("input").checked).length;
+    document.getElementById("sel-n").textContent = n + " selected";
+    document.getElementById("bw-n").textContent = (n || 54) + " students";
+  }
+  document.getElementById("od-tbl").addEventListener("change", upd);
+  document.getElementById("sel-all").addEventListener("change", (e) => { boxes().forEach((b) => (b.checked = e.target.checked)); upd(); });
+  const labels = { b1: "1 – 7 days late", b2: "8 – 30 days late", b3: "30+ days late" };
+  document.querySelectorAll(".bucket").forEach((b) => b.addEventListener("click", () => {
+    const on = !b.classList.contains("on");
+    document.querySelectorAll(".bucket").forEach((x) => x.classList.toggle("on", on && x === b));
+    rows().forEach((r) => { r.hidden = on && r.dataset.b !== b.dataset.b; });
+    document.getElementById("flt-lbl").textContent = on ? labels[b.dataset.b] : "All ages";
+  }));
+})();
+</script>
+</body>
+</html>

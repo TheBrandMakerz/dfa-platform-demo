@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>End of A2.1 exam · Result · DFA demo</title>
+<link rel="icon" href="../assets/img/dfa-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/dfa.css">
+<style>
+  .total { display: flex; align-items: baseline; gap: 8px; }
+  .total b { font-size: 54px; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; }
+  .total span { font-size: 20px; color: var(--muted); }
+  .sk { display: grid; grid-template-columns: 190px minmax(0, 1fr) 70px; gap: 16px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .sk:last-child { border-bottom: 0; }
+  .sk b { display: block; font-weight: 500; }
+  .sk small { color: var(--muted); font-size: 12px; }
+  .sk .bar { height: 12px; }
+  .sk .sc { text-align: end; font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .sk .sc small { font-size: 12.5px; font-weight: 400; }
+  .pathc .steps li { min-width: 0; font-size: 13px; }
+  .fix { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+  .fix + .fix { margin-top: 10px; }
+  .fix del { color: var(--bad); background: var(--bad-bg); text-decoration-thickness: 2px; padding: 0 3px; border-radius: 3px; }
+  .fix ins { color: var(--ok); background: var(--ok-bg); text-decoration: none; padding: 0 3px; border-radius: 3px; font-weight: 500; }
+  .fix p + p { margin-top: 4px; }
+  .opt-g { display: flex; gap: 12px; align-items: flex-start; border: 1.5px solid var(--line); border-radius: 10px; padding: 12px 14px; cursor: pointer; }
+  .opt-g + .opt-g { margin-top: 8px; }
+  .opt-g:has(input:checked) { border-color: var(--ink); background: #fcfbf8; }
+  .opt-g input { margin-top: 4px; accent-color: var(--ink); width: 16px; height: 16px; }
+  .opt-g .grow { flex: 1; }
+</style>
+</head>
+<body data-app="student" data-page="results" data-root="../">
+<main id="content">
+
+  <div class="phead">
+    <div>
+      <a class="small muted" href="results.html" style="text-decoration:none">← Exams & results</a>
+      <h1>End of A2.1 exam · your result</h1>
+    </div>
+    <span class="sp pill gold plain">Demo preview · how this screen looks after the exam on 14 Jan 2027</span>
+  </div>
+
+  <section class="grid g-main">
+    <div class="stack">
+      <div class="card" style="padding:24px 26px">
+        <div class="row" style="align-items:flex-start;gap:24px;flex-wrap:nowrap">
+          <div style="flex:1;min-width:0">
+            <div class="row" style="gap:10px"><h2 style="font-size:20px">End of A2.1 exam</h2><span class="pill ok">Passed</span></div>
+            <div class="small muted" style="margin-top:4px">Group G-131 · Mona Hassan<br>Written Wed 14 Jan 2027 (online) · oral Thu 15 Jan · approved Fri 16 Jan</div>
+          </div>
+          <div class="sp" style="text-align:end">
+            <div class="total"><b>82</b><span>/ 100</span></div>
+            <div class="small muted">Pass mark 60 · grade <b style="color:var(--ink)">gut</b> · placement test 71</div>
+          </div>
+        </div>
+        <div class="divider"></div>
+        <div>
+          <div class="sk"><div><b>Reading</b><small>Lesen · auto-graded</small></div><div class="bar"><i style="width:90%"></i></div><div class="sc">18<small class="muted"> / 20</small></div></div>
+          <div class="sk"><div><b>Listening</b><small>Hören · auto-graded</small></div><div class="bar"><i style="width:75%"></i></div><div class="sc">15<small class="muted"> / 20</small></div></div>
+          <div class="sk"><div><b>Grammar</b><small>Grammatik · auto-graded</small></div><div class="bar"><i style="width:80%"></i></div><div class="sc">16<small class="muted"> / 20</small></div></div>
+          <div class="sk"><div><b>Writing</b><small>Schreiben · teacher approved</small></div><div class="bar red"><i style="width:75%"></i></div><div class="sc">15<small class="muted"> / 20</small></div></div>
+          <div class="sk"><div><b>Oral</b><small>Sprechen · teacher</small></div><div class="bar gold"><i style="width:90%"></i></div><div class="sc">18<small class="muted"> / 20</small></div></div>
+          <div class="sk" style="border-top:2px solid var(--ink);margin-top:2px"><div><b>Total</b></div><div class="small muted">18 + 15 + 16 + 15 + 18</div><div class="sc">82<small class="muted"> / 100</small></div></div>
+        </div>
+        <div class="alert info" style="margin-top:14px"><div><span class="pill ai" style="margin-inline-end:6px">AI suggests · teacher approves</span> Writing: AI suggestion approved by the teacher. Oral: scored by the teacher in the interview.</div></div>
+        <div class="card-f" style="margin:18px -26px -24px;padding:14px 26px">
+          <button class="btn ghost sm" data-toast="Downloading DFA_A2.1_Zertifikat_Youssef_Ibrahim.pdf">Level certificate (PDF)</button>
+          <button class="btn ghost sm" data-open="paper-modal">See my exam paper</button>
+          <a class="btn ghost sm" href="requests.html">Question about my grade</a>
+          <span class="sp small muted">Certificate number DFA-A21-2027-0418</span>
+        </div>
+      </div>
+
+      <div class="card pathc">
+        <div class="card-h"><h3>Your path</h3><span class="sp small muted">One record from placement test to certificate</span></div>
+        <ol class="steps">
+          <li class="done">Placement · A2</li>
+          <li class="done">A2.1 · G-131</li>
+          <li class="done">Passed · 82</li>
+          <li class="now">A2.2</li>
+          <li>B1.1</li>
+        </ol>
+      </div>
+    </div>
+
+    <aside class="stack" aria-label="Feedback and next level">
+      <div class="card">
+        <div class="card-h"><h3>Notes on your writing</h3><span class="sp pill ai">Approved by Mona Hassan</span></div>
+        <p class="small muted" style="margin-bottom:10px">Task: <span lang="de">E-Mail an eine Freundin: Mein Wochenende in Alexandria</span> (82 words)</p>
+        <div class="fix" lang="de">
+          <p><del>Ich habe nach Alexandria gefahren.</del></p>
+          <p><ins>Ich bin nach Alexandria gefahren.</ins></p>
+          <p class="small muted" lang="en" style="margin-top:6px">Verbs of movement (fahren, gehen, fliegen) take <b>sein</b> in the Perfekt.</p>
+        </div>
+        <div class="fix" lang="de">
+          <p><del>Am Samstag ich habe meine Cousins getroffen.</del></p>
+          <p><ins>Am Samstag habe ich meine Cousins getroffen.</ins></p>
+          <p class="small muted" lang="en" style="margin-top:6px">After a time expression the verb stays in position 2.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-h"><h3>Review before the next level</h3></div>
+        <ul class="list-plain">
+          <li><span class="avatar red">1</span><div><b>Perfekt mit <span lang="de">sein</span></b><div class="small muted">Recording Lektion 9 · from 1:12:00</div></div></li>
+          <li><span class="avatar">2</span><div><b>Verb position after <span lang="de">am Samstag, dann, danach</span></b><div class="small muted">Worksheet <span lang="de">Satzbau</span> · 10 minutes</div></div></li>
+          <li><span class="avatar">3</span><div><b>Listening: numbers and times</b><div class="small muted">Hörtexte 12.2 and 14.3</div></div></li>
+          <li><span class="avatar gold">4</span><div><b>Preview A2.2: <span lang="de">Nebensätze mit weil und dass</span></b><div class="small muted">Optional · first topic of A2.2</div></div></li>
+        </ul>
+        <a class="btn ghost sm" href="materials.html" style="margin-top:8px">Open materials</a>
+      </div>
+
+      <div class="card dark" id="enrol-card">
+        <div class="row" style="gap:8px"><h3 style="font-size:16px">Next: A2.2</h3><span class="sp pill gold plain">Seats open</span></div>
+        <p class="small muted" style="margin:6px 0 14px">Groups start 18 – 24 Jan. Keep your teacher and time, or switch to a branch.</p>
+        <button class="btn red block lg" data-open="enrol-modal" id="enrol-btn">Enrol in the next level</button>
+      </div>
+    </aside>
+  </section>
+
+</main>
+
+<!-- Enrol modal -->
+<div class="overlay" id="enrol-modal" role="dialog" aria-modal="true" aria-labelledby="enrol-title">
+  <div class="modal wide">
+    <div class="modal-h"><h3 id="enrol-title">Enrol in A2.2</h3><span class="pill plain">Step 1 of 1 · no paperwork</span><button class="x" data-close aria-label="Close">×</button></div>
+    <div class="modal-b">
+      <div class="grid" style="gap:22px;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)">
+        <div>
+          <span class="lbl">Choose a group</span>
+          <label class="opt-g"><input type="radio" name="grp" value="G-140" data-type="online" checked><div class="grow"><b>G-140 · Online</b> <span class="pill gold" style="margin-inline-start:4px">Same teacher & time</span><div class="small muted">Sun / Wed · 19:00 – 22:00 · Mona Hassan · starts Sun 18 Jan</div></div><span class="small num">9 / 14</span></label>
+          <label class="opt-g"><input type="radio" name="grp" value="G-144" data-type="online"><div class="grow"><b>G-144 · Online</b><div class="small muted">Mon / Thu · 10:00 – 13:00 · Ahmed Nabil · starts Mon 19 Jan</div></div><span class="small num">5 / 14</span></label>
+          <label class="opt-g"><input type="radio" name="grp" value="G-143" data-type="branch"><div class="grow"><b>G-143 · Giza, Bremen</b><div class="small muted">Sat / Tue · 10:00 – 13:00 · Ahmed Nabil · starts Sat 24 Jan</div></div><span class="small num">7 / 12</span></label>
+          <label class="opt-g"><input type="radio" name="grp" value="G-145" data-type="branch"><div class="grow"><b>G-145 · Nasr City, Köln</b><div class="small muted">Sat / Tue · 17:00 – 20:00 · Ahmed Nabil · starts Sat 24 Jan</div></div><span class="small num">11 / 12</span></label>
+        </div>
+        <div>
+          <span class="lbl">Payment plan</span>
+          <div id="plans"></div>
+          <div class="divider"></div>
+          <dl class="dl">
+            <dt>Level</dt><dd>A2.2 · 16 lessons · 8 weeks</dd>
+            <dt>Book</dt><dd>You keep the Menschen A2 Kursbuch</dd>
+            <dt>Due now</dt><dd id="due-now" class="num">EGP 1,800</dd>
+          </dl>
+          <div class="alert info" style="margin-top:12px"><div>Your seat is held for 48 hours. Pay now or at any branch.</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-f">
+      <button class="btn ghost" data-close>Cancel</button>
+      <button class="btn red" id="enrol-confirm">Reserve my seat</button>
+    </div>
+  </div>
+</div>
+
+<!-- Exam paper modal -->
+<div class="overlay" id="paper-modal" role="dialog" aria-modal="true" aria-labelledby="paper-title">
+  <div class="modal">
+    <div class="modal-h"><h3 id="paper-title">My exam paper</h3><button class="x" data-close aria-label="Close">×</button></div>
+    <div class="modal-b">
+      <ul class="list-plain">
+        <li><div><b>Reading</b><div class="small muted">20 questions · 18 correct · wrong: 7, 15</div></div><span class="sp pill ok">18 / 20</span></li>
+        <li><div><b>Listening</b><div class="small muted">20 questions · 15 correct · wrong: 3, 4, 9, 12, 18</div></div><span class="sp pill ok">15 / 20</span></li>
+        <li><div><b>Grammar</b><div class="small muted">20 questions · 16 correct · wrong: 2, 6, 11, 19</div></div><span class="sp pill ok">16 / 20</span></li>
+        <li><div><b>Writing</b><div class="small muted">Rubric: task 4 · structure 4 · grammar 3 · vocabulary 4</div></div><span class="sp pill warn">15 / 20</span></li>
+        <li><div><b>Oral</b><div class="small muted">Fluency 5 · pronunciation 4 · grammar 4 · comprehension 5</div></div><span class="sp pill gold">18 / 20</span></li>
+      </ul>
+    </div>
+    <div class="modal-f"><button class="btn" data-close>Close</button></div>
+  </div>
+</div>
+
+<script src="../assets/js/app.js"></script>
+<script>
+(function () {
+  var PLANS = {
+    online: [["full", "Pay in full", "EGP 4,200", "EGP 4,200"], ["3x", "3 instalments", "EGP 1,800 now · EGP 1,200 on 15 Feb · EGP 1,200 on 1 Mar", "EGP 1,800"]],
+    branch: [["full", "Pay in full", "EGP 4,800", "EGP 4,800"], ["2x", "2 instalments", "EGP 2,400 now · EGP 2,400 on 21 Feb", "EGP 2,400"]]
+  };
+  var plans = document.getElementById("plans"), due = document.getElementById("due-now");
+  function draw() {
+    var g = document.querySelector('input[name="grp"]:checked');
+    var list = PLANS[g.dataset.type];
+    plans.innerHTML = list.map(function (p, i) {
+      return '<label class="opt-g"><input type="radio" name="plan" value="' + p[0] + '" data-due="' + p[3] + '"' + (i === list.length - 1 ? " checked" : "") + '><div class="grow"><b>' + p[1] + '</b><div class="small muted">' + p[2] + "</div></div></label>";
+    }).join("");
+    due.textContent = list[list.length - 1][3];
+  }
+  document.getElementById("enrol-modal").addEventListener("change", function (e) {
+    if (e.target.name === "grp") draw();
+    if (e.target.name === "plan") due.textContent = e.target.dataset.due;
+  });
+  draw();
+  document.getElementById("enrol-confirm").addEventListener("click", function () {
+    var g = document.querySelector('input[name="grp"]:checked').value;
+    DFAclose();
+    DFAtoast("Seat reserved in " + g + " · invoice added to Payments", "ok");
+    var card = document.getElementById("enrol-card");
+    card.innerHTML = '<div class="row" style="gap:8px"><h3 style="font-size:16px">A2.2 · ' + g + '</h3><span class="sp pill ok">Seat reserved</span></div>' +
+      '<p class="small muted" style="margin:6px 0 14px">Held for 48 hours. Your first payment is waiting in Payments.</p>' +
+      '<a class="btn gold block" href="payments.html">Go to payments</a>';
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reception · DFA demo</title>
+<link rel="icon" href="../assets/img/dfa-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/dfa.css">
+<style>
+  .steps li[data-go] { cursor: pointer; }
+  .skill { display: grid; grid-template-columns: 90px 1fr 48px; gap: 10px; align-items: center; font-size: 13px; }
+  .skill + .skill { margin-top: 8px; }
+  .lvl-big { font-size: 44px; font-weight: 700; line-height: 1; }
+  .opt { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; display: flex; gap: 14px; align-items: center; }
+  .opt + .opt { margin-top: 10px; }
+  .opt.best { border-color: var(--gold); background: #fffdf3; }
+  .pay-pick { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .pay-pick label { border: 1px solid var(--line); border-radius: 8px; padding: 10px; text-align: center; cursor: pointer; font-size: 13px; font-weight: 500; }
+  .pay-pick input { position: absolute; opacity: 0; }
+  .pay-pick input:checked + span { color: var(--ink); }
+  .pay-pick label:has(input:checked) { border: 2px solid var(--ink); background: var(--soft); }
+  #t-today td:nth-child(4) { white-space: normal; min-width: 150px; }
+  .sms { background: var(--soft); border-radius: 12px; padding: 14px; font-size: 13px; max-width: 360px; }
+</style>
+</head>
+<body data-app="admin" data-page="reception" data-root="../" data-title="Register a new student" data-crumbs="Today · Reception · Giza branch">
+
+<template id="top-actions">
+  <button class="btn ghost sm" data-open="m-test">Book placement test</button>
+  <button class="btn ghost sm" data-open="m-lead">+ New walk-in</button>
+</template>
+
+<main id="content">
+
+  <!-- Registration wizard -->
+  <section class="card hl" aria-label="Registration">
+    <div class="card-h">
+      <span class="avatar gold lg">HW</span>
+      <div>
+        <h3 style="font-size:19px">Habiba Wael</h3>
+        <div class="small muted">Walk-in today 09:40 · 011 4589 2210 · habiba.wael@gmail.com · Lead L-3382 (Facebook ad, 12 Dec)</div>
+      </div>
+      <div class="sp row" style="gap:8px">
+        <span class="pill gold">Placement test done</span>
+        <span class="pill plain">Handled by Mai Khaled</span>
+      </div>
+    </div>
+
+    <ol class="steps" id="steps" style="margin:6px 0 18px">
+      <li class="done" data-go="1">Test result</li>
+      <li class="now" data-go="2">Group</li>
+      <li data-go="3">Payment</li>
+      <li data-go="4">Account</li>
+    </ol>
+
+    <!-- Step 1 + 2 : result and groups -->
+    <div data-step="2">
+      <div class="grid" style="grid-template-columns:minmax(0,1fr) minmax(0,1.7fr)">
+        <div class="card" style="background:var(--paper)">
+          <div class="card-h"><h3>Placement result</h3><span class="sp small muted">Today 10:05 · Hamburg room</span></div>
+          <div class="row" style="gap:18px;margin-bottom:16px">
+            <div class="ring" style="--p:71;--c:var(--ink)"><b>71%</b></div>
+            <div>
+              <div class="small muted">Recommended level</div>
+              <div class="lvl-big">A2</div>
+              <div class="small">Start at <b>A2.1</b> · 71 / 100</div>
+            </div>
+          </div>
+          <div class="skill"><span>Reading</span><div class="bar ok"><i style="width:80%"></i></div><b class="num">16/20</b></div>
+          <div class="skill"><span>Listening</span><div class="bar"><i style="width:70%"></i></div><b class="num">14/20</b></div>
+          <div class="skill"><span>Grammar</span><div class="bar"><i style="width:75%"></i></div><b class="num">15/20</b></div>
+          <div class="skill"><span>Writing</span><div class="bar red"><i style="width:60%"></i></div><b class="num">12/20</b></div>
+          <div class="skill"><span>Oral</span><div class="bar gold"><i style="width:70%"></i></div><b class="num">14/20</b></div>
+          <div class="divider"></div>
+          <p class="small muted">Oral interview by Ahmed Nabil: “Good basic communication, needs Perfekt and Nebensätze.” Test fee EGP 300 is waived if she enrols by Wed 24 Dec 2026.</p>
+        </div>
+
+        <div>
+          <div class="row" style="margin-bottom:10px">
+            <h3 style="font-size:16px">Recommended A2.1 groups</h3>
+            <span class="pill ai">AI suggests · you approve</span>
+            <span class="sp small muted">Matched on level, branch, preferred time (mornings)</span>
+          </div>
+
+          <div class="opt best">
+            <span class="avatar ink">1</span>
+            <div style="flex:1">
+              <b>A2.1 · G-121</b> <span class="pill gold" style="margin-inline-start:6px">Best match</span>
+              <div class="small muted">Sat / Tue · 10:00 – 13:00 · Giza, Bremen · Mona Hassan · at lesson 9 of 16</div>
+            </div>
+            <div style="width:120px"><div class="small num">9 / 12 seats</div><div class="bar thin"><i style="width:75%"></i></div></div>
+            <button class="btn red sm" data-place="G-121" data-desc="A2.1 · G-121 · Sat / Tue 10:00 – 13:00 · Giza, Bremen · Mona Hassan" data-online="0">Place here</button>
+          </div>
+          <div class="opt">
+            <span class="avatar">2</span>
+            <div style="flex:1">
+              <b>A2.1 · G-130</b> <span class="pill plain" style="margin-inline-start:6px">Starts Sat 3 Jan</span>
+              <div class="small muted">Sat / Tue · 13:30 – 16:30 · Giza, Leipzig · Ahmed Nabil · new group</div>
+            </div>
+            <div style="width:120px"><div class="small num">6 / 10 seats</div><div class="bar thin"><i style="width:60%"></i></div></div>
+            <button class="btn sm" data-place="G-130" data-desc="A2.1 · G-130 · Sat / Tue 13:30 – 16:30 · Giza, Leipzig · Ahmed Nabil" data-online="0">Place here</button>
+          </div>
+          <div class="opt">
+            <span class="avatar">3</span>
+            <div style="flex:1">
+              <b>A2.1 · G-131</b> <span class="pill online" style="margin-inline-start:6px">Online</span>
+              <div class="small muted">Sun / Wed · 19:00 – 22:00 · Zoom DFA-Online-3 · Mona Hassan · at lesson 9 of 16</div>
+            </div>
+            <div style="width:120px"><div class="small num">11 / 14 seats</div><div class="bar thin"><i style="width:79%"></i></div></div>
+            <button class="btn sm" data-place="G-131" data-desc="A2.1 · G-131 · Online · Sun / Wed 19:00 – 22:00 · Mona Hassan" data-online="1">Place here</button>
+          </div>
+
+          <div class="alert info" style="margin-top:12px"><span>ℹ</span><div>G-121 and G-131 are mid-level: the system adds a catch-up pack (recordings of lessons 1 – 8) to her account automatically.</div></div>
+
+          <div class="row" style="margin-top:14px">
+            <a class="btn ghost sm" href="scheduling.html">Open a new group</a>
+            <button class="btn ghost sm" data-toast="Habiba Wael added to the A2.1 waiting list (Giza, mornings) · position 4" data-toast-type="ok">Add to waiting list</button>
+            <span class="sp small muted">A2.1 waiting list at Giza: 3 students</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 3 : payment -->
+    <div data-step="3" class="hidden">
+      <div class="grid" style="grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)">
+        <div>
+          <div class="alert ok" style="margin-bottom:14px"><span>✓</span><div><b>Seat held:</b> <span id="sel-group">A2.1 · G-121</span>. The seat is reserved for 30 minutes while you take the payment.</div></div>
+          <div class="grid g2">
+            <label class="field"><span>Course</span><select class="input" id="pay-course"><option>A2.1 · 16 lessons · 48 hours</option></select></label>
+            <label class="field"><span>Payment plan</span>
+              <select class="input" id="pay-plan">
+                <option value="full">Pay in full</option>
+                <option value="inst">2 instalments</option>
+              </select>
+            </label>
+            <label class="field"><span>Discount</span>
+              <select class="input" id="pay-disc">
+                <option value="0">No discount</option>
+                <option value="10">Sibling discount · 10%</option>
+                <option value="5">Early bird · 5%</option>
+                <option value="15">Corporate (Vodafone Egypt) · 15%</option>
+              </select>
+            </label>
+            <label class="field"><span>Placement test fee</span><select class="input"><option>Waived (enrols within 7 days)</option><option>Charge EGP 300</option></select></label>
+          </div>
+          <div class="lbl">Payment method</div>
+          <div class="pay-pick" style="margin-bottom:14px">
+            <label><input type="radio" name="pm" checked><span>Cash</span></label>
+            <label><input type="radio" name="pm"><span>Card (POS)</span></label>
+            <label><input type="radio" name="pm"><span>InstaPay</span></label>
+            <label><input type="radio" name="pm"><span>Vodafone Cash</span></label>
+          </div>
+          <label class="field"><span>Note on receipt</span><input class="input" value="A2.1 · placement test 17 Dec waived"></label>
+        </div>
+        <div class="card" style="background:var(--paper)">
+          <div class="card-h"><h3>Summary</h3><span class="sp pill plain" id="sum-branch">In branch</span></div>
+          <dl class="dl">
+            <dt>Level price</dt><dd class="num" id="sum-price">EGP 4,800</dd>
+            <dt>Discount</dt><dd class="num" id="sum-disc">EGP 0</dd>
+            <dt>Placement test</dt><dd class="num">EGP 0 <span class="muted small">(waived)</span></dd>
+            <dt>Total</dt><dd class="num" id="sum-total" style="font-size:18px">EGP 4,800</dd>
+          </dl>
+          <div class="divider"></div>
+          <dl class="dl">
+            <dt>Pay today</dt><dd class="num" id="sum-today" style="color:var(--red);font-size:18px">EGP 4,800</dd>
+            <dt>Next instalment</dt><dd class="num" id="sum-next">None</dd>
+          </dl>
+          <div class="divider"></div>
+          <div class="row">
+            <button class="btn ghost sm" data-go-btn="2">Back</button>
+            <button class="btn red sp" data-go-btn="4" id="pay-confirm">Take payment &amp; create account</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 4 : account -->
+    <div data-step="4" class="hidden">
+      <div class="grid" style="grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)">
+        <div>
+          <div class="alert ok" style="margin-bottom:14px"><span>✓</span><div><b>Habiba Wael is registered.</b> Receipt R-24-08817 printed. Student ID <b>DFA-26-4471</b>.</div></div>
+          <dl class="dl" style="margin-bottom:16px">
+            <dt>Group</dt><dd id="acc-group">A2.1 · G-121</dd>
+            <dt>Paid</dt><dd class="num" id="acc-paid">EGP 4,800 · Cash</dd>
+            <dt>Next instalment</dt><dd class="num" id="acc-next">None</dd>
+            <dt>Student account</dt><dd>Login: <span class="kbd">011 4589 2210</span> · one-time password sent</dd>
+            <dt>Added automatically</dt><dd>Attendance list, catch-up recordings 1 – 8, quiz schedule, invoice</dd>
+          </dl>
+          <div class="row">
+            <a class="btn" href="students.html">Open student profile</a>
+            <button class="btn ghost" data-toast="Receipt sent to the printer at Reception desk 1">Print receipt</button>
+            <button class="btn ghost" data-toast="Welcome message sent on WhatsApp" data-toast-type="ok">Send welcome on WhatsApp</button>
+            <button class="btn ghost" data-go-btn="reset">Register another student</button>
+          </div>
+        </div>
+        <div>
+          <div class="lbl">SMS sent to 011 4589 2210 · 10:41</div>
+          <div class="sms">
+            Welcome to DFA, Habiba! Your class <b id="sms-group">A2.1 (G-121)</b> starts <span id="sms-when">Sat 20 Dec at 10:00, Giza – room Bremen</span>.<br>
+            Sign in: dfa.academy/login<br>
+            Mobile: 01145892210 · Code: 4 8 2 9 1 7<br>
+            Please change your password after first login.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid g-side">
+    <!-- Walk-ins and leads today -->
+    <div class="card flush">
+      <div class="card-h">
+        <h3>Today's walk-ins &amp; leads</h3>
+        <span class="pill plain">14 today</span>
+        <div class="sp search"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input placeholder="Search name or mobile" data-filter="t-today" aria-label="Search today's leads"></div>
+      </div>
+      <div class="tbl-wrap" style="margin-top:12px">
+        <table class="tbl" id="t-today">
+          <thead><tr><th>Time</th><th>Name</th><th>Source</th><th>Interested in</th><th>Status</th><th></th></tr></thead>
+          <tbody>
+            <tr class="sel"><td class="num">09:40</td><td><div class="person"><span class="avatar gold">HW</span>Habiba Wael</div></td><td>Walk-in</td><td>General German · mornings</td><td><span class="pill gold">Registering now</span></td><td><button class="btn ghost sm" data-toast="Already open above">Open</button></td></tr>
+            <tr><td class="num">09:15</td><td><div class="person"><span class="avatar">OK</span>Omar Khaled</div></td><td>WhatsApp</td><td>B1 · Goethe exam in March</td><td><span class="pill ok">Enrolled</span></td><td><a class="btn ghost sm" href="students.html">Profile</a></td></tr>
+            <tr><td class="num">10:20</td><td><div class="person"><span class="avatar">RM</span>Rana Magdy</div></td><td>Website</td><td>A1.1 · evenings</td><td><span class="pill warn">Test at 12:00</span></td><td><button class="btn ghost sm" data-toast="Rana Magdy checked in for the placement test" data-toast-type="ok">Check in</button></td></tr>
+            <tr><td class="num">10:55</td><td><div class="person"><span class="avatar">ZO</span>Ziad Osama</div></td><td>Walk-in</td><td>Online · A2</td><td><span class="pill plain">Asked for prices</span></td><td><button class="btn ghost sm" data-toast="Price list sent to Ziad on WhatsApp">Send prices</button></td></tr>
+            <tr><td class="num">11:10</td><td><div class="person"><span class="avatar">JT</span>Jana Tamer</div></td><td>Facebook</td><td>Kids? (age 15) · A1</td><td><span class="pill warn">Call back 16:00</span></td><td><a class="btn ghost sm" href="leads.html">Follow-up</a></td></tr>
+            <tr><td class="num">11:35</td><td><div class="person"><span class="avatar">HF</span>Hassan Fathy</div></td><td>Walk-in</td><td>Prüfungsvorbereitung B2</td><td><span class="pill warn">Test at 13:00</span></td><td><button class="btn ghost sm" data-toast="Hassan Fathy checked in for the placement test" data-toast-type="ok">Check in</button></td></tr>
+            <tr><td class="num">12:05</td><td><div class="person"><span class="avatar">MA</span>Malak Ayman</div></td><td>Website</td><td>Konversation</td><td><span class="pill ok">Enrolled</span></td><td><a class="btn ghost sm" href="students.html">Profile</a></td></tr>
+            <tr><td class="num">12:30</td><td><div class="person"><span class="avatar">SA</span>Seif Amr</div></td><td>WhatsApp</td><td>A1.2 transfer from Goethe</td><td><span class="pill bad">Lost · price</span></td><td><button class="btn ghost sm" data-toast="Seif Amr moved back to Follow-up with a 10% offer">Re-open</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Placement test bookings -->
+    <aside class="stack" aria-label="Placement tests today">
+      <div class="card">
+        <div class="card-h"><h3>Placement tests today</h3><span class="sp pill plain">Hamburg room</span></div>
+        <ul class="list-plain">
+          <li><b class="num" style="width:44px">10:00</b><div><b>Habiba Wael</b><div class="small muted">Walk-in · result A2</div></div><span class="sp pill ok">Done</span></li>
+          <li><b class="num" style="width:44px">10:00</b><div><b>Mostafa Reda</b><div class="small muted">Website · result B1</div></div><span class="sp pill ok">Done</span></li>
+          <li><b class="num" style="width:44px">12:00</b><div><b>Rana Magdy</b><div class="small muted">Website · paid online</div></div><span class="sp pill warn">Waiting</span></li>
+          <li><b class="num" style="width:44px">13:00</b><div><b>Hassan Fathy</b><div class="small muted">Walk-in · pays at desk</div></div><span class="sp pill plain">Booked</span></li>
+          <li><b class="num" style="width:44px">15:00</b><div><b>Farah Essam</b><div class="small muted">Facebook · oral with Ahmed Nabil</div></div><span class="sp pill plain">Booked</span></li>
+          <li><b class="num" style="width:44px">15:00</b><div><b>Kareem Ashraf</b><div class="small muted">Online test · link sent</div></div><span class="sp pill online">Online</span></li>
+        </ul>
+        <div class="divider"></div>
+        <button class="btn ghost block" data-open="m-test">Book a placement test</button>
+      </div>
+      <div class="card">
+        <div class="card-h"><h3>Desk today</h3></div>
+        <dl class="dl">
+          <dt>New registrations</dt><dd class="num">5</dd>
+          <dt>Payments taken</dt><dd class="num">EGP 18,600</dd>
+          <dt>Tests done / booked</dt><dd class="num">2 / 6</dd>
+          <dt>Conversion this week</dt><dd class="num">41%</dd>
+        </dl>
+      </div>
+    </aside>
+  </section>
+
+</main>
+
+<!-- Book placement test -->
+<div class="overlay" id="m-test" role="dialog" aria-modal="true" aria-labelledby="m-test-t">
+  <div class="modal">
+    <div class="modal-h"><h3 id="m-test-t">Book a placement test</h3><button class="x" data-close aria-label="Close">×</button></div>
+    <div class="modal-b">
+      <label class="field"><span>Student or lead</span><input class="input" value="Rana Magdy · 012 2876 0193"></label>
+      <div class="grid g2">
+        <label class="field"><span>Type</span><select class="input"><option>In branch · Hamburg room</option><option>Online (link by SMS)</option></select></label>
+        <label class="field"><span>Slot</span><select class="input"><option>Thu 18 Dec · 10:00 (14 seats left)</option><option>Thu 18 Dec · 15:00 (9 seats left)</option><option>Sat 20 Dec · 10:00 (18 seats left)</option></select></label>
+      </div>
+      <label class="field"><span>Fee</span><select class="input"><option>EGP 300 · pay at desk</option><option>EGP 300 · paid online</option></select></label>
+      <p class="small muted">The fee is refunded as credit if the student enrols within 7 days.</p>
+    </div>
+    <div class="modal-f"><button class="btn ghost" data-close>Cancel</button><button class="btn" data-toast="Placement test booked · SMS confirmation sent" data-toast-type="ok" data-close-after>Book test</button></div>
+  </div>
+</div>
+
+<!-- New walk-in -->
+<div class="overlay" id="m-lead" role="dialog" aria-modal="true" aria-labelledby="m-lead-t">
+  <div class="modal">
+    <div class="modal-h"><h3 id="m-lead-t">New walk-in</h3><button class="x" data-close aria-label="Close">×</button></div>
+    <div class="modal-b">
+      <div class="grid g2">
+        <label class="field"><span>Full name</span><input class="input" placeholder="e.g. Salma Hany"></label>
+        <label class="field"><span>Mobile</span><input class="input" placeholder="01X XXXX XXXX"></label>
+        <label class="field"><span>Interested in</span><select class="input"><option>General German</option><option>Konversation</option><option>Prüfungsvorbereitung (Goethe)</option></select></label>
+        <label class="field"><span>Preferred time</span><select class="input"><option>Mornings</option><option>Afternoons</option><option>Evenings</option><option>Online</option></select></label>
+      </div>
+      <div class="alert info"><span>ℹ</span><div>The system checks the mobile number: if this person already called or messaged, the existing lead is opened instead of creating a duplicate.</div></div>
+    </div>
+    <div class="modal-f"><button class="btn ghost" data-close>Cancel</button><button class="btn" data-toast="Walk-in saved and assigned to Mai Khaled" data-toast-type="ok" data-close-after>Save walk-in</button></div>
+  </div>
+</div>
+
+<script src="../assets/js/app.js"></script>
+<script>
+(function () {
+  var cur = 2, sel = { id: "G-121", desc: "A2.1 · G-121 · Sat / Tue 10:00 – 13:00 · Giza, Bremen · Mona Hassan", online: false };
+  var WHEN = { "G-121": "Sat 20 Dec at 10:00, Giza – room Bremen", "G-130": "Sat 3 Jan at 13:30, Giza – room Leipzig", "G-131": "Sun 21 Dec at 19:00, online – Zoom DFA-Online-3" };
+  var fmt = function (n) { return "EGP " + n.toLocaleString("en-US"); };
+  function go(n) {
+    cur = n;
+    document.querySelectorAll("[data-step]").forEach(function (p) { p.classList.toggle("hidden", +p.dataset.step !== (n === 1 ? 2 : n)); });
+    document.querySelectorAll("#steps li").forEach(function (li) {
+      var i = +li.dataset.go;
+      li.className = i < n || (n === 4 && i === 4) ? "done" : i === n ? "now" : "";
+    });
+  }
+  function calc() {
+    var price = sel.online ? 4200 : 4800;
+    var d = Math.round(price * (+document.getElementById("pay-disc").value) / 100);
+    var total = price - d, inst = document.getElementById("pay-plan").value === "inst";
+    var today = inst ? Math.ceil(total / 2) : total;
+    document.getElementById("sum-price").textContent = fmt(price);
+    document.getElementById("sum-disc").textContent = d ? "− " + fmt(d) : "EGP 0";
+    document.getElementById("sum-total").textContent = fmt(total);
+    document.getElementById("sum-today").textContent = fmt(today);
+    document.getElementById("sum-next").textContent = inst ? fmt(total - today) + " · due Sun 4 Jan 2027" : "None";
+    document.getElementById("sum-branch").textContent = sel.online ? "Online price" : "In branch";
+    document.getElementById("acc-paid").textContent = fmt(today) + " · " + document.querySelector(".pay-pick input:checked + span").textContent;
+    document.getElementById("acc-next").textContent = inst ? fmt(total - today) + " · due Sun 4 Jan 2027" : "None";
+  }
+  document.addEventListener("click", function (e) {
+    var p = e.target.closest("[data-place]");
+    if (p) {
+      sel = { id: p.dataset.place, desc: p.dataset.desc, online: p.dataset.online === "1" };
+      document.getElementById("sel-group").textContent = sel.desc;
+      document.getElementById("acc-group").textContent = sel.desc;
+      document.getElementById("sms-group").textContent = "A2.1 (" + sel.id + ")";
+      document.getElementById("sms-when").textContent = WHEN[sel.id];
+      calc(); go(3); return;
+    }
+    var b = e.target.closest("[data-go-btn]");
+    if (b) {
+      if (b.dataset.goBtn === "reset") { go(2); window.DFAtoast("Ready for the next student"); return; }
+      if (b.dataset.goBtn === "4") { calc(); window.DFAtoast("Payment recorded · account created · SMS sent", "ok"); }
+      go(+b.dataset.goBtn); return;
+    }
+    var s = e.target.closest("#steps li[data-go]");
+    if (s && +s.dataset.go <= cur) go(+s.dataset.go);
+  });
+  document.addEventListener("change", function (e) { if (e.target.closest("[data-step='3']")) calc(); });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DFA Digital Platform · Clickable demo</title>
+<link rel="icon" href="assets/img/dfa-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/dfa.css">
+<style>
+  .cover { max-width: 1200px; margin: 0 auto; padding: 48px 32px 64px; }
+  .cover-head { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 40px; align-items: center; }
+  .cover-head img.logo { height: 84px; width: auto; display: block; margin-bottom: 28px; }
+  .cover-head h1 { font-size: clamp(32px, 4vw, 48px); font-weight: 700; letter-spacing: -.01em; }
+  .cover-head h1 span { box-shadow: inset 0 -0.32em 0 var(--gold); }
+  .cover-head p.lead { font-size: 17px; color: var(--muted); margin: 16px 0 26px; max-width: 56ch; }
+  .facts { background: var(--ink); color: #fff; border-radius: 16px; padding: 26px; position: relative; overflow: hidden; }
+  .facts::after { content: ""; position: absolute; width: 180px; height: 180px; border: 22px solid var(--red); border-radius: 50%; right: -80px; bottom: -110px; opacity: .9; }
+  .facts::before { content: ""; position: absolute; width: 70px; height: 70px; background: var(--gold); right: 70px; top: -26px; transform: rotate(18deg); border-radius: 8px; }
+  .facts h3 { color: var(--gold); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 14px; font-weight: 600; }
+  .facts ul { list-style: none; padding: 0; margin: 0; position: relative; z-index: 1; }
+  .facts li { padding: 9px 0; border-bottom: 1px solid #2a2a2e; display: flex; gap: 12px; font-size: 14.5px; }
+  .facts li:last-child { border-bottom: 0; }
+  .facts li b { color: var(--gold); min-width: 22px; }
+  .sec-t { display: flex; align-items: baseline; gap: 12px; margin: 48px 0 16px; flex-wrap: wrap; }
+  .sec-t h2 { font-size: 24px; }
+  .prod { display: flex; flex-direction: column; gap: 12px; text-decoration: none; color: inherit; transition: border-color .15s, transform .15s; }
+  .prod:hover { border-color: var(--ink); transform: translateY(-2px); }
+  .prod .k { width: 40px; height: 6px; border-radius: 3px; }
+  .prod h3 { font-size: 18px; }
+  .prod p { color: var(--muted); font-size: 14px; }
+  .prod ul { margin: 0; padding-inline-start: 18px; font-size: 13.5px; color: var(--ink); }
+  .prod ul li { margin: 2px 0; }
+  .prod .go { margin-top: auto; font-weight: 600; font-size: 14px; }
+  .tour { counter-reset: t; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; padding: 0; margin: 0; }
+  .tour li { list-style: none; }
+  .tour a { display: block; height: 100%; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; text-decoration: none; color: inherit; position: relative; }
+  .tour a:hover { border-color: var(--red); }
+  .tour a::before { counter-increment: t; content: counter(t); display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--ink); color: var(--gold); font-weight: 600; font-size: 13px; margin-bottom: 10px; }
+  .tour b { display: block; font-size: 14.5px; }
+  .tour small { color: var(--muted); font-size: 12.5px; display: block; margin-top: 2px; }
+  .tour .who { position: absolute; top: 16px; inset-inline-end: 14px; }
+  .cmp td:first-child { font-weight: 500; }
+  .cmp td.old { color: var(--bad); }
+  .cmp td.new { color: var(--ok); }
+  .cmp td { white-space: normal; }
+  footer.f { border-top: 1px solid var(--line); margin-top: 48px; padding-top: 18px; color: var(--muted); font-size: 13px; display: flex; gap: 12px; flex-wrap: wrap; }
+  @media (max-width: 960px) { .cover-head { grid-template-columns: 1fr; } .tour { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .tour { grid-template-columns: 1fr; } .cover { padding: 28px 16px; } }
+</style>
+</head>
+<body data-app="bare" data-root="">
+<main id="content">
+<div class="stripe"></div>
+<div class="cover">
+
+  <section class="cover-head">
+    <div>
+      <img class="logo" src="assets/img/dfa-logo.png" alt="DFA · Deutschland hautnah kennenlernen">
+      <h1>One platform for <span>every step</span> of a DFA student</h1>
+      <p class="lead">From the first call to the certificate: website, reception, scheduling, classes, exams, payments and the student's own account, in one system with one record per student.</p>
+      <div class="row">
+        <a class="btn red lg" href="site/index.html">Start the guided tour</a>
+        <a class="btn outline lg" href="login.html">Open the sign-in screen</a>
+      </div>
+    </div>
+    <div class="facts" aria-label="What this demo covers">
+      <h3>In this demo</h3>
+      <ul>
+        <li><b>4</b><span>connected products: website, staff system, teacher portal, student account</span></li>
+        <li><b>1</b><span>student record shared by reception, teachers, accounts and exams</span></li>
+        <li><b>8</b><span>question types in one exam player, with review before submit</span></li>
+        <li><b>✦</b><span>AI suggests schedules and writing corrections; staff always approve</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="sec-t"><h2>The four products</h2><span class="muted">Click any card to open it. The black bar at the top of every page switches between them.</span></div>
+  <section class="grid g4">
+    <a class="card prod" href="site/index.html">
+      <i class="k" style="background:var(--gold)"></i>
+      <h3>Website</h3>
+      <p>Where new students find DFA and book a placement test.</p>
+      <ul><li>Courses, levels and branches</li><li>Upcoming groups with seats left</li><li>Placement test booking</li></ul>
+      <span class="go">Open website →</span>
+    </a>
+    <a class="card prod" href="admin/dashboard.html">
+      <i class="k" style="background:var(--ink)"></i>
+      <h3>Staff system</h3>
+      <p>For management, reception and accounts, across all branches.</p>
+      <ul><li>Dashboard, reception, follow-up</li><li>Students, groups, scheduling</li><li>Question bank, exams, results</li><li>Invoices, overdue, reports</li></ul>
+      <span class="go">Open staff system →</span>
+    </a>
+    <a class="card prod" href="teacher/classes.html">
+      <i class="k" style="background:var(--red)"></i>
+      <h3>Teacher portal</h3>
+      <p>Everything a teacher needs for their groups, in branch or online.</p>
+      <ul><li>Classes and live online class</li><li>Attendance and grades sheet</li><li>Exam grading with AI help</li></ul>
+      <span class="go">Open teacher portal →</span>
+    </a>
+    <a class="card prod" href="student/home.html">
+      <i class="k" style="background:var(--gold)"></i>
+      <h3>Student account</h3>
+      <p>One account for classes, recordings, exams, results and payments.</p>
+      <ul><li>Join live class, recordings</li><li>Exams and results</li><li>Instalments and requests</li></ul>
+      <span class="go">Open student account →</span>
+    </a>
+  </section>
+
+  <div class="sec-t"><h2>Guided tour: Youssef's journey</h2><span class="muted">Follow one student from booking to the next level, about 10 minutes.</span></div>
+  <ol class="tour">
+    <li><a href="site/index.html#placement"><span class="pill plain who">Website</span><b>Books a placement test</b><small>Online form, no phone call needed</small></a></li>
+    <li><a href="admin/reception.html"><span class="pill plain who">Reception</span><b>Placed in a group and pays</b><small>Test result → group → payment → account</small></a></li>
+    <li><a href="admin/scheduling.html"><span class="pill plain who">Admin</span><b>New group is scheduled</b><small>Slots suggested without room or teacher clashes</small></a></li>
+    <li><a href="student/home.html"><span class="pill plain who">Student</span><b>Joins his live class</b><small>Progress, attendance, recordings, instalments</small></a></li>
+    <li><a href="student/exam.html"><span class="pill plain who">Student</span><b>Takes a quiz</b><small>8 question types, timer, listening, review before submit</small></a></li>
+    <li><a href="teacher/grading.html"><span class="pill plain who">Teacher</span><b>Grades writing and oral</b><small>AI suggests corrections, the teacher approves</small></a></li>
+    <li><a href="student/result.html"><span class="pill plain who">Student</span><b>Sees his result</b><small>Skill by skill, then enrols in A2.2</small></a></li>
+    <li><a href="admin/reports.html"><span class="pill plain who">Management</span><b>Sees the whole picture</b><small>Enrolment, retention, revenue, pass rates</small></a></li>
+  </ol>
+
+  <div class="sec-t"><h2>What changes compared with today</h2><span class="muted">Based on our review of the current DFA Portal and Evaluation Portal, December 2026.</span></div>
+  <div class="card flush">
+    <div class="tbl-wrap">
+      <table class="tbl cmp">
+        <thead><tr><th style="width:22%">Area</th><th>Today</th><th>New platform</th></tr></thead>
+        <tbody>
+          <tr><td>Systems</td><td class="old">Two separate systems; students, groups and teachers entered twice (2,092 vs 1,432 groups)</td><td class="new">One system, one record per student, group and teacher</td></tr>
+          <tr><td>Starting a quiz</td><td class="old">"Start quiz" silently does nothing when a group has no start date</td><td class="new">Exams open from group dates; staff see a clear warning and a one-click fix</td></tr>
+          <tr><td>Submitting an exam</td><td class="old">The last "Next" submits immediately, no review</td><td class="new">Review page with unanswered and flagged questions, then confirm</td></tr>
+          <tr><td>Grading</td><td class="old">Teachers cannot change a grade after saving</td><td class="new">Grades can be edited, with a history of changes</td></tr>
+          <tr><td>Results</td><td class="old">Students must fill a survey before seeing their scores</td><td class="new">Results always visible; the survey is optional</td></tr>
+          <tr><td>Scheduling</td><td class="old">Fully manual, 128 day patterns and 79 time slots, no clash check</td><td class="new">Suggested slots with room and teacher clash checks, approved by staff</td></tr>
+          <tr><td>Security</td><td class="old">Admin portal on plain HTTP with national IDs and payments</td><td class="new">HTTPS everywhere, role-based permissions</td></tr>
+          <tr><td>Large lists</td><td class="old">Pages load all 8,134 students into one dropdown</td><td class="new">Search-as-you-type and paging everywhere</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <footer class="f">
+    <span>DFA Digital Platform · clickable demo · December 2026</span>
+    <span class="sp">All names, numbers and amounts are sample data.</span>
+  </footer>
+</div>
+</main>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

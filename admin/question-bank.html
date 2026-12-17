@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Question bank · DFA demo</title>
+<link rel="icon" href="../assets/img/dfa-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/dfa.css">
+<style>
+  .qb { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 16px; align-items: start; }
+  .fgrp + .fgrp { margin-top: 16px; }
+  .fgrp .lbl { margin-bottom: 8px; }
+  .fgrp .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .fgrp .chip { cursor: pointer; }
+  .mi { width: 16px; height: 16px; vertical-align: -3px; color: var(--muted); }
+  .qb .tbl th, .qb .tbl td { padding: 10px 9px; }
+  .qtext { min-width: 250px; max-width: 320px; white-space: normal; line-height: 1.45; }
+  .qtext small { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; }
+  .tcode { display: inline-grid; place-items: center; min-width: 30px; height: 22px; padding: 0 6px; border-radius: 6px; background: var(--ink); color: var(--gold); font-size: 11px; font-weight: 600; letter-spacing: .02em; }
+  .tcode.t { background: var(--soft); color: var(--ink); }
+  .legend { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  .legend > div { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; display: flex; gap: 10px; align-items: flex-start; font-size: 13px; }
+  .legend b { display: block; font-weight: 500; }
+  .legend small { color: var(--muted); font-size: 12px; line-height: 1.4; display: block; }
+  .qnew { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+  .qnew .form { padding: 18px 20px; border-inline-end: 1px solid var(--line); }
+  .qnew .pv { padding: 18px 20px; background: var(--paper); }
+  .qtypes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .qtypes button { border: 1px solid var(--line); background: #fff; border-radius: 8px; padding: 7px 8px; font-size: 12.5px; font-weight: 500; text-align: start; line-height: 1.3; }
+  .qtypes button.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .opt { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; }
+  .opt .input { flex: 1; }
+  .drop { border: 1.5px dashed var(--line); border-radius: 10px; padding: 12px 14px; display: flex; gap: 12px; align-items: center; background: #fff; }
+  .wave { flex: 1; height: 28px; background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 5px); opacity: .25; border-radius: 4px; }
+  .pv-card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+  .pv-opt { border: 1.5px solid var(--line); border-radius: 10px; padding: 10px 12px; margin-top: 8px; display: flex; gap: 10px; align-items: center; font-size: 14px; }
+  .pv-opt.sel { border-color: var(--ink); background: var(--ink); color: #fff; }
+  .pv-opt i { width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid currentColor; display: grid; place-items: center; font-style: normal; font-size: 11.5px; flex: none; }
+  .player { display: flex; gap: 10px; align-items: center; background: var(--soft); border-radius: 10px; padding: 8px 12px; margin-top: 12px; }
+  .player .pb { width: 30px; height: 30px; border-radius: 50%; background: var(--ink); color: var(--gold); display: grid; place-items: center; flex: none; font-size: 11px; }
+  .blank { display: inline-block; min-width: 90px; border-bottom: 2px solid var(--ink); margin: 0 4px; }
+  .pair { display: grid; grid-template-columns: 1fr 24px 1fr; gap: 6px; align-items: center; margin-top: 8px; font-size: 13.5px; }
+  .pair span { border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; background: #fff; }
+  .pair em { font-style: normal; color: var(--muted); text-align: center; }
+</style>
+</head>
+<body data-app="admin" data-page="questions" data-root="../" data-title="Question bank" data-crumbs="Exams">
+
+<template id="top-actions">
+  <button class="btn ghost sm" data-toast="Import from Excel: 0 errors in the sample file · ready to map columns">Import</button>
+  <button class="btn red sm" data-open="q-new">+ New question</button>
+</template>
+
+<main id="content">
+
+  <section class="grid g4" aria-label="Question bank figures">
+    <div class="kpi"><small>Questions in the bank</small><b>1,286</b><span class="delta up">▲ 64 added this month</span></div>
+    <div class="kpi"><small>With audio, image or video</small><b>342</b><span class="delta">218 audio · 97 image · 27 video</span></div>
+    <div class="kpi"><small>Used in live exams this week</small><b>418</b><span class="delta">across 9 exams and quizzes</span></div>
+    <div class="kpi"><small>Waiting for review</small><b>12</b><span class="delta">new questions from teachers</span></div>
+  </section>
+
+  <section class="card">
+    <div class="card-h"><h3>Question types</h3><span class="muted small">Auto-graded types are scored the moment the student submits. Writing and Speaking always go to a teacher.</span></div>
+    <div class="legend">
+      <div><span class="tcode">MC</span><div><b>Multiple choice</b><small>One or more correct answers · auto · 512</small></div></div>
+      <div><span class="tcode">R/F</span><div><b>True / False</b><small>Richtig / Falsch · auto · 168</small></div></div>
+      <div><span class="tcode">FB</span><div><b>Fill in the blanks</b><small>Typed or drop-down gaps · auto · 231</small></div></div>
+      <div><span class="tcode">ORD</span><div><b>Put in order</b><small>Drag words or sentences · auto · 94</small></div></div>
+      <div><span class="tcode">MP</span><div><b>Match pairs</b><small>Words, pictures, audio · auto · 87</small></div></div>
+      <div><span class="tcode">ERR</span><div><b>Error correction</b><small>Find and fix the mistake · auto · 61</small></div></div>
+      <div><span class="tcode t">WR</span><div><b>Writing</b><small>Teacher-graded · <span class="pill ai" style="padding:0 7px;font-size:11px">AI suggests · you approve</span> · 78</small></div></div>
+      <div><span class="tcode t">SP</span><div><b>Speaking</b><small>Teacher-graded with rubric · 55</small></div></div>
+    </div>
+  </section>
+
+  <section class="qb">
+    <!-- Filters -->
+    <aside class="card" aria-label="Filters">
+      <div class="card-h" style="margin-bottom:10px"><h3>Filters</h3><button class="sp btn link small" data-toast="Filters cleared">Clear</button></div>
+      <div class="fgrp">
+        <span class="lbl">Level</span>
+        <div class="chips">
+          <button class="chip" data-chip>A1.1</button><button class="chip" data-chip>A1.2</button>
+          <button class="chip on" data-chip>A2.1</button><button class="chip" data-chip>A2.2</button>
+          <button class="chip" data-chip>B1.1</button><button class="chip" data-chip>B1.2</button>
+          <button class="chip" data-chip>B2.1</button><button class="chip" data-chip>B2.2</button>
+          <button class="chip" data-chip>C1.1</button>
+        </div>
+      </div>
+      <div class="fgrp">
+        <span class="lbl">Skill</span>
+        <div class="chips">
+          <button class="chip" data-chip>Reading</button><button class="chip" data-chip>Listening</button>
+          <button class="chip" data-chip>Grammar</button><button class="chip" data-chip>Vocabulary</button>
+          <button class="chip" data-chip>Writing</button><button class="chip" data-chip>Speaking</button>
+        </div>
+      </div>
+      <div class="fgrp">
+        <span class="lbl">Type</span>
+        <select class="input sm" aria-label="Question type">
+          <option>All types</option><option>Multiple choice</option><option>True / False</option><option>Fill in the blanks</option><option>Put in order</option><option>Match pairs</option><option>Error correction</option><option>Writing</option><option>Speaking</option>
+        </select>
+      </div>
+      <div class="fgrp">
+        <span class="lbl">Media</span>
+        <div class="chips">
+          <button class="chip" data-chip>Audio</button><button class="chip" data-chip>Image</button><button class="chip" data-chip>Video</button><button class="chip" data-chip>None</button>
+        </div>
+      </div>
+      <div class="fgrp">
+        <span class="lbl">Tags</span>
+        <div class="chips">
+          <button class="chip on" data-chip>Perfekt</button><button class="chip" data-chip>Dativ</button>
+          <button class="chip" data-chip>Nebensätze</button><button class="chip" data-chip>Reisen</button>
+          <button class="chip" data-chip>Wohnen</button><button class="chip" data-chip>Arbeit</button>
+          <button class="chip" data-chip>Goethe-Format</button><button class="chip" data-chip>Lektion 9</button>
+        </div>
+      </div>
+      <div class="fgrp">
+        <span class="lbl">Status</span>
+        <label class="check small"><input type="checkbox" checked> Published</label><br>
+        <label class="check small"><input type="checkbox"> Waiting for review (12)</label><br>
+        <label class="check small"><input type="checkbox"> Archived</label>
+      </div>
+      <div class="divider"></div>
+      <p class="small muted">Questions live in one bank shared by placement tests, quizzes and end-of-level exams. Editing a question never changes a paper that a student already submitted.</p>
+    </aside>
+
+    <!-- Table -->
+    <div class="card flush">
+      <div class="card-h">
+        <h3>Questions</h3><span class="pill plain">Showing 16 of 184 · A2.1 · Perfekt</span>
+        <div class="sp row" style="gap:8px">
+          <label class="search"><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input data-filter="qtbl" placeholder="Search German text, ID or tag" aria-label="Search questions"></label>
+          <select class="input sm" style="width:auto" aria-label="Sort"><option>Last edited</option><option>Most used</option><option>Points</option></select>
+        </div>
+      </div>
+      <div class="tbl-wrap" style="margin-top:12px">
+        <table class="tbl" id="qtbl">
+          <thead><tr><th><input type="checkbox" aria-label="Select all"></th><th>Question</th><th>Type</th><th>Level</th><th>Skill</th><th class="r">Points</th><th>Media</th><th class="r">Used in</th><th>Last edited</th><th></th></tr></thead>
+          <tbody>
+            <tr><td><input type="checkbox" aria-label="Select"></td><td class="wrap qtext"><span class="de">Gestern ___ ich mit meiner Schwester ins Kino gegangen.</span><small><span class="num">Q-2041</span> · bin · habe · war · hat</small></td><td><span class="tcode">MC</span></td><td>A2.1</td><td>Grammar</td><td class="r num">1</td><td class="muted">—</td><td class="r num">14</td><td class="small">Mona Hassan<br><span class="muted">16 Dec 2026</span></td><td><button class="btn ghost sm" data-open="q-new" aria-label="Edit question">Edit</button></td></tr>
+            <tr><td><input type="checkbox" aria-label="Select"></td><td class="wrap qtext"><span class="de">Wir ___ letzten Sommer nach Hamburg ___ . (fahren)</span><small><span class="num">Q-2042</span> · Answer: sind … gefahren</small></td><td><span class="tcode">FB</span></td><td>A2.1</td><td>Grammar</td><td class="r num">2</td><td class="muted">—</td><td class="r num">11</td><td class="small">Mona Hassan<br><span class="muted">16 Dec 2026</span></td><td><button class="btn ghost sm" data-open="q-new" aria-label="Edit question">Edit</button></td></tr>
+            <tr><td><input type="checkbox" aria-label="Select"></td><td class="wrap qtext"><span class="de">Hören Sie die Durchsage. Auf welchem Gleis fährt der Zug nach München ab?</span><small><span class="num">Q-1987</span> · Audio 0:48 · max 2 plays</small></td><td><span class="tcode">MC</span></td><td>A2.1</td><td>Listening</td><td class="r num">2</td><td><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Audio"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 010 6M18.5 6.5a8 8 0 010 11"/></svg></td><td class="r num">22</td><td class="small">Ahmed Nabil<br><span class="muted">14 Dec 2026</span></td><td><button class="btn ghost sm" data-open="q-new" aria-label="Edit question">Edit</button></td></tr>
+            <tr><td><input type="checkbox" aria-label="Select"></td><td class="wrap qtext"><span class="de">Ordnen Sie: ich · bin · gestern · nicht · gekommen · , weil · ich · krank · war</span><small><span class="num">Q-2110</span> · Perfekt + weil-Satz</small></td><td><span class="tcode">ORD</span></td><td>A2.1</td><td>Grammar</td><td class="r num">2</td><td class="muted">—</td><td class="r num">6</td><td class="small">Ahmed Nabil<br><span class="muted">12 Dec 2026</span></td><td><button class="btn ghost sm" data-open="q-new" aria-label="Edit question">Edit</button></td></tr>
+            <tr><td><input type="checkbox" aria-label="Select"></td><td class="wrap qtext"><span class="de">Schreiben Sie eine E-Mail an Ihre Freundin: Sie haben am Samstag Geburtstag und möchten sie einladen. (ca. 40 Wörter)</span><small><span class="num">Q-2234</span> · Rubric: Inhalt · Wortschatz · Grammatik · Form</small></td><td><span class="tcode t">WR</span></td><td>A2.1</td><td>Writing</td><td class="r num">8</td><td class="muted">—</td><td class="r num">9</td><td class="small">Mona Hassan<br><span class="muted">10 Dec 2026</span></td><td><button class="btn ghost sm" data-open="q-new" aria-label="Edit question">Edit</button></td></tr>
+            <tr><td><input type="checkbox" aria-label="Select"></td><td class="wrap qtext"><span class="de">Erzählen Sie: Was haben Sie letztes Wochenende gemacht?</span><small><span class="num">Q-2240</span> · Video prompt 0:35 · 2 min answer</small></td><td><span class="tcode t">SP</span></td><td>A2.1</td><td>Speaking</td><td class="r num">10</td><td><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Video"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg></td><td class="r num">5</td><td class="small">Laila Samir<br><span class="muted">9 Dec 2026</span></td><td><button class="btn ghost sm" data-open="q-new" aria-label="Edit question">Edit</button></td></tr>
+            <tr><td><input type="checkbox" aria-label="Select"></td><td class="wrap qtext"><span class="de">Finden Sie den Fehler: Am Wochenende ich habe meine Großeltern besucht.</span><small><span class="num">Q-2203</span> · Answer: Am Wochenende habe ich …</small></td><td><span class="tcode">ERR</span></td><td>A2.1</td><td>Grammar</td><td class="r num">2</td><td class="muted">—</td><td class="r num">8</td><td class="small">Mona Hassan<br><span class="muted">8 Dec 2026</span></td><td><button class="btn ghost sm" data-open="q-new" aria-label="Edit question">Edit</button></td></tr>
+            <tr><td><input type="checkbox" aria-label="Select"></td><td class="wrap qtext"><span class="de">Lesen Sie die E-Mail von Jonas. Jonas ist am Freitag nach Köln gefahren.</span><small><span class="num">Q-2118</span> · Richtig · Falsch</small></td><td><span class="tcode">R/F</span></td><td>A2.1</td><td>Reading</td><td class="r num">1</td><td class="muted">—</td><td class="r num">17</td><td class="small">Ahmed Nabil<br><span class="muted">7 Dec 2026</span></td><td><button class="btn ghost sm" data-open="q-new" aria-label="Edit question">Edit</button></td></tr>
+            <tr><td><input type="checkbox" aria-label="Select"></td><td class="wrap qtext"><span class="de">Ordnen Sie zu: der Bahnhof · die Apotheke · die Bäckerei · das Rathaus</span><small><span class="num">Q-1650</span> · 4 pictures → 4 words</small></td><td><span class="tcode">MP</span></td><td>A2.1</td><td>Vocabulary</td><td class="r num">4</td><td><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Image"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 17l-5-5-9 8"/></svg></td><td class="r num">12</td><td class="small">Sara Mostafa<br><span class="muted">5 Dec 2026</span></td><td><button class="btn ghost sm" data-open="q-new" aria-label="Edit question">Edit</button></td></tr>
+            <tr><td><input type="checkbox" aria-label="Select"></td><td class="wrap qtext"><span class="de">Hören Sie das Gespräch. Was hat Lena im Urlaub gemacht?</span><small><span class="num">Q-2066</span> · Audio 1:12 · max 2 plays</small></td><td><span class="tcode">MC</span></td><td>A2.1</td><td>Listening</td><td class="r num">2</td><td><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Audio"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 010 6M18.5 6.5a8 8 0 010 11"/></svg></td><td class="r num">19</td><td class="small">Mona Hassan<br><span class="muted">3 Dec 2026</span></td><td><button class="btn ghost sm" data-open="q-new" aria-label="Edit question">Edit</button></td></tr>
+            <tr><td><input type="checkbox" aria-label="Select"></td><td class="wrap qtext"><span class="de">Ergänzen Sie: Ich ___ heute früh ___ . (aufstehen)</span><small><span class="num">Q-2071</span> · Answer: bin … aufgestanden</small></td><td><span class="tcode">FB</span></td><td>A2.1</td><td>Grammar</td><td class="r num">2</td><td class="muted">—</td><td class="r num">15</td><td class="small">Ahmed Nabil<br><span class="muted">2 Dec 2026</span></td><td><button class="btn ghost sm" data-open="q-new" aria-label="Edit question">Edit</button></td></tr>
+            <tr><td><input type="checkbox" aria-label="Select"></td><td class="wrap qtext"><span class="de">Lesen Sie die Anzeige. Wann kann man die Wohnung besichtigen?</span><small><span class="num">Q-2002</span> · am Montag · am Mittwoch · am Samstag</small></td><td><span class="tcode">MC</span></td><td>A2.1</td><td>Reading</td><td class="r num">2</td><td><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Image"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 17l-5-5-9 8"/></svg></td><td class="r num">21</td><td class="small">Mona Hassan<br><span class="muted">30 Nov 2026</span></td><td><button class="btn ghost sm" data-open="q-new" aria-label="Edit question">Edit</button></td></tr>
+            <tr><td><input type="checkbox" aria-label="Select"></td><td class="wrap qtext"><span class="de">Ordnen Sie zu: Infinitiv → Partizip II (gehen, essen, schreiben, kaufen)</span><small><span class="num">Q-1994</span> · gegangen · gegessen · geschrieben · gekauft</small></td><td><span class="tcode">MP</span></td><td>A2.1</td><td>Grammar</td><td class="r num">4</td><td class="muted">—</td><td class="r num">13</td><td class="small">Ahmed Nabil<br><span class="muted">28 Nov 2026</span></td><td><button class="btn ghost sm" data-open="q-new" aria-label="Edit question">Edit</button></td></tr>
+            <tr><td><input type="checkbox" aria-label="Select"></td><td class="wrap qtext"><span class="de">Hören Sie die Nachricht auf dem Anrufbeantworter. Herr Brandt hat den Termin verschoben.</span><small><span class="num">Q-2059</span> · Richtig · Falsch · Audio 0:32</small></td><td><span class="tcode">R/F</span></td><td>A2.1</td><td>Listening</td><td class="r num">1</td><td><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Audio"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 010 6M18.5 6.5a8 8 0 010 11"/></svg></td><td class="r num">18</td><td class="small">Mona Hassan<br><span class="muted">26 Nov 2026</span></td><td><button class="btn ghost sm" data-open="q-new" aria-label="Edit question">Edit</button></td></tr>
+            <tr><td><input type="checkbox" aria-label="Select"></td><td class="wrap qtext"><span class="de">Schreiben Sie Ihrem Kollegen eine Nachricht: Sie waren gestern krank. Was ist passiert? (ca. 60 Wörter)</span><small><span class="num">Q-2235</span> · Rubric: Inhalt · Wortschatz · Grammatik · Form</small></td><td><span class="tcode t">WR</span></td><td>A2.1</td><td>Writing</td><td class="r num">12</td><td class="muted">—</td><td class="r num">7</td><td class="small">Mona Hassan<br><span class="muted">24 Nov 2026</span></td><td><button class="btn ghost sm" data-open="q-new" aria-label="Edit question">Edit</button></td></tr>
+            <tr><td><input type="checkbox" aria-label="Select"></td><td class="wrap qtext"><span class="de">Gestern hat es den ganzen Tag ___ . (regnen)</span><small><span class="num">Q-2211</span> · Answer: geregnet · <span class="pill warn" style="font-size:11px;padding:0 7px">Waiting for review</span></small></td><td><span class="tcode">FB</span></td><td>A2.1</td><td>Grammar</td><td class="r num">1</td><td class="muted">—</td><td class="r num">0</td><td class="small">Ahmed Nabil<br><span class="muted">Today 09:12</span></td><td><button class="btn sm" data-toast="Q-2211 approved and published to the bank" data-toast-type="ok">Review</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card-f">
+        <span class="small muted">0 selected</span>
+        <button class="btn ghost sm" data-toast="Select questions first, then add them to an exam">Add to exam</button>
+        <button class="btn ghost sm" data-toast="Tag editor: select questions first">Tag</button>
+        <button class="btn ghost sm" data-toast="Exported 184 questions to question-bank-A2.1.xlsx">Export</button>
+        <span class="sp small muted">Page 1 of 12</span>
+        <button class="btn ghost sm" data-toast="Page 2 of 12">Next</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- New question modal -->
+<div class="overlay" id="q-new" role="dialog" aria-modal="true" aria-labelledby="q-new-h">
+  <div class="modal wide" style="width:min(1100px,100%)">
+    <div class="modal-h"><h3 id="q-new-h">New question</h3><span class="pill plain" id="qt-label">Multiple choice</span><button class="x" data-close aria-label="Close">×</button></div>
+    <div class="qnew">
+      <div class="form">
+        <span class="lbl">Question type</span>
+        <div class="qtypes" style="margin-bottom:14px">
+          <button class="on" data-qt="mcq" data-sample="Hören Sie die Durchsage. Auf welchem Gleis fährt der Zug nach München ab?">Multiple choice</button>
+          <button data-qt="tf" data-sample="Lesen Sie die E-Mail. Jonas ist am Freitag nach Köln gefahren.">True / False</button>
+          <button data-qt="fill" data-sample="Wir ___ letzten Sommer nach Hamburg ___ .">Fill in the blanks</button>
+          <button data-qt="order" data-sample="Bringen Sie die Wörter in die richtige Reihenfolge.">Put in order</button>
+          <button data-qt="match" data-sample="Ordnen Sie zu: Infinitiv → Partizip II">Match pairs</button>
+          <button data-qt="error" data-sample="Finden und korrigieren Sie den Fehler.">Error correction</button>
+          <button data-qt="writing" data-sample="Schreiben Sie eine E-Mail an Ihre Freundin: Sie haben am Samstag Geburtstag und möchten sie einladen. (ca. 40 Wörter)">Writing</button>
+          <button data-qt="speaking" data-sample="Erzählen Sie: Was haben Sie letztes Wochenende gemacht?">Speaking</button>
+        </div>
+
+        <div class="grid g3" style="gap:10px">
+          <label class="field"><span>Level</span><select class="input sm"><option>A1.1</option><option>A1.2</option><option selected>A2.1</option><option>A2.2</option><option>B1.1</option><option>B1.2</option><option>B2.1</option></select></label>
+          <label class="field"><span>Skill</span><select class="input sm" id="q-skill"><option>Reading</option><option selected>Listening</option><option>Grammar</option><option>Vocabulary</option><option>Writing</option><option>Speaking</option></select></label>
+          <label class="field"><span>Points</span><input class="input sm" type="number" value="2" min="1" data-bind="pts"></label>
+        </div>
+
+        <label class="field"><span>Question (German)</span><textarea class="input" id="q-text" style="min-height:64px">Hören Sie die Durchsage. Auf welchem Gleis fährt der Zug nach München ab?</textarea></label>
+
+        <!-- MCQ -->
+        <div data-qsec="mcq">
+          <span class="lbl">Answer options · mark the correct one</span>
+          <div class="opt"><input type="radio" name="mc" aria-label="Correct"><input class="input sm" value="Gleis 4" data-bind="o1"></div>
+          <div class="opt"><input type="radio" name="mc" checked aria-label="Correct"><input class="input sm" value="Gleis 7" data-bind="o2"></div>
+          <div class="opt"><input type="radio" name="mc" aria-label="Correct"><input class="input sm" value="Gleis 11" data-bind="o3"></div>
+          <div class="opt"><input type="radio" name="mc" aria-label="Correct"><input class="input sm" value="Gleis 17" data-bind="o4"></div>
+          <div class="row small" style="gap:14px;margin-bottom:14px"><button class="btn link small" data-toast="Option added">+ Add option</button><label class="check"><input type="checkbox" checked> Shuffle options</label><label class="check"><input type="checkbox"> More than one correct</label></div>
+        </div>
+
+        <!-- True / False -->
+        <div data-qsec="tf" class="hidden">
+          <span class="lbl">Correct answer</span>
+          <div class="seg" style="margin-bottom:14px"><button class="on">Richtig</button><button>Falsch</button></div>
+        </div>
+
+        <!-- Fill in the blanks -->
+        <div data-qsec="fill" class="hidden">
+          <span class="lbl">Gaps · write ___ in the question for each gap</span>
+          <div class="grid g2" style="gap:10px">
+            <label class="field"><span>Gap 1 · accepted answers</span><input class="input sm" value="sind"></label>
+            <label class="field"><span>Gap 2 · accepted answers</span><input class="input sm" value="gefahren"></label>
+          </div>
+          <div class="row small" style="gap:14px;margin-bottom:14px"><label class="check"><input type="checkbox" checked> Ignore capital letters</label><label class="check"><input type="checkbox"> Show as drop-down</label><label class="check"><input type="checkbox" checked> Points per gap</label></div>
+        </div>
+
+        <!-- Put in order -->
+        <div data-qsec="order" class="hidden">
+          <label class="field"><span>Correct order · one item per line, the student sees them shuffled</span><textarea class="input" style="min-height:70px">Ich
+bin
+gestern
+nicht
+gekommen,
+weil
+ich
+krank
+war.</textarea></label>
+        </div>
+
+        <!-- Match pairs -->
+        <div data-qsec="match" class="hidden">
+          <span class="lbl">Pairs · left side is shown, right side is shuffled</span>
+          <div class="grid g2" style="gap:8px;margin-bottom:8px">
+            <input class="input sm" value="gehen"><input class="input sm" value="gegangen">
+            <input class="input sm" value="essen"><input class="input sm" value="gegessen">
+            <input class="input sm" value="schreiben"><input class="input sm" value="geschrieben">
+            <input class="input sm" value="kaufen"><input class="input sm" value="gekauft">
+          </div>
+          <div class="row small" style="gap:14px;margin-bottom:14px"><button class="btn link small" data-toast="Pair added">+ Add pair</button><label class="check"><input type="checkbox"> Use pictures on the left</label><label class="check"><input type="checkbox" checked> 1 point per pair</label></div>
+        </div>
+
+        <!-- Error correction -->
+        <div data-qsec="error" class="hidden">
+          <div class="grid g2" style="gap:10px">
+            <label class="field"><span>Sentence with the mistake</span><input class="input sm" value="Am Wochenende ich habe meine Großeltern besucht."></label>
+            <label class="field"><span>Correct sentence</span><input class="input sm" value="Am Wochenende habe ich meine Großeltern besucht."></label>
+          </div>
+        </div>
+
+        <!-- Writing -->
+        <div data-qsec="writing" class="hidden">
+          <div class="grid g2" style="gap:10px">
+            <label class="field"><span>Words</span><input class="input sm" value="ca. 40 (min 30)"></label>
+            <label class="field"><span>Graded by</span><select class="input sm"><option>Group teacher</option><option>Any A2 teacher</option></select></label>
+          </div>
+          <span class="lbl">Rubric (8 points)</span>
+          <table class="tbl" style="margin-bottom:10px"><tbody>
+            <tr><td>Inhalt · all points answered</td><td class="r num">2</td></tr>
+            <tr><td>Wortschatz · range and accuracy</td><td class="r num">2</td></tr>
+            <tr><td>Grammatik · Perfekt, word order</td><td class="r num">2</td></tr>
+            <tr><td>Form · greeting, closing</td><td class="r num">2</td></tr>
+          </tbody></table>
+          <label class="check small" style="margin-bottom:14px"><input type="checkbox" checked> Prepare an AI correction for the teacher <span class="pill ai">AI suggests · you approve</span></label>
+        </div>
+
+        <!-- Speaking -->
+        <div data-qsec="speaking" class="hidden">
+          <div class="grid g2" style="gap:10px">
+            <label class="field"><span>Answer time</span><select class="input sm"><option>1 min</option><option selected>2 min</option><option>3 min</option></select></label>
+            <label class="field"><span>Graded by</span><select class="input sm"><option>Teacher in the oral interview</option><option>Teacher from recording</option></select></label>
+          </div>
+          <p class="small muted" style="margin-bottom:14px">Rubric: Fluency · Pronunciation · Grammar · Comprehension. Teacher only, no AI score.</p>
+        </div>
+
+        <!-- Media -->
+        <span class="lbl" data-qsec="mcq tf fill order match error speaking">Audio, image or video</span>
+        <div class="drop" data-qsec="mcq tf fill order match error speaking">
+          <span class="avatar ink" style="font-size:10px">MP3</span>
+          <div style="min-width:0"><b style="font-weight:500;font-size:13.5px">durchsage_bahnhof_a2.mp3</b><div class="small muted">0:48 · 612 KB · uploaded</div></div>
+          <div class="wave" aria-hidden="true"></div>
+          <button class="btn ghost sm" data-toast="Choose a file: MP3, M4A, JPG, PNG or MP4 up to 50 MB">Replace</button>
+        </div>
+        <div class="grid g2" style="gap:10px;margin-top:10px" data-qsec="mcq tf fill order match error speaking">
+          <label class="field"><span>Max plays</span><select class="input sm" id="q-plays"><option value="1">1 time</option><option value="2" selected>2 times</option><option value="3">3 times</option><option value="0">Unlimited</option></select></label>
+          <label class="field"><span>Tags</span><input class="input sm" value="Reisen, Bahnhof, Lektion 7"></label>
+        </div>
+      </div>
+
+      <!-- Live preview -->
+      <div class="pv">
+        <div class="row" style="margin-bottom:10px"><span class="lbl" style="margin:0">Student preview</span><span class="sp pill plain small">Exam player · desktop</span></div>
+        <div class="pv-card">
+          <div class="small muted" style="margin-bottom:6px">Question 7 of 25 · <span id="pv-skill">Listening</span> · <span id="pv-pts">2</span> points</div>
+          <p class="de" style="font-size:16px;font-weight:500;line-height:1.45" id="pv-q">Hören Sie die Durchsage. Auf welchem Gleis fährt der Zug nach München ab?</p>
+
+          <div class="player" data-qsec="mcq tf">
+            <span class="pb">▶</span>
+            <div class="bar thin" style="flex:1"><i style="width:0%"></i></div>
+            <span class="small num">0:48</span>
+          </div>
+          <div class="small muted" style="margin-top:6px" data-qsec="mcq tf" id="pv-plays">You can play this 2 times</div>
+
+          <div data-qsec="mcq">
+            <div class="pv-opt"><i>A</i><span id="pv-o1">Gleis 4</span></div>
+            <div class="pv-opt sel"><i>B</i><span id="pv-o2">Gleis 7</span></div>
+            <div class="pv-opt"><i>C</i><span id="pv-o3">Gleis 11</span></div>
+            <div class="pv-opt"><i>D</i><span id="pv-o4">Gleis 17</span></div>
+          </div>
+          <div data-qsec="tf" class="hidden">
+            <div class="pv-opt sel"><i>R</i>Richtig</div>
+            <div class="pv-opt"><i>F</i>Falsch</div>
+          </div>
+          <div data-qsec="fill" class="hidden" style="margin-top:14px;font-size:15px">
+            Wir <span class="blank"></span> letzten Sommer nach Hamburg <span class="blank"></span> .
+          </div>
+          <div data-qsec="order" class="hidden" style="margin-top:14px">
+            <div class="row" style="gap:6px"><span class="chip">krank</span><span class="chip">Ich</span><span class="chip">weil</span><span class="chip">gekommen,</span><span class="chip">bin</span><span class="chip">war.</span><span class="chip">nicht</span><span class="chip">ich</span><span class="chip">gestern</span></div>
+            <div class="drop" style="margin-top:10px;min-height:44px"><span class="small muted">Drag the words here</span></div>
+          </div>
+          <div data-qsec="match" class="hidden">
+            <div class="pair"><span>gehen</span><em>→</em><span class="muted">drop here</span></div>
+            <div class="pair"><span>essen</span><em>→</em><span>gegessen</span></div>
+            <div class="pair"><span>schreiben</span><em>→</em><span class="muted">drop here</span></div>
+            <div class="pair"><span>kaufen</span><em>→</em><span class="muted">drop here</span></div>
+            <div class="row" style="gap:6px;margin-top:10px"><span class="chip">gekauft</span><span class="chip">gegangen</span><span class="chip">geschrieben</span></div>
+          </div>
+          <div data-qsec="error" class="hidden" style="margin-top:12px">
+            <div class="pv-opt">Am Wochenende <u>ich habe</u> meine Großeltern besucht.</div>
+            <input class="input sm" style="margin-top:8px" placeholder="Write the correct sentence" aria-label="Correct sentence">
+          </div>
+          <div data-qsec="writing" class="hidden" style="margin-top:12px">
+            <textarea class="input" placeholder="Liebe Sarah, …" aria-label="Answer" style="min-height:110px"></textarea>
+            <div class="row small muted" style="margin-top:6px"><span>0 words</span><span class="sp">Saved automatically</span></div>
+          </div>
+          <div data-qsec="speaking" class="hidden" style="margin-top:12px">
+            <button class="btn red block">● Start recording · 2:00</button>
+          </div>
+        </div>
+        <div class="alert info small" style="margin-top:12px"><span>ⓘ</span><div>Students see a review page before they submit, and can flag questions to come back to.</div></div>
+      </div>
+    </div>
+    <div class="modal-f">
+      <label class="check small" style="margin-inline-end:auto"><input type="checkbox"> Send to a second teacher for review</label>
+      <button class="btn ghost" data-close>Cancel</button>
+      <button class="btn ghost" data-toast="Saved as draft" data-close-after>Save draft</button>
+      <button class="btn red" data-toast="Question Q-2412 published to the bank" data-toast-type="ok" data-close-after>Publish question</button>
+    </div>
+  </div>
+</div>
+
+<script src="../assets/js/app.js"></script>
+<script>
+(function () {
+  const m = document.getElementById("q-new");
+  const q = document.getElementById("q-text");
+  const pvq = document.getElementById("pv-q");
+  m.querySelectorAll("[data-qt]").forEach((b) => b.addEventListener("click", () => {
+    const t = b.dataset.qt;
+    m.querySelectorAll("[data-qt]").forEach((x) => x.classList.toggle("on", x === b));
+    m.querySelectorAll("[data-qsec]").forEach((s) => s.classList.toggle("hidden", !s.dataset.qsec.split(" ").includes(t)));
+    document.getElementById("qt-label").textContent = b.textContent;
+    q.value = pvq.textContent = b.dataset.sample;
+    const skill = { writing: "Writing", speaking: "Speaking", fill: "Grammar", order: "Grammar", match: "Grammar", error: "Grammar", tf: "Reading", mcq: "Listening" }[t];
+    document.getElementById("pv-skill").textContent = skill;
+    document.getElementById("q-skill").value = skill;
+  }));
+  q.addEventListener("input", () => { pvq.textContent = q.value; });
+  m.addEventListener("input", (e) => {
+    const k = e.target.dataset.bind;
+    if (k) { const el = document.getElementById("pv-" + k); if (el) el.textContent = e.target.value; }
+  });
+  document.getElementById("q-plays").addEventListener("change", (e) => {
+    const v = e.target.value;
+    document.getElementById("pv-plays").textContent = v === "0" ? "You can play this as often as you like" : "You can play this " + v + (v === "1" ? " time" : " times");
+  });
+})();
+</script>
+</body>
+</html>
